@@ -1,33 +1,36 @@
 import type { ReactNode } from "react";
 
-/** A framed in-page contents list. Each item links to a section's id. */
+/** An in-page contents list for a reading page. Each item links to a section's id. */
 export function Contents({
   items,
   label = "On this page",
+  footer,
 }: {
   items: { id: string; title: string }[];
   label?: string;
+  footer?: ReactNode;
 }) {
   return (
-    <nav aria-label={label} className="border border-line-strong">
-      <h2 className="note border-b border-line-strong px-4 py-3 text-ink-3">{label}</h2>
-      <ol className="py-1.5">
+    <nav aria-label={label}>
+      <h2 className="note">{label}</h2>
+      <ol className="mt-3 border-l border-line-strong">
         {items.map((item) => (
           <li key={item.id}>
             <a
               href={`#${item.id}`}
-              className="block px-4 py-1.5 text-[0.9375rem] text-ink-2 transition-colors hover:bg-panel hover:text-ink"
+              className="-ml-px block border-l border-transparent py-1.5 pl-4 text-ink-2 transition-colors hover:border-ink hover:text-ink"
             >
               {item.title}
             </a>
           </li>
         ))}
       </ol>
+      {footer ? <p className="note mt-4">{footer}</p> : null}
     </nav>
   );
 }
 
-/** A quotation from a federal definition, set apart in a hairline frame with its source. */
+/** A quotation from a federal definition, set apart quietly with its source. */
 export function Definition({
   label,
   source,
@@ -38,17 +41,27 @@ export function Definition({
   children: ReactNode;
 }) {
   return (
-    <figure className="mt-6 max-w-[68ch] border border-line-strong bg-panel">
-      <div className="note border-b border-line px-5 py-3 text-ink-3">{label}</div>
-      <blockquote cite={source.href} className="px-5 py-4 text-xl leading-snug [&_p+p]:mt-3">
+    <figure className="my-6 max-w-[35rem] border-l-2 border-line-strong pl-5">
+      <p className="note">{label}</p>
+      <blockquote cite={source.href} className="mt-2 text-lg leading-snug [&_p+p]:mt-2">
         {children}
       </blockquote>
-      <figcaption className="border-t border-line px-5 py-3 text-sm text-ink-2">
+      <figcaption className="note mt-3">
         Source:{" "}
-        <a href={source.href} className="underline decoration-ink-3 hover:decoration-ink">
+        <a href={source.href} className="underline decoration-ink-3 underline-offset-2 hover:decoration-ink">
           {source.title}
         </a>
       </figcaption>
     </figure>
+  );
+}
+
+/** A block of text to copy, such as a request or a citation, with its copy button beside it. */
+export function CopyBlock({ children, action }: { children: ReactNode; action: ReactNode }) {
+  return (
+    <div className="flex max-w-[44rem] items-start gap-3 border border-line-strong bg-panel py-3 pr-3 pl-4">
+      <div className="min-w-0 flex-1 pt-1">{children}</div>
+      {action}
+    </div>
   );
 }

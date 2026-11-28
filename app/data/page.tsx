@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Page, PageHeader, Prose, Section } from "@/components/page";
-import { Contents } from "@/components/site-page/contents";
+import { Contents, CopyBlock } from "@/components/site-page/contents";
 import { CopyButton } from "@/components/ui/copy-button";
-import { getSummary } from "@/lib/data/queries";
-import { formatDate } from "@/lib/format";
+import { formatDate, formatNumber } from "@/lib/format";
 import { absoluteUrl, citationText } from "@/lib/seo";
 import { SITE } from "@/lib/site";
+import { getMethodFacts } from "../methodology/facts";
 import { FIELDS } from "./fields";
 
 export const metadata: Metadata = {
@@ -24,30 +24,55 @@ const SECTIONS = [
   { id: "cite", title: "Citation" },
 ];
 
-const PARAMETERS: { name: string; values: string; fallback: string; meaning: string }[] = [
+/** Values that are literal query text are set as code; descriptions stay in plain type. */
+const PARAMETERS: { name: string; values: string[] | string; fallback: string; code: boolean; meaning: string }[] = [
   {
     name: "class",
-    values: "hd, truck, all",
+    values: ["hd", "truck", "all"],
     fallback: "truck",
+    code: true,
     meaning:
       "hd is sites marked heavy-duty; truck is sites marked medium- or heavy-duty; all includes light-duty and not reported.",
   },
-  { name: "state", values: "Two letters, such as CA", fallback: "Every state", meaning: "Sites in one state or DC." },
+  {
+    name: "state",
+    values: "Two letters, such as CA",
+    fallback: "Every state",
+    code: false,
+    meaning: "Sites in one state or DC.",
+  },
   {
     name: "status",
-    values: "open, planned, all",
+    values: ["open", "planned", "all"],
     fallback: "all",
+    code: true,
     meaning: "all includes temporarily unavailable sites.",
   },
   {
     name: "access",
-    values: "public, private, all",
+    values: ["public", "private", "all"],
     fallback: "public",
+    code: true,
     meaning: "Private sites are reserved for fleets, workplaces or apartment buildings.",
   },
 ];
 
-/** One endpoint, drawn as a framed block with its request and a copyable example. */
+const CODE = "font-mono text-[0.875em]";
+
+function Values({ values }: { values: string[] | string }) {
+  if (typeof values === "string") return <span className="text-ink-2">{values}</span>;
+  return (
+    <span className="flex flex-wrap gap-x-2 gap-y-1">
+      {values.map((value) => (
+        <code key={value} className={CODE}>
+          {value}
+        </code>
+      ))}
+    </span>
+  );
+}
+
+/** One endpoint: the request as code, what it returns, and an example to copy. */
 function Endpoint({
   method = "GET",
   paths,
@@ -60,56 +85,57 @@ function Endpoint({
   example: string;
 }) {
   return (
-    <div className="border border-line-strong">
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-line-strong bg-panel px-5 py-4">
-        <span className="note bg-ink px-1.5 py-1 text-paper">{method}</span>
-        <span className="flex flex-wrap gap-x-4 gap-y-1 font-mono text-[0.9375rem]">
-          {paths.map((path) => (
-            <code key={path}>{path}</code>
-          ))}
-        </span>
-      </div>
-      <div className="px-5 py-4 text-[1.0625rem] leading-relaxed">{children}</div>
-      <div className="flex items-center gap-3 border-t border-line px-5 py-3">
-        <span className="note shrink-0 text-ink-3">Example</span>
-        <code className="min-w-0 flex-1 font-mono text-sm break-all text-ink-2">
-          {example}
-        </code>
-        <CopyButton text={example} label={`Copy the example request for ${paths[0]}`} />
+    <div className="border-t border-line pt-5">
+      <h3 className="flex flex-col gap-1 font-mono text-[0.9375rem] font-medium">
+        {paths.map((path) => (
+          <code key={path}>
+            <span className="text-ink-2">{method}</span> {path}
+          </code>
+        ))}
+      </h3>
+      <p className="mt-2 max-w-[35rem] leading-relaxed text-ink-2">{children}</p>
+      <div className="mt-3">
+        <CopyBlock action={<CopyButton text={example} label={`Copy the example request for ${paths[0]}`} />}>
+          <code className="block overflow-x-auto pb-1 font-mono text-sm leading-relaxed whitespace-nowrap">{example}</code>
+        </CopyBlock>
       </div>
     </div>
   );
 }
 
 export default async function DataPage() {
-  const summary = await getSummary();
+  const facts = await getMethodFacts();
   const base = absoluteUrl("/").replace(/\/$/, "");
-  const citation = citationText(summary.date, "/data");
+  const citation = citationText(facts.date, "/data");
 
   return (
     <Page>
       <PageHeader
         title="Take the data"
-        lede={`${SITE.name}'s copy of the federal fast-charging records, as downloads and a small read-only API. The current snapshot is from ${formatDate(summary.date, "long")}.`}
+        lede={`${SITE.name}'s copy of the ${formatNumber(facts.records)} federal fast-charging records, as downloads and a small read-only API. The current snapshot is from ${formatDate(facts.date, "long")}.`}
       />
 
-      <div className="grid gap-x-16 gap-y-10 lg:grid-cols-[16rem_minmax(0,1fr)]">
+      <div className="grid gap-x-14 gap-y-8 pt-3 lg:grid-cols-[13rem_minmax(0,1fr)]">
         <aside className="lg:sticky lg:top-6 lg:self-start">
-          <Contents items={SECTIONS} />
-          <p className="note mt-4 text-ink-3">
-            Snapshot <span className="num">{summary.date}</span>
-          </p>
+          <Contents
+            items={SECTIONS}
+            footer={
+              <>
+                Snapshot of <span className="num">{formatDate(facts.date, "long")}</span>
+              </>
+            }
+          />
         </aside>
 
-        <article className="min-w-0">
-          <Section id="endpoints" title="Endpoints" className="mt-0!">
-            <Prose className="[&>p:first-child]:mt-0">
+        <article className="flex min-w-0 max-w-[46rem] flex-col gap-12">
+          <Section id="endpoints" title="Endpoints">
+            <Prose>
               <p>
-                Every endpoint answers a plain <code className="font-mono text-[0.9em]">GET</code> request; each
-                block below has an example to copy.
+                Every endpoint answers a plain <code className={CODE}>GET</code> request; each one below has an
+                example to copy.
               </p>
             </Prose>
-            <div className="mt-8 grid grid-cols-[minmax(0,1fr)] gap-6">
+            <div className="mt-6 flex flex-col gap-6">
               <Endpoint paths={["/api/v1/summary.json"]} example={`curl ${base}/api/v1/summary.json`}>
                 National counts from the current snapshot.
               </Endpoint>
@@ -119,14 +145,14 @@ export default async function DataPage() {
               >
                 The sites themselves, as JSON, CSV or GeoJSON. By default, every public site marked for medium-
                 or heavy-duty trucks, in any status. Narrow or widen the list with the{" "}
-                <a href="#parameters" className="underline decoration-ink-3 hover:decoration-ink">
+                <a href="#parameters" className="text-ink underline decoration-ink-3 hover:decoration-ink">
                   query parameters
                 </a>
                 .
               </Endpoint>
               <Endpoint paths={["/api/v1/sites/{id}.json"]} example={`curl ${base}/api/v1/sites/347218.json`}>
                 One site, by its AFDC station ID. The same record has a page at{" "}
-                <Link href="/sites/347218" className="font-mono text-[0.9em] underline decoration-ink-3">
+                <Link href="/sites/347218" className="text-ink underline decoration-ink-3 hover:decoration-ink">
                   /sites/347218
                 </Link>
                 .
@@ -143,22 +169,27 @@ export default async function DataPage() {
           <Section
             id="parameters"
             title="Query parameters"
-            lede="For /api/v1/sites.json, .csv and .geojson. Leave one out to get its default."
+            lede={
+              <>
+                For <code className={CODE}>/api/v1/sites.json</code>, <code className={CODE}>.csv</code> and{" "}
+                <code className={CODE}>.geojson</code>. Leave one out to get its default.
+              </>
+            }
           >
-            <div className="overflow-x-auto">
-              <table className="w-full border-collapse text-left text-[0.9375rem]">
+            <div className="max-w-[44rem] overflow-x-auto">
+              <table className="w-full border-collapse text-left">
                 <thead>
-                  <tr className="note border-y border-line-strong text-ink-3">
-                    <th scope="col" className="py-2 pr-4 font-normal">
+                  <tr className="note border-y border-line-strong">
+                    <th scope="col" className="py-2.5 pr-4 font-normal">
                       Parameter
                     </th>
-                    <th scope="col" className="hidden py-2 pr-4 font-normal sm:table-cell">
+                    <th scope="col" className="hidden py-2.5 pr-4 font-normal sm:table-cell">
                       Values
                     </th>
-                    <th scope="col" className="hidden py-2 pr-4 font-normal sm:table-cell">
+                    <th scope="col" className="hidden py-2.5 pr-4 font-normal sm:table-cell">
                       Default
                     </th>
-                    <th scope="col" className="py-2 font-normal">
+                    <th scope="col" className="py-2.5 font-normal">
                       Meaning
                     </th>
                   </tr>
@@ -166,14 +197,27 @@ export default async function DataPage() {
                 <tbody>
                   {PARAMETERS.map((parameter) => (
                     <tr key={parameter.name} className="border-b border-line align-top">
-                      <th scope="row" className="py-2.5 pr-4 font-mono text-sm font-normal">
-                        {parameter.name}
-                        <span className="mt-1 block text-ink-2 sm:hidden">{parameter.values}</span>
-                        <span className="mt-1 block text-ink-3 sm:hidden">Default: {parameter.fallback}</span>
+                      <th scope="row" className="py-3 pr-4 font-normal">
+                        <code className={CODE}>{parameter.name}</code>
+                        <span className="mt-1.5 block text-sm sm:hidden">
+                          <Values values={parameter.values} />
+                        </span>
+                        <span className="mt-1 block text-sm text-ink-2 sm:hidden">
+                          Default:{" "}
+                          {parameter.code ? <code className={CODE}>{parameter.fallback}</code> : parameter.fallback}
+                        </span>
                       </th>
-                      <td className="hidden py-2.5 pr-4 font-mono text-sm sm:table-cell">{parameter.values}</td>
-                      <td className="hidden py-2.5 pr-4 font-mono text-sm sm:table-cell">{parameter.fallback}</td>
-                      <td className="py-2.5 text-ink-2">{parameter.meaning}</td>
+                      <td className="hidden py-3 pr-4 sm:table-cell">
+                        <Values values={parameter.values} />
+                      </td>
+                      <td className="hidden py-3 pr-4 whitespace-nowrap sm:table-cell">
+                        {parameter.code ? (
+                          <code className={CODE}>{parameter.fallback}</code>
+                        ) : (
+                          <span className="text-ink-2">{parameter.fallback}</span>
+                        )}
+                      </td>
+                      <td className="py-3 leading-relaxed text-ink-2">{parameter.meaning}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -186,33 +230,33 @@ export default async function DataPage() {
             title="Fields of a site record"
             lede="Each site is one AFDC station record, slimmed to these fields. A class of null means the record leaves it blank, not that the site is for cars only."
           >
-            <div className="overflow-x-auto">
-              <table className="w-full border-collapse text-left text-[0.9375rem]">
+            <div className="max-w-[44rem] overflow-x-auto">
+              <table className="w-full border-collapse text-left">
                 <thead>
-                  <tr className="note border-y border-line-strong text-ink-3">
-                    <th scope="col" className="py-2 pr-4 font-normal">
+                  <tr className="note border-y border-line-strong">
+                    <th scope="col" className="py-2.5 pr-4 font-normal">
                       Field
                     </th>
-                    <th scope="col" className="hidden py-2 pr-4 font-normal md:table-cell">
+                    <th scope="col" className="hidden py-2.5 pr-4 font-normal md:table-cell">
                       Type
                     </th>
-                    <th scope="col" className="py-2 font-normal">
+                    <th scope="col" className="py-2.5 font-normal">
                       Meaning
                     </th>
                   </tr>
                 </thead>
                 <tbody>
                   {Object.entries(FIELDS).map(([name, field]) => (
-                    <tr key={name} id={`field-${name}`} className="border-b border-line align-top">
-                      <th scope="row" className="py-2.5 pr-4 font-mono text-sm font-normal">
-                        {name}
+                    <tr key={name} id={`field-${name}`} className="scroll-mt-6 border-b border-line align-top">
+                      <th scope="row" className="py-3 pr-4 font-normal">
+                        <code className={CODE}>{name}</code>
                       </th>
-                      <td className="hidden py-2.5 pr-4 font-mono text-sm whitespace-nowrap text-ink-2 md:table-cell">
-                        {field.type}
+                      <td className="hidden py-3 pr-4 whitespace-nowrap text-ink-2 md:table-cell">
+                        <code className={CODE}>{field.type}</code>
                       </td>
-                      <td className="py-2.5">
+                      <td className="py-3 leading-relaxed">
                         {field.meaning}
-                        <span className="mt-1 block font-mono text-sm text-ink-3 md:hidden">{field.type}</span>
+                        <code className={`mt-1 block text-ink-2 md:hidden ${CODE}`}>{field.type}</code>
                       </td>
                     </tr>
                   ))}
@@ -222,8 +266,8 @@ export default async function DataPage() {
           </Section>
 
           <Section id="terms" title="Terms">
-            <Prose className="[&>p:first-child]:mt-0">
-              <p className="text-xl leading-snug">
+            <Prose>
+              <p className="text-lg leading-snug">
                 The data is free to use. Please credit the Department of Energy&rsquo;s Alternative Fuels Data
                 Center as the source, and say the figures come via {SITE.name}.
               </p>
@@ -237,10 +281,9 @@ export default async function DataPage() {
           </Section>
 
           <Section id="cite" title="Citation">
-            <div className="flex max-w-[68ch] items-start gap-3 border border-line-strong bg-panel p-4">
-              <p className="min-w-0 flex-1 font-mono text-sm leading-relaxed break-words">{citation}</p>
-              <CopyButton text={citation} label="Copy the citation" />
-            </div>
+            <CopyBlock action={<CopyButton text={citation} label="Copy the citation" />}>
+              <p className="leading-relaxed break-words">{citation}</p>
+            </CopyBlock>
           </Section>
         </article>
       </div>
