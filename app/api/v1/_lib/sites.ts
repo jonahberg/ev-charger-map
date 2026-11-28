@@ -19,7 +19,9 @@ export async function siteList(request: Request, format: SiteFormat): Promise<Re
   await connection();
   const parsed = parseSiteQuery(new URL(request.url).searchParams);
   if (!parsed.ok) {
-    return apiError(400, parsed.error, { allowed: { ...QUERY_VALUES, state: "two-letter code, for example TX" } });
+    return apiError(400, parsed.error, {
+      allowed: { ...QUERY_VALUES, state: "two-letter code, for example TX" },
+    });
   }
 
   const dataset = await loadDataset();

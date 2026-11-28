@@ -19,7 +19,8 @@ function raw(id: number, overrides: Partial<RawStation> = {}): RawStation {
   };
 }
 
-const ok = (stations: RawStation[]) => Response.json({ total_results: stations.length, fuel_stations: stations });
+const ok = (stations: RawStation[]) =>
+  Response.json({ total_results: stations.length, fuel_stations: stations });
 const noSleep = vi.fn(async () => {});
 
 describe("afdcUrl", () => {
@@ -54,20 +55,33 @@ describe("fetchStations", () => {
       .mockResolvedValueOnce(new Response("slow down", { status: 429, headers: { "retry-after": "7" } }))
       .mockResolvedValueOnce(new Response("oops", { status: 503 }))
       .mockResolvedValueOnce(ok([raw(1)]));
-    const stations = await fetchStations("public", { apiKey: KEY, fetch, sleep, retries: 2, backoffMs: 1000 });
+    const stations = await fetchStations("public", {
+      apiKey: KEY,
+      fetch,
+      sleep,
+      retries: 2,
+      backoffMs: 1000,
+    });
     expect(stations).toHaveLength(1);
     expect(sleep.mock.calls).toEqual([[7000], [2000]]);
   });
 
   it("retries network errors and timeouts", async () => {
-    const timeout = Object.assign(new Error("The operation was aborted due to timeout"), { name: "TimeoutError" });
-    const fetch = vi.fn().mockRejectedValueOnce(timeout).mockResolvedValueOnce(ok([raw(1)]));
+    const timeout = Object.assign(new Error("The operation was aborted due to timeout"), {
+      name: "TimeoutError",
+    });
+    const fetch = vi
+      .fn()
+      .mockRejectedValueOnce(timeout)
+      .mockResolvedValueOnce(ok([raw(1)]));
     await expect(fetchStations("public", { apiKey: KEY, fetch, sleep: noSleep })).resolves.toHaveLength(1);
   });
 
   it("gives up after the last retry with a clear message", async () => {
     const fetch = vi.fn(async () => new Response("down", { status: 502 }));
-    const error = await fetchStations("public", { apiKey: KEY, fetch, sleep: noSleep, retries: 1 }).catch((e) => e);
+    const error = await fetchStations("public", { apiKey: KEY, fetch, sleep: noSleep, retries: 1 }).catch(
+      (e) => e,
+    );
     expect(error).toBeInstanceOf(AfdcError);
     expect(error.message).toBe("AFDC public pull returned HTTP 502: down");
     expect(error.status).toBe(502);
@@ -102,7 +116,12 @@ describe("fetchStations", () => {
 
   it("labels a timeout or dropped connection while reading the body, and a body that is not JSON", async () => {
     const reading = (error: Error) =>
-      ({ ok: true, status: 200, headers: new Headers(), json: async () => Promise.reject(error) }) as unknown as Response;
+      ({
+        ok: true,
+        status: 200,
+        headers: new Headers(),
+        json: async () => Promise.reject(error),
+      }) as unknown as Response;
     const timedOut = Object.assign(new Error("aborted"), { name: "TimeoutError" });
     const slow = vi.fn(async () => reading(timedOut));
     await expect(
@@ -110,14 +129,14 @@ describe("fetchStations", () => {
     ).rejects.toThrow("AFDC public pull failed while reading the answer: timed out after 60 s.");
 
     const dropped = vi.fn(async () => reading(new TypeError("terminated")));
-    await expect(fetchStations("public", { apiKey: KEY, fetch: dropped, sleep: noSleep, retries: 0 })).rejects.toThrow(
-      "failed while reading the answer: terminated.",
-    );
+    await expect(
+      fetchStations("public", { apiKey: KEY, fetch: dropped, sleep: noSleep, retries: 0 }),
+    ).rejects.toThrow("failed while reading the answer: terminated.");
 
     const garbled = vi.fn(async () => new Response("{not json", { status: 200 }));
-    await expect(fetchStations("public", { apiKey: KEY, fetch: garbled, sleep: noSleep, retries: 0 })).rejects.toThrow(
-      /sent a body that is not JSON/,
-    );
+    await expect(
+      fetchStations("public", { apiKey: KEY, fetch: garbled, sleep: noSleep, retries: 0 }),
+    ).rejects.toThrow(/sent a body that is not JSON/);
   });
 
   it("skips a retry that would not fit before the deadline", async () => {
@@ -153,7 +172,9 @@ describe("fetchStations", () => {
 
   it("rejects a body without a station list", async () => {
     const fetch = vi.fn(async () => Response.json({ errors: ["nope"] }));
-    await expect(fetchStations("public", { apiKey: KEY, fetch, sleep: noSleep })).rejects.toThrow(/no fuel_stations/);
+    await expect(fetchStations("public", { apiKey: KEY, fetch, sleep: noSleep })).rejects.toThrow(
+      /no fuel_stations/,
+    );
   });
 
   it("refuses to run without a key", async () => {
@@ -174,7 +195,10 @@ describe("fetchDataset", () => {
       sleep: noSleep,
       now: () => new Date("2026-11-28T05:30:00Z"),
     });
-    expect(fetch.mock.calls.map(([url]) => new URL(url).searchParams.get("access"))).toEqual(["public", "private"]);
+    expect(fetch.mock.calls.map(([url]) => new URL(url).searchParams.get("access"))).toEqual([
+      "public",
+      "private",
+    ]);
     expect(dataset.stations.map((station) => station.id)).toEqual([1, 3, 5]);
     expect(dataset.stations.find((station) => station.id === 5)?.access).toBe("private");
     expect(dataset.fetchedAt).toBe("2026-11-28T05:30:00.000Z");

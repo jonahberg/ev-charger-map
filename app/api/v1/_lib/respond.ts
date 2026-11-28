@@ -47,7 +47,11 @@ export function apiJson(body: unknown, status = 200): Response {
  * to buffered responses, not streamed ones, so every site format can be served
  * whole.
  */
-export function apiStream(chunks: Iterable<string>, contentType: string, extra?: Record<string, string>): Response {
+export function apiStream(
+  chunks: Iterable<string>,
+  contentType: string,
+  extra?: Record<string, string>,
+): Response {
   return new Response(textStream(chunks), { status: 200, headers: headers(contentType, true, extra) });
 }
 

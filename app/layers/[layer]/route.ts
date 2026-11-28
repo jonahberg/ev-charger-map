@@ -1,3 +1,4 @@
+import { getLampLayer, LAMP_LAYERS, type LampLayer } from "@/lib/data/lamps";
 import { getDustPath } from "@/lib/data/queries";
 import { USA_HEIGHT, USA_WIDTH, usaOutline } from "@/lib/geo/usa";
 
@@ -6,7 +7,8 @@ import { USA_HEIGHT, USA_WIDTH, usaOutline } from "@/lib/geo/usa";
  * layer takes its color from the page's theme and is fetched once, off the
  * critical path, instead of riding in every page's HTML.
  */
-const LAYERS = ["land", "borders", "dust"] as const;
+const OUTLINE_LAYERS = ["land", "borders", "dust"] as const;
+const LAYERS = [...OUTLINE_LAYERS, ...LAMP_LAYERS];
 type Layer = (typeof LAYERS)[number];
 
 export function generateStaticParams() {
@@ -14,6 +16,7 @@ export function generateStaticParams() {
 }
 
 async function body(layer: Layer): Promise<string> {
+  if ((LAMP_LAYERS as readonly string[]).includes(layer)) return getLampLayer(layer as LampLayer);
   if (layer === "dust") {
     return `<path d="${await getDustPath()}" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round"/>`;
   }

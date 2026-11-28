@@ -38,7 +38,8 @@ export async function POST(request: Request) {
   if (!isStoreConfigured()) {
     return reply(503, {
       ok: false,
-      reason: "Blob storage is not configured (BLOB_STORE_ID or BLOB_READ_WRITE_TOKEN), so there is nowhere to keep a snapshot.",
+      reason:
+        "Blob storage is not configured (BLOB_STORE_ID or BLOB_READ_WRITE_TOKEN), so there is nowhere to keep a snapshot.",
     });
   }
   const apiKey = process.env.AFDC_API_KEY?.trim();
@@ -54,7 +55,13 @@ export async function POST(request: Request) {
     });
     if (!result.ok) {
       console.error(`refresh refused: ${result.reason}`);
-      return reply(422, { ok: false, stored: false, reason: result.reason, pulled: result.pulled, previous: result.previous });
+      return reply(422, {
+        ok: false,
+        stored: false,
+        reason: result.reason,
+        pulled: result.pulled,
+        previous: result.previous,
+      });
     }
 
     primeDataset(result.dataset);

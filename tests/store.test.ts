@@ -19,7 +19,8 @@ import { dataset, sites, station } from "./fixtures";
 function memoryStore(initial: Record<string, Uint8Array | string> = {}) {
   const blobs = new Map<string, Uint8Array>();
   const writes: string[] = [];
-  const bytes = (body: Uint8Array | string) => (typeof body === "string" ? new TextEncoder().encode(body) : body);
+  const bytes = (body: Uint8Array | string) =>
+    typeof body === "string" ? new TextEncoder().encode(body) : body;
   for (const [path, body] of Object.entries(initial)) blobs.set(path, bytes(body));
   const store: BlobStore = {
     read: async (path) => blobs.get(path) ?? null,
@@ -98,7 +99,11 @@ describe("runRefresh", () => {
 
     const today = withChanges(yesterday, "2026-11-27");
     const first = await runRefresh({ store, pull: async () => today, seed });
-    const rerun = await runRefresh({ store, pull: async () => ({ ...today, fetchedAt: "2026-11-27T20:00:00Z" }), seed });
+    const rerun = await runRefresh({
+      store,
+      pull: async () => ({ ...today, fetchedAt: "2026-11-27T20:00:00Z" }),
+      seed,
+    });
 
     expect(first.ok && rerun.ok).toBe(true);
     if (!rerun.ok) return;
@@ -144,15 +149,17 @@ describe("runRefresh", () => {
         await store.write(path, body, type);
       },
     };
-    await expect(runRefresh({ store: failing, pull: async () => withChanges(SEED, "2026-11-27"), seed })).rejects.toThrow(
-      "Blob is down",
-    );
+    await expect(
+      runRefresh({ store: failing, pull: async () => withChanges(SEED, "2026-11-27"), seed }),
+    ).rejects.toThrow("Blob is down");
     expect(blobs.has(PATHS.latestMeta)).toBe(false);
   });
 
   it("does not overwrite the change index when it cannot be read", async () => {
     const { store, writes } = memoryStore({ [PATHS.changeIndex]: "not json" });
-    await expect(runRefresh({ store, pull: async () => withChanges(SEED, "2026-11-27"), seed })).rejects.toThrow();
+    await expect(
+      runRefresh({ store, pull: async () => withChanges(SEED, "2026-11-27"), seed }),
+    ).rejects.toThrow();
     expect(writes).toEqual([]);
   });
 });

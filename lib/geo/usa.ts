@@ -26,3 +26,32 @@ export function usaOutline(): { nation: string; borders: string } {
   const borders = mesh(topology, topology.objects.states, (a, b) => a !== b);
   return { nation: path(nation) ?? "", borders: path(borders) ?? "" };
 }
+
+const nationRings: number[][][] = (() => {
+  const nation = feature(topology, topology.objects.nation);
+  const rings: number[][][] = [];
+  for (const item of nation.features) {
+    const geometry = item.geometry;
+    const polygons =
+      geometry.type === "MultiPolygon"
+        ? geometry.coordinates
+        : geometry.type === "Polygon"
+          ? [geometry.coordinates]
+          : [];
+    for (const polygon of polygons) for (const ring of polygon) rings.push(ring);
+  }
+  return rings;
+})();
+
+/** Whether a point on the static US map falls on land (even-odd test against the national outline). */
+export function insideUsa(x: number, y: number): boolean {
+  let inside = false;
+  for (const ring of nationRings) {
+    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+      const [xi, yi] = ring[i];
+      const [xj, yj] = ring[j];
+      if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) inside = !inside;
+    }
+  }
+  return inside;
+}

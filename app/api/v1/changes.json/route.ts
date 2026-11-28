@@ -21,7 +21,13 @@ export async function GET() {
     }
   }
   return apiStream(
-    jsonEnvelopeChunks({ asOf: dataset.date, source: SOURCE, count: changes.length }, "changes", changes, undefined, 1),
+    jsonEnvelopeChunks(
+      { asOf: dataset.date, source: SOURCE, count: changes.length },
+      "changes",
+      changes,
+      undefined,
+      1,
+    ),
     JSON_TYPE,
   );
 }

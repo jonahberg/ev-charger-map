@@ -63,7 +63,15 @@ describe("diffDatasets", () => {
 
   it("names status changes in words", () => {
     expect(set.status).toEqual([
-      { id: 2, name: "Opening", city: "Fontana", state: "CA", vehicleClass: "HD", before: "planned", after: "open" },
+      {
+        id: 2,
+        name: "Opening",
+        city: "Fontana",
+        state: "CA",
+        vehicleClass: "HD",
+        before: "planned",
+        after: "open",
+      },
     ]);
   });
 
@@ -114,7 +122,14 @@ describe("diffDatasets", () => {
   });
 
   it("counts each kind of change", () => {
-    expect(changeCounts(set)).toEqual({ added: 1, removed: 1, status: 1, vehicleClass: 1, power: 1, total: 5 });
+    expect(changeCounts(set)).toEqual({
+      added: 1,
+      removed: 1,
+      status: 1,
+      vehicleClass: 1,
+      power: 1,
+      total: 5,
+    });
   });
 });
 
@@ -143,18 +158,24 @@ describe("updateChangeIndex", () => {
   const withChange = (date: string): ChangeSet => diffDatasets(dataset("x", []), dataset(date, [station()]));
 
   it("puts the newest set first", () => {
-    const index = updateChangeIndex([withChange("2026-11-25"), withChange("2026-11-26")], withChange("2026-11-27"));
+    const index = updateChangeIndex(
+      [withChange("2026-11-25"), withChange("2026-11-26")],
+      withChange("2026-11-27"),
+    );
     expect(index.map((set) => set.date)).toEqual(["2026-11-27", "2026-11-26", "2026-11-25"]);
   });
 
   it("leaves empty sets out", () => {
-    expect(updateChangeIndex([withChange("2026-11-26")], empty("2026-11-27")).map((set) => set.date)).toEqual([
-      "2026-11-26",
-    ]);
+    expect(updateChangeIndex([withChange("2026-11-26")], empty("2026-11-27")).map((set) => set.date)).toEqual(
+      ["2026-11-26"],
+    );
   });
 
   it("replaces a set for the same date, so a rerun does not double count", () => {
-    const rerun = diffDatasets(dataset("x", []), dataset("2026-11-27", [station({ id: 1 }), station({ id: 2 })]));
+    const rerun = diffDatasets(
+      dataset("x", []),
+      dataset("2026-11-27", [station({ id: 1 }), station({ id: 2 })]),
+    );
     const index = updateChangeIndex([withChange("2026-11-27"), withChange("2026-11-26")], rerun);
     expect(index).toHaveLength(2);
     expect(index[0].added).toHaveLength(2);
@@ -162,7 +183,10 @@ describe("updateChangeIndex", () => {
   });
 
   it("keeps 180 days", () => {
-    const index = updateChangeIndex([withChange("2026-05-31"), withChange("2026-06-01")], withChange("2026-11-27"));
+    const index = updateChangeIndex(
+      [withChange("2026-05-31"), withChange("2026-06-01")],
+      withChange("2026-11-27"),
+    );
     expect(index.map((set) => set.date)).toEqual(["2026-11-27", "2026-06-01"]);
   });
 });

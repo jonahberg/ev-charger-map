@@ -84,7 +84,12 @@ describe("createDatasetLoader", () => {
   it("holds the dataset for the TTL, then checks the meta file and downloads only on a change", async () => {
     const time = clock();
     const { store, reads, put } = storeWith(dataset("2026-11-28", sites(4)));
-    const loader = createDatasetLoader({ seed: async () => SEED, store: () => store, ttlMs: 1000, now: time.now });
+    const loader = createDatasetLoader({
+      seed: async () => SEED,
+      store: () => store,
+      ttlMs: 1000,
+      now: time.now,
+    });
 
     const first = await loader.load();
     expect(reads).toEqual([PATHS.latestMeta, PATHS.latest]);

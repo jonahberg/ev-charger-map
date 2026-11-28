@@ -185,7 +185,7 @@ describe("CSV", () => {
     expect(csvText("-2+3")).toBe("'-2+3");
     expect(csvText("@SUM(A1)")).toBe("'@SUM(A1)");
     expect(csvText("\tTabbed")).toBe("'\tTabbed");
-    expect(csvText("\rReturn")).toBe("\"'\rReturn\"");
+    expect(csvText("\rReturn")).toBe('"\'\rReturn"');
     expect(csvText('=A1,"x"')).toBe(`"'=A1,""x"""`);
     expect(csvText("Truck stop = yes")).toBe("Truck stop = yes");
     expect(csvText(null)).toBe("");
@@ -201,7 +201,10 @@ describe("CSV", () => {
   it("writes numbers as plain numbers, so a negative longitude stays a number", () => {
     expect(csvNumber(-118.25)).toBe("-118.25");
     expect(csvNumber(0)).toBe("0");
-    const cells = siteCsvRow(station({ id: 12, lat: 34.05, lng: -118.25, maxKw: 360, ports: 12 }), meta).split(",");
+    const cells = siteCsvRow(
+      station({ id: 12, lat: 34.05, lng: -118.25, maxKw: 360, ports: 12 }),
+      meta,
+    ).split(",");
     expect(cells[CSV_COLUMNS.indexOf("lng")]).toBe("-118.25");
     expect(cells[CSV_COLUMNS.indexOf("lat")]).toBe("34.05");
     expect(cells[CSV_COLUMNS.indexOf("max_kw")]).toBe("360");
