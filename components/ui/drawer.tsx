@@ -3,10 +3,13 @@ import {
   DrawerClose as Close,
   DrawerContent as Content,
   DrawerDescription as Description,
+  DrawerHandle as Handle,
   DrawerTitle as Title,
 } from "@ui-sdk/react/drawer";
 import type { ComponentProps } from "react";
 import { withClass } from "@/lib/cx";
+
+export type { SnapPoint } from "@ui-sdk/react/drawer";
 
 /**
  * A sheet that slides in from an edge. `side="right"` gives a full-height
@@ -35,6 +38,21 @@ export function DrawerTitle({ className, ...props }: ComponentProps<typeof Title
 
 export function DrawerDescription({ className, ...props }: ComponentProps<typeof Description>) {
   return <Description className={withClass("text-[0.9375rem] text-ink-2", className)} {...props} />;
+}
+
+/** A grip at the top of a sheet with snap points: press it, or use the arrow keys, to resize. */
+export function DrawerHandle({ className, ...props }: ComponentProps<typeof Handle>) {
+  return (
+    <Handle
+      className={withClass(
+        "group grid h-6 w-full shrink-0 cursor-default place-items-center focus-visible:-outline-offset-2",
+        className,
+      )}
+      {...props}
+    >
+      <span aria-hidden className="h-1 w-9 bg-line-strong transition-colors group-hover:bg-ink-3" />
+    </Handle>
+  );
 }
 
 export function DrawerClose({ className, ...props }: ComponentProps<typeof Close>) {
