@@ -91,9 +91,11 @@ function PhaseNotes({
               shared ? `Phases ${stat.sharedHubFile.join(" and ")}` : `Phase ${stat.phase}`
             } ${reached === 1 ? "holds" : "hold"} at least one open heavy-duty site.`}
       </p>
-      {stat.phase !== 4 ? (
+      {stat.hubAreas.length > 0 ? (
         <div className="mt-auto pt-6">
-          <h3 className="font-semibold">Hub areas</h3>
+          <h3 className="font-semibold">
+            Hub areas{shared ? `, Phases ${stat.sharedHubFile.join(" and ")}` : `, Phase ${stat.phase}`}
+          </h3>
           <p className="note mt-0.5">
             Named by the two largest places inside. A lit lamp holds an open heavy-duty site.
           </p>

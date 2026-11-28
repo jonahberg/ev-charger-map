@@ -147,14 +147,14 @@ export default async function SitePage({ params }: Props) {
             <CardTitle
               className="p-5 pb-4"
               title="What the federal record says"
-              description="Each field as AFDC gives it."
+              description={`The federal record as of ${formatDate(date, "long")}, field by field.`}
             />
             <RecordSheet site={station} />
           </Card>
 
           <Card id="reading" className="flex flex-1 flex-col p-5">
             <CardTitle title="What to make of this record" />
-            <Prose className="mt-4">
+            <Prose size="body" className="mt-4">
               {reading.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
@@ -194,7 +194,7 @@ export default async function SitePage({ params }: Props) {
       <Card id="report" className="p-5">
         <CardTitle title="Report a problem with this record" />
         <div className="mt-4 grid gap-x-10 md:grid-cols-2">
-          <Prose className="text-ink-2">
+          <Prose size="body" className="text-ink-2">
             <p>
               The record belongs to the Department of Energy, so corrections go to AFDC, not to ChargeFleet.
               Use the{" "}
@@ -205,7 +205,7 @@ export default async function SitePage({ params }: Props) {
               correction can take a while to appear. ChargeFleet shows it once it reads the updated record.
             </p>
           </Prose>
-          <Prose className="text-ink-2 max-md:mt-4">
+          <Prose size="body" className="text-ink-2 max-md:mt-4">
             <p>
               If something on this page is wrong but the federal record is right, please{" "}
               <a href={`${SITE.repo}/issues`}>open an issue on GitHub</a>. This page reflects the record as of{" "}

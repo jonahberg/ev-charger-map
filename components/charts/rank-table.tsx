@@ -16,8 +16,8 @@ export interface RankRow {
 }
 
 /**
- * A ranked list that is also a table: a name, a run of lamps at one unit, the
- * value, and optional extra columns. The lamps are decoration for sighted
+ * A ranked list that is also a table: a name, the value, a run of lamps at
+ * one unit right beside it, and optional extra columns. The lamps are decoration for sighted
  * readers; the numbers are in the cells, so screen readers get a plain table.
  * It sits edge to edge in its card and scrolls sideways inside it on a phone.
  */
@@ -54,9 +54,6 @@ export function RankTable({
             <th scope="col" className="py-2.5 pr-3 pl-5 font-normal">
               {nameHead}
             </th>
-            <th scope="col" className="py-2.5 pr-3 font-normal">
-              <span className="sr-only">Lamps</span>
-            </th>
             <th scope="col" className="py-2.5 pr-3 text-right font-normal">
               {valueHead}
             </th>
@@ -65,6 +62,9 @@ export function RankTable({
                 {plannedHead}
               </th>
             ) : null}
+            <th scope="col" className="py-2.5 pr-3 font-normal">
+              <span className="sr-only">Lamps</span>
+            </th>
             {heads.map((head) => (
               <th
                 key={head}
@@ -86,18 +86,18 @@ export function RankTable({
               <th scope="row" className="py-2.5 pr-3 pl-5 font-normal">
                 {row.label}
               </th>
-              <td className="w-full py-2.5 pr-3" aria-hidden>
-                <span className="flex items-center">
-                  <LampBar count={lampsFor(row.value, unit)} color={color} glow={kind === "hd"} />
-                  <LampBar count={lampsFor(row.planned ?? 0, unit)} color={color} hollow />
-                </span>
-              </td>
               <td className="num py-2.5 pr-3 text-right font-medium">{formatNumber(row.value)}</td>
               {plannedHead ? (
                 <td className="num py-2.5 pr-3 text-right text-ink-2">
                   {row.planned ? formatNumber(row.planned) : ""}
                 </td>
               ) : null}
+              <td className="w-full py-2.5 pr-3 pl-1" aria-hidden>
+                <span className="flex items-center">
+                  <LampBar count={lampsFor(row.value, unit)} color={color} glow={kind === "hd"} />
+                  <LampBar count={lampsFor(row.planned ?? 0, unit)} color={color} hollow />
+                </span>
+              </td>
               {row.cells?.map((cell, index) => (
                 <td key={index} className="num py-2.5 pr-3 text-right whitespace-nowrap text-ink-2 last:pr-5">
                   {cell}

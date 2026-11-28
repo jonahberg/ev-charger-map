@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { lampsFor, lampUnit, lampUnitNote } from "@/lib/lamp-scale";
+import { lampScaleNote, lampsFor, lampUnit, lampUnitNote } from "@/lib/lamp-scale";
 
 describe("lamp scale", () => {
   it("draws one lamp per thing when the largest value fits", () => {
@@ -33,5 +33,13 @@ describe("lamp scale", () => {
     expect(lampUnitNote(1, "site")).toBe("One lamp is one site.");
     expect(lampUnitNote(10, "port")).toBe("One lamp is 10 ports.");
     expect(lampUnitNote(1, "fast port")).toBe("One lamp is one fast port.");
+  });
+
+  it("says how lamps round only when one lamp stands for more than one thing", () => {
+    expect(lampScaleNote(1, "site")).toBe("One lamp is one site.");
+    const note = lampScaleNote(5, "site");
+    expect(note.startsWith("One lamp is 5 sites.")).toBe(true);
+    expect(note).toContain("rounds to the nearest lamp");
+    expect(note).toContain("at least one");
   });
 });

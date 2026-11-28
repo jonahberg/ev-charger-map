@@ -6,7 +6,7 @@ import { TooltipLayer } from "@/components/charts/tooltip-layer";
 import { buttonClass } from "@/components/ui/button";
 import { places, statesHeading, type Overview, type StateBar } from "@/lib/data/overview";
 import { formatNumber, plural } from "@/lib/format";
-import { lampUnit, lampUnitNote } from "@/lib/lamp-scale";
+import { lampScaleNote, lampUnit } from "@/lib/lamp-scale";
 
 /** Lamps the longest row may use, so the table still fits a phone after a short scroll at most. */
 const ROOM = 20;
@@ -52,7 +52,6 @@ export function Where({ overview }: { overview: Overview }) {
   const perSite = (bar: StateBar) => (bar.open ? bar.ports / bar.open : 0);
   const hdUnit = unitOf(states.hd);
   const mdUnit = unitOf(states.md);
-  const rounding = (unit: number) => (unit > 1 ? " Counts beside the lamps are exact." : "");
 
   return (
     <TooltipLayer className="grid gap-4 xl:grid-cols-2">
@@ -77,7 +76,7 @@ export function Where({ overview }: { overview: Overview }) {
             ]}
           />
         }
-        note={`${lampUnitNote(hdUnit, "site")}${rounding(hdUnit)}`}
+        note={lampScaleNote(hdUnit, "site")}
       >
         <RankTable
           kind="hd"
@@ -123,7 +122,7 @@ export function Where({ overview }: { overview: Overview }) {
             ]}
           />
         }
-        note={`${lampUnitNote(mdUnit, "site")}${rounding(mdUnit)}`}
+        note={lampScaleNote(mdUnit, "site")}
       >
         <RankTable
           kind="md"

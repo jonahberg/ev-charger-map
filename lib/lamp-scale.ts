@@ -29,3 +29,13 @@ export function lampUnit(max: number, room: number): number {
 export function lampUnitNote(unit: number, one: string, many = `${one}s`): string {
   return unit === 1 ? `One lamp is one ${one}.` : `One lamp is ${formatNumber(unit)} ${many}.`;
 }
+
+/**
+ * The unit and, when a lamp stands for more than one, how the lamps round, so
+ * a reader knows a single lamp can stand for less than its unit.
+ */
+export function lampScaleNote(unit: number, one: string, many = `${one}s`): string {
+  const base = lampUnitNote(unit, one, many);
+  if (unit === 1) return base;
+  return `${base} Each count rounds to the nearest lamp, and any count above zero shows at least one; the numbers beside the lamps are exact.`;
+}

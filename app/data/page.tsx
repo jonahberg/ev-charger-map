@@ -93,7 +93,7 @@ function Endpoint({
           </code>
         ))}
       </h3>
-      <p className="mt-2 max-w-[35rem] leading-relaxed text-ink-2">{children}</p>
+      <p className="mt-2 max-w-[31rem] leading-relaxed text-ink-2">{children}</p>
       <div className="mt-3">
         <CopyBlock action={<CopyButton text={example} label={`Copy the example request for ${paths[0]}`} />}>
           <code className="block overflow-x-auto pb-1 font-mono text-sm leading-relaxed whitespace-nowrap">{example}</code>

@@ -346,7 +346,7 @@ async function RouteContent({ params }: Params) {
 
       <Card id="drawing" className="p-5">
         <CardTitle title="How this route is drawn" />
-        <div className="mt-4 gap-10 leading-relaxed text-ink-2 md:columns-2 [&>p]:mb-3 [&>p]:max-w-[35rem] [&>p]:break-inside-avoid">
+        <div className="mt-4 gap-10 leading-relaxed text-ink-2 md:columns-2 [&>p]:mb-3 [&>p]:max-w-[31rem] [&>p]:break-inside-avoid">
           <p className="text-ink">
             The centerline runs {miles(route.miles)} miles. {miles(route.ownMiles)} of them are segments the
             National Highway Freight Network files under {route.name} itself (their LENGTH field sums to{" "}

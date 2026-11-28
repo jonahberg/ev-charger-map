@@ -61,7 +61,7 @@ export function CorridorMethod({
       <CardTitle title="What is measured" />
       <div className="mt-4 grid gap-x-10 gap-y-4 md:grid-cols-2">
         {points.map((point, index) => (
-          <p key={index} className="max-w-[35rem] leading-relaxed text-ink-2">
+          <p key={index} className="max-w-[31rem] leading-relaxed text-ink-2">
             <strong className="font-semibold text-ink">{point.title}</strong> {point.body}
           </p>
         ))}

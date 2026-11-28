@@ -4,10 +4,10 @@ import { tip } from "@/components/charts/tip";
 import { TooltipLayer } from "@/components/charts/tooltip-layer";
 import { networksHeading, type NetworkTable, type Overview } from "@/lib/data/overview";
 import { formatNumber, formatPower, plural } from "@/lib/format";
-import { lampUnit, lampUnitNote } from "@/lib/lamp-scale";
+import { lampScaleNote, lampUnit } from "@/lib/lamp-scale";
 
-/** Lamps the network with the most ports may use. */
-const ROOM = 14;
+/** Lamps the network with the most ports may use; the tables run the full width. */
+const ROOM = 32;
 
 function rows(table: NetworkTable, kind: "hd" | "md"): RankRow[] {
   return table.rows.map((row) => ({
@@ -43,13 +43,14 @@ export function Networks({ overview }: { overview: Overview }) {
     .filter((row) => !row.independent)
     .sort((a, b) => b.sites - a.sites || b.ports - a.ports)[0];
   const mdTop = md.rows.find((row) => !row.independent);
-  const hdUnit = lampUnit(Math.max(1, ...hd.rows.map((row) => row.ports)), ROOM);
-  const mdUnit = lampUnit(Math.max(1, ...md.rows.map((row) => row.ports)), ROOM);
-  const unitNote = (unit: number) =>
-    `${lampUnitNote(unit, "fast port")}${unit > 1 ? " Port counts beside the lamps are exact." : ""}`;
+  // One unit for both tables, so the same run of lamps means the same number of ports in each.
+  const unit = lampUnit(Math.max(1, ...[...hd.rows, ...md.rows].map((row) => row.ports)), ROOM);
+  const hdUnit = unit;
+  const mdUnit = unit;
+  const unitNote = (value: number) => lampScaleNote(value, "fast port");
 
   return (
-    <TooltipLayer className="grid gap-4 xl:grid-cols-2">
+    <TooltipLayer className="flex flex-col gap-4">
       <Figure
         id="networks"
         title={networksHeading(hd, md)}
@@ -101,8 +102,8 @@ export function Networks({ overview }: { overview: Overview }) {
                 <th scope="row" className="py-2.5 pr-3 pl-5 font-normal whitespace-nowrap">
                   {plural(md.other.networks, "other network")}
                 </th>
-                <td aria-hidden />
                 <td className="num py-2.5 pr-3 text-right">{formatNumber(md.other.ports)}</td>
+                <td aria-hidden />
                 <td className="num py-2.5 pr-3 text-right">{formatNumber(md.other.sites)}</td>
                 <td />
                 <td className="pr-5" />

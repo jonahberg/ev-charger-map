@@ -170,18 +170,30 @@ export function Section({
           #
         </a>
       </h2>
-      {lede ? <p className="mt-2 max-w-[35rem] text-ink-2">{lede}</p> : null}
+      {lede ? <p className="mt-2 max-w-[31rem] text-ink-2">{lede}</p> : null}
       <div className="mt-5">{children}</div>
     </section>
   );
 }
 
-/** Long-form text: a measure of about 70 characters, open leading, styled links and lists. */
-export function Prose({ children, className }: { children: ReactNode; className?: string }) {
+/**
+ * Long-form text: a measure of about 70 characters, open leading, styled links
+ * and lists. `body` sets it at the 15px body size, for text inside a card.
+ */
+export function Prose({
+  children,
+  className,
+  size = "reading",
+}: {
+  children: ReactNode;
+  className?: string;
+  size?: "reading" | "body";
+}) {
   return (
     <div
       className={cx(
-        "max-w-[35rem] text-[1.0625rem] leading-[1.7] [&_a]:underline [&_a]:decoration-ink-3 [&_a:hover]:decoration-ink [&_h3]:mt-8 [&_h3]:scroll-mt-6 [&_h3]:text-[1.0625rem] [&_h3]:font-semibold [&_li]:mt-2 [&_ol]:mt-4 [&_ol]:list-decimal [&_ol]:pl-5 [&_p]:mt-4 [&_ul]:mt-4 [&_ul]:list-disc [&_ul]:pl-5 [&>:first-child]:mt-0",
+        size === "reading" ? "max-w-[35rem] text-[1.0625rem]" : "max-w-[31rem]",
+        "leading-[1.7] [&_a]:underline [&_a]:decoration-ink-3 [&_a:hover]:decoration-ink [&_h3]:mt-8 [&_h3]:scroll-mt-6 [&_h3]:text-[1.0625rem] [&_h3]:font-semibold [&_li]:mt-2 [&_ol]:mt-4 [&_ol]:list-decimal [&_ol]:pl-5 [&_p]:mt-4 [&_ul]:mt-4 [&_ul]:list-disc [&_ul]:pl-5 [&>:first-child]:mt-0",
         className,
       )}
     >
