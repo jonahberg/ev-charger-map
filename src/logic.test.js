@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, it, expect } from 'vitest';
 import {
   haversineDistance,
@@ -59,6 +60,16 @@ describe('CONFIG', () => {
     expect(CONFIG.US_CENTER).toEqual([39.8283, -98.5795]);
     expect(CONFIG.US_ZOOM).toBe(5);
   });
+
+  // The lab that hosts the AFDC API was renamed, and developer.nrel.gov stopped resolving in 2026:
+  // the live map failed with "Failed to fetch" until the host was changed. index.html keeps its own
+  // copy of the base URL, so the page and this module are checked against each other.
+  it('calls the AFDC API on its current host, and index.html uses the same base', () => {
+    expect(CONFIG.API_BASE).toBe('https://developer.nlr.gov/api/alt-fuel-stations/v1');
+    const page = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+    expect(page).toContain(`const API_BASE = '${CONFIG.API_BASE}';`);
+    expect(page).not.toContain('developer.nrel.gov');
+  });
 });
 
 // ── Haversine Distance Tests ────────────────────────────────────────
@@ -107,7 +118,7 @@ describe('escHtml', () => {
   });
 
   it('escapes single quotes', () => {
-    expect(escHtml("it's")).toBe("it&#039;s");
+    expect(escHtml("it's")).toBe('it&#039;s');
   });
 });
 
@@ -134,19 +145,14 @@ describe('getMaxPower', () => {
 
   it('finds max power across multiple units', () => {
     const station = {
-      ev_charging_units: [
-        { connectors: { CCS: { power_kw: 150 } } },
-        { connectors: { NACS: { power_kw: 250 } } },
-      ],
+      ev_charging_units: [{ connectors: { CCS: { power_kw: 150 } } }, { connectors: { NACS: { power_kw: 250 } } }],
     };
     expect(getMaxPower(station)).toBe(250);
   });
 
   it('handles connectors without power_kw', () => {
     const station = {
-      ev_charging_units: [
-        { connectors: { CCS: {} } },
-      ],
+      ev_charging_units: [{ connectors: { CCS: {} } }],
     };
     expect(getMaxPower(station)).toBe(0);
   });
@@ -155,10 +161,45 @@ describe('getMaxPower', () => {
 // ── filterStations Tests ────────────────────────────────────────────
 describe('filterStations', () => {
   const stations = [
-    makeStation({ id: 1, status_code: 'E', state: 'CO', maximum_vehicle_class: 'HD', _maxPower: 350, ev_network: 'Tesla', facility_type: 'TRUCK_STOP', funding_sources: ['NEVI'] }),
-    makeStation({ id: 2, status_code: 'P', state: 'CA', maximum_vehicle_class: 'MD', _maxPower: 150, ev_network: 'ChargePoint', facility_type: 'GAS_STATION', ev_connector_types: ['J1772COMBO'] }),
-    makeStation({ id: 3, status_code: 'E', state: 'TX', maximum_vehicle_class: null, _maxPower: 50, ev_network: 'EVgo', facility_type: 'TRAVEL_CENTER' }),
-    makeStation({ id: 4, status_code: 'E', state: 'CO', maximum_vehicle_class: 'HD', _maxPower: 0, ev_network: 'Tesla', facility_type: 'TRUCK_STOP', station_name: 'Pilot Travel Center' }),
+    makeStation({
+      id: 1,
+      status_code: 'E',
+      state: 'CO',
+      maximum_vehicle_class: 'HD',
+      _maxPower: 350,
+      ev_network: 'Tesla',
+      facility_type: 'TRUCK_STOP',
+      funding_sources: ['NEVI'],
+    }),
+    makeStation({
+      id: 2,
+      status_code: 'P',
+      state: 'CA',
+      maximum_vehicle_class: 'MD',
+      _maxPower: 150,
+      ev_network: 'ChargePoint',
+      facility_type: 'GAS_STATION',
+      ev_connector_types: ['J1772COMBO'],
+    }),
+    makeStation({
+      id: 3,
+      status_code: 'E',
+      state: 'TX',
+      maximum_vehicle_class: null,
+      _maxPower: 50,
+      ev_network: 'EVgo',
+      facility_type: 'TRAVEL_CENTER',
+    }),
+    makeStation({
+      id: 4,
+      status_code: 'E',
+      state: 'CO',
+      maximum_vehicle_class: 'HD',
+      _maxPower: 0,
+      ev_network: 'Tesla',
+      facility_type: 'TRUCK_STOP',
+      station_name: 'Pilot Travel Center',
+    }),
   ];
 
   it('returns all stations with permissive filters', () => {
@@ -187,7 +228,7 @@ describe('filterStations', () => {
   it('filters by vehicle class HD', () => {
     const result = filterStations(stations, { ...defaultFilters, vehicleClass: 'HD' });
     expect(result.length).toBe(2);
-    expect(result.every(s => s.maximum_vehicle_class === 'HD')).toBe(true);
+    expect(result.every((s) => s.maximum_vehicle_class === 'HD')).toBe(true);
   });
 
   it('filters by vehicle class MD (includes HD)', () => {
@@ -200,7 +241,7 @@ describe('filterStations', () => {
     const result = filterStations(stations, { ...defaultFilters, connector: 'J1772COMBO' });
     // stations 1, 2, 4 have J1772COMBO (station 1 and 4 from default makeStation, station 2 explicitly)
     expect(result.length).toBeGreaterThan(0);
-    expect(result.every(s => s.ev_connector_types?.includes('J1772COMBO'))).toBe(true);
+    expect(result.every((s) => s.ev_connector_types?.includes('J1772COMBO'))).toBe(true);
   });
 
   it('filters by min power and excludes unknown power at >150', () => {
@@ -240,9 +281,12 @@ describe('filterStations', () => {
 
   it('filters favorites only', () => {
     // Use permissive base so status/power don't interfere
-    const result = filterStations(stations, { ...defaultFilters, status: 'all', minPower: 0, favoritesOnly: true }, ['2', '3']);
+    const result = filterStations(stations, { ...defaultFilters, status: 'all', minPower: 0, favoritesOnly: true }, [
+      '2',
+      '3',
+    ]);
     expect(result.length).toBe(2);
-    expect(result.map(s => s.id).sort()).toEqual([2, 3]);
+    expect(result.map((s) => s.id).sort()).toEqual([2, 3]);
   });
 
   it('fleet mode filters for truck-accessible 150kW+', () => {
@@ -252,17 +296,21 @@ describe('filterStations', () => {
     // Station 3: no class, TRAVEL_CENTER, 50kW — filtered out by power
     // Station 4: HD, TRUCK_STOP, 0kW (unknown) — allowed (unknown power isn't < 150)
     expect(result.length).toBeGreaterThan(0);
-    expect(result.every(s => {
-      const truckOk = ['TRUCK_STOP', 'TRAVEL_CENTER', 'REST_STOP', 'FLEET_GARAGE'].includes(s.facility_type) ||
-        s.maximum_vehicle_class === 'HD' || s.maximum_vehicle_class === 'MD';
-      return truckOk;
-    })).toBe(true);
+    expect(
+      result.every((s) => {
+        const truckOk =
+          ['TRUCK_STOP', 'TRAVEL_CENTER', 'REST_STOP', 'FLEET_GARAGE'].includes(s.facility_type) ||
+          s.maximum_vehicle_class === 'HD' ||
+          s.maximum_vehicle_class === 'MD';
+        return truckOk;
+      }),
+    ).toBe(true);
   });
 
   it('handles multiple filters combined', () => {
     const result = filterStations(stations, { ...defaultFilters, state: 'CO', vehicleClass: 'HD' });
     expect(result.length).toBe(2);
-    expect(result.every(s => s.state === 'CO' && s.maximum_vehicle_class === 'HD')).toBe(true);
+    expect(result.every((s) => s.state === 'CO' && s.maximum_vehicle_class === 'HD')).toBe(true);
   });
 });
 
@@ -279,8 +327,8 @@ describe('deduplicateStations', () => {
     ]);
 
     expect(result.length).toBe(2);
-    expect(result.find(s => s.id === 1)._sources).toEqual(['mdhd', 'truck']);
-    expect(result.find(s => s.id === 2)._sources).toEqual(['truck']);
+    expect(result.find((s) => s.id === 1)._sources).toEqual(['mdhd', 'truck']);
+    expect(result.find((s) => s.id === 2)._sources).toEqual(['truck']);
   });
 
   it('handles empty arrays', () => {
@@ -343,7 +391,10 @@ describe('findStationsNearRoute', () => {
 
   it('returns empty for no nearby stations', () => {
     const stations = [makeStation({ latitude: 34.0522, longitude: -118.2437 })];
-    const route = [[39.7, -105.0], [39.7, -104.0]];
+    const route = [
+      [39.7, -105.0],
+      [39.7, -104.0],
+    ];
     const result = findStationsNearRoute(stations, route, 5);
     expect(result.length).toBe(0);
   });
@@ -374,7 +425,9 @@ describe('parseHashState', () => {
   });
 
   it('parses filter parameters', () => {
-    const state = parseHashState('#vc=HD&ct=TESLA&pw=350&net=Tesla&fac=TRUCK_STOP&fund=NEVI&st=P&state=CO&q=denver&fav=1&fleet=1&sid=12345');
+    const state = parseHashState(
+      '#vc=HD&ct=TESLA&pw=350&net=Tesla&fac=TRUCK_STOP&fund=NEVI&st=P&state=CO&q=denver&fav=1&fleet=1&sid=12345',
+    );
     expect(state.vehicleClass).toBe('HD');
     expect(state.connector).toBe('TESLA');
     expect(state.minPower).toBe(350);

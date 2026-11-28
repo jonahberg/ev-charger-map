@@ -7,7 +7,7 @@
 
 // ── Config ──────────────────────────────────────────────────────────
 export const CONFIG = {
-  API_BASE: 'https://developer.nrel.gov/api/alt-fuel-stations/v1',
+  API_BASE: 'https://developer.nlr.gov/api/alt-fuel-stations/v1',
   CACHE_KEY: 'chargefleet_cache',
   CACHE_TTL: 24 * 60 * 60 * 1000, // 24 hours
   US_CENTER: [39.8283, -98.5795],
@@ -17,9 +17,11 @@ export const CONFIG = {
 // ── Haversine Distance ──────────────────────────────────────────────
 export function haversineDistance(lat1, lon1, lat2, lon2) {
   const R = 3959; // miles
-  const dLat = (lat2 - lat1) * Math.PI / 180;
-  const dLon = (lon2 - lon1) * Math.PI / 180;
-  const a = Math.sin(dLat / 2) ** 2 + Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.sin(dLon / 2) ** 2;
+  const dLat = ((lat2 - lat1) * Math.PI) / 180;
+  const dLon = ((lon2 - lon1) * Math.PI) / 180;
+  const a =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos((lat1 * Math.PI) / 180) * Math.cos((lat2 * Math.PI) / 180) * Math.sin(dLon / 2) ** 2;
   return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 }
 
@@ -59,7 +61,7 @@ export function getMaxPower(station) {
 
 // ── Station Filtering ───────────────────────────────────────────────
 export function filterStations(allStations, filters, favorites = [], fleetMode = false) {
-  return allStations.filter(s => {
+  return allStations.filter((s) => {
     // Status
     if (filters.status !== 'all') {
       if (s.status_code !== filters.status) return false;
@@ -73,7 +75,8 @@ export function filterStations(allStations, filters, favorites = [], fleetMode =
     // Vehicle class
     if (filters.vehicleClass !== 'all') {
       if (filters.vehicleClass === 'HD' && s.maximum_vehicle_class !== 'HD') return false;
-      if (filters.vehicleClass === 'MD' && s.maximum_vehicle_class !== 'MD' && s.maximum_vehicle_class !== 'HD') return false;
+      if (filters.vehicleClass === 'MD' && s.maximum_vehicle_class !== 'MD' && s.maximum_vehicle_class !== 'HD')
+        return false;
     }
 
     // Connector
@@ -103,9 +106,13 @@ export function filterStations(allStations, filters, favorites = [], fleetMode =
     // Fleet mode: 150kW+ AND truck-accessible
     if (fleetMode) {
       if (s._maxPower > 0 && s._maxPower < 150) return false;
-      const truckAccessible = s.facility_type === 'TRUCK_STOP' || s.facility_type === 'TRAVEL_CENTER' ||
-        s.facility_type === 'REST_STOP' || s.facility_type === 'FLEET_GARAGE' ||
-        s.maximum_vehicle_class === 'HD' || s.maximum_vehicle_class === 'MD';
+      const truckAccessible =
+        s.facility_type === 'TRUCK_STOP' ||
+        s.facility_type === 'TRAVEL_CENTER' ||
+        s.facility_type === 'REST_STOP' ||
+        s.facility_type === 'FLEET_GARAGE' ||
+        s.maximum_vehicle_class === 'HD' ||
+        s.maximum_vehicle_class === 'MD';
       if (!truckAccessible) return false;
     }
 
@@ -115,10 +122,10 @@ export function filterStations(allStations, filters, favorites = [], fleetMode =
     // Search
     if (filters.search) {
       const q = filters.search.toLowerCase();
-      const searchFields = [
-        s.station_name, s.city, s.state, s.zip,
-        s.street_address, s.ev_network
-      ].filter(Boolean).join(' ').toLowerCase();
+      const searchFields = [s.station_name, s.city, s.state, s.zip, s.street_address, s.ev_network]
+        .filter(Boolean)
+        .join(' ')
+        .toLowerCase();
       if (!searchFields.includes(q)) return false;
     }
 
@@ -149,7 +156,7 @@ export function deduplicateStations(stationArrays) {
 export function buildGeoJSON(stations) {
   return {
     type: 'FeatureCollection',
-    features: stations.map(s => ({
+    features: stations.map((s) => ({
       type: 'Feature',
       geometry: { type: 'Point', coordinates: [s.longitude, s.latitude] },
       properties: {
@@ -167,9 +174,9 @@ export function buildGeoJSON(stations) {
         funding: (s.funding_sources || []).join(', ') || null,
         phone: s.station_phone || null,
         lastConfirmed: s.date_last_confirmed || null,
-        afdcId: s.id
-      }
-    }))
+        afdcId: s.id,
+      },
+    })),
   };
 }
 
@@ -178,7 +185,7 @@ export function findStationsNearRoute(allStations, routeLatLngs, radiusMiles) {
   const sampleRate = Math.max(1, Math.floor(routeLatLngs.length / 200));
   const samples = routeLatLngs.filter((_, i) => i % sampleRate === 0);
 
-  return allStations.filter(s => {
+  return allStations.filter((s) => {
     for (const pt of samples) {
       const dist = haversineDistance(s.latitude, s.longitude, pt[0], pt[1]);
       if (dist <= radiusMiles) return true;
@@ -197,8 +204,17 @@ export function parseHashState(hash) {
     const lat = parseFloat(params.get('lat'));
     const lng = parseFloat(params.get('lng'));
     const z = parseInt(params.get('z'));
-    if (Number.isFinite(lat) && Number.isFinite(lng) && Number.isFinite(z) &&
-      lat >= -90 && lat <= 90 && lng >= -180 && lng <= 180 && z >= 1 && z <= 18) {
+    if (
+      Number.isFinite(lat) &&
+      Number.isFinite(lng) &&
+      Number.isFinite(z) &&
+      lat >= -90 &&
+      lat <= 90 &&
+      lng >= -180 &&
+      lng <= 180 &&
+      z >= 1 &&
+      z <= 18
+    ) {
       state.lat = lat;
       state.lng = lng;
       state.zoom = z;
@@ -229,8 +245,10 @@ export function validateStationData(station) {
     typeof station.latitude === 'number' &&
     typeof station.longitude === 'number' &&
     typeof station.station_name === 'string' &&
-    station.latitude >= -90 && station.latitude <= 90 &&
-    station.longitude >= -180 && station.longitude <= 180
+    station.latitude >= -90 &&
+    station.latitude <= 90 &&
+    station.longitude >= -180 &&
+    station.longitude <= 180
   );
 }
 
