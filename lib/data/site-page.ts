@@ -91,12 +91,13 @@ export function relation(
   { lower, equal, higher }: Comparison,
   words: { more: string; fewer: string; most: string; fewest: string },
   othersLabel: string,
+  anyLabel = "any other",
 ): string {
   const total = lower + equal + higher;
   const shared = (n: number) => `shared with ${n === 1 ? "1 other" : `${formatNumber(n)} others`}`;
   if (equal === total) return `the same as ${total === 1 ? "the other" : `all ${formatNumber(total)} others`}`;
-  if (higher === 0) return equal === 0 ? `${words.more} than any other` : `${words.most}, ${shared(equal)}`;
-  if (lower === 0) return equal === 0 ? `${words.fewer} than any other` : `${words.fewest}, ${shared(equal)}`;
+  if (higher === 0) return equal === 0 ? `${words.more} than ${anyLabel}` : `${words.most}, ${shared(equal)}`;
+  if (lower === 0) return equal === 0 ? `${words.fewer} than ${anyLabel}` : `${words.fewest}, ${shared(equal)}`;
   return lower >= higher
     ? `${words.more} than ${formatNumber(lower)} of ${othersLabel}`
     : `${words.fewer} than ${formatNumber(higher)} of ${othersLabel}`;
@@ -111,9 +112,12 @@ export interface Peer {
 export interface ReadingContext {
   /** Snapshot date, YYYY-MM-DD. Ages are measured to it, never to the clock. */
   snapshotDate: string;
-  /** Share of public fast-charging records with no vehicle class, 0 to 1. */
+  /** Share of open public fast-charging sites with no vehicle class, 0 to 1 (the front page's figure). */
   blankShare: number;
-  /** Public sites with the same truck tag as this site (this site included if it is one). Empty otherwise. */
+  /**
+   * Open public sites with the same truck tag as this site (this site
+   * included if it is one of them). Empty for sites without a truck tag.
+   */
   peers: readonly Peer[];
 }
 
@@ -128,33 +132,50 @@ function classSentence(site: Station, blankShare: number): string {
     case "LD":
       return "The largest vehicle federal records say can physically reach this site is a car or pickup (Class 1–2), so ChargeFleet does not count it as truck charging.";
     default:
-      return `The record leaves the vehicle class blank, as ${Math.round(blankShare * 100)}% of public fast-charging records do. Blank means not reported, not cars only, and ChargeFleet does not count the site as truck charging whatever its power.`;
+      return `The record leaves the vehicle class blank, as it is for ${Math.round(blankShare * 100)}% of open public fast-charging sites. Blank means not reported, not cars only, and ChargeFleet does not count the site as truck charging whatever its power.`;
   }
 }
 
+/**
+ * Compares a truck site's ports and power with the open public sites that
+ * carry the same tag. A planned or unavailable site is compared with the open
+ * ones and is never said to "have" ports it does not yet offer.
+ */
 function comparisonSentence(site: Station, peers: readonly Peer[]): string | null {
   if (site.vehicleClass !== "HD" && site.vehicleClass !== "MD") return null;
   const word = CLASS_WORD[site.vehicleClass];
+  const isPeer = peers.some((peer) => peer.id === site.id);
   const others = peers.filter((peer) => peer.id !== site.id);
-  if (others.length === 0) return `It is the only public site marked ${word}.`;
+  if (others.length === 0) {
+    return isPeer
+      ? `It is the only open public site marked ${word}.`
+      : `No open public site is marked ${word} to compare it with.`;
+  }
 
-  const all = peers.some((peer) => peer.id === site.id) ? peers : [...peers, site];
-  const rated = all.filter((peer) => peer.maxKw > 0);
-  const medianPorts = median(all.map((peer) => peer.ports));
+  const rated = peers.filter((peer) => peer.maxKw > 0);
+  const medianPorts = median(peers.map((peer) => peer.ports));
   const typical =
     rated.length > 0
-      ? `The median public site marked ${word} has ${plural(medianPorts, "fast port")} and a top power of ${formatPower(median(rated.map((peer) => peer.maxKw)))}.`
-      : `The median public site marked ${word} has ${plural(medianPorts, "fast port")}.`;
+      ? `The median open public site marked ${word} has ${plural(medianPorts, "fast port")} and a top power of ${formatPower(median(rated.map((peer) => peer.maxKw)))}.`
+      : `The median open public site marked ${word} has ${plural(medianPorts, "fast port")}.`;
 
-  const othersLabel = `the other ${formatNumber(others.length)}`;
+  const othersLabel = isPeer ? `the other ${formatNumber(others.length)}` : `the ${formatNumber(others.length)}`;
+  const anyLabel = isPeer ? "any other" : "any of them";
+  const subject =
+    site.status === "P"
+      ? "This one is planned with"
+      : site.status === "T"
+        ? "This one, temporarily unavailable, lists"
+        : "This one has";
   const ports = relation(
     compare(site.ports, others.map((peer) => peer.ports)),
     { more: "more ports", fewer: "fewer ports", most: "the most ports", fewest: "the fewest ports" },
     othersLabel,
+    anyLabel,
   );
 
   if (site.maxKw <= 0) {
-    return `${typical} This one has ${plural(site.ports, "fast port")}, ${ports}, and its record gives no power rating.`;
+    return `${typical} ${subject} ${plural(site.ports, "fast port")}, ${ports}, and its record gives no power rating.`;
   }
   const ratedOthers = others.filter((peer) => peer.maxKw > 0);
   const ratedLabel =
@@ -170,14 +191,19 @@ function comparisonSentence(site: Station, peers: readonly Peer[]): string | nul
             fewest: "the lowest top power",
           },
           ratedLabel,
+          anyLabel,
         )
       : null;
-  return `${typical} This one has ${site.ports} at up to ${formatPower(site.maxKw)}: ${ports}${power ? `, and ${power}` : ""}.`;
+  return `${typical} ${subject} ${plural(site.ports, "fast port")} at up to ${formatPower(site.maxKw)}: ${ports}${power ? `, and ${power}` : ""}.`;
 }
 
 function ageSentence(site: Station, snapshotDate: string): string {
   const parts: string[] = [];
-  if (site.confirmed && site.confirmed <= snapshotDate) {
+  if (site.confirmed && site.confirmed === snapshotDate) {
+    parts.push(
+      `The Department of Energy last confirmed the record on ${formatDate(site.confirmed)}, the date of this snapshot.`,
+    );
+  } else if (site.confirmed && site.confirmed < snapshotDate) {
     parts.push(
       `The Department of Energy last confirmed the record on ${formatDate(site.confirmed)}, ${describeAge(site.confirmed, snapshotDate)} before this snapshot.`,
     );
@@ -232,8 +258,10 @@ export interface MethodFacts {
   publicSites: { total: number; open: number; planned: number; unavailable: number };
   /** Public sites by vehicle class, any status. */
   publicClasses: ClassCounts;
-  /** Share of public sites whose class is blank, 0 to 1. */
+  /** Share of public sites, any status, whose class is blank, 0 to 1. */
   blankShare: number;
+  /** The same share among open public sites only, the front page's figure. */
+  blankShareOpen: number;
   /** Public sites outside the 50 states and DC, by state code. */
   outside: { state: string; count: number }[];
   heavy: {
@@ -278,6 +306,7 @@ export function methodFacts(dataset: Dataset): MethodFacts {
   const publicSites = stations.filter((station) => station.access === "public");
   const privateSites = stations.filter((station) => station.access === "private");
   const classes = countByClass(publicSites);
+  const openClasses = countByClass(publicSites.filter((station) => station.status === "E"));
   const heavy = publicSites.filter((station) => station.vehicleClass === "HD");
   const medium = publicSites.filter((station) => station.vehicleClass === "MD");
   const ratedHeavy = heavy.map((station) => station.maxKw).filter((kw) => kw > 0);
@@ -301,6 +330,7 @@ export function methodFacts(dataset: Dataset): MethodFacts {
     },
     publicClasses: classes,
     blankShare: classes.total ? classes.none / classes.total : 0,
+    blankShareOpen: openClasses.total ? openClasses.none / openClasses.total : 0,
     outside: [...outside.entries()]
       .map(([state, count]) => ({ state, count }))
       .sort((a, b) => b.count - a.count || a.state.localeCompare(b.state)),

@@ -59,7 +59,7 @@ export function siteDescription(station: Station): string {
   return [
     `${STATUS_LABEL[station.status]} fast-charging site in ${sitePlace(station)}.`,
     CLASS_PHRASE[station.vehicleClass ?? "none"],
-    `${plural(station.ports, "fast port")}${power}, ${networkName(station.network)}.`,
+    `${plural(station.ports, "fast port")}${power}${station.network ? `, ${networkName(station.network)}` : ""}.`,
   ].join(" ");
 }
 

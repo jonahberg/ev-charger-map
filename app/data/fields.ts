@@ -72,7 +72,7 @@ export const FIELDS: Record<keyof Station, { type: string; meaning: string }> = 
   updated: { type: "date or null", meaning: "The date the record was last changed." },
   funding: {
     type: "array of strings",
-    meaning: "Federal funding programs AFDC records for the site's chargers: NEVI, CFI or EVC-RAA; empty when none.",
+    meaning: "Federal funding programs AFDC records for the site: NEVI, CFI or EVC-RAA; empty when none.",
   },
   restricted: {
     type: "boolean or null",

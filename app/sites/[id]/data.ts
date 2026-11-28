@@ -45,11 +45,13 @@ export async function getSitePage(id: number): Promise<SitePageData | null> {
 
   const publicSites = dataset.stations.filter((item) => item.access === "public");
   const truckSites = publicSites.filter(isTruckSite);
-  const blank = publicSites.filter((item) => item.vehicleClass === null).length;
+  const openSites = publicSites.filter((item) => item.status === "E");
+  const blank = openSites.filter((item) => item.vehicleClass === null).length;
 
+  // Compare with open sites only: a planned site's ports are not yet there.
   const peers: Peer[] =
     station.vehicleClass === "HD" || station.vehicleClass === "MD"
-      ? publicSites
+      ? openSites
           .filter((item) => item.vehicleClass === station.vehicleClass)
           .map(({ id: peerId, ports, maxKw }) => ({ id: peerId, ports, maxKw }))
       : [];
@@ -62,7 +64,7 @@ export async function getSitePage(id: number): Promise<SitePageData | null> {
     truck: station.access === "public" && isTruckSite(station),
     reading: readRecord(station, {
       snapshotDate: dataset.date,
-      blankShare: publicSites.length ? blank / publicSites.length : 0,
+      blankShare: openSites.length ? blank / openSites.length : 0,
       peers,
     }),
     nearest: nearest(station, others, NEAREST_COUNT).map((item) => ({

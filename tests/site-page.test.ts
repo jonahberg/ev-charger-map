@@ -114,7 +114,7 @@ describe("readRecord", () => {
     expect(cls).toContain("heavy-duty truck (Class 7–8) can physically reach this site");
     expect(cls).toContain("says nothing about capacity");
     expect(comparison).toBe(
-      "The median public site marked heavy-duty has 4 fast ports and a top power of 240 kW. This one has 50 at up to 1.2 MW: more ports than any other, and a higher top power than any other.",
+      "The median open public site marked heavy-duty has 4 fast ports and a top power of 240 kW. This one has 50 fast ports at up to 1.2 MW: more ports than any other, and a higher top power than any other.",
     );
     expect(age).toBe(
       "The Department of Energy last confirmed the record on Jun 13, 2024, 2 years and 5 months before this snapshot. The record itself was last changed on May 12, 2026.",
@@ -136,7 +136,7 @@ describe("readRecord", () => {
   it("says blank means not reported, with the share, and makes no power comparison", () => {
     const paragraphs = readRecord(station({ vehicleClass: null, maxKw: 350 }), { snapshotDate, blankShare: 0.766, peers: [] });
     expect(paragraphs).toHaveLength(2);
-    expect(paragraphs[0]).toContain("as 77% of public fast-charging records do");
+    expect(paragraphs[0]).toContain("as it is for 77% of open public fast-charging sites");
     expect(paragraphs[0]).toContain("not cars only");
     expect(paragraphs[0]).toContain("whatever its power");
   });
@@ -158,7 +158,24 @@ describe("readRecord", () => {
   it("says when a tagged site has no peers", () => {
     const site = station({ id: 7, vehicleClass: "MD" });
     expect(readRecord(site, { snapshotDate, blankShare: 0.7, peers: [{ id: 7, ports: 4, maxKw: 150 }] })[1]).toBe(
-      "It is the only public site marked medium-duty.",
+      "It is the only open public site marked medium-duty.",
+    );
+    expect(readRecord({ ...site, status: "P" }, { snapshotDate, blankShare: 0.7, peers: [] })[1]).toBe(
+      "No open public site is marked medium-duty to compare it with.",
+    );
+  });
+
+  it("compares a planned site with the open ones without saying it has ports yet", () => {
+    const site = station({ id: 20, vehicleClass: "HD", status: "P", ports: 48, maxKw: 240 });
+    const comparison = readRecord(site, { snapshotDate, blankShare: 0.7, peers })[1];
+    expect(comparison).toContain("This one is planned with 48 fast ports at up to 240 kW");
+    expect(comparison).toContain("more ports than 3 of the 4");
+    expect(comparison).not.toContain("This one has");
+  });
+
+  it("says when a record was confirmed on the snapshot date", () => {
+    expect(readRecord(station({ confirmed: snapshotDate }), { snapshotDate, blankShare: 0.7, peers: [] }).at(-1)).toBe(
+      "The Department of Energy last confirmed the record on Nov 27, 2026, the date of this snapshot.",
     );
   });
 
@@ -191,6 +208,8 @@ describe("methodFacts", () => {
     expect(facts.publicSites).toEqual({ total: 6, open: 4, planned: 1, unavailable: 1 });
     expect(facts.publicClasses).toEqual({ HD: 2, MD: 1, LD: 1, none: 2, total: 6 });
     expect(facts.blankShare).toBeCloseTo(2 / 6);
+    // Open public sites are 1, 2, 4 and 6; 4 and 6 are blank.
+    expect(facts.blankShareOpen).toBeCloseTo(2 / 4);
     expect(facts.privateSites).toEqual({ total: 1, truck: 1 });
   });
 

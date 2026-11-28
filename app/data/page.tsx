@@ -72,7 +72,7 @@ function Endpoint({
       <div className="px-5 py-4 text-[1.0625rem] leading-relaxed">{children}</div>
       <div className="flex items-center gap-3 border-t border-line px-5 py-3">
         <span className="note shrink-0 text-ink-3">Example</span>
-        <code className="min-w-0 flex-1 overflow-x-auto font-mono text-sm whitespace-nowrap text-ink-2">
+        <code className="min-w-0 flex-1 font-mono text-sm break-all text-ink-2">
           {example}
         </code>
         <CopyButton text={example} label={`Copy the example request for ${paths[0]}`} />
@@ -90,7 +90,7 @@ export default async function DataPage() {
     <Page>
       <PageHeader
         title="Take the data"
-        lede={`${SITE.name}'s copy of the federal fast-charging records, as files and as a small read-only API. No key, no sign-up. The current snapshot is from ${formatDate(summary.date, "long")}.`}
+        lede={`${SITE.name}'s copy of the federal fast-charging records, as downloads and a small read-only API. The current snapshot is from ${formatDate(summary.date, "long")}.`}
       />
 
       <div className="grid gap-x-16 gap-y-10 lg:grid-cols-[16rem_minmax(0,1fr)]">
@@ -105,14 +105,13 @@ export default async function DataPage() {
           <Section id="endpoints" title="Endpoints" className="mt-0!">
             <Prose className="[&>p:first-child]:mt-0">
               <p>
-                Every endpoint answers a plain <code className="font-mono text-[0.9em]">GET</code> and is built
-                from the same snapshot as the pages, so a count from the API should match the count on the page
-                for the same date.
+                Every endpoint answers a plain <code className="font-mono text-[0.9em]">GET</code> request; each
+                block below has an example to copy.
               </p>
             </Prose>
             <div className="mt-8 grid grid-cols-[minmax(0,1fr)] gap-6">
               <Endpoint paths={["/api/v1/summary.json"]} example={`curl ${base}/api/v1/summary.json`}>
-                National counts: open, planned and temporarily unavailable public sites by vehicle class.
+                National counts from the current snapshot.
               </Endpoint>
               <Endpoint
                 paths={["/api/v1/sites.json", "/api/v1/sites.csv", "/api/v1/sites.geojson"]}

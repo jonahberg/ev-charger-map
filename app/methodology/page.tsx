@@ -70,15 +70,15 @@ export default async function MethodologyPage() {
                 its figures as of {formatDate(facts.date, "long")}.
               </p>
               <h3 id="freshness">How fresh the records are</h3>
-              <p>AFDC describes three ways records reach it and are kept up to date:</p>
+              <p>AFDC describes how records reach it and how they are kept up to date:</p>
               <ul>
                 <li>
                   Charging networks with a direct data connection send their sites every day. Networks without
                   one send spreadsheets on their own schedule.
                 </li>
                 <li>
-                  Most existing stations are contacted at least once a year to check that they are still open and
-                  offering the fuel listed.
+                  In AFDC&rsquo;s words, &ldquo;most existing stations in the database are contacted at least once
+                  a year&rdquo; to check that they are still open and offering the fuel listed.
                 </li>
                 <li>
                   Non-networked charging sites are added by hand as AFDC learns of them and verified every other
@@ -209,8 +209,9 @@ export default async function MethodologyPage() {
               </h3>
               <p>
                 <Num>{classes.none}</Num> of the <Num>{classes.total}</Num> public fast-charging records (
-                {percent(facts.blankShare)}) leave the class blank. Blank means not reported. It does not mean
-                cars only. Every truck count on this site is therefore a floor: sites a truck can reach may sit
+                {percent(facts.blankShare)}) leave the class blank. Among open sites alone the share is{" "}
+                {percent(facts.blankShareOpen)}, the figure the front page and site pages use. Blank means not
+                reported. It does not mean cars only. Every truck count on this site is therefore a floor: sites a truck can reach may sit
                 among the blanks, and nothing in the records says which.
               </p>
               <h3 id="uneven">The tag is uneven</h3>
@@ -219,14 +220,14 @@ export default async function MethodologyPage() {
                 <Num>{heavy.minPorts}</Num> to {plural(heavy.maxPorts, "fast port")}, and from{" "}
                 {formatPower(heavy.minKw)} to {formatPower(heavy.maxKw)} of rated power.{" "}
                 <Num>{heavy.small}</Num> have four fast ports or fewer, and <Num>{heavy.atFuelStops}</Num> are
-                listed as a gas station or convenience store. Large truck hubs and small roadside chargers carry
-                the same tag, so every list on this site shows power and port count beside it.
+                listed as a gas station or convenience store. Large truck hubs and small roadside sites carry the
+                same tag, so every list on this site shows power and port count beside it.
               </p>
               <h3 id="depots">Private depots are mostly missing</h3>
               <p>
                 Much truck charging happens at private fleet depots. AFDC learns of sites from charging networks,
                 trade media, local Clean Cities and Communities coalitions and a public form, so a private depot
-                appears only if someone reports it. The snapshot holds{" "}
+                appears only if it reaches AFDC by one of those routes. The snapshot holds{" "}
                 {plural(facts.privateSites.total, "private site")} with fast charging,{" "}
                 <Num>{facts.privateSites.truck}</Num> of them marked for medium- or heavy-duty trucks. They are
                 not in the public counts.
@@ -256,8 +257,8 @@ export default async function MethodologyPage() {
                 medium- or heavy-duty truck can reach it.
               </p>
               <p>
-                A 350 kW charger in a shopping-centre car park is not counted as truck charging because of its
-                power. Power says how fast a vehicle can charge, not whether a truck can get to the plug.{" "}
+                A site with a 350 kW port in a shopping-centre car park is not counted as truck charging because
+                of its power. Power says how fast a vehicle can charge, not whether a truck can get to the plug.{" "}
                 <Num>{facts.untaggedHighPower}</Num> public sites have a port rated 350 kW or more and no truck
                 tag; none of them is in the truck counts.
               </p>
@@ -298,7 +299,10 @@ export default async function MethodologyPage() {
                   Place search: U.S. Census Bureau gazetteer files, bundled with the site rather than sent to a
                   geocoding service.
                 </li>
-                <li>State outlines: us-atlas, drawn from U.S. Census Bureau cartographic boundary files.</li>
+                <li>
+                  State outlines on site pages: us-atlas, drawn from the U.S. Census Bureau&rsquo;s cartographic
+                  boundary files, 2017 edition.
+                </li>
               </ul>
               <p>
                 AFDC pages quoted here: the <a href={AFDC_LINKS.fieldDocs}>station API field reference</a>, the{" "}
