@@ -9,6 +9,7 @@ export const SITE = {
     : "http://localhost:3000",
   author: { name: "Jonah Berg", url: "https://jonahberg.com" },
   repo: "https://github.com/jonahberg/ev-charger-map",
+  issues: "https://github.com/jonahberg/ev-charger-map/issues",
   source: {
     name: "Alternative Fuels Data Center",
     agency: "U.S. Department of Energy",
@@ -16,7 +17,27 @@ export const SITE = {
   },
 } as const;
 
+/** The site's main pages, in header order. */
 export const NAV = [
   { href: "/", label: "Overview" },
   { href: "/map", label: "Map" },
+  { href: "/states", label: "States" },
+  { href: "/methodology", label: "Methodology" },
+  { href: "/data", label: "Data" },
 ] as const;
+
+/**
+ * How a nav link relates to the current path: "page" when it is the page,
+ * "true" when the page sits inside its section (a state under States), or
+ * undefined. Goes straight into aria-current.
+ */
+export function navCurrent(href: string, pathname: string | null): "page" | "true" | undefined {
+  if (!pathname) return undefined;
+  if (pathname === href) return "page";
+  const sections = [href, ...(NAV_SECTIONS[href] ?? [])].filter((section) => section !== "/");
+  if (sections.some((section) => pathname.startsWith(`${section}/`))) return "true";
+  return undefined;
+}
+
+/** Pages that live under a nav item without sharing its path: a site page belongs to the map. */
+const NAV_SECTIONS: Record<string, string[]> = { "/map": ["/sites"] };
