@@ -286,7 +286,8 @@ export function FinderMap({
       map.keyboard.disableRotation();
       map.addControl(new maplibre.NavigationControl({ showCompass: false }), "top-right");
       map.addControl(
-        new maplibre.AttributionControl({ compact: true, customAttribution: BASEMAP.attribution }),
+        // The tile source's TileJSON supplies the required credit: OpenFreeMap © OpenMapTiles Data from OpenStreetMap.
+        new maplibre.AttributionControl({ compact: true }),
         "bottom-right",
       );
       map.setPadding({ top: 0, left: 0, right: 0, bottom: inset });

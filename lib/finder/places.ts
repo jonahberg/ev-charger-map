@@ -172,11 +172,17 @@ export function searchPlaces(
   const prefix: number[] = [];
   const word: number[] = [];
   const wordNeedle = ` ${needle}`;
+  // A city and a census-designated place can share a name and state; show the larger once.
+  const seen = new Set<string>();
   for (let i = 0; i < index.folded.length && prefix.length < limit; i += 1) {
     if (query.state && index.states[i] !== query.state) continue;
     const name = index.folded[i];
-    if (name.startsWith(needle)) prefix.push(i);
-    else if (word.length < limit && ` ${name}`.includes(wordNeedle)) word.push(i);
+    const isPrefix = name.startsWith(needle);
+    if (!isPrefix && (word.length >= limit || !` ${name}`.includes(wordNeedle))) continue;
+    const label = `${name}|${index.states[i]}`;
+    if (seen.has(label)) continue;
+    seen.add(label);
+    (isPrefix ? prefix : word).push(i);
   }
   return [...prefix, ...word].slice(0, limit).map((i) => ({
     key: `place:${i}`,

@@ -2192,25 +2192,7 @@
     ]
    ],
    "layout": {
-    "icon-image": [
-     "step",
-     [
-      "zoom"
-     ],
-     "circle-11",
-     9,
-     ""
-    ],
-    "icon-size": 0.4,
-    "text-anchor": [
-     "step",
-     [
-      "zoom"
-     ],
-     "left",
-     8,
-     "center"
-    ],
+    "text-anchor": "center",
     "text-field": [
      "case",
      [
@@ -2244,16 +2226,10 @@
     "text-font": [
      "Noto Sans Regular"
     ],
-    "text-justify": "left",
-    "text-offset": [
-     0.5,
-     0.2
-    ],
     "text-size": 10,
     "text-transform": "uppercase"
    },
    "paint": {
-    "icon-opacity": 0.7,
     "text-color": "#7c7c7c",
     "text-halo-blur": 0,
     "text-halo-color": "#121212",
@@ -2304,25 +2280,7 @@
     ]
    ],
    "layout": {
-    "icon-image": [
-     "step",
-     [
-      "zoom"
-     ],
-     "circle-11",
-     9,
-     ""
-    ],
-    "icon-size": 0.4,
-    "text-anchor": [
-     "step",
-     [
-      "zoom"
-     ],
-     "left",
-     8,
-     "center"
-    ],
+    "text-anchor": "center",
     "text-field": [
      "case",
      [
@@ -2356,16 +2314,10 @@
     "text-font": [
      "Noto Sans Regular"
     ],
-    "text-justify": "left",
-    "text-offset": [
-     0.5,
-     0.2
-    ],
     "text-size": 10,
     "text-transform": "uppercase"
    },
    "paint": {
-    "icon-opacity": 0.7,
     "text-color": "#a1a1a1",
     "text-halo-blur": 0,
     "text-halo-color": "#121212",
@@ -2416,25 +2368,7 @@
     ]
    ],
    "layout": {
-    "icon-image": [
-     "step",
-     [
-      "zoom"
-     ],
-     "circle-11",
-     9,
-     ""
-    ],
-    "icon-size": 0.4,
-    "text-anchor": [
-     "step",
-     [
-      "zoom"
-     ],
-     "left",
-     8,
-     "center"
-    ],
+    "text-anchor": "center",
     "text-field": [
      "case",
      [
@@ -2468,16 +2402,10 @@
     "text-font": [
      "Noto Sans Regular"
     ],
-    "text-justify": "left",
-    "text-offset": [
-     0.5,
-     0.2
-    ],
     "text-size": 14,
     "text-transform": "uppercase"
    },
    "paint": {
-    "icon-opacity": 0.7,
     "text-color": "#a1a1a1",
     "text-halo-blur": 0,
     "text-halo-color": "#121212",

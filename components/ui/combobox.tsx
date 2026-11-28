@@ -21,6 +21,7 @@ import { withClass } from "@/lib/cx";
  * below; pass `filter={false}` when the caller ranks results itself.
  */
 export const Combobox = Root;
+export { createComboboxController } from "@ui-sdk/react/combobox";
 export const ComboboxList = List;
 export const ComboboxGroup = Group;
 

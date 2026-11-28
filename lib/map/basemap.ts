@@ -3,7 +3,9 @@
  * OpenFreeMap serves OpenStreetMap vector tiles without an API key. The two
  * styles in public/map-style were retuned from OpenFreeMap's dark and positron
  * styles (keeping their sources, sprite and glyphs); lib/map/theme.ts repaints
- * them from the site's color tokens when the map loads.
+ * them from the site's color tokens when the map loads. The tile source's
+ * TileJSON carries the required credit, "OpenFreeMap © OpenMapTiles Data from
+ * OpenStreetMap", which the map's attribution control shows.
  */
 export type ColorScheme = "dark" | "light";
 
@@ -14,8 +16,6 @@ export const BASEMAP = {
   >,
   /** Lower 48 states, [west, south, east, north]. */
   bounds: [-125, 24.3, -66.7, 49.5] as [number, number, number, number],
-  attribution:
-    '<a href="https://openfreemap.org" target="_blank" rel="noreferrer">OpenFreeMap</a> <a href="https://www.openmaptiles.org/" target="_blank" rel="noreferrer">© OpenMapTiles</a> Data from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a>',
 } as const;
 
 export const MAP_WORKER_URL = "/vendor/maplibre-gl-worker.mjs";

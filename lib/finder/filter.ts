@@ -44,7 +44,7 @@ export function applyFilters(
 export const REACH_NOUN: Record<Reach, string> = {
   hd: "marked for heavy-duty trucks",
   trucks: "marked for medium- or heavy-duty trucks",
-  every: "with public fast charging",
+  every: "with fast charging",
 };
 
 /** Plain words for each filter that is set, in the order the panel lists them. */
@@ -70,7 +70,7 @@ const LOOSEN_LABEL: Record<keyof Filters, (filters: Filters) => string> = {
     filters.reach === "hd" ? "Include medium-duty sites" : "Show every fast-charging site",
   minKw: () => "Allow any power",
   connectors: () => "Allow any connector",
-  status: () => "Show open and planned sites",
+  status: () => "Show sites of any status",
   network: () => "Allow any network",
   state: () => "Show every state",
   saved: () => "Show sites you have not saved",

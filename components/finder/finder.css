@@ -71,7 +71,8 @@
 }
 
 /* Attribution: required, kept small and legible. */
-.finder-map .maplibregl-ctrl-attrib {
+.finder-map .maplibregl-ctrl.maplibregl-ctrl-attrib,
+.finder-map .maplibregl-ctrl.maplibregl-ctrl-attrib.maplibregl-compact {
   border-radius: 0;
   background: color-mix(in oklab, var(--paper) 82%, transparent);
   color: var(--ink-3);

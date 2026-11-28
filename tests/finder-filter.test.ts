@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { searchSites, siteSearchIndex } from "@/lib/finder/search";
 import {
   applyFilters,
   bestLoosening,
@@ -133,5 +134,23 @@ describe("sortSites", () => {
   it("checks bounds", () => {
     expect(inBounds({ lng: -119, lat: 36 }, [-120, 35, -118, 37])).toBe(true);
     expect(inBounds({ lng: -117, lat: 36 }, [-120, 35, -118, 37])).toBe(false);
+  });
+});
+
+describe("searchSites", () => {
+  const index = siteSearchIndex([
+    site({ id: 21, name: "Bakersfield Plaza", vehicleClass: "LD", truck: false, city: "Bakersfield" }),
+    site({ id: 22, name: "WattEV - Bakersfield (HWY65)", vehicleClass: "HD", city: "Bakersfield" }),
+    site({ id: 23, name: "Bakery Row", vehicleClass: "MD", city: "Fresno" }),
+    site({ id: 24, name: null, vehicleClass: null, truck: false }),
+  ]);
+
+  it("puts truck sites first, then name prefixes before word matches", () => {
+    expect(searchSites(index, "bake", 5).map((s) => s.id)).toEqual([23, 22, 21]);
+  });
+
+  it("matches the city too, and needs two characters", () => {
+    expect(searchSites(index, "fresno", 5).map((s) => s.id)).toEqual([23]);
+    expect(searchSites(index, "b", 5)).toEqual([]);
   });
 });

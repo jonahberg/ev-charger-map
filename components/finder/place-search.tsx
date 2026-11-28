@@ -1,11 +1,12 @@
 "use client";
 
-import { createComboboxController } from "@ui-sdk/react/combobox";
+
 import { useShortcut } from "@ui-sdk/react/shortcuts";
 import { useMemo, useState } from "react";
 import {
   Combobox,
   ComboboxClear,
+  createComboboxController,
   ComboboxContent,
   ComboboxEmpty,
   ComboboxGroup,
@@ -18,6 +19,7 @@ import {
 } from "@/components/ui/combobox";
 import { STATE_NAMES } from "@/lib/data/labels";
 import { fold, parsePlaceQuery, searchPlaces, searchZips, type Place } from "@/lib/finder/places";
+import { searchSites, siteSearchIndex } from "@/lib/finder/search";
 import type { FinderSite } from "@/lib/finder/types";
 import { SiteMark } from "./site-list";
 import { usePlaces } from "./use-finder-data";
@@ -32,19 +34,6 @@ interface Result {
   detail: string;
   site?: FinderSite;
   place?: Place;
-}
-
-function searchSites(index: { site: FinderSite; name: string; city: string }[], query: string): FinderSite[] {
-  const needle = fold(query);
-  if (needle.length < 2) return [];
-  const first: FinderSite[] = [];
-  const rest: FinderSite[] = [];
-  for (const entry of index) {
-    if (entry.name.startsWith(needle)) first.push(entry.site);
-    else if (` ${entry.name} ${entry.city}`.includes(` ${needle}`)) rest.push(entry.site);
-    if (first.length >= LIMIT) break;
-  }
-  return [...first, ...rest].slice(0, LIMIT);
 }
 
 /**
@@ -67,20 +56,13 @@ export function PlaceSearch({
   const [controller] = useState(() => createComboboxController());
   useShortcut("/", () => controller.focus(), { description: "Search sites and places" });
 
-  const siteIndex = useMemo(
-    () =>
-      sites
-        .filter((site) => site.name)
-        .map((site) => ({ site, name: fold(site.name!), city: fold(site.city ?? "") }))
-        .sort((a, b) => Number(b.site.truck) - Number(a.site.truck)),
-    [sites],
-  );
+  const siteIndex = useMemo(() => siteSearchIndex(sites), [sites]);
 
   const results = useMemo(() => {
     const text = query.trim();
     const found: { sites: Result[]; places: Result[] } = { sites: [], places: [] };
     if (!text) return found;
-    found.sites = searchSites(siteIndex, text).map((site) => ({
+    found.sites = searchSites(siteIndex, text, LIMIT).map((site) => ({
       key: `site:${site.id}`,
       label: site.name!,
       detail: [site.city, site.state].filter(Boolean).join(", "),
@@ -127,7 +109,7 @@ export function PlaceSearch({
       }
       status={loading ? "loading" : status === "error" ? "error" : "idle"}
     >
-      <ComboboxLabel className="sr-only">Find a site, city or ZIP code</ComboboxLabel>
+      <ComboboxLabel className="sr-only normal-case">Find a site, city or ZIP code</ComboboxLabel>
       <div className="relative">
         <svg
           aria-hidden
