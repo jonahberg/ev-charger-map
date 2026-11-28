@@ -108,10 +108,7 @@ export function serializeState(state: FinderState): URLSearchParams {
   if (state.sort !== "ports") params.set("sort", state.sort);
   if (state.site) params.set("site", String(state.site));
   if (state.view) {
-    params.set(
-      "map",
-      `${round(state.view.zoom, 2)}/${round(state.view.lat, 4)}/${round(state.view.lng, 4)}`,
-    );
+    params.set("map", `${round(state.view.zoom, 2)}/${round(state.view.lat, 4)}/${round(state.view.lng, 4)}`);
   }
   return params;
 }

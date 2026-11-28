@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { applyFilters, bestLoosening, describeFilters, facetCounts, loosen, matches } from "@/lib/finder/filter";
+import {
+  applyFilters,
+  bestLoosening,
+  describeFilters,
+  facetCounts,
+  loosen,
+  matches,
+} from "@/lib/finder/filter";
 import { inBounds, sortSites } from "@/lib/finder/sort";
 import { DEFAULT_FILTERS } from "@/lib/finder/state";
 import { site } from "./finder-fixtures";
@@ -30,7 +37,11 @@ describe("matches", () => {
   });
 
   it("matches any of the chosen connectors", () => {
-    const filters = { ...DEFAULT_FILTERS, reach: "every" as const, connectors: ["MCS" as const, "CHAdeMO" as const] };
+    const filters = {
+      ...DEFAULT_FILTERS,
+      reach: "every" as const,
+      connectors: ["MCS" as const, "CHAdeMO" as const],
+    };
     expect(applyFilters(sites, filters, none).map((s) => s.id)).toEqual([1, 5]);
   });
 
@@ -45,7 +56,9 @@ describe("matches", () => {
   it("filters by network, state and saved sites", () => {
     expect(matches(sites[1], { ...DEFAULT_FILTERS, network: "TESLA", state: "NV" }, none)).toBe(true);
     expect(matches(sites[0], { ...DEFAULT_FILTERS, network: "TESLA" }, none)).toBe(false);
-    expect(applyFilters(sites, { ...DEFAULT_FILTERS, saved: true }, new Set([3])).map((s) => s.id)).toEqual([3]);
+    expect(applyFilters(sites, { ...DEFAULT_FILTERS, saved: true }, new Set([3])).map((s) => s.id)).toEqual([
+      3,
+    ]);
   });
 });
 
@@ -57,7 +70,12 @@ describe("bestLoosening", () => {
   });
 
   it("widens reach one step, and only to sites that are loaded", () => {
-    const filters = { ...DEFAULT_FILTERS, reach: "hd" as const, minKw: 350 as const, status: "planned" as const };
+    const filters = {
+      ...DEFAULT_FILTERS,
+      reach: "hd" as const,
+      minKw: 350 as const,
+      status: "planned" as const,
+    };
     expect(bestLoosening(sites, filters, none, false)?.key).toBe("reach");
     expect(loosen(filters, "reach").reach).toBe("trucks");
     const trucks = { ...DEFAULT_FILTERS, connectors: ["CHAdeMO" as const] };
@@ -98,7 +116,11 @@ describe("sortSites", () => {
   });
 
   it("sorts by power within a class", () => {
-    const mixed = [site({ id: 7, maxKw: 50 }), site({ id: 8, maxKw: 400 }), site({ id: 9, vehicleClass: "HD", maxKw: 10 })];
+    const mixed = [
+      site({ id: 7, maxKw: 50 }),
+      site({ id: 8, maxKw: 400 }),
+      site({ id: 9, vehicleClass: "HD", maxKw: 10 }),
+    ];
     expect(sortSites(mixed, "power", center).map((s) => s.id)).toEqual([9, 8, 7]);
   });
 

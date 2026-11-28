@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import {
   CONNECTOR_LABEL,
   facilityName,
@@ -10,17 +11,44 @@ import type { Station } from "@/lib/data/types";
 import { buttonClass } from "@/components/ui/button";
 import { formatDate, formatPower, plural } from "@/lib/format";
 
-function Row({ label, children }: { label: string; children: React.ReactNode }) {
+function Row({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <div className="grid grid-cols-[7.5rem_1fr] gap-3 border-b border-line py-2.5 text-[0.9375rem]">
-      <dt className="text-ink-2">{label}</dt>
-      <dd>{children}</dd>
+    <div className="grid grid-cols-[7rem_1fr] gap-3 border-b border-line py-2.5 text-[0.9375rem]">
+      <dt className="note pt-[0.3rem] text-ink-3">{label}</dt>
+      <dd className="min-w-0 break-words">{children}</dd>
     </div>
   );
 }
 
-/** Everything the federal record says about one site, in the order a dispatcher asks. */
-export function SiteDetails({ site }: { site: Station }) {
+/** The two outside links every site gets: directions and the federal record. */
+export function SiteLinks({ site }: { site: Station }) {
+  return (
+    <>
+      <a
+        href={`https://www.google.com/maps/dir/?api=1&destination=${site.lat},${site.lng}`}
+        target="_blank"
+        rel="noreferrer"
+        className={buttonClass("outline", "sm")}
+      >
+        Get directions
+      </a>
+      <a
+        href={`https://afdc.energy.gov/stations#/station/${site.id}`}
+        target="_blank"
+        rel="noreferrer"
+        className={buttonClass("outline", "sm")}
+      >
+        View the federal record
+      </a>
+    </>
+  );
+}
+
+/**
+ * Everything the federal record says about one site, in the order a dispatcher
+ * asks. `actions` replaces the default links under the record.
+ */
+export function SiteDetails({ site, actions }: { site: Station; actions?: ReactNode }) {
   const classKey = site.vehicleClass ?? "none";
   const address = [site.street, `${site.city}, ${site.state} ${site.zip ?? ""}`.trim()]
     .filter(Boolean)
@@ -32,13 +60,23 @@ export function SiteDetails({ site }: { site: Station }) {
           <span
             aria-hidden
             className={
-              classKey === "HD" ? "size-2.5 bg-hd" : classKey === "MD" ? "size-2.5 bg-md" : "size-2.5 bg-dust"
+              classKey === "HD"
+                ? "size-2.5 bg-hd"
+                : classKey === "MD"
+                  ? "size-[5px] bg-md"
+                  : "size-1.5 rounded-full bg-dust"
             }
           />
           {VEHICLE_CLASS_LABEL[classKey]}
         </span>
         <span className="text-ink-2">{VEHICLE_CLASS_DETAIL[classKey]}</span>
       </p>
+      {classKey === "HD" || classKey === "MD" ? (
+        <p className="mt-2 text-[0.8125rem] leading-snug text-ink-3">
+          The federal record says a vehicle this size can physically reach the site. It does not account for
+          the site&rsquo;s capacity.
+        </p>
+      ) : null}
 
       <dl className="mt-4 border-t border-line">
         <Row label="Status">
@@ -69,24 +107,7 @@ export function SiteDetails({ site }: { site: Station }) {
         </Row>
       </dl>
 
-      <div className="mt-5 flex flex-wrap gap-2">
-        <a
-          href={`https://www.google.com/maps/dir/?api=1&destination=${site.lat},${site.lng}`}
-          target="_blank"
-          rel="noreferrer"
-          className={buttonClass("solid", "sm")}
-        >
-          Get directions
-        </a>
-        <a
-          href={`https://afdc.energy.gov/stations#/station/${site.id}`}
-          target="_blank"
-          rel="noreferrer"
-          className={buttonClass("outline", "sm")}
-        >
-          View the federal record
-        </a>
-      </div>
+      <div className="mt-5 flex flex-wrap gap-2">{actions ?? <SiteLinks site={site} />}</div>
     </div>
   );
 }

@@ -46,6 +46,9 @@ describe("finder URL state", () => {
 
   it("lists the filters that are set", () => {
     expect(activeFilters(DEFAULT_STATE)).toEqual([]);
-    expect(activeFilters({ ...DEFAULT_STATE, connectors: ["CCS"], reach: "hd" })).toEqual(["reach", "connectors"]);
+    expect(activeFilters({ ...DEFAULT_STATE, connectors: ["CCS"], reach: "hd" })).toEqual([
+      "reach",
+      "connectors",
+    ]);
   });
 });

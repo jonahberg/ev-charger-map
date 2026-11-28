@@ -39,7 +39,10 @@ const SCALE = 1e4;
 /** Public sites that are not marked for medium- or heavy-duty trucks, sorted by id. */
 export function contextStations(stations: readonly Station[]): Station[] {
   return stations
-    .filter((station) => station.access === "public" && station.vehicleClass !== "HD" && station.vehicleClass !== "MD")
+    .filter(
+      (station) =>
+        station.access === "public" && station.vehicleClass !== "HD" && station.vehicleClass !== "MD",
+    )
     .sort((a, b) => a.id - b.id);
 }
 

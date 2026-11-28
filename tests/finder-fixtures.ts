@@ -14,7 +14,10 @@ export function site(overrides: Partial<FinderSite> & { id: number }): FinderSit
     maxKw: 150,
     ports: 4,
     connectors: ["CCS"],
-    truck: overrides.vehicleClass === undefined || overrides.vehicleClass === "HD" || overrides.vehicleClass === "MD",
+    truck:
+      overrides.vehicleClass === undefined ||
+      overrides.vehicleClass === "HD" ||
+      overrides.vehicleClass === "MD",
     ...overrides,
   };
 }

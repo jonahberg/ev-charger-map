@@ -1,265 +1,547 @@
 "use client";
 
-import "maplibre-gl/dist/maplibre-gl.css";
-import type { ExpressionSpecification, GeoJSONSource, Map as MapLibreMap } from "maplibre-gl";
+import "./finder.css";
 import { useSearchParams } from "next/navigation";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { SiteDetails } from "@/components/finder/site-details";
-import { Drawer, DrawerClose, DrawerContent, DrawerDescription, DrawerTitle } from "@/components/ui/drawer";
-import { SegmentedControl, SegmentedItem } from "@/components/ui/segmented-control";
-import { cx } from "@/lib/cx";
-import { hasMegawatt } from "@/lib/data/stats";
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { Button } from "@/components/ui/button";
+import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "@/components/ui/collapsible";
+import { Drawer, DrawerContent, DrawerHandle, DrawerTitle, type SnapPoint } from "@/components/ui/drawer";
+import { createToaster, ToastRegion } from "@/components/ui/toast";
 import type { Station } from "@/lib/data/types";
-import { formatPower, plural } from "@/lib/format";
-import { BASEMAP, MAP_WORKER_URL } from "@/lib/map/basemap";
+import {
+  applyFilters,
+  bestLoosening,
+  describeFilters,
+  facetCounts,
+  loosen,
+  REACH_NOUN,
+} from "@/lib/finder/filter";
+import type { Place } from "@/lib/finder/places";
+import type { FinderMeta } from "@/lib/finder/server";
+import { inBounds, sortSites, type Bounds } from "@/lib/finder/sort";
+import {
+  activeFilters,
+  DEFAULT_FILTERS,
+  parseState,
+  pickFilters,
+  stateQuery,
+  type Filters,
+  type FinderState,
+  type SortKey,
+} from "@/lib/finder/state";
+import { toFinderSite, type FinderSite } from "@/lib/finder/types";
+import { formatNumber, plural } from "@/lib/format";
 import { useMediaQuery } from "@/lib/use-media-query";
+import { ExportMenu } from "./export-menu";
+import { FilterPanel, type FacetCounts } from "./filter-panel";
+import { FinderMap, type FinderMapHandle, type MapMove } from "./finder-map";
+import { PlaceSearch } from "./place-search";
+import { SiteList } from "./site-list";
+import { SiteSheet } from "./site-sheet";
+import { useContextSites, useSavedSites } from "./use-finder-data";
 
-type ClassFilter = "trucks" | "hd";
+/** With every fast-charging site on, the list stops after this many rows and says so. */
+const LIST_CAP = 200;
+/** How much of the phone sheet shows at rest, in CSS pixels. Matches the first snap point. */
+const SHEET_PEEK = 152;
+const SNAP_POINTS: SnapPoint[] = [`${SHEET_PEEK}px`, 0.55, 1];
 
-function token(name: string): string {
-  return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+function boundsAround(sites: readonly FinderSite[]): Bounds | null {
+  if (!sites.length) return null;
+  let [west, south, east, north] = [180, 90, -180, -90];
+  for (const site of sites) {
+    west = Math.min(west, site.lng);
+    east = Math.max(east, site.lng);
+    south = Math.min(south, site.lat);
+    north = Math.max(north, site.lat);
+  }
+  return [west, south, east, north];
 }
 
-function toGeoJson(sites: Station[]): GeoJSON.FeatureCollection<GeoJSON.Point> {
-  return {
-    type: "FeatureCollection",
-    features: sites.map((site) => ({
-      type: "Feature",
-      id: site.id,
-      geometry: { type: "Point", coordinates: [site.lng, site.lat] },
-      properties: {
-        id: site.id,
-        heavy: site.vehicleClass === "HD",
-        planned: site.status !== "E",
-        megawatt: hasMegawatt(site),
-      },
-    })),
-  };
+async function copyText(text: string): Promise<boolean> {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    return false;
+  }
 }
 
-/** Writes the selected site into the address bar so the view can be shared and reloaded. */
-function writeSite(id: number | null) {
-  const params = new URLSearchParams(window.location.search);
-  if (id) params.set("site", String(id));
-  else params.delete("site");
-  const query = params.toString();
-  window.history.replaceState(
-    null,
-    "",
-    query ? `${window.location.pathname}?${query}` : window.location.pathname,
-  );
-}
-
-/** The interactive map of truck charging sites, with a list beside it and a details drawer. */
-export function Finder({ sites }: { sites: Station[] }) {
-  const selectedId = Number(useSearchParams().get("site")) || null;
-  const [filter, setFilter] = useState<ClassFilter>("trucks");
-  const [ready, setReady] = useState(false);
-  const container = useRef<HTMLDivElement>(null);
-  const mapRef = useRef<MapLibreMap | null>(null);
+/**
+ * The map finder: filters, search and a list of the sites in view beside a
+ * MapLibre map, with a details sheet for the selected site. Everything a
+ * reader sets is written to the address bar, so any view can be shared.
+ */
+export function Finder({ stations, meta }: { stations: Station[]; meta: FinderMeta }) {
+  const params = useSearchParams();
+  const [state, setState] = useState<FinderState>(() => parseState(new URLSearchParams(params.toString())));
   const wide = useMediaQuery("(min-width: 768px)", true);
+  const map = useRef<FinderMapHandle>(null);
+  const [mapReady, setMapReady] = useState(false);
+  const [move, setMove] = useState<MapMove | null>(null);
+  const [hoveredId, setHoveredId] = useState<number | null>(null);
+  const [snap, setSnap] = useState<SnapPoint>(SNAP_POINTS[0]);
+  const [locating, setLocating] = useState(false);
+  const [toaster] = useState(() => createToaster());
+  const [records, setRecords] = useState(() => new Map<number, Station>());
+  const { saved, toggle } = useSavedSites();
 
-  const visible = useMemo(
-    () =>
-      sites
-        .filter((site) => filter === "trucks" || site.vehicleClass === "HD")
-        .sort(
-          (a, b) =>
-            Number(b.vehicleClass === "HD") - Number(a.vehicleClass === "HD") ||
-            Number(a.status !== "E") - Number(b.status !== "E") ||
-            b.ports - a.ports,
-        ),
-    [sites, filter],
+  const trucks = useMemo(() => stations.map(toFinderSite), [stations]);
+  const stationById = useMemo(() => new Map(stations.map((station) => [station.id, station])), [stations]);
+  const every = state.reach === "every";
+  const context = useContextSites(every);
+  const everyReady = context.status === "ready";
+
+  const scope = useMemo(
+    () => (every && everyReady ? [...trucks, ...context.sites] : trucks),
+    [every, everyReady, trucks, context.sites],
   );
-  const selected = useMemo(() => sites.find((site) => site.id === selectedId) ?? null, [sites, selectedId]);
+  const siteById = useMemo(() => {
+    const byId = new Map<number, FinderSite>();
+    for (const site of context.sites) byId.set(site.id, site);
+    for (const record of records.values())
+      if (!byId.has(record.id)) byId.set(record.id, toFinderSite(record));
+    for (const site of trucks) byId.set(site.id, site);
+    return byId;
+  }, [trucks, context.sites, records]);
+  const lookup = useCallback((id: number) => siteById.get(id), [siteById]);
 
-  // Keep showing the last site while the drawer slides shut.
-  const [shown, setShown] = useState<Station | null>(selected);
-  if (selected && selected !== shown) setShown(selected);
+  const { reach, minKw, connectors, status, network, state: region, saved: savedOnly } = state;
+  const filters = useMemo<Filters>(
+    () => ({ reach, minKw, connectors, status, network, state: region, saved: savedOnly }),
+    [reach, minKw, connectors, status, network, region, savedOnly],
+  );
+  const matching = useMemo(() => applyFilters(scope, filters, saved), [scope, filters, saved]);
+  const matchingTrucks = useMemo(() => matching.filter((site) => site.truck), [matching]);
+  const matchingContext = useMemo(
+    () => (every ? matching.filter((site) => !site.truck) : null),
+    [every, matching],
+  );
 
-  const select = useCallback((id: number | null) => writeSite(id), []);
+  const inView = useMemo(
+    () => (move ? matching.filter((site) => inBounds(site, move.bounds)) : matching),
+    [matching, move],
+  );
+  const sorted = useMemo(
+    () => sortSites(inView, state.sort, move?.view ?? { lng: -96, lat: 38.5 }),
+    [inView, state.sort, move],
+  );
+  const rows = useMemo(() => (every ? sorted.slice(0, LIST_CAP) : sorted), [every, sorted]);
+  const numbers = useMemo(() => new Map(rows.map((site, index) => [site.id, index + 1])), [rows]);
 
+  const counts: FacetCounts = useMemo(
+    () => ({
+      reach: {
+        hd: trucks.filter((site) => site.vehicleClass === "HD").length,
+        trucks: trucks.length,
+        every: trucks.length + meta.contextCount,
+      },
+      networks: facetCounts(scope, filters, saved, "network"),
+      states: facetCounts(scope, filters, saved, "state"),
+      saved: saved.size,
+    }),
+    [trucks, meta.contextCount, scope, filters, saved],
+  );
+
+  const selected = state.site ? (siteById.get(state.site) ?? null) : null;
+  const hovered = hoveredId ? (siteById.get(hoveredId) ?? null) : null;
+
+  // Keep the address bar in step, a moment after the last change.
   useEffect(() => {
-    let cancelled = false;
-    let map: MapLibreMap | undefined;
+    const timer = setTimeout(() => {
+      const url = `${window.location.pathname}${stateQuery(state)}`;
+      if (url !== `${window.location.pathname}${window.location.search}`)
+        window.history.replaceState(null, "", url);
+    }, 250);
+    return () => clearTimeout(timer);
+  }, [state]);
 
-    void (async () => {
-      const maplibre = await import("maplibre-gl");
-      if (cancelled || !container.current) return;
-      maplibre.setWorkerUrl(MAP_WORKER_URL);
-      map = new maplibre.Map({
-        container: container.current,
-        style: BASEMAP.style,
-        bounds: BASEMAP.bounds,
-        fitBoundsOptions: { padding: 32 },
-        attributionControl: { compact: true },
-      });
-      map.addControl(new maplibre.NavigationControl({ showCompass: false }), "top-right");
-
-      const paper = token("--paper");
-      const color: ExpressionSpecification = ["case", ["get", "heavy"], token("--hd"), token("--md")];
-      const radius: ExpressionSpecification = ["case", ["get", "megawatt"], 10, ["get", "heavy"], 8, 5];
-
-      map.on("load", () => {
-        if (!map) return;
-        map.addSource("sites", { type: "geojson", data: toGeoJson([]) });
-        map.addLayer({
-          id: "sites",
-          type: "circle",
-          source: "sites",
-          layout: { "circle-sort-key": ["case", ["get", "heavy"], 2, 1] },
-          paint: {
-            "circle-radius": radius,
-            "circle-color": ["case", ["get", "planned"], paper, color],
-            "circle-stroke-color": ["case", ["get", "planned"], color, paper],
-            "circle-stroke-width": 2,
-          },
-        });
-        map.addLayer({
-          id: "site-selected",
-          type: "circle",
-          source: "sites",
-          filter: ["==", ["get", "id"], -1],
-          paint: {
-            "circle-radius": ["+", radius, 6],
-            "circle-color": "transparent",
-            "circle-stroke-color": token("--ink"),
-            "circle-stroke-width": 2.5,
-          },
-        });
-        map.on("click", "sites", (event) => {
-          const id = event.features?.[0]?.properties?.id;
-          if (typeof id === "number") select(id);
-        });
-        map.on("mouseenter", "sites", () => (map!.getCanvas().style.cursor = "pointer"));
-        map.on("mouseleave", "sites", () => (map!.getCanvas().style.cursor = ""));
-        mapRef.current = map;
-        setReady(true);
-      });
-    })();
-
-    return () => {
-      cancelled = true;
-      mapRef.current = null;
-      map?.remove();
-    };
-  }, [select]);
-
+  // Latest values for callbacks that run later, like an export waiting on names.
+  const latest = useRef({ state, context, trucks, saved });
   useEffect(() => {
-    if (!ready) return;
-    (mapRef.current?.getSource("sites") as GeoJSONSource | undefined)?.setData(toGeoJson(visible));
-  }, [ready, visible]);
+    latest.current = { state, context, trucks, saved };
+  });
 
-  useEffect(() => {
-    const map = mapRef.current;
-    if (!ready || !map) return;
-    map.setFilter("site-selected", ["==", ["get", "id"], selected?.id ?? -1]);
-    if (selected) {
-      map.easeTo({ center: [selected.lng, selected.lat], zoom: Math.max(map.getZoom(), 9), duration: 600 });
+  const update = useCallback(
+    (next: Partial<FinderState>) => setState((current) => ({ ...current, ...next })),
+    [],
+  );
+
+  const notify = useCallback(
+    (title: string, description?: string, type: "success" | "error" | "info" = "success") => {
+      if (type === "error") toaster.error(title, { description });
+      else if (type === "info") toaster.info(title, { description });
+      else toaster.success(title, { description, duration: 3500 });
+    },
+    [toaster],
+  );
+
+  const select = useCallback(
+    (id: number | null, options: { fly?: boolean } = {}) => {
+      update({ site: id });
+      if (id && options.fly) {
+        const site = siteById.get(id);
+        if (site) map.current?.flyTo(site.lng, site.lat);
+      }
+      if (id && !wide) setSnap(SNAP_POINTS[0]);
+    },
+    [siteById, update, wide],
+  );
+
+  const onMove = useCallback((next: MapMove) => {
+    setMove(next);
+    setState((current) => ({ ...current, view: next.view }));
+  }, []);
+
+  const onPlace = useCallback(
+    (place: Place) => {
+      map.current?.flyTo(place.lng, place.lat, place.zoom);
+      if (!wide) setSnap(SNAP_POINTS[0]);
+    },
+    [wide],
+  );
+
+  const nearMe = useCallback(() => {
+    if (!("geolocation" in navigator)) {
+      notify("This browser cannot share a location", "Search for a city or ZIP code instead.", "error");
+      return;
     }
-  }, [ready, selected]);
+    setLocating(true);
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        setLocating(false);
+        const { longitude, latitude } = position.coords;
+        map.current?.showUser(longitude, latitude);
+        map.current?.flyTo(longitude, latitude, 9);
+        update({ sort: "nearest" });
+        if (!wide) setSnap(SNAP_POINTS[0]);
+      },
+      (error) => {
+        setLocating(false);
+        if (error.code === error.PERMISSION_DENIED) {
+          notify(
+            "Location is blocked for this site",
+            "Allow it in your browser's site settings, or search for a city or ZIP code instead.",
+            "error",
+          );
+        } else {
+          notify("Your location could not be found", "Search for a city or ZIP code instead.", "error");
+        }
+      },
+      { enableHighAccuracy: false, timeout: 10_000, maximumAge: 300_000 },
+    );
+  }, [notify, update, wide]);
 
-  return (
-    <div className="grid h-[calc(100dvh-3.5rem-1px)] min-h-[32rem] md:grid-cols-[22rem_minmax(0,1fr)]">
-      <aside className="hidden min-h-0 flex-col border-r border-line md:flex">
-        <div className="border-b border-line p-4">
-          <h1 className="text-lg font-medium tracking-tight">Truck charging sites</h1>
-          <SegmentedControl
-            aria-label="Sites to show"
-            className="mt-3"
-            value={filter}
-            onValueChange={(next) => {
-              if (next) setFilter(next as ClassFilter);
-            }}
-          >
-            <SegmentedItem value="trucks">Medium- and heavy-duty</SegmentedItem>
-            <SegmentedItem value="hd">Heavy-duty</SegmentedItem>
-          </SegmentedControl>
-          <p className="num mt-3 text-sm text-ink-2">{plural(visible.length, "site")} in federal records</p>
+  const copyView = useCallback(async () => {
+    const url = `${window.location.origin}${window.location.pathname}${stateQuery(latest.current.state)}`;
+    if (await copyText(url)) notify("Link copied", url);
+    else notify("The link could not be copied", "Copy it from the address bar instead.", "error");
+  }, [notify]);
+
+  const copySite = useCallback(
+    async (id: number) => {
+      const url = stationById.has(id)
+        ? `${window.location.origin}/sites/${id}`
+        : `${window.location.origin}/map?reach=every&site=${id}`;
+      if (await copyText(url)) notify("Link copied", url);
+      else notify("The link could not be copied", url, "error");
+    },
+    [notify, stationById],
+  );
+
+  const toggleSaved = useCallback(
+    (id: number) => {
+      const wasSaved = saved.has(id);
+      if (!toggle(id))
+        notify("This browser is not keeping saved sites", "Its storage may be turned off.", "error");
+      else notify(wasSaved ? "Removed from saved sites" : "Saved in this browser");
+    },
+    [notify, saved, toggle],
+  );
+
+  const onRecord = useCallback((station: Station) => {
+    setRecords((current) => (current.has(station.id) ? current : new Map(current).set(station.id, station)));
+  }, []);
+
+  // A shared link to one site, with no saved view, opens on that site.
+  const deepLinked = useRef(false);
+  useEffect(() => {
+    if (deepLinked.current || !mapReady || !selected || state.view) return;
+    deepLinked.current = true;
+    map.current?.flyTo(selected.lng, selected.lat, 9);
+  }, [mapReady, selected, state.view]);
+
+  const prepareExport = useCallback(async () => {
+    const now = latest.current;
+    if (now.state.reach !== "every" || now.context.named) {
+      return applyFilters(
+        now.state.reach === "every" ? [...now.trucks, ...now.context.sites] : now.trucks,
+        pickFilters(now.state),
+        now.saved,
+      );
+    }
+    notify("Waiting for site names", "The download starts once they arrive.", "info");
+    await new Promise<void>((resolve) => {
+      const check = () => (latest.current.context.named ? resolve() : setTimeout(check, 200));
+      check();
+    });
+    const ready = latest.current;
+    return applyFilters([...ready.trucks, ...ready.context.sites], pickFilters(ready.state), ready.saved);
+  }, [notify]);
+
+  // The sentence over the list: what is shown, always.
+  const scopeTotal = counts.reach[state.reach] ?? 0;
+  const described = describeFilters(filters);
+  const narrowed = activeFilters(filters).some((key) => key !== "reach");
+  const loading = every && !everyReady;
+  const countLine = loading
+    ? context.status === "error"
+      ? "Every fast-charging site could not load."
+      : "Loading every public fast-charging site."
+    : `${narrowed ? `${formatNumber(matching.length)} of ` : ""}${plural(scopeTotal, "public site")} ${REACH_NOUN[state.reach]}${
+        described.length ? `: ${described.join(", ")}` : ""
+      }.`;
+  const viewLine = loading || !move ? null : `${formatNumber(inView.length)} in this view.`;
+
+  const loosening = useMemo(
+    () => (matching.length ? null : bestLoosening(scope, filters, saved, every && everyReady)),
+    [matching.length, scope, filters, saved, every, everyReady],
+  );
+
+  let empty: ReactNode = null;
+  if (loading) {
+    empty =
+      context.status === "error" ? (
+        <div className="px-4 py-6">
+          <Button size="sm" onClick={context.retry}>
+            Try again
+          </Button>
         </div>
-        <ul className="min-h-0 flex-1 overflow-y-auto">
-          {visible.map((site) => (
-            <li key={site.id} className="border-b border-line">
-              <button
-                type="button"
-                onClick={() => select(site.id)}
-                aria-current={site.id === selectedId || undefined}
-                className="grid w-full grid-cols-[auto_1fr] gap-x-3 px-4 py-3 text-left hover:bg-panel aria-[current]:bg-panel"
-              >
-                <span
-                  aria-hidden
-                  className={cx(
-                    "mt-1.5 size-2.5",
-                    site.vehicleClass === "HD" ? "border-hd" : "border-md",
-                    site.status === "E"
-                      ? site.vehicleClass === "HD"
-                        ? "bg-hd"
-                        : "bg-md"
-                      : "border-2 bg-paper",
-                  )}
-                />
-                <span>
-                  <span className="block leading-snug font-medium">{site.name}</span>
-                  <span className="num block text-sm text-ink-2">
-                    {site.city}, {site.state}. {formatPower(site.maxKw)}, {plural(site.ports, "port")}
-                    {site.status === "P" ? ", planned" : ""}
-                  </span>
-                </span>
-              </button>
-            </li>
-          ))}
-        </ul>
-      </aside>
+      ) : (
+        <p className="px-4 py-6 text-sm text-ink-2">Loading the sites.</p>
+      );
+  } else if (!matching.length) {
+    empty = (
+      <div className="px-4 py-6">
+        <p className="text-[0.9375rem] text-ink">No sites match these filters.</p>
+        {loosening ? (
+          <p className="mt-1 text-sm text-ink-2">
+            {loosening.label} to see {plural(loosening.count, "site")}.
+          </p>
+        ) : null}
+        <div className="mt-3 flex flex-wrap gap-2">
+          {loosening ? (
+            <Button size="sm" variant="solid" onClick={() => update(loosen(filters, loosening.key))}>
+              {loosening.label}
+            </Button>
+          ) : null}
+          <Button size="sm" onClick={() => update(DEFAULT_FILTERS)}>
+            Reset the filters
+          </Button>
+        </div>
+      </div>
+    );
+  } else if (!inView.length) {
+    empty = (
+      <div className="px-4 py-6">
+        <p className="text-[0.9375rem] text-ink">
+          None of the {plural(matching.length, "matching site")} {matching.length === 1 ? "is" : "are"} in
+          this view.
+        </p>
+        <Button
+          size="sm"
+          variant="solid"
+          className="mt-3"
+          onClick={() => {
+            const bounds = boundsAround(matching);
+            if (bounds) map.current?.fitTo(bounds);
+          }}
+        >
+          Show {matching.length === 1 ? "it" : "them"} on the map
+        </Button>
+      </div>
+    );
+  }
 
-      {/* MapLibre sets position: relative on its container, so size it with height, not inset. */}
-      <div className="h-full min-h-0 bg-land">
-        <div
-          ref={container}
-          className="size-full"
-          aria-label="Map of truck charging sites"
-          role="application"
+  const caption =
+    every && sorted.length > LIST_CAP ? (
+      <p className="px-4 py-4 text-sm text-ink-2">
+        The list stops at the first {formatNumber(LIST_CAP)} of {formatNumber(sorted.length)} sites in this
+        view, truck sites first. Zoom in to see the rest.
+      </p>
+    ) : every && everyReady && !context.named ? (
+      <p className="px-4 py-3 text-sm text-ink-3">Loading site names.</p>
+    ) : null;
+
+  const setCount = activeFilters(filters).filter((key) => key !== "reach").length;
+  const panel = (
+    <div className="flex h-full min-h-0 flex-col">
+      <div className="border-b border-line px-4 pt-3 pb-3">
+        <PlaceSearch sites={scope} onSite={(site) => select(site.id, { fly: true })} onPlace={onPlace} />
+        <div className="mt-3 flex items-start justify-between gap-3">
+          <p className="num min-w-0 text-sm leading-snug text-ink-2" aria-live="polite">
+            <span className="text-ink">{countLine}</span> {viewLine}
+          </p>
+          <div className="flex shrink-0 items-center gap-1.5">
+            {activeFilters(filters).length ? (
+              <Button size="sm" variant="quiet" onClick={() => update(DEFAULT_FILTERS)}>
+                Reset
+              </Button>
+            ) : null}
+            <ExportMenu
+              count={loading ? 0 : matching.length}
+              date={meta.date}
+              prepare={prepareExport}
+              onCopyLink={copyView}
+              onDone={(message) => notify(message)}
+            />
+          </div>
+        </div>
+      </div>
+      <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
+        <Collapsible defaultOpen={wide} className="border-b border-line-strong">
+          <CollapsibleTrigger className="px-4 py-2.5 hover:bg-panel">
+            <span className="note text-ink-2">Filters{setCount ? ` (${setCount} set)` : ""}</span>
+          </CollapsibleTrigger>
+          <CollapsiblePanel>
+            <div className="border-t border-line">
+              <FilterPanel filters={filters} counts={counts} onChange={update} />
+            </div>
+          </CollapsiblePanel>
+        </Collapsible>
+        <SiteList
+          rows={loading ? [] : rows}
+          numbers={numbers}
+          selectedId={state.site}
+          hoveredId={hoveredId}
+          sort={state.sort}
+          caption={caption}
+          empty={empty}
+          onSort={(sort: SortKey) => update({ sort })}
+          onSelect={(id) => select(id, { fly: true })}
+          onHover={setHoveredId}
         />
       </div>
-
-      <Drawer
-        open={selected !== null}
-        onOpenChange={(open) => {
-          if (!open) select(null);
-        }}
-        side={wide ? "right" : "bottom"}
-        modal={false}
-      >
-        <DrawerContent className="md:mt-[calc(3.5rem+1px)] md:h-[calc(100dvh-3.5rem-1px)]">
-          {shown ? (
-            <>
-              <div className="flex items-start justify-between gap-3 p-5 pb-3">
-                <div>
-                  <DrawerTitle>{shown.name}</DrawerTitle>
-                  <DrawerDescription className="mt-1">
-                    {shown.city}, {shown.state}
-                  </DrawerDescription>
-                </div>
-                <DrawerClose aria-label="Close site details">
-                  <svg
-                    aria-hidden
-                    viewBox="0 0 16 16"
-                    className="size-4"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.75"
-                    strokeLinecap="round"
-                  >
-                    <path d="M3 3l10 10M13 3L3 13" />
-                  </svg>
-                </DrawerClose>
-              </div>
-              <div className="min-h-0 flex-1 overflow-y-auto px-5 pb-6">
-                <SiteDetails site={shown} />
-              </div>
-            </>
-          ) : null}
-        </DrawerContent>
-      </Drawer>
     </div>
+  );
+
+  return (
+    <div
+      className="relative h-[calc(100dvh-4.25rem)] min-h-[30rem] md:grid md:grid-cols-[25rem_minmax(0,1fr)]"
+      style={{ "--finder-sheet-peek": `${SHEET_PEEK}px` } as CSSProperties}
+    >
+      <h1 className="sr-only">Map of truck charging sites</h1>
+      {wide ? (
+        <aside aria-label="Find sites" className="min-h-0 border-r border-line-strong">
+          {panel}
+        </aside>
+      ) : null}
+
+      <div className="relative h-full min-h-0">
+        <FinderMap
+          ref={map}
+          trucks={matchingTrucks}
+          context={matchingContext}
+          selected={selected}
+          hovered={hovered}
+          numbers={numbers}
+          initialView={state.view}
+          bottomInset={wide ? 0 : SHEET_PEEK}
+          lookup={lookup}
+          onSelect={select}
+          onHover={setHoveredId}
+          onMove={onMove}
+          onReady={() => setMapReady(true)}
+        />
+        {!mapReady ? (
+          <div className="pointer-events-none absolute inset-0 grid place-items-center">
+            <p className="note border border-line-strong bg-panel px-3 py-2 text-ink-2" role="status">
+              Loading the map
+            </p>
+          </div>
+        ) : null}
+        <div className="absolute top-3 left-3 flex flex-col items-start gap-2">
+          <Button size="sm" className="bg-panel" onClick={nearMe} disabled={locating}>
+            <svg
+              aria-hidden
+              viewBox="0 0 16 16"
+              className="size-3.5"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.5"
+            >
+              <circle cx="8" cy="8" r="3.5" />
+              <path d="M8 1v3M8 12v3M1 8h3M12 8h3" />
+            </svg>
+            {locating ? "Finding you" : "Near me"}
+          </Button>
+          {every && context.status === "loading" ? (
+            <p className="note border border-line-strong bg-panel px-2.5 py-1.5 text-ink-2" role="status">
+              Loading every fast-charging site
+            </p>
+          ) : null}
+        </div>
+        <Legend every={every} className={wide ? "bottom-3 left-3" : "top-14 left-3"} />
+      </div>
+
+      {!wide ? (
+        <Drawer
+          open
+          dismissible={false}
+          modal={false}
+          side="bottom"
+          snapPoints={SNAP_POINTS}
+          snapPoint={snap}
+          onSnapPointChange={(next) => setSnap(next)}
+        >
+          <DrawerContent
+            initialFocus="none"
+            className="h-[calc(100dvh-4.25rem)] border-t border-line-strong data-[side=bottom]:max-h-[calc(100dvh-4.25rem)]"
+          >
+            <DrawerHandle aria-label="Resize the list of sites" />
+            <DrawerTitle className="sr-only">Find sites</DrawerTitle>
+            <div className="min-h-0 flex-1">{panel}</div>
+          </DrawerContent>
+        </Drawer>
+      ) : null}
+
+      <SiteSheet
+        id={state.site}
+        known={state.site ? stationById.get(state.site) : undefined}
+        wide={wide}
+        saved={state.site ? saved.has(state.site) : false}
+        hasPage={state.site ? stationById.has(state.site) : false}
+        onClose={() => update({ site: null })}
+        onToggleSaved={toggleSaved}
+        onCopyLink={copySite}
+        onRecord={onRecord}
+      />
+      <ToastRegion toaster={toaster} aria-label="Notices" />
+    </div>
+  );
+}
+
+function Legend({ every, className }: { every: boolean; className: string }) {
+  const items: { mark: string; label: string }[] = [
+    { mark: "size-2.5 bg-hd", label: "Heavy-duty" },
+    { mark: "size-3.5 bg-hd", label: "Heavy-duty, megawatt" },
+    { mark: "size-[5px] bg-md", label: "Medium-duty" },
+    { mark: "size-2.5 border-[1.5px] border-hd", label: "Planned" },
+  ];
+  if (every) items.push({ mark: "size-1 rounded-full bg-dust", label: "Any other fast charger" });
+  return (
+    <ul
+      aria-label="Legend"
+      className={`note absolute flex flex-col gap-1.5 border border-line-strong bg-panel px-3 py-2.5 text-ink-2 ${className}`}
+    >
+      {items.map((item) => (
+        <li key={item.label} className="flex items-center gap-2.5">
+          <span aria-hidden className="grid w-3.5 place-items-center">
+            <span className={item.mark} />
+          </span>
+          {item.label}
+        </li>
+      ))}
+    </ul>
   );
 }

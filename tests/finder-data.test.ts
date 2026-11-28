@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { contextStations, decodeContext, encodeContext, encodeContextNames, withNames } from "@/lib/finder/context";
+import {
+  contextStations,
+  decodeContext,
+  encodeContext,
+  encodeContextNames,
+  withNames,
+} from "@/lib/finder/context";
 import { csvField, exportFileName, toCsv, toGeoJson } from "@/lib/finder/export";
 import {
   cleanPlaceName,
@@ -58,7 +64,15 @@ describe("CSV export", () => {
 
 describe("context arrays", () => {
   const stations = [
-    station({ id: 30, vehicleClass: "LD", status: "P", maxKw: 350, ports: 8, connectors: ["CCS", "NACS"], network: "TESLA" }),
+    station({
+      id: 30,
+      vehicleClass: "LD",
+      status: "P",
+      maxKw: 350,
+      ports: 8,
+      connectors: ["CCS", "NACS"],
+      network: "TESLA",
+    }),
     station({ id: 12, vehicleClass: null, status: "T", lat: 45.12345, lng: -122.98765, state: "OR" }),
     station({ id: 20, vehicleClass: "HD" }),
     station({ id: 21, vehicleClass: "LD", access: "private" }),
@@ -73,8 +87,26 @@ describe("context arrays", () => {
     const payload = encodeContext("2026-11-27", kept);
     expect(payload.id).toEqual([12, 18]);
     const decoded = decodeContext(JSON.parse(JSON.stringify(payload)));
-    expect(decoded[0]).toMatchObject({ id: 12, status: "T", vehicleClass: null, lat: 45.1235, lng: -122.9876, state: "OR", network: null, name: null, truck: false });
-    expect(decoded[1]).toMatchObject({ id: 30, status: "P", vehicleClass: "LD", maxKw: 350, ports: 8, connectors: ["CCS", "NACS"], network: "TESLA" });
+    expect(decoded[0]).toMatchObject({
+      id: 12,
+      status: "T",
+      vehicleClass: null,
+      lat: 45.1235,
+      lng: -122.9876,
+      state: "OR",
+      network: null,
+      name: null,
+      truck: false,
+    });
+    expect(decoded[1]).toMatchObject({
+      id: 30,
+      status: "P",
+      vehicleClass: "LD",
+      maxKw: 350,
+      ports: 8,
+      connectors: ["CCS", "NACS"],
+      network: "TESLA",
+    });
     const named = withNames(decoded, encodeContextNames("2026-11-27", kept), "2026-11-27");
     expect(named.map((s) => s.name)).toEqual(["Station 12", "Station 30"]);
     expect(withNames(decoded, encodeContextNames("2026-11-26", kept), "2026-11-27")[0].name).toBeNull();
@@ -89,7 +121,9 @@ describe("places", () => {
     expect(cleanPlaceName("Boise City city")).toBe("Boise City");
     expect(cleanPlaceName("Indianapolis city (balance)")).toBe("Indianapolis");
     expect(cleanPlaceName("Princeton")).toBe("Princeton");
-    expect(cleanPlaceName("Louisville/Jefferson County metro government (balance)")).toBe("Louisville/Jefferson County");
+    expect(cleanPlaceName("Louisville/Jefferson County metro government (balance)")).toBe(
+      "Louisville/Jefferson County",
+    );
     expect(cleanPlaceName("Juneau city and borough")).toBe("Juneau");
     expect(cleanPlaceName("Adjuntas zona urbana")).toBe("Adjuntas");
   });
@@ -117,15 +151,24 @@ describe("places", () => {
   });
 
   it("reads a state after a comma or as a trailing code", () => {
-    expect(parsePlaceQuery("Springfield, Illinois", codes, names)).toEqual({ name: "springfield", state: "IL" });
-    expect(searchPlaces(places, parsePlaceQuery("springfield mo", codes, names), 5).map((p) => p.label)).toEqual([
-      "Springfield, MO",
-    ]);
+    expect(parsePlaceQuery("Springfield, Illinois", codes, names)).toEqual({
+      name: "springfield",
+      state: "IL",
+    });
+    expect(
+      searchPlaces(places, parsePlaceQuery("springfield mo", codes, names), 5).map((p) => p.label),
+    ).toEqual(["Springfield, MO"]);
     expect(searchPlaces(places, parsePlaceQuery("st louis", codes, names), 5)[0].label).toBe("St. Louis, MO");
   });
 
   it("finds ZIP codes by their leading digits, keeping leading zeros", () => {
-    const zips = decodeZips({ source: "test", zip: [601, 1, 92700], lat: [1818, 18, 1700], lng: [-6675, -42, -5300], zoom: "777" });
+    const zips = decodeZips({
+      source: "test",
+      zip: [601, 1, 92700],
+      lat: [1818, 18, 1700],
+      lng: [-6675, -42, -5300],
+      zoom: "777",
+    });
     expect(searchZips(zips, "006", 5).map((p) => p.label)).toEqual(["ZIP code 00601", "ZIP code 00602"]);
     expect(searchZips(zips, "93302", 5)[0]).toMatchObject({ key: "zip:93302", lat: 35.36, lng: -120.17 });
     expect(searchZips(zips, "9", 5)).toHaveLength(1);
