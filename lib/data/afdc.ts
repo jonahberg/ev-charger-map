@@ -23,9 +23,21 @@ export interface FetchOptions {
   timeoutMs?: number;
   /** First backoff in milliseconds, doubled on each retry. Default 2 seconds. */
   backoffMs?: number;
+  /**
+   * Epoch milliseconds by which every attempt must be over, waits included.
+   * Each attempt's timeout shrinks to fit, and a retry that would not get at
+   * least 15 seconds is skipped. Used by the refresh to stay inside the
+   * function's time limit; unset means no overall limit.
+   */
+  deadline?: number;
   fetch?: (url: string, init?: RequestInit) => Promise<Response>;
   sleep?: (ms: number) => Promise<void>;
+  /** Epoch milliseconds, for the deadline. */
+  clock?: () => number;
 }
+
+/** The shortest attempt worth starting before the deadline. */
+const MIN_ATTEMPT_MS = 15_000;
 
 /** A failed AFDC pull. The message never contains the API key. */
 export class AfdcError extends Error {
@@ -78,32 +90,46 @@ function retryAfterMs(response: Response): number | null {
 
 const defaultSleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 
+function isTimeout(error: unknown): boolean {
+  return error instanceof Error && (error.name === "TimeoutError" || error.name === "AbortError");
+}
+
 /** Fetches and slims every DC fast record for one access level. */
 export async function fetchStations(access: AfdcAccess, options: FetchOptions): Promise<Station[]> {
-  const { apiKey, retries = 2, timeoutMs = 120_000, backoffMs = 2_000 } = options;
+  const { apiKey, retries = 2, timeoutMs = 120_000, backoffMs = 2_000, deadline } = options;
   if (!apiKey) throw new AfdcError("AFDC_API_KEY is not set.");
   const doFetch = options.fetch ?? fetch;
   const sleep = options.sleep ?? defaultSleep;
+  const clock = options.clock ?? Date.now;
   const label = `AFDC ${access} pull`;
+  const message = (error: unknown) => redact(error instanceof Error ? error.message : String(error), apiKey);
 
   let lastError: AfdcError | null = null;
   let waitHint: number | null = null;
   for (let attempt = 0; attempt <= retries; attempt += 1) {
-    if (attempt > 0) await sleep(waitHint ?? backoffMs * 2 ** (attempt - 1));
+    if (attempt > 0) {
+      const wait = waitHint ?? backoffMs * 2 ** (attempt - 1);
+      if (deadline !== undefined && clock() + wait + MIN_ATTEMPT_MS > deadline) {
+        throw new AfdcError(`${lastError?.message ?? `${label} failed.`} No time was left to retry.`, lastError?.status);
+      }
+      await sleep(wait);
+    }
     waitHint = null;
+    const budget = deadline === undefined ? timeoutMs : Math.min(timeoutMs, deadline - clock());
+    if (budget < MIN_ATTEMPT_MS && deadline !== undefined) {
+      throw new AfdcError(`${label} did not start: the refresh ran out of time.`);
+    }
+    const seconds = `${Math.round(budget / 1000)} s`;
+
     let response: Response;
     try {
       response = await doFetch(afdcUrl(apiKey, access), {
         headers: { accept: "application/json" },
-        signal: AbortSignal.timeout(timeoutMs),
+        signal: AbortSignal.timeout(budget),
         cache: "no-store",
       });
     } catch (error) {
-      const reason =
-        error instanceof Error && (error.name === "TimeoutError" || error.name === "AbortError")
-          ? `timed out after ${Math.round(timeoutMs / 1000)} s`
-          : redact(error instanceof Error ? error.message : String(error), apiKey);
-      lastError = new AfdcError(`${label} failed: ${reason}.`);
+      lastError = new AfdcError(`${label} failed: ${isTimeout(error) ? `timed out after ${seconds}` : message(error)}.`);
       continue;
     }
 
@@ -118,12 +144,15 @@ export async function fetchStations(access: AfdcAccess, options: FetchOptions): 
       continue;
     }
 
+    // The timeout signal also covers reading the body, which is most of the time.
     let payload: unknown;
     try {
       payload = await response.json();
     } catch (error) {
       lastError = new AfdcError(
-        `${label} sent a body that is not JSON: ${redact(error instanceof Error ? error.message : String(error), apiKey)}`,
+        error instanceof SyntaxError
+          ? `${label} sent a body that is not JSON: ${message(error)}`
+          : `${label} failed while reading the answer: ${isTimeout(error) ? `timed out after ${seconds}` : message(error)}.`,
       );
       continue;
     }

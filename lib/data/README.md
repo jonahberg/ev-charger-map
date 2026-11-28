@@ -22,9 +22,11 @@ to pages and to anyone who wants it.
    `refresh-stations`). The route refuses anything without `Authorization: Bearer $CRON_SECRET`.
 2. It checks that Blob storage and `AFDC_API_KEY` are configured before it spends an AFDC request.
 3. It pulls public sites, then private sites (two requests; the public answer is about 72 MB of JSON), slims each
-   answer right away and drops the raw records. Requests time out after 120 seconds and are retried twice on 429,
-   5xx and network errors, waiting 2 then 4 seconds, or as long as `Retry-After` asks. The key never appears in a
-   log line or an error message.
+   answer right away and drops the raw records. Each attempt times out after 120 seconds, body included, and is
+   retried twice on 429, 5xx and network errors, waiting 2 then 4 seconds, or as long as `Retry-After` asks.
+   Both pulls, retries and waits included, must end within 240 seconds of the start; attempts shrink to fit and a
+   retry that would get less than 15 seconds is skipped, so the route reports a failure inside its 300-second
+   limit instead of being cut off. The key never appears in a log line or an error message.
 4. It finds the baseline: the newest stored snapshot dated before the new one, or the seed before anything is
    stored. Because of this a second run on the same day still compares with the day before.
 5. It refuses to store a pull that looks broken and returns HTTP 422 with the reason: fewer than 10,000 sites, or

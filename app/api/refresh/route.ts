@@ -10,6 +10,9 @@ import { isStoreConfigured, runRefresh, vercelBlobStore } from "@/lib/data/store
 /** Two AFDC pulls (the public one is about 72 MB) plus the Blob writes. */
 export const maxDuration = 300;
 
+/** Both pulls, retries and waits included, end by this point, leaving a minute to diff and store. */
+const PULL_BUDGET_MS = 240_000;
+
 function reply(status: number, body: Record<string, unknown>): Response {
   return Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
 }
@@ -42,10 +45,11 @@ export async function POST(request: Request) {
   if (!apiKey) return reply(503, { ok: false, reason: "AFDC_API_KEY is not set." });
 
   const started = performance.now();
+  const deadline = Date.now() + PULL_BUDGET_MS;
   try {
     const result = await runRefresh({
       store: vercelBlobStore(),
-      pull: () => fetchDataset({ apiKey }),
+      pull: () => fetchDataset({ apiKey, deadline }),
       seed: loadSeed,
     });
     if (!result.ok) {

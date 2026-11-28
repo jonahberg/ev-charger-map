@@ -100,6 +100,57 @@ describe("fetchStations", () => {
     expect(fromNetwork.message).not.toContain(KEY);
   });
 
+  it("labels a timeout or dropped connection while reading the body, and a body that is not JSON", async () => {
+    const reading = (error: Error) =>
+      ({ ok: true, status: 200, headers: new Headers(), json: async () => Promise.reject(error) }) as unknown as Response;
+    const timedOut = Object.assign(new Error("aborted"), { name: "TimeoutError" });
+    const slow = vi.fn(async () => reading(timedOut));
+    await expect(
+      fetchStations("public", { apiKey: KEY, fetch: slow, sleep: noSleep, retries: 0, timeoutMs: 60_000 }),
+    ).rejects.toThrow("AFDC public pull failed while reading the answer: timed out after 60 s.");
+
+    const dropped = vi.fn(async () => reading(new TypeError("terminated")));
+    await expect(fetchStations("public", { apiKey: KEY, fetch: dropped, sleep: noSleep, retries: 0 })).rejects.toThrow(
+      "failed while reading the answer: terminated.",
+    );
+
+    const garbled = vi.fn(async () => new Response("{not json", { status: 200 }));
+    await expect(fetchStations("public", { apiKey: KEY, fetch: garbled, sleep: noSleep, retries: 0 })).rejects.toThrow(
+      /sent a body that is not JSON/,
+    );
+  });
+
+  it("skips a retry that would not fit before the deadline", async () => {
+    let now = 0;
+    const sleep = vi.fn(async (ms: number) => {
+      now += ms;
+    });
+    const fetch = vi.fn(async () => {
+      now += 90_000;
+      return new Response("down", { status: 503 });
+    });
+    const error = await fetchStations("public", {
+      apiKey: KEY,
+      fetch,
+      sleep,
+      clock: () => now,
+      deadline: 100_000,
+      retries: 5,
+      backoffMs: 2_000,
+    }).catch((e) => e);
+    expect(error).toBeInstanceOf(AfdcError);
+    expect(error.message).toBe("AFDC public pull returned HTTP 503: down No time was left to retry.");
+    expect(fetch).toHaveBeenCalledTimes(1);
+  });
+
+  it("does not start a pull once the deadline is too close", async () => {
+    const fetch = vi.fn(async () => ok([raw(1)]));
+    await expect(
+      fetchStations("public", { apiKey: KEY, fetch, clock: () => 90_000, deadline: 100_000 }),
+    ).rejects.toThrow("did not start: the refresh ran out of time");
+    expect(fetch).not.toHaveBeenCalled();
+  });
+
   it("rejects a body without a station list", async () => {
     const fetch = vi.fn(async () => Response.json({ errors: ["nope"] }));
     await expect(fetchStations("public", { apiKey: KEY, fetch, sleep: noSleep })).rejects.toThrow(/no fuel_stations/);
