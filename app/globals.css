@@ -3,29 +3,50 @@
 @import "tailwindcss";
 
 /*
- * Design tokens. The look borrows from the road atlas and the highway guide
- * sign: white paper, asphalt-green ink, sign green for anything you can press,
- * and two data colors that never do any other job:
- *   --hd  amber  sites marked for heavy-duty trucks
- *   --md  blue   sites marked for medium-duty trucks
- * The pair is checked for colorblind separation (see AGENTS.md).
+ * Design tokens. The look is an engineering drawing: a near-black sheet,
+ * hairline frames, square corners, Geist for words and Geist Mono for
+ * annotations. Dark is the default; light is the same drawing on white.
+ * Two data colors do one job each and nothing else:
+ *   --hd  amber  sites federal records mark for heavy-duty trucks
+ *   --md  blue   sites federal records mark for medium-duty trucks
+ * Both pairs pass the colorblind-separation check (see AGENTS.md).
  */
 :root {
+  color-scheme: dark;
+  --paper: #0a0a0a;
+  --panel: #111111;
+  --ink: #ededed;
+  --ink-2: #a1a1a1;
+  --ink-3: #7c7c7c;
+  --line: #242424;
+  --line-strong: #3d3d3d;
+  --sign: #ededed;
+  --sign-hover: #ffffff;
+  --on-sign: #0a0a0a;
+  --hd: #d98a0b;
+  --md: #4c8dff;
+  --land: #121212;
+  --dust: #8f8f8f;
+  --grid: rgb(255 255 255 / 0.035);
+}
+
+:root[data-color-scheme="light"] {
   color-scheme: light;
   --paper: #ffffff;
-  --panel: #f2f5f3;
-  --ink: #14211b;
-  --ink-2: #47564e;
-  --ink-3: #6c7a72;
-  --line: #dfe5e1;
-  --line-strong: #b8c4bd;
-  --sign: #0a6b4b;
-  --sign-hover: #085a3f;
+  --panel: #f7f7f7;
+  --ink: #0a0a0a;
+  --ink-2: #555555;
+  --ink-3: #737373;
+  --line: #e4e4e4;
+  --line-strong: #bdbdbd;
+  --sign: #0a0a0a;
+  --sign-hover: #2b2b2b;
   --on-sign: #ffffff;
   --hd: #c77700;
   --md: #2f5fd0;
-  --land: #edf1ee;
-  --dust: #7c8d84;
+  --land: #f1f1f1;
+  --dust: #8f8f8f;
+  --grid: rgb(0 0 0 / 0.045);
 }
 
 @theme inline {
@@ -43,10 +64,12 @@
   --color-md: var(--md);
   --color-land: var(--land);
   --color-dust: var(--dust);
-  --font-sans: var(--font-overpass), ui-sans-serif, system-ui, sans-serif;
-  --text-display: clamp(2rem, 1.1rem + 3.4vw, 3.75rem);
-  --text-display--line-height: 1.04;
-  --text-display--letter-spacing: -0.02em;
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", monospace;
+  --text-display: clamp(2.5rem, 0.6rem + 6.1vw, 5.75rem);
+  --text-display--line-height: 0.98;
+  --text-display--letter-spacing: -0.045em;
+  --text-display--font-weight: 500;
 }
 
 @layer base {
@@ -58,27 +81,45 @@
 
   body {
     font-family: var(--font-sans);
-    font-feature-settings: "tnum" 0;
     line-height: 1.5;
     text-rendering: optimizeLegibility;
   }
 
   ::selection {
-    background: color-mix(in oklab, var(--sign) 22%, transparent);
+    background: color-mix(in oklab, var(--md) 40%, transparent);
   }
 
   :focus-visible {
-    outline: 2px solid var(--sign);
+    outline: 2px solid var(--md);
     outline-offset: 2px;
   }
 
   a {
-    text-underline-offset: 0.18em;
+    text-underline-offset: 0.2em;
   }
 }
 
+/* Figures that must line up in columns. */
 @utility num {
   font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* A small annotation on a figure, set like the lettering on a drawing. */
+@utility note {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Drawing-sheet grid, for the plates figures sit on. */
+@utility sheet {
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 2rem 2rem;
+  background-position: -1px -1px;
 }
 
 /* A map layer served as an SVG and painted in a theme color through a mask. */

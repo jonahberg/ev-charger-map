@@ -30,8 +30,8 @@ know the field, so a wrong or inflated number costs the site its credibility.
   often missing from the data entirely.
 - One word per thing: **site** (a location), **port** (one plug a vehicle can use), **fast charging** (DC
   fast), **medium-duty** (Class 3-6), **heavy-duty** (Class 7-8), **open / planned / temporarily unavailable**.
-- Plain sentences in sentence case. No all-caps labels, no dots or arrows as separators, no em dashes, no
-  marketing voice.
+- Plain sentences in sentence case. No dots or arrows as separators, no em dashes, no marketing voice.
+  Capitals only in `note` annotations (see Look).
 - Credit "Jonah Berg" only. Do not name any employer, client, conference or trade publication.
 
 ## Stack
@@ -72,14 +72,41 @@ Shared pieces: `components/ui/button.tsx` (`Button`, and `buttonClass` for links
 
 ## Look
 
-Tokens are in `app/globals.css`. White paper, green-black ink, guide-sign green (`--sign`) for anything
-pressable. Two data colors do one job each and nothing else: amber `--hd` for heavy-duty, blue `--md` for
-medium-duty (checked for colorblind separation). Planned sites are the same color, hollow. Use the `num`
-utility on figures in tables. Typeface: Overpass, an open take on US highway sign lettering.
+The site is drawn like an engineering sheet, in the manner of ui-sdk.dev: a near-black canvas by default
+(light is the same drawing on white), hairline frames, square corners, very large type, and figures that
+carry their own annotations. The owner's bar is "the best-looking thing in the field"; plain is a failure.
+
+- **Tokens only.** Colors live in `app/globals.css` and are used through Tailwind (`bg-paper`, `bg-panel`,
+  `text-ink`, `text-ink-2`, `text-ink-3`, `border-line`, `border-line-strong`, `bg-sign text-on-sign`). Never
+  hard-code a color. Dark is the default; light applies under `:root[data-color-scheme="light"]`. Check both
+  (`document.documentElement.dataset.colorScheme = "light"` in the console).
+- **Square and hairline.** No border radius anywhere. Frames are `border border-line-strong`. No drop
+  shadows, no gradients, no cards floating on a background. Panels are `bg-panel` inside a frame.
+- **Type.** Geist. The page headline uses `text-display` (weight 500, tight tracking). Section headings:
+  `text-4xl sm:text-5xl font-medium tracking-[-0.04em]`. Lead paragraphs `text-xl leading-snug`. Nothing heavier
+  than `font-medium`. Figures in tables take the `num` utility.
+- **Annotations.** The `note` utility (Geist Mono, 11px, uppercase, tracked) is for lettering on figures,
+  table column heads and short captions such as "Fig. 2 / Sites by state". It is the one place capitals are
+  allowed. Never set a sentence in it.
+- **Figures.** A figure sits on a `sheet` (the grid utility) inside a frame, with a `note` caption at the top
+  left ("Fig. N / what it shows") and "As of {date}" at the top right, a legend in `note` at the bottom, and
+  where it helps a scale bar or dimension line with its measurement. See `components/hero/plate.tsx`.
+- **Marks.** Squares. Heavy-duty: amber `bg-hd`, 10px, with the soft amber glow; megawatt sites 14px.
+  Medium-duty: blue `bg-md`, 5px. Planned: the same color, hollow. Every other fast charger: a small gray
+  `bg-dust` dot. The two data colors do those jobs and nothing else, in charts as on maps; everything else in
+  a chart is ink or gray.
+- **Numbered badges** (an 18px ink square with a `note` numeral) tie rows in a list to marks on a figure and
+  number the choices in a set of tabs.
+- **Actions.** `Button` / `buttonClass` from `components/ui/button.tsx`; the primary action is the solid ink
+  block. The two or three main ways into the site are big block links (`h-20 text-2xl`), as on the front page.
+- **Motion** answers a press: an indicator slides, a layer fades, a mark grows, a sheet opens. Nothing
+  animates on its own, and `prefers-reduced-motion` turns it off.
 
 The static US map is three SVG layers (`/layers/land.svg`, `borders.svg`, `dust.svg`) painted through CSS
 masks, with site marks positioned on top in percent. The interactive map is MapLibre, loaded only on pages
 that need it; its worker is copied to `public/vendor` by `scripts/copy-map-worker.mjs`.
+
+The dev server does not always pick up edits to `app/globals.css`: restart it after changing tokens.
 
 ## Outside services
 

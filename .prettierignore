@@ -4,3 +4,4 @@ public/vendor
 data
 package-lock.json
 next-env.d.ts
+.claude
