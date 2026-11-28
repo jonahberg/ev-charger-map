@@ -41,7 +41,7 @@ ChargeFleet surfaces only the stations that matter for commercial fleets: high-p
 | NEVI/CFI funded | Federal highway corridor charging infrastructure |
 | 350kW+ stations | Ultra-fast chargers capable of serving commercial vehicles |
 
-All data from the [AFDC Alternative Fuel Station Locator API](https://developer.nrel.gov/docs/transportation/alt-fuel-stations-v1/) (U.S. Department of Energy).
+All data from the [AFDC Alternative Fuel Station Locator API](https://developer.nlr.gov/docs/transportation/alt-fuel-stations-v1/) (U.S. Department of Energy).
 
 ## Connector Types
 
@@ -77,7 +77,7 @@ cp index.html /your/web/root/
 
 The app includes an NREL API key directly in the client-side source code. This is a deliberate design decision:
 
-- **The key is free** — Anyone can obtain one in 30 seconds at [developer.nrel.gov/signup](https://developer.nrel.gov/signup/)
+- **The key is free** — Anyone can obtain one in 30 seconds at [developer.nlr.gov/signup](https://developer.nlr.gov/signup/)
 - **The data is public** — AFDC station data is published by the U.S. Department of Energy
 - **Read-only access** — The key cannot modify any data
 - **Rate limit: 1,000 requests/hour** — Mitigated by 24-hour sessionStorage caching (most users make 4 API calls on first visit, then zero for 24 hours)

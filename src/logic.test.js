@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, it, expect } from 'vitest';
 import {
   haversineDistance,
@@ -58,6 +59,16 @@ describe('CONFIG', () => {
     expect(CONFIG.CACHE_TTL).toBe(86400000);
     expect(CONFIG.US_CENTER).toEqual([39.8283, -98.5795]);
     expect(CONFIG.US_ZOOM).toBe(5);
+  });
+
+  // The lab that hosts the AFDC API was renamed, and developer.nrel.gov stopped resolving in 2026:
+  // the live map failed with "Failed to fetch" until the host was changed. index.html keeps its own
+  // copy of the base URL, so the page and this module are checked against each other.
+  it('calls the AFDC API on its current host, and index.html uses the same base', () => {
+    expect(CONFIG.API_BASE).toBe('https://developer.nlr.gov/api/alt-fuel-stations/v1');
+    const page = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+    expect(page).toContain(`const API_BASE = '${CONFIG.API_BASE}';`);
+    expect(page).not.toContain('developer.nrel.gov');
   });
 });
 

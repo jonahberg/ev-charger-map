@@ -7,7 +7,7 @@
 
 // ── Config ──────────────────────────────────────────────────────────
 export const CONFIG = {
-  API_BASE: 'https://developer.nrel.gov/api/alt-fuel-stations/v1',
+  API_BASE: 'https://developer.nlr.gov/api/alt-fuel-stations/v1',
   CACHE_KEY: 'chargefleet_cache',
   CACHE_TTL: 24 * 60 * 60 * 1000, // 24 hours
   US_CENTER: [39.8283, -98.5795],
