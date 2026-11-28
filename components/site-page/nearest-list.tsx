@@ -6,28 +6,24 @@ import { formatMiles } from "@/lib/geo/distance";
 import { sitePlace } from "@/lib/seo";
 import { ClassMark } from "./class-mark";
 
-/** The closest public truck sites, by great-circle distance, as a ruled list. */
+/** The closest public truck sites, by great-circle distance, as a ruled list edge to edge in its card. */
 export function NearestList({ sites }: { sites: NearbySite[] }) {
   if (sites.length === 0) {
-    return (
-      <p className="border-t border-line-strong pt-3 text-ink-2">
-        No other public truck sites are on record.
-      </p>
-    );
+    return <p className="border-t border-line px-5 py-4 text-ink-2">No other public truck sites are on record.</p>;
   }
   return (
     <ol className="border-t border-line-strong">
       {sites.map((site) => (
-        <li key={site.id} className="border-b border-line">
+        <li key={site.id} className="border-b border-line last:border-b-0">
           <Link
             href={`/sites/${site.id}`}
-            className="group grid grid-cols-[0.875rem_minmax(0,1fr)_auto] items-baseline gap-x-3 py-3 transition-colors hover:bg-panel"
+            className="group grid grid-cols-[0.875rem_minmax(0,1fr)_auto] items-baseline gap-x-3 px-5 py-3 transition-colors hover:bg-paper"
           >
             <span className="grid h-3 place-items-center self-center">
               <ClassMark vehicleClass={site.vehicleClass} planned={site.status === "P"} />
             </span>
             <span className="min-w-0">
-              <span className="block truncate font-medium group-hover:underline">{site.name}</span>
+              <span className="block font-medium group-hover:underline">{site.name}</span>
               <span className="block text-sm text-ink-2">
                 {sitePlace(site)}. {VEHICLE_CLASS_LABEL[site.vehicleClass ?? "none"]},{" "}
                 {STATUS_LABEL[site.status].toLowerCase()},{" "}

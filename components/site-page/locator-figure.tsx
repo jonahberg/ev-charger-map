@@ -1,3 +1,5 @@
+import { CardTitle } from "@/components/page";
+import { Lamp, siteLampClass } from "@/components/ui/lamps";
 import { cx } from "@/lib/cx";
 import type { VehicleClass } from "@/lib/data/types";
 import { formatNumber } from "@/lib/format";
@@ -9,19 +11,15 @@ const percent = (value: number, total: number) => `${(value / total) * 100}%`;
 const LEADER = 34;
 
 /**
- * Figure: the site's state on its own projection, the site with a leader
- * label, and the other truck sites in the frame as smaller square marks.
+ * The site's state on its own projection, the site ringed with a leader
+ * label, and the other truck sites in the frame as lamps, as on every map.
  */
 export function LocatorFigure({
   map,
-  number,
-  asOf,
   siteClass,
   siteName,
 }: {
   map: LocatorMap;
-  number: number;
-  asOf: string;
   siteClass: VehicleClass;
   siteName: string;
 }) {
@@ -34,17 +32,20 @@ export function LocatorFigure({
   const labelUp = map.site.y > height * 0.3;
 
   return (
-    <figure className="border border-line-strong">
-      <div className="sheet relative overflow-hidden">
-        <figcaption className="note flex items-start justify-between gap-4 px-4 pt-3.5 text-ink-3">
-          <span>
-            Fig. {number} / {map.stateName}
-          </span>
-          <span className="num shrink-0">As of {asOf}</span>
-        </figcaption>
+    <figure className="flex min-w-0 flex-col border border-line-strong bg-panel">
+      <CardTitle
+        className="p-5 pb-3"
+        title={`Where it is in ${map.stateName}`}
+        description={
+          map.marks.length
+            ? `With the ${formatNumber(map.marks.length)} other truck ${map.marks.length === 1 ? "site" : "sites"} in the frame.`
+            : "No other truck site is in the frame."
+        }
+      />
 
+      <div className="relative overflow-hidden px-3 pb-2 sm:px-5">
         <div
-          className="relative mx-auto mt-1 w-full"
+          className="relative mx-auto w-full"
           style={{ aspectRatio: `${width} / ${height}` }}
           role="img"
           aria-label={`Map of ${map.stateName} showing where ${siteName} is${
@@ -74,18 +75,11 @@ export function LocatorFigure({
               aria-hidden
               className={cx(
                 "absolute block -translate-x-1/2 -translate-y-1/2",
-                mark.vehicleClass === "HD"
-                  ? cx(
-                      "z-20",
-                      mark.megawatt ? "size-3.5" : "size-2.5",
-                      mark.planned
-                        ? "border-[1.5px] border-hd bg-paper"
-                        : "bg-hd shadow-[0_0_0_2px_var(--paper),0_0_18px_2px_color-mix(in_oklab,var(--hd)_40%,transparent)]",
-                    )
-                  : cx(
-                      "z-10 size-[5px]",
-                      mark.planned ? "border border-md bg-paper" : "bg-md shadow-[0_0_0_1px_var(--paper)]",
-                    ),
+                siteLampClass({
+                  heavy: mark.vehicleClass === "HD",
+                  planned: mark.planned,
+                  megawatt: mark.megawatt,
+                }),
               )}
               style={{ left: percent(mark.x, width), top: percent(mark.y, height) }}
             />
@@ -97,17 +91,17 @@ export function LocatorFigure({
               className="absolute z-30"
               style={{ left: percent(map.site.x, width), top: percent(map.site.y, height) }}
             >
-              <span className="absolute -top-3 -left-3 size-6 border border-ink" />
+              <span className="absolute -top-3 -left-3 size-6 rounded-full border border-ink" />
               <span
                 className={cx(
-                  "absolute -top-1.5 -left-1.5 size-3",
+                  "absolute -top-1.5 -left-1.5 size-3 rounded-full",
                   siteClass === "HD" ? "bg-hd" : siteClass === "MD" ? "bg-md" : "bg-ink",
                 )}
               />
               <svg className="absolute top-0 left-0 overflow-visible" width="1" height="1">
                 <line
-                  x1={labelLeft ? -12 : 12}
-                  y1={labelUp ? -12 : 12}
+                  x1={labelLeft ? -10 : 10}
+                  y1={labelUp ? -10 : 10}
                   x2={labelLeft ? -LEADER : LEADER}
                   y2={labelUp ? -LEADER : LEADER}
                   className="stroke-ink"
@@ -115,7 +109,7 @@ export function LocatorFigure({
                 />
               </svg>
               <span
-                className="note absolute bg-ink px-1.5 py-1 whitespace-nowrap text-paper"
+                className="absolute bg-ink px-1.5 py-1 text-xs font-medium whitespace-nowrap text-paper"
                 style={{
                   [labelLeft ? "right" : "left"]: LEADER,
                   [labelUp ? "bottom" : "top"]: LEADER - 2,
@@ -129,7 +123,7 @@ export function LocatorFigure({
           {map.scale.length > 0 ? (
             <div
               aria-hidden
-              className="note absolute right-4 bottom-2 text-ink-3"
+              className="note absolute right-4 bottom-2"
               style={{ width: percent(map.scale.length, width) }}
             >
               <div className="flex items-center">
@@ -141,29 +135,30 @@ export function LocatorFigure({
             </div>
           ) : null}
         </div>
+      </div>
 
-        <ul className="note flex flex-wrap gap-x-5 gap-y-1.5 px-4 pt-2 pb-3.5 text-ink-2">
+      <figcaption className="mt-auto border-t border-line-strong px-5 py-3.5">
+        <ul className="note flex flex-wrap gap-x-5 gap-y-1.5">
           <li className="flex items-center gap-2">
-            <span aria-hidden className="size-2.5 border border-ink" /> This site
+            <span aria-hidden className="size-2.5 rounded-full border border-ink" /> This site
           </li>
           {hasHeavy ? (
             <li className="flex items-center gap-2">
-              <span aria-hidden className="size-2.5 bg-hd" /> Heavy-duty
+              <Lamp kind="hd" /> Heavy-duty
             </li>
           ) : null}
           {hasMedium ? (
             <li className="flex items-center gap-2">
-              <span aria-hidden className="size-[5px] bg-md" /> Medium-duty
+              <Lamp kind="md" /> Medium-duty
             </li>
           ) : null}
           {hasPlanned ? (
             <li className="flex items-center gap-2">
-              <span aria-hidden className="size-2.5 border-[1.5px] border-ink-2" /> Planned
+              <Lamp kind="ink-planned" /> Planned
             </li>
           ) : null}
-          {!hasHeavy && !hasMedium ? <li>No other truck sites in this frame</li> : null}
         </ul>
-      </div>
+      </figcaption>
     </figure>
   );
 }
