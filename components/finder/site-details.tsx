@@ -7,6 +7,7 @@ import {
   VEHICLE_CLASS_LABEL,
 } from "@/lib/data/labels";
 import type { Station } from "@/lib/data/types";
+import { buttonClass } from "@/components/ui/button";
 import { formatDate, formatPower, plural } from "@/lib/format";
 
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
@@ -72,12 +73,12 @@ export function SiteDetails({ site }: { site: Station }) {
         </Row>
       </dl>
 
-      <div className="mt-5 flex flex-wrap gap-2 text-sm font-semibold">
+      <div className="mt-5 flex flex-wrap gap-2">
         <a
           href={`https://www.google.com/maps/dir/?api=1&destination=${site.lat},${site.lng}`}
           target="_blank"
           rel="noreferrer"
-          className="rounded-md bg-sign px-3.5 py-2 text-on-sign hover:bg-sign-hover"
+          className={buttonClass("solid", "sm")}
         >
           Get directions
         </a>
@@ -85,7 +86,7 @@ export function SiteDetails({ site }: { site: Station }) {
           href={`https://afdc.energy.gov/stations#/station/${site.id}`}
           target="_blank"
           rel="noreferrer"
-          className="rounded-md border border-line-strong px-3.5 py-2 hover:bg-panel"
+          className={buttonClass("outline", "sm")}
         >
           View the federal record
         </a>

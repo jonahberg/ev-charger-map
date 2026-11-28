@@ -45,7 +45,7 @@ export default async function OverviewPage() {
         <div className="lg:pt-6">
           <h1 className="text-display font-extrabold text-balance lg:text-[2.75rem] xl:text-[3.25rem]">
             The United States has {formatNumber(summary.open.total)} public fast-charging sites. Federal
-            records mark {formatNumber(summary.open.HD)} of them for heavy-duty trucks.
+            records say a heavy-duty truck can pull into {formatNumber(summary.open.HD)} of them.
           </h1>
           <p className="mt-5 max-w-[48ch] text-[1.0625rem] text-ink-2">
             {SITE.name} counts where medium- and heavy-duty trucks can fast-charge, using the{" "}

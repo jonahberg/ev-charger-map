@@ -41,9 +41,9 @@ function caption(view: View, counts: PictureCounts): string {
     return `${formatNumber(counts.all)} public sites with fast charging are open. Each gray dot is one or more of them.`;
   }
   if (view === "md") {
-    return `${formatNumber(counts.mediumOrLarger)} of those are marked for medium-duty trucks or larger.`;
+    return `Federal records say a medium-duty truck or larger can reach ${formatNumber(counts.mediumOrLarger)} of those sites.`;
   }
-  return `${formatNumber(counts.heavy)} are marked for heavy-duty trucks. ${plural(counts.heavyPlanned, "more is", "more are")} planned.`;
+  return `Federal records say a heavy-duty truck can reach ${formatNumber(counts.heavy)}. ${plural(counts.heavyPlanned, "more is", "more are")} planned.`;
 }
 
 function label(site: PictureSite): string {
