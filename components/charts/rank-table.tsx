@@ -42,32 +42,31 @@ export function RankTable({
   const fill = kind === "hd" ? "bg-hd" : "bg-md";
   const hollow = kind === "hd" ? "border-[1.5px] border-hd" : "border-[1.5px] border-md";
 
-  const numbers = 1 + (plannedHead ? 1 : 0) + heads.length;
   return (
     <div className="overflow-x-auto">
       <table
         className="w-full table-fixed border-collapse text-left text-[0.9375rem]"
-        style={{ minWidth: `${9 + numbers * 4.25 + 4}rem` }}
+        style={{ minWidth: `${8.5 + (1 + (plannedHead ? 1 : 0)) * 3.5 + heads.length * 4 + 3}rem` }}
       >
         <caption className="sr-only">{caption}</caption>
         <thead>
           <tr className="note border-b border-line-strong text-ink-3">
-            <th scope="col" className="w-[9rem] py-2 pr-3 font-normal">
+            <th scope="col" className="w-[8.5rem] py-2 pr-3 font-normal">
               {nameHead}
             </th>
             <th scope="col" className="py-2 pr-3 font-normal">
               <span className="sr-only">Bar</span>
             </th>
-            <th scope="col" className="w-[4.25rem] py-2 pr-3 text-right font-normal">
+            <th scope="col" className="w-[3.5rem] py-2 pr-3 text-right font-normal">
               {valueHead}
             </th>
             {plannedHead ? (
-              <th scope="col" className="w-[4.25rem] py-2 pr-3 text-right font-normal">
+              <th scope="col" className="w-[3.5rem] py-2 pr-3 text-right font-normal">
                 {plannedHead}
               </th>
             ) : null}
             {heads.map((head) => (
-              <th key={head} scope="col" className="w-[4.25rem] py-2 pr-3 text-right font-normal last:pr-0">
+              <th key={head} scope="col" className="w-[4rem] py-2 pr-3 text-right font-normal last:pr-0">
                 {head}
               </th>
             ))}

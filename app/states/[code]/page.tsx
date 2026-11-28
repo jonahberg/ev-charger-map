@@ -169,7 +169,7 @@ async function StateContent({ params }: { params: Promise<{ code: string }> }) {
           ) : (
             <>
               <h2 className="text-[1.75rem] leading-[1.1] font-medium tracking-[-0.035em] text-balance sm:text-[2rem]">
-                No site here is marked for trucks
+                No open site here is marked for trucks
               </h2>
               <Lead className="text-lg">
                 {row.open > 0

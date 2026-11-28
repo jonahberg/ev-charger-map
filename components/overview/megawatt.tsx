@@ -17,8 +17,8 @@ export function Megawatt({ overview }: { overview: Overview }) {
         <Panel>
           <Heading size="panel">{megawattHeading(sites)}</Heading>
           <Lead>
-            Megawatt here means a site with an MCS connector, the Megawatt Charging System built for heavy
-            trucks, or any port rated at 1 MW or more.
+            Megawatt here means a site with an MCS (Megawatt Charging System) connector, or any port rated at
+            1 MW or more.
           </Lead>
           <Body>
             The figure draws every fast port at each site as a square, so the megawatt ports can be seen
