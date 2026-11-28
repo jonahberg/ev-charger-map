@@ -71,10 +71,10 @@ function PhaseNotes({ stat, national, threshold }: { stat: CorridorMapPhase; nat
       </p>
       <p className="mt-4 text-[1.0625rem] leading-relaxed text-ink-2">
         {stat.phase === 4
-          ? `The Phase 4 hub map is ${plural(stat.hubAreas.length, "area")}, the contiguous states drawn as one, so a count of hubs says little here; ${formatNumber(reached)} of them hold an open heavy-duty site.`
+          ? `The Phase 4 hub map is ${plural(stat.hubAreas.length, "area")}, the contiguous states drawn as one, so a count of hubs says little here; ${formatNumber(reached)} of them ${reached === 1 ? "holds" : "hold"} an open heavy-duty site.`
           : `${formatNumber(reached)} of the ${formatNumber(stat.hubAreas.length)} hub areas drawn for ${
               shared ? "Phases 1 and 2" : `Phase ${stat.phase}`
-            } hold at least one open heavy-duty site.`}
+            } ${reached === 1 ? "holds" : "hold"} at least one open heavy-duty site.`}
       </p>
       {stat.phase !== 4 ? (
         <ul className="mt-5 grid grid-cols-1 border-t border-line-strong text-sm sm:grid-cols-2">
@@ -117,12 +117,12 @@ export function CorridorMap({
   const tipPort = tip && tip.index >= marks.length ? ports[tip.index - marks.length] : null;
 
   return (
-    <div className="grid gap-4 xl:grid-cols-[minmax(0,8fr)_minmax(0,4fr)]">
+    <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,8fr)_minmax(0,4fr)]">
       <figure className="border border-line-strong">
         <div ref={ref} className="sheet relative overflow-hidden" {...handlers}>
-          <figcaption className="note flex items-center justify-between gap-4 px-4 pt-3.5 text-ink-3">
+          <figcaption className="note flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 pt-3.5 text-ink-3">
             <span>Fig. 1 / Zero-emission freight corridors and truck charging</span>
-            <span className="num">As of {asOf}</span>
+            <span className="num shrink-0">As of {asOf}</span>
           </figcaption>
 
           <div
@@ -161,6 +161,7 @@ export function CorridorMap({
               <span
                 key={port.name}
                 data-tip={marks.length + index}
+                role="img"
                 tabIndex={0}
                 aria-label={`${port.name}, ${port.city ? `${port.city}, ` : ""}${port.state}. Principal port in Phases 1 and 2.`}
                 className="absolute z-10 block size-2.5 -translate-x-1/2 -translate-y-1/2 rotate-45 border border-ink outline-offset-4"

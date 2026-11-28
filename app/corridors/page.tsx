@@ -33,7 +33,8 @@ export default async function CorridorsPage() {
         <p className="mt-8 max-w-[62ch] text-xl leading-snug">
           The Joint Office of Energy and Transportation&rsquo;s strategy names the roads and hub areas where truck
           charging should come first, in four phases from 2024 to 2040. {formatNumber(firstHubs)} of the{" "}
-          {formatNumber(first.hubAreas.length)} hub areas it draws for the first phase hold an open heavy-duty site.
+          {formatNumber(first.hubAreas.length)} hub areas it draws for the first phase{" "}
+          {firstHubs === 1 ? "holds" : "hold"} an open heavy-duty site.
           Counts as of {formatDate(overview.date, "long")}, within {overview.thresholdMiles} miles of a corridor.
         </p>
       </header>

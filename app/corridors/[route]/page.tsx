@@ -83,7 +83,7 @@ async function RouteContent({ params }: Params) {
         </p>
         <dl className="mt-10 grid grid-cols-2 border-t border-l border-line-strong sm:grid-cols-3 lg:grid-cols-5">
           {facts.map(([label, value]) => (
-            <div key={label} className="border-r border-b border-line-strong px-4 py-3.5">
+            <div key={label} className="flex flex-col justify-between border-r border-b border-line-strong px-4 py-3.5">
               <dt className="note text-ink-3">{label}</dt>
               <dd className="num mt-2 text-2xl font-medium tracking-tight">{value}</dd>
             </div>

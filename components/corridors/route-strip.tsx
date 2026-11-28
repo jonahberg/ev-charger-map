@@ -156,7 +156,7 @@ export function RouteStrip(props: StripProps) {
           <span>
             Fig. 1 / {name}, {from} to {to}, {formatNumber(Math.round(miles))} mi
           </span>
-          <span className="num">As of {asOf}</span>
+          <span className="num shrink-0">As of {asOf}</span>
         </figcaption>
 
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2 px-4 pt-3">
