@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
+import { Lamp } from "@/components/ui/lamps";
 import type { StateRow } from "@/lib/data/states";
 import { cx } from "@/lib/cx";
 import { formatNumber } from "@/lib/format";
@@ -63,7 +64,7 @@ export function StatesTable({ rows }: { rows: StateRow[] }) {
           sort the table.
         </caption>
         <thead>
-          <tr className="border-b border-line-strong">
+          <tr className="border-y border-line-strong">
             {COLUMNS.map((column) => {
               const active = sort.key === column.key;
               return (
@@ -71,7 +72,7 @@ export function StatesTable({ rows }: { rows: StateRow[] }) {
                   key={column.key}
                   scope="col"
                   aria-sort={active ? (sort.descending ? "descending" : "ascending") : "none"}
-                  className={cx("py-1.5 pr-2 font-normal last:pr-0", column.numeric && "text-right")}
+                  className={cx("py-1.5 pr-2 font-normal first:pl-5 last:pr-5", column.numeric && "text-right")}
                 >
                   <Button
                     variant="quiet"
@@ -101,8 +102,8 @@ export function StatesTable({ rows }: { rows: StateRow[] }) {
         </thead>
         <tbody>
           {sorted.map((row) => (
-            <tr key={row.code} className="border-b border-line transition-colors hover:bg-panel">
-              <th scope="row" className="py-2.5 pr-4 font-normal">
+            <tr key={row.code} className="border-b border-line transition-colors hover:bg-paper">
+              <th scope="row" className="py-2.5 pr-4 pl-5 font-normal whitespace-nowrap">
                 <Link href={`/states/${row.slug}`} className="font-medium underline-offset-4 hover:underline">
                   {row.name}
                 </Link>
@@ -117,20 +118,20 @@ export function StatesTable({ rows }: { rows: StateRow[] }) {
               <td className="num py-2.5 pr-4 text-right text-ink-2">
                 {row.plannedHd + row.plannedMd ? formatNumber(row.plannedHd + row.plannedMd) : "0"}
               </td>
-              <td className="num py-2.5 text-right text-ink-2">{formatNumber(row.truckPorts)}</td>
+              <td className="num py-2.5 pr-5 text-right text-ink-2">{formatNumber(row.truckPorts)}</td>
             </tr>
           ))}
         </tbody>
         <tfoot>
           <tr className="border-t border-line-strong font-medium">
-            <th scope="row" className="py-3 pr-4 text-left font-medium">
+            <th scope="row" className="py-3 pr-4 pl-5 text-left font-medium">
               All {rows.length}
             </th>
             <td className="num py-3 pr-4 text-right">{formatNumber(totals.open)}</td>
             <td className="num py-3 pr-4 text-right">{formatNumber(totals.md)}</td>
             <td className="num py-3 pr-4 text-right">{formatNumber(totals.hd)}</td>
             <td className="num py-3 pr-4 text-right">{formatNumber(totals.planned)}</td>
-            <td className="num py-3 text-right">{formatNumber(totals.truckPorts)}</td>
+            <td className="num py-3 pr-5 text-right">{formatNumber(totals.truckPorts)}</td>
           </tr>
         </tfoot>
       </table>
@@ -138,12 +139,12 @@ export function StatesTable({ rows }: { rows: StateRow[] }) {
   );
 }
 
-/** A count with a square in its class's color when it is above zero. */
+/** A count with a lamp in its class's color when it is above zero. */
 function Cell({ value: count, kind }: { value: number; kind: "hd" | "md" }) {
   if (count === 0) return <span className="text-ink-3">0</span>;
   return (
     <span className="inline-flex items-center gap-2">
-      <span aria-hidden className={cx("size-2", kind === "hd" ? "bg-hd" : "bg-md")} />
+      <Lamp kind={kind} className="size-2" />
       {formatNumber(count)}
     </span>
   );
