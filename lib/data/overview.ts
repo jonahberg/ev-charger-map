@@ -127,7 +127,12 @@ export interface StatesSummary {
   /** Places (states, DC, Puerto Rico) with any open site marked for trucks. */
   withTruckSite: number;
   withMd: number;
+  /** States (of the 50) with no open site marked for trucks of either class, and DC or Puerto Rico by name. */
+  statesWithoutTruck: number;
+  othersWithoutTruck: string[];
   places: number;
+  /** The state with the most open medium-duty sites, and the network with the most of them there. */
+  mdLeader: { name: string; sites: number; network: string; networkSites: number } | null;
 }
 
 function bar(row: StateRow, kind: "hd" | "md"): StateBar {
@@ -145,9 +150,23 @@ function compareBars(a: StateBar, b: StateBar): number {
   return b.open - a.open || b.planned - a.planned || b.ports - a.ports || a.name.localeCompare(b.name);
 }
 
-export function summarizeStates(rows: StateRow[], mdLimit = 12): StatesSummary {
+export function summarizeStates(rows: StateRow[], stations: Station[] = [], mdLimit = 12): StatesSummary {
   const withHd = rows.filter((row) => row.hd > 0);
   const withoutHd = rows.filter((row) => row.hd === 0);
+  const withoutTruck = rows.filter((row) => row.hd + row.md === 0);
+  const leader = rows.filter((row) => row.md > 0).sort((a, b) => b.md - a.md || a.name.localeCompare(b.name))[0];
+  let mdLeader: StatesSummary["mdLeader"] = null;
+  if (leader) {
+    const perNetwork = new Map<string, number>();
+    for (const station of stations) {
+      if (station.access !== "public" || station.status !== "E" || station.vehicleClass !== "MD") continue;
+      if (station.state !== leader.code || isIndependent(station.network)) continue;
+      const name = networkName(station.network);
+      perNetwork.set(name, (perNetwork.get(name) ?? 0) + 1);
+    }
+    const [network, networkSites] = [...perNetwork.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0] ?? ["", 0];
+    mdLeader = { name: leader.name, sites: leader.md, network, networkSites };
+  }
   return {
     hd: rows
       .filter((row) => row.hd > 0 || row.plannedHd > 0)
@@ -164,11 +183,14 @@ export function summarizeStates(rows: StateRow[], mdLimit = 12): StatesSummary {
     othersWithoutHd: withoutHd.filter((row) => !isState(row.code)).map((row) => SHORT_NAMES[row.code] ?? row.name),
     withTruckSite: rows.filter((row) => row.hd + row.md > 0).length,
     withMd: rows.filter((row) => row.md > 0).length,
+    statesWithoutTruck: withoutTruck.filter((row) => isState(row.code)).length,
+    othersWithoutTruck: withoutTruck.filter((row) => !isState(row.code)).map((row) => SHORT_NAMES[row.code] ?? row.name),
     places: rows.length,
+    mdLeader,
   };
 }
 
-function places(states: number, others: string[]): { text: string; many: boolean } {
+export function places(states: number, others: string[]): { text: string; many: boolean } {
   const parts = [...(states > 0 ? [plural(states, "state")] : []), ...others];
   return { text: joinNames(parts), many: states + others.length > 1 };
 }
@@ -423,7 +445,7 @@ export function plannedHeading(planned: Planned): string {
   if (planned.passed === 0) return head;
   if (total === 1) return `${head}, and its expected opening date has passed`;
   if (planned.passed === total) return `${head}, and every one lists an expected opening date that has passed`;
-  return `${head}. ${formatNumber(planned.passed)} list an expected opening date that has passed`;
+  return `${head}. ${formatNumber(planned.passed)} ${planned.passed === 1 ? "lists" : "list"} an expected opening date that has passed`;
 }
 
 /** "2026-05-31" -> "2026-Q2". */
@@ -453,7 +475,7 @@ export function quarterRange(first: string, last: string): string[] {
 export function mixHeading(mix: ClassCounts): string {
   if (mix.total === 0) return "No open fast-charging site is on record";
   if (mix.none === 0) return "Every open fast-charging site reports which vehicles can reach it";
-  return `${formatShare(mix.none, mix.total)} of open fast-charging sites have no vehicle class on record, so every truck count here is a floor`;
+  return `${formatShare(mix.none, mix.total)} of open fast-charging sites have no vehicle class on record`;
 }
 
 // ---------------------------------------------------------------- all of it
@@ -484,7 +506,7 @@ export function computeOverview(dataset: Dataset): Overview {
     plannedAll: publicSites.filter((station) => station.status === "P").length,
     unavailableAll: publicSites.filter((station) => station.status === "T").length,
     privateSites: stations.length - publicSites.length,
-    states: summarizeStates(stateRows(stations)),
+    states: summarizeStates(stateRows(stations), stations),
     growth: computeGrowth(stations, date),
     networks: {
       hd: networkTable(open.filter((station) => station.vehicleClass === "HD")),

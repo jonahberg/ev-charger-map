@@ -4,6 +4,7 @@ import { feature, mesh } from "topojson-client";
 import type { GeometryCollection, Topology } from "topojson-specification";
 import states from "us-atlas/states-10m.json";
 import { STATE_NAMES } from "@/lib/data/labels";
+import { distanceMiles } from "@/lib/data/states";
 
 type StateProperties = { name: string };
 type StateFeature = Feature<Geometry, StateProperties>;
@@ -27,7 +28,9 @@ export function stateOutline(code: string): [number, number][] {
   if (!shape) return [];
   const geometry = shape.geometry as Polygon | MultiPolygon;
   const polygons = geometry.type === "Polygon" ? [geometry.coordinates] : geometry.coordinates;
-  return polygons.flatMap((rings) => rings.flatMap((ring) => ring.map(([lng, lat]) => [lng, lat] as [number, number])));
+  return polygons.flatMap((rings) =>
+    rings.flatMap((ring) => ring.map(([lng, lat]) => [lng, lat] as [number, number])),
+  );
 }
 
 /**
@@ -57,6 +60,8 @@ export interface StateFrame {
   around: string;
   /** Borders between states inside the frame. */
   borders: string;
+  /** Drawing units per mile at the middle of the frame. */
+  unitsPerMile: number;
   /** Places a [lng, lat] point in the frame, or null when it falls outside. */
   project: (lng: number, lat: number) => [number, number] | null;
 }
@@ -95,9 +100,17 @@ export function stateFrame(code: string, maxWidth = 760, maxHeight = 560): State
   };
   const borders = mesh(topology, topology.objects.states, (a, b) => a !== b);
 
+  // Measure a degree of longitude across the middle of the frame.
+  const [midLng, midLat] = projection.invert!([width / 2, height / 2]) ?? [0, 0];
+  const west = projection([midLng - 0.5, midLat]);
+  const east = projection([midLng + 0.5, midLat]);
+  const units = west && east ? Math.hypot(east[0] - west[0], east[1] - west[1]) : 0;
+  const miles = distanceMiles([midLng - 0.5, midLat], [midLng + 0.5, midLat]);
+
   return {
     width,
     height,
+    unitsPerMile: miles > 0 ? units / miles : 0,
     land: path(shape) ?? "",
     around: path(others) ?? "",
     borders: path(borders) ?? "",
@@ -109,6 +122,18 @@ export function stateFrame(code: string, maxWidth = 760, maxHeight = 560): State
       return [Math.round(x * 10) / 10, Math.round(y * 10) / 10];
     },
   };
+}
+
+const SCALE_STEPS = [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000];
+
+/** A round scale-bar length near a fifth of the frame's width. */
+export function scaleBar(unitsPerMile: number, width: number): { miles: number; units: number } | null {
+  if (unitsPerMile <= 0) return null;
+  const target = (width * 0.2) / unitsPerMile;
+  const miles = SCALE_STEPS.reduce((best, step) =>
+    Math.abs(Math.log(step / target)) < Math.abs(Math.log(best / target)) ? step : best,
+  );
+  return { miles, units: miles * unitsPerMile };
 }
 
 /**

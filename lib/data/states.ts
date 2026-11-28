@@ -175,3 +175,31 @@ export function aboutMiles(miles: number): string {
   const rounded = Math.round(miles / step) * step;
   return `about ${new Intl.NumberFormat("en-US").format(rounded)} miles`;
 }
+
+const count = (value: number) => new Intl.NumberFormat("en-US").format(value);
+
+/** The opening sentences of a state's page, written from its counts. */
+export function stateLede(row: StateRow): string {
+  if (row.open === 0) {
+    return `${row.name} has no open public fast-charging site on record.`;
+  }
+  const sites = `${count(row.open)} open public fast-charging ${row.open === 1 ? "site" : "sites"}`;
+  let marked: string;
+  if (row.md === 0 && row.hd === 0) {
+    marked =
+      row.open === 1
+        ? "Federal records do not mark it for medium- or heavy-duty trucks."
+        : "Federal records mark none of them for medium- or heavy-duty trucks.";
+  } else if (row.hd === 0) {
+    marked = `Federal records mark ${count(row.md)} for medium-duty trucks and none for heavy-duty.`;
+  } else if (row.md === 0) {
+    marked = `Federal records mark ${count(row.hd)} for heavy-duty trucks and none for medium-duty.`;
+  } else {
+    marked = `Federal records mark ${count(row.md)} for medium-duty trucks and ${count(row.hd)} for heavy-duty.`;
+  }
+  const planned = row.plannedMd + row.plannedHd;
+  const more = planned
+    ? ` ${count(planned)} more ${planned === 1 ? "site" : "sites"} marked for trucks ${planned === 1 ? "is" : "are"} planned.`
+    : "";
+  return `${row.name} has ${sites}. ${marked}${more}`;
+}

@@ -70,7 +70,15 @@ describe("stateRows", () => {
   });
 
   it("counts open public sites by class and leaves private and unavailable sites out", () => {
-    expect(ca).toMatchObject({ open: 3, md: 1, hd: 1, plannedHd: 1, plannedMd: 0, truckPorts: 54, hdPorts: 50 });
+    expect(ca).toMatchObject({
+      open: 3,
+      md: 1,
+      hd: 1,
+      plannedHd: 1,
+      plannedMd: 0,
+      truckPorts: 54,
+      hdPorts: 50,
+    });
     expect(rows.find((row) => row.code === "NV")).toMatchObject({ open: 0, plannedMd: 1 });
   });
 
@@ -139,7 +147,14 @@ describe("distances", () => {
       [0, 0],
       [1, 0],
     ];
-    const near = nearestToOutline(outline, [{ lng: 5, lat: 0 }, { lng: 1, lat: 0.1 }], 1);
+    const near = nearestToOutline(
+      outline,
+      [
+        { lng: 5, lat: 0 },
+        { lng: 1, lat: 0.1 },
+      ],
+      1,
+    );
     expect(near).toHaveLength(1);
     expect(near[0].site.lng).toBe(1);
     expect(near[0].miles).toBeLessThan(8);
