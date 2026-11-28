@@ -96,7 +96,7 @@ const Row = memo(function Row({
       <SiteMark site={site} className="mt-[0.15rem]" />
       <span className="min-w-0">
         <span className={cx("block truncate text-sm leading-snug", site.name ? "text-ink" : "text-ink-3")}>
-          {site.name ?? "Loading the name"}
+          {site.name ?? "Name not loaded"}
         </span>
         <span className="block truncate text-[0.8125rem] leading-snug text-ink-3">{detail(site)}</span>
         {status ? <span className="note mt-1 block text-ink-2">{status}</span> : null}

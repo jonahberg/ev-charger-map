@@ -88,6 +88,7 @@ export function markImages(tokens: Tokens, ratio: number): MarkImage[] {
     lit("cf-mw", MARK_PX.mw, tokens.hd, tokens, ratio, true),
     lit("cf-hd", MARK_PX.hd, tokens.hd, tokens, ratio, true),
     lit("cf-md", MARK_PX.md, tokens.md, tokens, ratio, false),
+    lit("cf-dot", MARK_PX.ctx + 2, tokens.dust, tokens, ratio, false),
     hollow("cf-mw-planned", MARK_PX.mw, tokens.hd, 1.75, tokens, ratio),
     hollow("cf-hd-planned", MARK_PX.hd, tokens.hd, 1.5, tokens, ratio),
     hollow("cf-md-planned", MARK_PX.md, tokens.md, 1.25, tokens, ratio),

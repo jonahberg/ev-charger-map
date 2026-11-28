@@ -32,8 +32,12 @@ export interface ContextSites {
   sites: FinderSite[];
   /** True once names and cities have arrived. */
   named: boolean;
+  /** True when the dots loaded but their names did not (or came from another snapshot). */
+  namesFailed: boolean;
   retry: () => void;
 }
+
+type ContextState = Omit<ContextSites, "retry">;
 
 async function getJson<T>(url: string, signal: AbortSignal): Promise<T> {
   const response = await fetch(url, { signal });
@@ -43,10 +47,11 @@ async function getJson<T>(url: string, signal: AbortSignal): Promise<T> {
 
 /** The gray context sites, fetched the first time `enabled` is true, names a moment after the dots. */
 export function useContextSites(enabled: boolean): ContextSites {
-  const [state, setState] = useState<{ status: LoadStatus; sites: FinderSite[]; named: boolean }>({
+  const [state, setState] = useState<ContextState>({
     status: "idle",
     sites: [],
     named: false,
+    namesFailed: false,
   });
   const [attempt, setAttempt] = useState(0);
   const wanted = enabled || state.status !== "idle";
@@ -59,13 +64,18 @@ export function useContextSites(enabled: boolean): ContextSites {
       try {
         const payload = await getJson<ContextPayload>("/map/data/context", controller.signal);
         const sites = decodeContext(payload);
-        setState({ status: "ready", sites, named: false });
+        setState({ status: "ready", sites, named: false, namesFailed: false });
         const names = await getJson<ContextNamesPayload>("/map/data/context-names", controller.signal);
-        setState({ status: "ready", sites: withNames(sites, names, payload.date), named: true });
+        const named = withNames(sites, names, payload.date);
+        // A refresh between the two requests leaves the names for another snapshot; show none.
+        if (named === sites) throw new Error("Site names come from a different snapshot.");
+        setState({ status: "ready", sites: named, named: true, namesFailed: false });
       } catch (error) {
         if (controller.signal.aborted) return;
         console.warn(error);
-        setState((current) => (current.status === "ready" ? current : { ...current, status: "error" }));
+        setState((current) =>
+          current.status === "ready" ? { ...current, namesFailed: true } : { ...current, status: "error" },
+        );
       }
     })();
     return () => controller.abort();

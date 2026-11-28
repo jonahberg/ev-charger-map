@@ -69,6 +69,11 @@ function boundsAround(sites: readonly FinderSite[]): Bounds | null {
   return [west, south, east, north];
 }
 
+/** One spelling for a query string, so the finder's own writes compare equal to what Next reports. */
+function normalizeQuery(query: string): string {
+  return new URLSearchParams(query).toString();
+}
+
 async function copyText(text: string): Promise<boolean> {
   try {
     await navigator.clipboard.writeText(text);
@@ -86,6 +91,18 @@ async function copyText(text: string): Promise<boolean> {
 export function Finder({ stations, meta }: { stations: Station[]; meta: FinderMeta }) {
   const params = useSearchParams();
   const [state, setState] = useState<FinderState>(() => parseState(new URLSearchParams(params.toString())));
+  // A link to /map with other settings, followed while already here, replaces the
+  // filters and selection; the address bar updates the finder writes itself are ignored.
+  const query = normalizeQuery(params.toString());
+  const [seenQuery, setSeenQuery] = useState(query);
+  const [written, setWritten] = useState(query);
+  if (query !== seenQuery) {
+    setSeenQuery(query);
+    if (query !== written) {
+      setWritten(query);
+      setState((current) => ({ ...parseState(new URLSearchParams(query)), view: current.view }));
+    }
+  }
   const wide = useMediaQuery("(min-width: 1024px)", true);
   const root = useRef<HTMLDivElement>(null);
   const top = useTopOffset(root);
@@ -162,9 +179,11 @@ export function Finder({ stations, meta }: { stations: Station[]; meta: FinderMe
   // Keep the address bar in step, a moment after the last change.
   useEffect(() => {
     const timer = setTimeout(() => {
-      const url = `${window.location.pathname}${stateQuery(state)}`;
-      if (url !== `${window.location.pathname}${window.location.search}`)
-        window.history.replaceState(null, "", url);
+      const query = stateQuery(state);
+      const url = `${window.location.pathname}${query}`;
+      if (url === `${window.location.pathname}${window.location.search}`) return;
+      setWritten(normalizeQuery(query));
+      window.history.replaceState(null, "", url);
     }, 250);
     return () => clearTimeout(timer);
   }, [state]);
@@ -300,7 +319,7 @@ export function Finder({ stations, meta }: { stations: Station[]; meta: FinderMe
 
   const prepareExport = useCallback(async () => {
     const now = latest.current;
-    if (now.state.reach !== "every" || now.context.named) {
+    if (now.state.reach !== "every" || now.context.named || now.context.namesFailed) {
       return applyFilters(
         now.state.reach === "every" ? [...now.trucks, ...now.context.sites] : now.trucks,
         pickFilters(now.state),
@@ -309,7 +328,10 @@ export function Finder({ stations, meta }: { stations: Station[]; meta: FinderMe
     }
     notify("Waiting for site names", "The download starts once they arrive.", "info");
     await new Promise<void>((resolve) => {
-      const check = () => (latest.current.context.named ? resolve() : setTimeout(check, 200));
+      const check = () =>
+        latest.current.context.named || latest.current.context.namesFailed
+          ? resolve()
+          : setTimeout(check, 200);
       check();
     });
     const ready = latest.current;
@@ -395,6 +417,10 @@ export function Finder({ stations, meta }: { stations: Station[]; meta: FinderMe
       <p className="px-4 py-4 text-sm text-ink-2">
         The list stops at the first {formatNumber(LIST_CAP)} of {formatNumber(sorted.length)} sites in this
         view, truck sites first. Zoom in to see the rest.
+      </p>
+    ) : every && everyReady && context.namesFailed ? (
+      <p className="px-4 py-3 text-sm text-ink-2">
+        The names of the other sites could not load. Open a site to see its federal record.
       </p>
     ) : every && everyReady && !context.named ? (
       <p className="px-4 py-3 text-sm text-ink-3">Loading site names.</p>

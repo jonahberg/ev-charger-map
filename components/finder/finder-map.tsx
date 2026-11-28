@@ -98,6 +98,15 @@ function focusFeatures(
   numbers: ReadonlyMap<number, number>,
 ): GeoJSON.FeatureCollection {
   const features: GeoJSON.Feature[] = [];
+  // A site that is not a truck site may be selected while the gray dots are hidden
+  // (a shared link, say); draw its dot so the ring has something to ring.
+  if (selected && !selected.truck) {
+    features.push({
+      type: "Feature",
+      geometry: { type: "Point", coordinates: [selected.lng, selected.lat] },
+      properties: { image: "cf-dot", n: null },
+    });
+  }
   for (const [site, kind] of [
     [hovered, "hover"],
     [selected, "selected"],
