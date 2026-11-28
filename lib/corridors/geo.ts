@@ -52,13 +52,19 @@ export function degreesAround(lat: number, miles: number): { lat: number; lng: n
 /**
  * Douglas-Peucker simplification in a flat frame scaled for latitude. Returns
  * the indices of the vertices to keep (always the first and last, and any in
- * `keep`). `tolerance` is in degrees of latitude.
+ * `keep`). `tolerance` is in degrees of latitude. With `planar`, the points are
+ * already flat (projected map units) and the tolerance is in those units.
  */
-export function simplifyIndices(coords: LngLat[], tolerance: number, keep: Iterable<number> = []): number[] {
+export function simplifyIndices(
+  coords: LngLat[],
+  tolerance: number,
+  keep: Iterable<number> = [],
+  planar = false,
+): number[] {
   const n = coords.length;
   if (n <= 2) return [...Array(n).keys()];
   const meanLat = coords.reduce((sum, c) => sum + c[1], 0) / n;
-  const k = Math.cos(meanLat * RAD);
+  const k = planar ? 1 : Math.cos(meanLat * RAD);
   const marked = new Uint8Array(n);
   marked[0] = 1;
   marked[n - 1] = 1;
