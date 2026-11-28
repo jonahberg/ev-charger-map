@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState, type ReactNode } from "react";
+import { useMemo, useState, useSyncExternalStore, type ReactNode } from "react";
 import { colorScheme, COLOR_SCHEMES, isColorScheme } from "@/components/theme/color-scheme";
 import { SchemeIcon } from "@/components/theme/theme-switch";
 import {
@@ -87,6 +87,14 @@ function themeLabel(value: string): string {
  * States and sites load from /search-index.json the first time it opens.
  */
 export function CommandMenu({ className }: { className?: string }) {
+  // "mod" means Command on Apple devices and Control elsewhere. The server cannot
+  // know which, so the shortcut and its label are added once the page is live in
+  // the browser; rendering them on the server makes the two disagree.
+  const hydrated = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  );
   const [open, setOpen] = useState(false);
   const [index, setIndex] = useState<SearchIndex | null>(null);
   const [status, setStatus] = useState<"idle" | "loading" | "error">("idle");
@@ -273,19 +281,17 @@ export function CommandMenu({ className }: { className?: string }) {
       }}
     >
       <DialogTrigger
-        shortcut="mod+k"
+        shortcut={hydrated ? "mod+k" : undefined}
         className={cx(
-          "inline-flex h-8 cursor-default items-center gap-2.5 border border-line-strong text-sm text-ink-3 transition-colors hover:border-ink-3 hover:text-ink-2 data-open:border-ink-3 max-sm:size-8 max-sm:justify-center sm:w-56 sm:px-2.5 lg:w-32 xl:w-64",
+          "inline-flex h-9 w-full cursor-default items-center gap-2.5 border border-line-strong px-2.5 text-sm text-ink-2 transition-colors hover:border-ink-3 hover:text-ink data-open:border-ink-3 max-lg:w-auto",
           className,
         )}
       >
         <SearchIcon />
-        {/* Where the header is tight (phones, and beside the full nav below xl),
-            fewer words show; the accessible name stays whole. */}
-        <span className="max-sm:sr-only">
-          Search<span className="lg:max-xl:sr-only"> sites and states</span>
+        <span className="text-left whitespace-nowrap max-sm:sr-only">
+          Search<span className="sr-only"> sites and states</span>
         </span>
-        <DialogShortcut className="ml-auto max-sm:hidden" />
+        {hydrated ? <DialogShortcut className="ml-auto max-lg:hidden" /> : null}
       </DialogTrigger>
       <DialogBackdrop />
       <DialogContent className="mt-[min(12vh,7rem)] mb-auto [--dialog-height:38rem] [--dialog-width:42rem]">
