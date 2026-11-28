@@ -1,0 +1,92 @@
+@layer ui-sdk;
+
+@import "tailwindcss";
+
+/*
+ * Design tokens. The look borrows from the road atlas and the highway guide
+ * sign: white paper, asphalt-green ink, sign green for anything you can press,
+ * and two data colors that never do any other job:
+ *   --hd  amber  sites marked for heavy-duty trucks
+ *   --md  blue   sites marked for medium-duty trucks
+ * The pair is checked for colorblind separation (see AGENTS.md).
+ */
+:root {
+  color-scheme: light;
+  --paper: #ffffff;
+  --panel: #f2f5f3;
+  --ink: #14211b;
+  --ink-2: #47564e;
+  --ink-3: #6c7a72;
+  --line: #dfe5e1;
+  --line-strong: #b8c4bd;
+  --sign: #0a6b4b;
+  --sign-hover: #085a3f;
+  --on-sign: #ffffff;
+  --hd: #c77700;
+  --md: #2f5fd0;
+  --land: #edf1ee;
+  --dust: #7c8d84;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-panel: var(--panel);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-sign: var(--sign);
+  --color-sign-hover: var(--sign-hover);
+  --color-on-sign: var(--on-sign);
+  --color-hd: var(--hd);
+  --color-md: var(--md);
+  --color-land: var(--land);
+  --color-dust: var(--dust);
+  --font-sans: var(--font-overpass), ui-sans-serif, system-ui, sans-serif;
+  --text-display: clamp(2rem, 1.1rem + 3.4vw, 3.75rem);
+  --text-display--line-height: 1.04;
+  --text-display--letter-spacing: -0.02em;
+}
+
+@layer base {
+  html {
+    background: var(--paper);
+    color: var(--ink);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-feature-settings: "tnum" 0;
+    line-height: 1.5;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--sign) 22%, transparent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--sign);
+    outline-offset: 2px;
+  }
+
+  a {
+    text-underline-offset: 0.18em;
+  }
+}
+
+@utility num {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* A map layer served as an SVG and painted in a theme color through a mask. */
+@utility map-layer {
+  position: absolute;
+  inset: 0;
+  mask-repeat: no-repeat;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+}
