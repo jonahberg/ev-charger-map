@@ -49,7 +49,7 @@ export default async function Image({ params }: { params: Promise<{ id: string }
       </div>
       <div style={{ display: "flex", marginTop: 44 }}>
         <OgFact
-          label="Vehicle class, federal record"
+          label="Federal vehicle class"
           value={VEHICLE_CLASS_LABEL[classKey]}
           mark={<OgMark vehicleClass={station.vehicleClass} planned={station.status === "P"} />}
         />

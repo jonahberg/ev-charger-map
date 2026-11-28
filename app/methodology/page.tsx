@@ -134,7 +134,7 @@ export default async function MethodologyPage() {
             </Definition>
 
             <div className="mt-8 max-w-[68ch] overflow-x-auto">
-              <table className="w-full min-w-[32rem] border-collapse text-left text-[0.9375rem]">
+              <table className="w-full border-collapse text-left text-[0.9375rem]">
                 <caption className="note pb-3 text-left text-ink-3">
                   Public fast-charging sites by class, any status
                 </caption>

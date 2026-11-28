@@ -17,7 +17,7 @@ export default async function Image() {
         style={{
           display: "flex",
           marginTop: "auto",
-          fontSize: 66,
+          fontSize: 56,
           fontWeight: 500,
           letterSpacing: "-0.045em",
           lineHeight: 1.02,
@@ -27,7 +27,6 @@ export default async function Image() {
         {`The United States has ${formatNumber(open.total)} public fast-charging sites. Federal records say a heavy-duty truck can pull into ${formatNumber(open.HD)}.`}
       </div>
       <div style={{ display: "flex", marginTop: 44 }}>
-        <OgFact label="Open, any vehicle" value={formatNumber(open.total)} />
         <OgFact
           label="Medium-duty or larger"
           value={formatNumber(open.MD + open.HD)}

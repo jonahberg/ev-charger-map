@@ -110,7 +110,7 @@ export default async function DataPage() {
                 for the same date.
               </p>
             </Prose>
-            <div className="mt-8 grid gap-6">
+            <div className="mt-8 grid grid-cols-[minmax(0,1fr)] gap-6">
               <Endpoint paths={["/api/v1/summary.json"]} example={`curl ${base}/api/v1/summary.json`}>
                 National counts: open, planned and temporarily unavailable public sites by vehicle class.
               </Endpoint>
@@ -147,16 +147,16 @@ export default async function DataPage() {
             lede="For /api/v1/sites.json, .csv and .geojson. Leave one out to get its default."
           >
             <div className="overflow-x-auto">
-              <table className="w-full min-w-[40rem] border-collapse text-left text-[0.9375rem]">
+              <table className="w-full border-collapse text-left text-[0.9375rem]">
                 <thead>
                   <tr className="note border-y border-line-strong text-ink-3">
                     <th scope="col" className="py-2 pr-4 font-normal">
                       Parameter
                     </th>
-                    <th scope="col" className="py-2 pr-4 font-normal">
+                    <th scope="col" className="hidden py-2 pr-4 font-normal sm:table-cell">
                       Values
                     </th>
-                    <th scope="col" className="py-2 pr-4 font-normal">
+                    <th scope="col" className="hidden py-2 pr-4 font-normal sm:table-cell">
                       Default
                     </th>
                     <th scope="col" className="py-2 font-normal">
@@ -169,9 +169,11 @@ export default async function DataPage() {
                     <tr key={parameter.name} className="border-b border-line align-top">
                       <th scope="row" className="py-2.5 pr-4 font-mono text-sm font-normal">
                         {parameter.name}
+                        <span className="mt-1 block text-ink-2 sm:hidden">{parameter.values}</span>
+                        <span className="mt-1 block text-ink-3 sm:hidden">Default: {parameter.fallback}</span>
                       </th>
-                      <td className="py-2.5 pr-4 font-mono text-sm">{parameter.values}</td>
-                      <td className="py-2.5 pr-4 font-mono text-sm">{parameter.fallback}</td>
+                      <td className="hidden py-2.5 pr-4 font-mono text-sm sm:table-cell">{parameter.values}</td>
+                      <td className="hidden py-2.5 pr-4 font-mono text-sm sm:table-cell">{parameter.fallback}</td>
                       <td className="py-2.5 text-ink-2">{parameter.meaning}</td>
                     </tr>
                   ))}
@@ -186,13 +188,13 @@ export default async function DataPage() {
             lede="Each site is one AFDC station record, slimmed to these fields. A class of null means the record leaves it blank, not that the site is for cars only."
           >
             <div className="overflow-x-auto">
-              <table className="w-full min-w-[40rem] border-collapse text-left text-[0.9375rem]">
+              <table className="w-full border-collapse text-left text-[0.9375rem]">
                 <thead>
                   <tr className="note border-y border-line-strong text-ink-3">
                     <th scope="col" className="py-2 pr-4 font-normal">
                       Field
                     </th>
-                    <th scope="col" className="py-2 pr-4 font-normal">
+                    <th scope="col" className="hidden py-2 pr-4 font-normal md:table-cell">
                       Type
                     </th>
                     <th scope="col" className="py-2 font-normal">
@@ -206,8 +208,13 @@ export default async function DataPage() {
                       <th scope="row" className="py-2.5 pr-4 font-mono text-sm font-normal">
                         {name}
                       </th>
-                      <td className="py-2.5 pr-4 font-mono text-sm whitespace-nowrap text-ink-2">{field.type}</td>
-                      <td className="py-2.5">{field.meaning}</td>
+                      <td className="hidden py-2.5 pr-4 font-mono text-sm whitespace-nowrap text-ink-2 md:table-cell">
+                        {field.type}
+                      </td>
+                      <td className="py-2.5">
+                        {field.meaning}
+                        <span className="mt-1 block font-mono text-sm text-ink-3 md:hidden">{field.type}</span>
+                      </td>
                     </tr>
                   ))}
                 </tbody>
