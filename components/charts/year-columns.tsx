@@ -1,11 +1,12 @@
 import type { Growth, YearBucket } from "@/lib/data/overview";
 import { formatShare } from "@/lib/data/overview";
+import { LampStack } from "@/components/ui/lamps";
+import { cx } from "@/lib/cx";
 import { formatDate, formatNumber } from "@/lib/format";
-import { Dimension } from "./figure";
-import { niceTicks } from "./scale";
 import { tip } from "./tip";
 
-const shortDate = (iso: string) => formatDate(iso).replace(/, \d{4}$/, "");
+/** Column width: three lamps across on a phone, five from `sm` up. */
+const COLUMN = "w-[30px] sm:w-[50px]";
 
 function bucketTip(bucket: YearBucket, growth: Growth): string {
   const trucks = bucket.HD + bucket.MD;
@@ -25,111 +26,57 @@ function bucketTip(bucket: YearBucket, growth: Growth): string {
 }
 
 /**
- * Figure: open sites marked for trucks by the year their record says they
- * opened, heavy-duty stacked under medium-duty, with the most recent years
- * measured off by a dimension line.
+ * Open sites marked for trucks by the year their record says they opened, one
+ * lamp per site: heavy-duty in amber at the foot of each column, medium-duty
+ * in blue above. Each column carries its count, its year and its heavy-duty
+ * count as text.
  */
 export function YearColumns({ growth }: { growth: Growth }) {
   const { buckets } = growth;
-  const totals = buckets.map((bucket) => bucket.HD + bucket.MD);
-  const ticks = niceTicks(Math.max(...totals, 1));
-  const top = ticks.at(-1)!;
-  const peak = totals.indexOf(Math.max(...totals));
-  const latest = buckets.length - 1;
-  const labelled = new Set([peak, latest]);
-  const recentStart = buckets.findIndex((bucket) => bucket.from >= growth.recent.since);
-  const recentBands = recentStart === -1 ? 0 : buckets.length - recentStart;
-  const h = (value: number) => `${(value / top) * 100}%`;
-
   return (
     <div aria-hidden>
-      <div className="grid grid-cols-[2rem_minmax(0,1fr)]">
-        <div className="relative h-60">
-          {ticks.map((value) => (
-            <span
-              key={value}
-              className="note num absolute right-2 translate-y-1/2 text-ink-3"
-              style={{ bottom: h(value) }}
-            >
-              {formatNumber(value)}
+      <div className="flex min-h-40 items-end justify-between gap-1 border-b border-line-strong pb-1">
+        {buckets.map((bucket) => (
+          <div key={bucket.key} className="flex flex-col items-center gap-2" data-tip={bucketTip(bucket, growth)}>
+            <span className="num text-sm font-medium sm:text-[0.9375rem]">
+              {formatNumber(bucket.HD + bucket.MD)}
             </span>
-          ))}
-        </div>
-        <div className="relative h-60 border-b border-line-strong">
-          {ticks.slice(1).map((value) => (
-            <span
-              key={value}
-              className="absolute inset-x-0 border-t border-line"
-              style={{ bottom: h(value) }}
-            />
-          ))}
-          <div className="absolute inset-0 flex">
-            {buckets.map((bucket, index) => {
-              const total = bucket.HD + bucket.MD;
-              return (
-                <div
-                  key={bucket.key}
-                  className="group relative h-full flex-1 transition-colors hover:bg-ink/[0.04]"
-                  data-tip={bucketTip(bucket, growth)}
-                >
-                  <div className="absolute inset-x-0 bottom-0 mx-auto h-full w-[min(1.5rem,55%)]">
-                    {bucket.HD > 0 ? (
-                      <span className="absolute inset-x-0 bottom-0 bg-hd" style={{ height: h(bucket.HD) }} />
-                    ) : null}
-                    {bucket.MD > 0 ? (
-                      <span
-                        className="absolute inset-x-0 bg-md"
-                        style={{
-                          bottom: bucket.HD > 0 ? `calc(${h(bucket.HD)} + 2px)` : 0,
-                          height: h(bucket.MD),
-                        }}
-                      />
-                    ) : null}
-                    {labelled.has(index) && total > 0 ? (
-                      <span
-                        className="note num absolute left-1/2 -translate-x-1/2 pb-1.5 text-ink"
-                        style={{ bottom: bucket.HD > 0 ? `calc(${h(total)} + 2px)` : h(total) }}
-                      >
-                        {formatNumber(total)}
-                      </span>
-                    ) : null}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-        <div />
-        <div className="flex">
-          {buckets.map((bucket, index) => (
-            <div key={bucket.key} className="note num flex-1 pt-2 text-center text-ink-3">
-              <span className="max-sm:hidden">
-                {bucket.from === bucket.to ? bucket.label : `${bucket.from}–${String(bucket.to).slice(2)}`}
-              </span>
-              <span className="sm:hidden">
-                {bucket.from === bucket.to
-                  ? `’${String(bucket.from).slice(2)}`
-                  : `’${String(bucket.from).slice(2)}–${String(bucket.to).slice(2)}`}
-              </span>
-              {index === latest ? (
-                <span className="block text-ink-3 max-sm:hidden">to {shortDate(growth.through)}</span>
-              ) : null}
-            </div>
-          ))}
-        </div>
-        <div />
-        {recentBands > 0 ? (
-          <div className="relative mt-4 h-8">
-            <Dimension
-              className="absolute top-0"
-              style={{
-                left: `calc(${(recentStart / buckets.length) * 100}% + 4px)`,
-                width: `calc(${(recentBands / buckets.length) * 100}% - 8px)`,
-              }}
-              label={`${formatNumber(growth.recent.count)} since ${growth.recent.since}`}
+            <LampStack
+              className={COLUMN}
+              segments={[
+                { count: bucket.HD, color: "var(--hd)", glow: true },
+                { count: bucket.MD, color: "var(--md)" },
+              ]}
             />
           </div>
-        ) : null}
+        ))}
+      </div>
+      <div className="flex justify-between gap-1 pt-2">
+        {buckets.map((bucket, index) => (
+          <div key={bucket.key} className={cx("num shrink-0 text-center", COLUMN)}>
+            <span className="block text-sm max-sm:hidden">
+              {bucket.from === bucket.to ? bucket.label : `${bucket.from}–${String(bucket.to).slice(2)}`}
+            </span>
+            <span className="-mx-2 block text-[0.6875rem] whitespace-nowrap sm:hidden">
+              {bucket.from === bucket.to
+                ? `’${String(bucket.from).slice(2)}`
+                : `’${String(bucket.from).slice(2)}–${String(bucket.to).slice(2)}`}
+            </span>
+            <span className={cx("note block whitespace-nowrap", bucket.HD > 0 && "text-hd")}>
+              {bucket.HD > 0 ? (
+                <>
+                  {bucket.HD}
+                  <span className="max-sm:hidden"> heavy</span>
+                </>
+              ) : (
+                " "
+              )}
+            </span>
+            {index === buckets.length - 1 ? (
+              <span className="note block whitespace-nowrap max-sm:hidden">to {formatDate(growth.through).replace(/, \d{4}$/, "")}</span>
+            ) : null}
+          </div>
+        ))}
       </div>
     </div>
   );
@@ -138,45 +85,47 @@ export function YearColumns({ growth }: { growth: Growth }) {
 /** The figure's data as a table, for the table view and for screen readers. */
 export function YearTable({ growth }: { growth: Growth }) {
   return (
-    <table className="w-full border-collapse text-left text-[0.9375rem]">
-      <caption className="sr-only">Open sites marked for trucks, by the year they opened</caption>
-      <thead>
-        <tr className="note border-b border-line-strong text-ink-3">
-          <th scope="col" className="py-2 pr-3 font-normal">
-            Opened
-          </th>
-          <th scope="col" className="py-2 pr-3 text-right font-normal">
-            Heavy-duty
-          </th>
-          <th scope="col" className="py-2 pr-3 text-right font-normal">
-            Medium-duty
-          </th>
-          <th scope="col" className="py-2 pr-3 text-right font-normal">
-            All fast charging
-          </th>
-          <th scope="col" className="py-2 text-right font-normal">
-            Share for trucks
-          </th>
-        </tr>
-      </thead>
-      <tbody>
-        {growth.buckets.map((bucket) => (
-          <tr key={bucket.key} className="border-b border-line transition-colors hover:bg-panel">
-            <th scope="row" className="num py-2 pr-3 font-normal">
-              {bucket.from === bucket.to ? bucket.label : `${bucket.from} to ${bucket.to}`}
-              {bucket.to === growth.latestYear ? (
-                <span className="text-ink-2"> (to {formatDate(growth.through)})</span>
-              ) : null}
+    <div className="overflow-x-auto">
+      <table className="w-full min-w-[34rem] border-collapse text-left">
+        <caption className="sr-only">Open sites marked for trucks, by the year they opened</caption>
+        <thead>
+          <tr className="note border-y border-line-strong">
+            <th scope="col" className="py-2.5 pr-3 pl-5 font-normal">
+              Opened
             </th>
-            <td className="num py-2 pr-3 text-right">{formatNumber(bucket.HD)}</td>
-            <td className="num py-2 pr-3 text-right">{formatNumber(bucket.MD)}</td>
-            <td className="num py-2 pr-3 text-right text-ink-2">{formatNumber(bucket.all)}</td>
-            <td className="num py-2 text-right text-ink-2">
-              {formatShare(bucket.HD + bucket.MD, bucket.all)}
-            </td>
+            <th scope="col" className="py-2.5 pr-3 text-right font-normal">
+              Heavy-duty
+            </th>
+            <th scope="col" className="py-2.5 pr-3 text-right font-normal">
+              Medium-duty
+            </th>
+            <th scope="col" className="py-2.5 pr-3 text-right font-normal">
+              All fast charging
+            </th>
+            <th scope="col" className="py-2.5 pr-5 text-right font-normal">
+              Share for trucks
+            </th>
           </tr>
-        ))}
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          {growth.buckets.map((bucket) => (
+            <tr key={bucket.key} className="border-b border-line last:border-b-0">
+              <th scope="row" className="num py-2.5 pr-3 pl-5 font-normal">
+                {bucket.from === bucket.to ? bucket.label : `${bucket.from} to ${bucket.to}`}
+                {bucket.to === growth.latestYear ? (
+                  <span className="text-ink-2"> (to {formatDate(growth.through)})</span>
+                ) : null}
+              </th>
+              <td className="num py-2.5 pr-3 text-right">{formatNumber(bucket.HD)}</td>
+              <td className="num py-2.5 pr-3 text-right">{formatNumber(bucket.MD)}</td>
+              <td className="num py-2.5 pr-3 text-right text-ink-2">{formatNumber(bucket.all)}</td>
+              <td className="num py-2.5 pr-5 text-right text-ink-2">
+                {formatShare(bucket.HD + bucket.MD, bucket.all)}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }

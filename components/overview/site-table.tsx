@@ -1,11 +1,12 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { Badge, Swatch, type MarkKind } from "@/components/charts/figure";
+import { Badge } from "@/components/charts/figure";
+import { Lamp, type LampKind } from "@/components/ui/lamps";
 import { portSummary, statusText, type SiteRow } from "@/lib/data/overview";
 import { cx } from "@/lib/cx";
 import { formatNumber, formatPower } from "@/lib/format";
 
-function classKind(site: SiteRow): MarkKind {
+function classKind(site: SiteRow): LampKind {
   const heavy = site.vehicleClass === "HD";
   if (site.status === "P") return heavy ? "hd-planned" : "md-planned";
   return heavy ? "hd" : "md";
@@ -32,7 +33,8 @@ export function SiteName({ site, badge }: { site: SiteRow; badge?: number }) {
 
 /**
  * Sites as a reference table: each one's power and ports beside its tag, so
- * readers can judge the federal record for themselves.
+ * readers can judge the federal record for themselves. It runs edge to edge in
+ * its card and scrolls sideways inside it on a narrow screen.
  */
 export function SiteTable({
   sites,
@@ -44,21 +46,21 @@ export function SiteTable({
   sites: SiteRow[];
   caption: string;
   showClass?: boolean;
-  /** Numbered badges for some rows, by site id, matching marks on a figure. */
+  /** Numbered badges for some rows, by site id, matching marks on a map. */
   badges?: Map<number, number>;
   className?: string;
 }) {
   const head = (label: ReactNode, right = false) => (
-    <th scope="col" className={cx("py-2.5 pr-4 font-normal last:pr-0", right && "text-right")}>
+    <th scope="col" className={cx("py-2.5 pr-4 font-normal whitespace-nowrap first:pl-5 last:pr-5", right && "text-right")}>
       {label}
     </th>
   );
   return (
     <div className={cx("overflow-x-auto", className)}>
-      <table className="w-full min-w-[52rem] border-collapse text-left text-[0.9375rem]">
+      <table className="w-full min-w-[54rem] border-collapse text-left">
         <caption className="sr-only">{caption}</caption>
         <thead>
-          <tr className="note border-b border-line-strong text-ink-3">
+          <tr className="note border-y border-line-strong">
             {head("Site")}
             {showClass ? head("Marked for") : null}
             {head("Network")}
@@ -70,14 +72,14 @@ export function SiteTable({
         </thead>
         <tbody>
           {sites.map((site) => (
-            <tr key={site.id} className="border-b border-line align-top transition-colors hover:bg-panel">
-              <th scope="row" className="py-3 pr-4 font-normal">
+            <tr key={site.id} className="border-b border-line align-top last:border-b-0 hover:bg-paper">
+              <th scope="row" className="py-3 pr-4 pl-5 font-normal">
                 <SiteName site={site} badge={badges?.get(site.id)} />
               </th>
               {showClass ? (
                 <td className="py-3 pr-4 whitespace-nowrap text-ink-2">
                   <span className="flex items-center gap-2">
-                    <Swatch kind={classKind(site)} />
+                    <Lamp kind={classKind(site)} />
                     {CLASS_TEXT[site.vehicleClass ?? ""] ?? "Not reported"}
                   </span>
                 </td>
@@ -86,11 +88,13 @@ export function SiteTable({
               <td className="py-3 pr-4 text-ink-2">{statusText(site)}</td>
               <td className="num py-3 pr-4 text-right whitespace-nowrap">{formatPower(site.maxKw)}</td>
               <td className="num py-3 pr-4 text-right">{formatNumber(site.ports)}</td>
-              <td className="num py-3 text-sm text-ink-2">
+              <td className="num py-3 pr-5 text-sm text-ink-2">
                 {site.groups.length ? (
                   <ul>
                     {portSummary(site.groups).map((line) => (
-                      <li key={line}>{line}</li>
+                      <li key={line} className="whitespace-nowrap">
+                        {line}
+                      </li>
                     ))}
                   </ul>
                 ) : (

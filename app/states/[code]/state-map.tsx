@@ -23,9 +23,8 @@ export function StateMap({ detail }: { detail: StateDetail }) {
   return (
     <TooltipLayer>
       <Figure
-        n={1}
-        title={`Public fast charging, ${row.name}`}
-        asOf={date}
+        title={`Public fast charging in ${row.name}`}
+        description={`As of ${date}.`}
         bodyClassName="pt-4"
         legend={
           <Legend
