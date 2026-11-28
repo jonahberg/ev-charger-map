@@ -65,7 +65,7 @@ export function Where({ overview }: { overview: Overview }) {
               />
             }
           >
-            <div>
+            <div className="min-w-0">
               <p className="note text-ink-2">Heavy-duty, every state with one</p>
               <RankTable
                 kind="hd"
@@ -77,7 +77,7 @@ export function Where({ overview }: { overview: Overview }) {
                 heads={["Ports"]}
               />
             </div>
-            <div>
+            <div className="min-w-0">
               <p className="note text-ink-2">Medium-duty, top {states.md.length}</p>
               <RankTable
                 kind="md"

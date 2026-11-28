@@ -86,7 +86,7 @@ export function ExpectedDates({ sites, date, passed }: { sites: SiteRow[]; date:
           return (
             <div key={key} className="note num flex-1 pt-2 text-center text-ink-3">
               <span className="max-sm:hidden">{quarter}</span>
-              <span className={cx("block", !showYear && "invisible")}>{year}</span>
+              <span className="block">{showYear ? year : "\u00a0"}</span>
             </div>
           );
         })}

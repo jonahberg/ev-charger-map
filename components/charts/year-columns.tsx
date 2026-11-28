@@ -103,7 +103,14 @@ export function YearColumns({ growth }: { growth: Growth }) {
         <div className="flex">
           {buckets.map((bucket, index) => (
             <div key={bucket.key} className="note num flex-1 pt-2 text-center text-ink-3">
-              {bucket.from === bucket.to ? bucket.label : `${bucket.from}–${String(bucket.to).slice(2)}`}
+              <span className="max-sm:hidden">
+                {bucket.from === bucket.to ? bucket.label : `${bucket.from}–${String(bucket.to).slice(2)}`}
+              </span>
+              <span className="sm:hidden">
+                {bucket.from === bucket.to
+                  ? `’${String(bucket.from).slice(2)}`
+                  : `’${String(bucket.from).slice(2)}–${String(bucket.to).slice(2)}`}
+              </span>
               {index === latest ? (
                 <span className="block text-ink-3 max-sm:hidden">to {shortDate(growth.through)}</span>
               ) : null}

@@ -24,6 +24,11 @@ export function stateName(code: string): string {
   return STATE_NAMES[code] ?? code;
 }
 
+/** The name as running text uses it: "DC" for the District of Columbia. */
+export function shortName(code: string): string {
+  return code === "DC" ? "DC" : stateName(code);
+}
+
 /** "CA" -> "ca", the form used in URLs. */
 export function stateSlug(code: string): string {
   return code.toLowerCase();
@@ -181,7 +186,7 @@ const count = (value: number) => new Intl.NumberFormat("en-US").format(value);
 /** The opening sentences of a state's page, written from its counts. */
 export function stateLede(row: StateRow): string {
   if (row.open === 0) {
-    return `${row.name} has no open public fast-charging site on record.`;
+    return `${shortName(row.code)} has no open public fast-charging site on record.`;
   }
   const sites = `${count(row.open)} open public fast-charging ${row.open === 1 ? "site" : "sites"}`;
   let marked: string;
@@ -201,5 +206,5 @@ export function stateLede(row: StateRow): string {
   const more = planned
     ? ` ${count(planned)} more ${planned === 1 ? "site" : "sites"} marked for trucks ${planned === 1 ? "is" : "are"} planned.`
     : "";
-  return `${row.name} has ${sites}. ${marked}${more}`;
+  return `${shortName(row.code)} has ${sites}. ${marked}${more}`;
 }

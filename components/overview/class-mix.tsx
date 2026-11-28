@@ -39,9 +39,9 @@ export function ClassMix({ overview }: { overview: Overview }) {
 
         <Panel>
           <Lead className="mt-0">
-            Federal records say a medium-duty truck can reach {formatNumber(mix.MD)} open sites and a
-            heavy-duty truck {formatNumber(mix.HD)}: {formatShare(trucks, mix.total)} of{" "}
-            {formatNumber(mix.total)} together.
+            Federal records say a medium-duty truck can reach {formatNumber(trucks)} open sites,{" "}
+            {formatShare(trucks, mix.total)} of {formatNumber(mix.total)}, and a heavy-duty truck{" "}
+            {formatNumber(mix.HD)} of them.
             {mix.none > 0
               ? " A blank class means not reported, not cars only, so every truck count on this site is a floor."
               : null}

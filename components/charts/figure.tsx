@@ -27,7 +27,7 @@ export function Figure({
   bodyClassName?: string;
 }) {
   return (
-    <figure className={cx("flex flex-col border border-line-strong", className)}>
+    <figure className={cx("flex min-w-0 flex-col border border-line-strong", className)}>
       <div className="sheet relative flex flex-1 flex-col">
         <figcaption className="note flex items-baseline justify-between gap-4 px-4 pt-3.5 text-ink-3">
           <span>

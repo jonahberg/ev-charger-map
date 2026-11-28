@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { Swatch } from "@/components/charts/figure";
 import { Body, Heading, Lead, Panel, TableFrame } from "@/components/overview/layout";
 import { SiteName, SiteTable } from "@/components/overview/site-table";
@@ -10,6 +11,7 @@ import {
   aboutMiles,
   codeFromSlug,
   rankText,
+  shortName,
   STATE_CODES,
   stateLede,
   stateName,
@@ -55,7 +57,35 @@ function Fact({
   );
 }
 
-export default async function StatePage({ params }: { params: Promise<{ code: string }> }) {
+/**
+ * The page reads its URL inside Suspense, so the route's shared shell stays
+ * free of one state's data. Every state is prerendered whole at build time;
+ * the fallback only shows for a code the build did not know.
+ */
+export default function StatePage({ params }: { params: Promise<{ code: string }> }) {
+  return (
+    <Suspense fallback={<StateFallback />}>
+      <StateContent params={params} />
+    </Suspense>
+  );
+}
+
+function StateFallback() {
+  return (
+    <Page>
+      <header className="pt-10 sm:pt-14">
+        <nav aria-label="Breadcrumb" className="note text-ink-3">
+          <Link href="/states" className="hover:text-ink">
+            States
+          </Link>
+        </nav>
+        <div className="mt-5 h-[7.5rem] max-w-[56ch]" aria-busy="true" />
+      </header>
+    </Page>
+  );
+}
+
+async function StateContent({ params }: { params: Promise<{ code: string }> }) {
   const code = codeFromSlug((await params).code);
   if (!code) notFound();
   const detail = await getStateDetail(code);
@@ -132,7 +162,7 @@ export default async function StatePage({ params }: { params: Promise<{ code: st
                     {nearestHeavy.site.name}
                   </Link>{" "}
                   in {nearestHeavy.site.city}, {nearestHeavy.site.state}, {aboutMiles(nearestHeavy.miles)}{" "}
-                  from the {row.name} line.
+                  from the {shortName(row.code)} line.
                 </Body>
               ) : null}
             </>
@@ -143,8 +173,8 @@ export default async function StatePage({ params }: { params: Promise<{ code: st
               </h2>
               <Lead className="text-lg">
                 {row.open > 0
-                  ? `None of ${row.name}'s ${plural(row.open, "open fast-charging site")} has a federal record that says a medium- or heavy-duty truck can reach it.`
-                  : `${row.name} has no open fast-charging site on record.`}
+                  ? `None of ${shortName(row.code)}'s ${plural(row.open, "open fast-charging site")} has a federal record that says a medium- or heavy-duty truck can reach it.`
+                  : `${shortName(row.code)} has no open fast-charging site on record.`}
               </Lead>
               {nearest.length > 0 ? (
                 nearestFar ? (
@@ -178,7 +208,8 @@ export default async function StatePage({ params }: { params: Promise<{ code: st
                       ))}
                     </ol>
                     <p className="mt-3 text-sm text-ink-3">
-                      Straight-line distance to the nearest point of the {row.name} border or coast.
+                      Straight-line distance to the nearest point of the {shortName(row.code)} border or
+                      coast.
                     </p>
                   </>
                 )

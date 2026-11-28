@@ -51,7 +51,7 @@ export function StateMap({ detail }: { detail: StateDetail }) {
             viewBox={`0 0 ${map.width} ${map.height}`}
             className="absolute inset-0 size-full overflow-hidden"
           >
-            <path d={map.around} className="fill-none stroke-line" strokeWidth={0.75} />
+            <path d={map.around} className="fill-none stroke-line-strong" strokeWidth={0.75} />
             <path d={map.land} className="fill-land stroke-line-strong" strokeWidth={1} />
             <path d={map.borders} className="fill-none stroke-line-strong" strokeWidth={0.6} />
             <path

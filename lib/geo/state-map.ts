@@ -56,7 +56,7 @@ export interface StateFrame {
   height: number;
   /** The state's land, as SVG path data. */
   land: string;
-  /** Neighbouring land, clipped to the frame. */
+  /** Every state border and coast inside the frame, as lines (lines clip cleanly at the frame's edge). */
   around: string;
   /** Borders between states inside the frame. */
   borders: string;
@@ -94,10 +94,6 @@ export function stateFrame(code: string, maxWidth = 760, maxHeight = 560): State
     [width, height],
   ]);
 
-  const others: FeatureCollection<Geometry, StateProperties> = {
-    type: "FeatureCollection",
-    features: collection.features.filter((item) => item !== shape),
-  };
   const borders = mesh(topology, topology.objects.states, (a, b) => a !== b);
 
   // Measure a degree of longitude across the middle of the frame.
@@ -112,7 +108,7 @@ export function stateFrame(code: string, maxWidth = 760, maxHeight = 560): State
     height,
     unitsPerMile: miles > 0 ? units / miles : 0,
     land: path(shape) ?? "",
-    around: path(others) ?? "",
+    around: path(mesh(topology, topology.objects.states)) ?? "",
     borders: path(borders) ?? "",
     project(lng, lat) {
       const point = projection([lng, lat]);

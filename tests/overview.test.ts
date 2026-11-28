@@ -331,5 +331,6 @@ describe("stateLede", () => {
       "Puerto Rico has 1 open public fast-charging site. Federal records do not mark it for medium- or heavy-duty trucks.",
     );
     expect(lede("WY")).toBe("Wyoming has no open public fast-charging site on record.");
+    expect(lede("DC")).toBe("DC has no open public fast-charging site on record.");
   });
 });

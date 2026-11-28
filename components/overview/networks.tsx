@@ -83,7 +83,7 @@ export function Networks({ overview }: { overview: Overview }) {
               />
             }
           >
-            <div>
+            <div className="min-w-0">
               <p className="note text-ink-2">
                 Heavy-duty, {plural(hd.sites, "site")}, {plural(hd.ports, "fast port")}
               </p>
@@ -96,7 +96,7 @@ export function Networks({ overview }: { overview: Overview }) {
                 heads={["Sites", "States", "Top power"]}
               />
             </div>
-            <div>
+            <div className="min-w-0">
               <p className="note text-ink-2">
                 Medium-duty, {plural(md.sites, "site")}, {plural(md.ports, "fast port")}
               </p>

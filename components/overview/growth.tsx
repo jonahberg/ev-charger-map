@@ -61,7 +61,7 @@ export function Growth({ overview }: { overview: Overview }) {
               {peak.year} {peakPartial ? "has" : "had"} the most{peakPartial ? " so far" : ""},{" "}
               {formatNumber(peak.count)}.
               {peakNetworks.length === 2 && peakFromTop > peak.count / 2
-                ? ` Two networks, ${joinNames(peakNetworks.map((network) => network.name))}, opened ${formatNumber(peakFromTop)} of them.`
+                ? ` Two networks, ${joinNames(peakNetworks.map((network) => network.name))}, account for ${formatNumber(peakFromTop)} of them.`
                 : ""}
             </Lead>
           ) : null}

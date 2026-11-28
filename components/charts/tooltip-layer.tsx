@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
+import { cx } from "@/lib/cx";
 import { createTooltipController, Tooltip, TooltipContent } from "@/components/ui/tooltip";
 import { Swatch } from "./figure";
 import type { Tip } from "./tip";
@@ -37,7 +38,7 @@ export function TooltipLayer({ children, className }: { children: ReactNode; cla
 
   return (
     <div
-      className={className}
+      className={cx("min-w-0", className)}
       onPointerOver={(event) => {
         if (event.pointerType !== "touch") show(event.target);
       }}
