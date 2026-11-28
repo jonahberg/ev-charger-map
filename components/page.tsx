@@ -3,7 +3,7 @@ import { cx } from "@/lib/cx";
 
 /** The page-width container every content page sits in. */
 export function Page({ children, className }: { children: ReactNode; className?: string }) {
-  return <div className={cx("mx-auto w-full max-w-[90rem] px-5 sm:px-10", className)}>{children}</div>;
+  return <div className={cx("w-full max-w-[86rem] px-5 sm:px-8", className)}>{children}</div>;
 }
 
 /** A page's title and one-paragraph introduction. */
@@ -17,11 +17,9 @@ export function PageHeader({
   children?: ReactNode;
 }) {
   return (
-    <header className="pt-10 pb-8 sm:pt-14">
-      <h1 className="max-w-[22ch] text-5xl leading-[1.02] font-medium tracking-[-0.04em] text-balance sm:text-7xl">
-        {title}
-      </h1>
-      {lede ? <p className="mt-4 max-w-[64ch] text-lg text-ink-2">{lede}</p> : null}
+    <header className="pt-7 pb-6 sm:pt-9">
+      <h1 className="max-w-[26ch] text-display text-balance">{title}</h1>
+      {lede ? <p className="mt-3 max-w-[64ch] text-[1.0625rem] text-ink-2">{lede}</p> : null}
       {children}
     </header>
   );
@@ -42,8 +40,8 @@ export function Section({
   className?: string;
 }) {
   return (
-    <section id={id} className={cx("mt-16 scroll-mt-20", className)}>
-      <h2 className="text-3xl font-medium tracking-[-0.03em] sm:text-4xl">{title}</h2>
+    <section id={id} className={cx("mt-12 scroll-mt-20", className)}>
+      <h2 className="text-2xl font-semibold tracking-[-0.02em]">{title}</h2>
       {lede ? <p className="mt-2 max-w-[70ch] text-ink-2">{lede}</p> : null}
       <div className="mt-6">{children}</div>
     </section>

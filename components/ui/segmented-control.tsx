@@ -10,7 +10,7 @@ type Variant = "bar" | "tabs";
 type RootProps = Omit<ComponentProps<typeof Root>, "children"> & { children: ReactNode; variant?: Variant };
 
 const ROOT: Record<Variant, string> = {
-  bar: "relative isolate inline-flex max-w-full border border-line-strong data-[orientation=vertical]:flex-col",
+  bar: "relative isolate inline-flex max-w-full flex-wrap border border-line-strong data-[orientation=vertical]:flex-col",
   tabs: "relative isolate grid w-full grid-flow-row sm:auto-cols-fr sm:grid-flow-col",
 };
 const INDICATOR: Record<Variant, string> = {
@@ -18,7 +18,7 @@ const INDICATOR: Record<Variant, string> = {
   tabs: "border border-ink",
 };
 const ITEM: Record<Variant, string> = {
-  bar: "px-3.5 py-2 text-sm font-medium whitespace-nowrap text-ink-2 hover:text-ink data-checked:text-paper",
+  bar: "min-h-9 px-3.5 py-1.5 text-sm font-medium whitespace-nowrap text-ink-2 hover:text-ink data-checked:text-paper",
   tabs: "group border-line-strong px-4 py-3.5 text-left text-ink-2 hover:text-ink data-checked:text-ink max-sm:border-t max-sm:first-of-type:border-t-0 sm:border-l sm:first-of-type:border-l-0",
 };
 

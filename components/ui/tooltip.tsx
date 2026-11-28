@@ -7,7 +7,11 @@ import {
 import type { ComponentProps } from "react";
 import { withClass } from "@/lib/cx";
 
-/** A short hint on hover and keyboard focus. Plain text only; nothing inside can be pressed. */
+/**
+ * A short hint on hover and keyboard focus. For charts, share one tooltip
+ * between many marks with `createTooltipController()` and a payload.
+ * Tooltips never open on touch, so nothing may live only in one.
+ */
 export const Tooltip = Root;
 export const TooltipTrigger = Trigger;
 export { createTooltipController };
@@ -18,9 +22,8 @@ export function TooltipContent<Payload = unknown>({
 }: ComponentProps<typeof Content<Payload>>) {
   return (
     <Content<Payload>
-      sideOffset={8}
       className={withClass(
-        "pointer-events-none max-w-72 border border-line-strong bg-panel px-2.5 py-1.5 text-[0.8125rem] leading-snug text-ink transition-opacity duration-100 data-ending-style:opacity-0 data-instant:transition-none data-starting-style:opacity-0 motion-reduce:transition-none",
+        "z-50 max-w-[19rem] border border-line-strong bg-paper px-3 py-2.5 text-sm text-ink transition-opacity duration-100 data-ending-style:opacity-0 data-starting-style:opacity-0 data-instant:transition-none motion-reduce:transition-none",
         className,
       )}
       {...props}
