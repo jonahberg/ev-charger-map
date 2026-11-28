@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { CardTitle } from "@/components/page";
+import { Lamp, siteLampClass } from "@/components/ui/lamps";
 import { SegmentedControl, SegmentedItem } from "@/components/ui/segmented-control";
 import { cx } from "@/lib/cx";
 import { formatNumber, formatPower, plural } from "@/lib/format";
@@ -60,17 +62,9 @@ const STRIP_WIDTH = 900;
 const pct = (mile: number, miles: number) => `${(mile / miles) * 100}%`;
 
 function markClass(site: StripSite) {
-  const heavy = site.vehicleClass === "HD";
   return cx(
     "absolute block -translate-x-1/2 -translate-y-1/2 transition-[scale] duration-200 hover:scale-150 focus-visible:scale-150 motion-reduce:transition-none",
-    heavy ? (site.megawatt ? "z-20 size-3.5" : "z-20 size-2.5") : "z-10 size-[5px]",
-    site.planned
-      ? heavy
-        ? "border-[1.5px] border-hd bg-paper"
-        : "border border-md bg-paper"
-      : heavy
-        ? "bg-hd shadow-[0_0_0_2px_var(--paper),0_0_18px_2px_color-mix(in_oklab,var(--hd)_45%,transparent)]"
-        : "bg-md shadow-[0_0_0_1px_var(--paper)]",
+    siteLampClass({ heavy: site.vehicleClass === "HD", planned: site.planned, megawatt: site.megawatt }),
   );
 }
 
@@ -126,15 +120,15 @@ export function RouteStrip(props: StripProps) {
   );
 
   const legend = (
-    <ul className="note flex flex-wrap gap-x-5 gap-y-2 px-4 pb-3.5 text-ink-2">
+    <ul className="note flex flex-wrap gap-x-5 gap-y-2">
       <li className="flex items-center gap-2">
-        <span aria-hidden className="size-2.5 bg-hd" /> Heavy-duty
+        <Lamp kind="hd" /> Heavy-duty
       </li>
       <li className="flex items-center gap-2">
-        <span aria-hidden className="size-[5px] bg-md" /> Medium-duty
+        <Lamp kind="md" /> Medium-duty
       </li>
       <li className="flex items-center gap-2">
-        <span aria-hidden className="size-2.5 border-[1.5px] border-hd" /> Planned
+        <Lamp kind="hd-planned" /> Planned
       </li>
       <li className="flex items-center gap-2">
         <span aria-hidden className="flex w-6 items-center">
@@ -160,34 +154,33 @@ export function RouteStrip(props: StripProps) {
   );
 
   return (
-    <figure className="border border-line-strong">
-      <div ref={ref} className="sheet relative" {...handlers}>
-        <figcaption className="note flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 pt-3.5 text-ink-3">
-          <span>
-            Fig. 1 / {name}, {from} to {to}, {formatNumber(Math.round(miles))} mi
-          </span>
-          <span className="num shrink-0">As of {asOf}</span>
-        </figcaption>
-
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 px-4 pt-3">
-          <span className="note text-ink-3">Gaps between</span>
-          <SegmentedControl
-            aria-label="Measure gaps between"
-            value={gapSet}
-            onValueChange={(next) => {
-              if (next) setGapSet(next as GapSet);
-            }}
-          >
-            {GAP_SETS.map((set) => (
-              <SegmentedItem key={set.value} value={set.value}>
-                {set.label}
-              </SegmentedItem>
-            ))}
-          </SegmentedControl>
-        </div>
-
+    <figure className="flex min-w-0 flex-col border border-line-strong bg-panel">
+      <CardTitle
+        className="border-b border-line-strong p-5"
+        title={`${name}, ${from} to ${to}`}
+        description={`The route drawn straight, ${formatNumber(Math.round(miles))} miles end to end, with every truck site within ${threshold} miles at its mile. Sites as of ${asOf}.`}
+        actions={
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+            <span className="note">Gaps between</span>
+            <SegmentedControl
+              aria-label="Measure gaps between"
+              value={gapSet}
+              onValueChange={(next) => {
+                if (next) setGapSet(next as GapSet);
+              }}
+            >
+              {GAP_SETS.map((set) => (
+                <SegmentedItem key={set.value} value={set.value}>
+                  {set.label}
+                </SegmentedItem>
+              ))}
+            </SegmentedControl>
+          </div>
+        }
+      />
+      <div ref={ref} className="relative" {...handlers}>
         {/* Horizontal strip */}
-        <div className="hidden overflow-x-auto px-4 pt-4 pb-2 lg:block">
+        <div className="hidden overflow-x-auto px-5 pt-5 pb-2 lg:block">
           <div
             className="relative h-[232px] w-full"
             style={{ minWidth: STRIP_WIDTH }}
@@ -200,7 +193,7 @@ export function RouteStrip(props: StripProps) {
                 aria-hidden
                 className={cx(
                   "absolute inset-y-0 border-line",
-                  index % 2 ? "bg-panel" : "",
+                  index % 2 ? "bg-ink/[0.04]" : "",
                   index > 0 && "border-l",
                 )}
                 style={{ left: pct(run.from, miles), width: pct(run.to - run.from, miles) }}
@@ -318,7 +311,7 @@ export function RouteStrip(props: StripProps) {
         </div>
 
         {/* Vertical strip */}
-        <div className="px-4 pt-4 pb-2 lg:hidden">
+        <div className="px-5 pt-5 pb-2 lg:hidden">
           <div
             className="relative mx-auto w-full max-w-[24rem]"
             style={{ height: height + 24 }}
@@ -332,7 +325,7 @@ export function RouteStrip(props: StripProps) {
                   aria-hidden
                   className={cx(
                     "absolute inset-x-0 border-line",
-                    index % 2 ? "bg-panel" : "",
+                    index % 2 ? "bg-ink/[0.04]" : "",
                     index > 0 && "border-t",
                   )}
                   style={{ top: py(run.from), height: py(run.to - run.from) }}
@@ -441,8 +434,6 @@ export function RouteStrip(props: StripProps) {
           </div>
         </div>
 
-        {legend}
-
         {tipSite && tip ? (
           <TipBox tip={tip}>
             <p className="font-medium">{tipSite.name}</p>
@@ -460,6 +451,7 @@ export function RouteStrip(props: StripProps) {
           </TipBox>
         ) : null}
       </div>
+      <figcaption className="mt-auto border-t border-line-strong px-5 py-3.5">{legend}</figcaption>
     </figure>
   );
 }

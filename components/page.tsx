@@ -93,17 +93,24 @@ export function CardTitle({
   );
 }
 
-/** A headline number in the dot-matrix face, with what it counts above and a short caption under it. */
+/**
+ * A headline number in the dot-matrix face, with what it counts above and a
+ * short caption under it. A value with no digits, such as "None", is set in
+ * plain type, since the dot-matrix face is for figures only.
+ */
 export function Stat({
   label,
   value,
   unit,
   caption,
   tone,
+  compact = false,
   className,
 }: {
   label: string;
   value: string;
+  /** A smaller figure on wide screens, for a row of five. */
+  compact?: boolean;
   /** A unit set beside the figure in plain type, such as "mi". */
   unit?: string;
   caption?: ReactNode;
@@ -116,7 +123,11 @@ export function Stat({
       <p className="mt-3 flex flex-wrap items-baseline gap-x-2 gap-y-1">
         <span
           className={cx(
-            "readout text-[3rem] sm:text-[3.5rem]",
+            /\d/.test(value)
+              ? compact
+                ? "readout text-[3rem] xl:text-[2.75rem]"
+                : "readout text-[3rem] sm:text-[3.5rem]"
+              : "text-[2rem] leading-[1.15] font-semibold tracking-[-0.02em]",
             tone === "hd" && "text-hd [text-shadow:0_0_22px_color-mix(in_oklab,var(--hd)_45%,transparent)]",
             tone === "md" && "text-md",
           )}

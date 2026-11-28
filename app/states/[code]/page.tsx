@@ -117,28 +117,33 @@ async function StateContent({ params }: { params: Promise<{ code: string }> }) {
       <div>
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
           <Stat
+            compact
             label="Heavy-duty sites open"
             value={formatNumber(row.hd)}
             caption={caption(row.hd, ranks.hd)}
             tone={row.hd > 0 ? "hd" : undefined}
           />
           <Stat
+            compact
             label="Medium-duty sites open"
             value={formatNumber(row.md)}
             caption={caption(row.md, ranks.md)}
             tone={row.md > 0 ? "md" : undefined}
           />
           <Stat
+            compact
             label="Fast ports at truck sites"
             value={formatNumber(row.truckPorts)}
             caption={caption(row.truckPorts, ranks.truckPorts)}
           />
           <Stat
+            compact
             label="Planned for trucks"
             value={formatNumber(planned)}
             caption={planned === 0 ? "None on record" : "Permitted or under construction"}
           />
           <Stat
+            compact
             label="All fast-charging sites"
             value={formatNumber(row.open)}
             caption={caption(row.open, ranks.open)}
