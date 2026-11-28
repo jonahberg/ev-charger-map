@@ -4,35 +4,23 @@ import { DATASET_TAG, getSummary, getTruckSites } from "@/lib/data/queries";
 import { hasMegawatt } from "@/lib/data/stats";
 import type { Station } from "@/lib/data/types";
 import { projectUsa } from "@/lib/geo/usa";
+import { indexCorridors, type CorridorIndex } from "./analysis";
 import {
-  earliestPhaseNear,
-  gapsAlong,
-  hubsReached,
-  indexCorridors,
-  longestGap,
-  placeSites,
-  type CorridorIndex,
-  type Gap,
-} from "./analysis";
+  analyseRoute,
+  isOpenHeavy,
+  isOpenTruck,
+  phaseStats,
+  sitesOnCorridors,
+  type CorridorSite,
+  type GapView,
+  type PhaseStat,
+  type PlacedSite,
+} from "./coverage";
 import { CORRIDORS, findRoute, HUBS, INTERSTATES, PORTS } from "./data";
 import { ON_ROUTE_MILES } from "./place";
-import type { Phase, PhaseInfo, PlaceRef, RouteData } from "./types";
+import type { Phase, PlaceRef, RouteData } from "./types";
 
-/** The parts of a truck site the corridor pages show. */
-export interface CorridorSite {
-  id: number;
-  name: string;
-  city: string;
-  state: string;
-  network: string | null;
-  vehicleClass: "HD" | "MD";
-  status: "E" | "P" | "T";
-  maxKw: number;
-  ports: number;
-  megawatt: boolean;
-  lng: number;
-  lat: number;
-}
+export type { CorridorSite, GapEnd, GapView, PhaseStat, PlacedSite } from "./coverage";
 
 function toSite(station: Station): CorridorSite {
   return {
@@ -48,70 +36,6 @@ function toSite(station: Station): CorridorSite {
     maxKw: station.maxKw,
     ports: station.ports,
     megawatt: hasMegawatt(station),
-  };
-}
-
-const isOpenHeavy = (site: { vehicleClass: string; status: string }) => site.vehicleClass === "HD" && site.status === "E";
-const isOpenTruck = (site: { status: string }) => site.status === "E";
-
-/** One end of a gap: a site, or an end of the route. */
-export interface GapEnd {
-  label: string;
-  site: { id: number; name: string } | null;
-}
-
-export interface GapView {
-  from: number;
-  to: number;
-  miles: number;
-  start: GapEnd;
-  end: GapEnd;
-  /** States the gap crosses, in order. */
-  states: string[];
-}
-
-function endLabel(place: PlaceRef, which: "start" | "end", route: RouteData): string {
-  const side =
-    route.direction === "west-east" ? (which === "start" ? "west" : "east") : which === "start" ? "south" : "north";
-  return `the ${side} end near ${place.name}, ${place.state}`;
-}
-
-function gapView(gap: Gap<CorridorSite>, route: RouteData): GapView {
-  const side = (site: CorridorSite | null, which: "start" | "end"): GapEnd =>
-    site
-      ? { label: `${site.city}, ${site.state}`, site: { id: site.id, name: site.name } }
-      : { label: endLabel(which === "start" ? route.from : route.to, which, route), site: null };
-  return {
-    from: gap.from,
-    to: gap.to,
-    miles: gap.miles,
-    start: side(gap.start, "start"),
-    end: side(gap.end, "end"),
-    states: route.states.filter((run) => run.to > gap.from && run.from < gap.to).map((run) => run.state),
-  };
-}
-
-export interface PlacedSite extends CorridorSite {
-  mile: number;
-  offMiles: number;
-}
-
-function analyseRoute(route: RouteData, sites: CorridorSite[]) {
-  const placed: PlacedSite[] = placeSites(route, sites).map((entry) => ({
-    ...entry.site,
-    mile: entry.mile,
-    offMiles: entry.offMiles,
-  }));
-  const stops = (keep: (site: PlacedSite) => boolean) =>
-    placed.filter(keep).map((site) => ({ mile: site.mile, site: site as CorridorSite }));
-  const heavyGaps = gapsAlong(route.miles, stops(isOpenHeavy)).map((gap) => gapView(gap, route));
-  const truckGaps = gapsAlong(route.miles, stops(isOpenTruck)).map((gap) => gapView(gap, route));
-  return {
-    placed,
-    heavyGaps,
-    truckGaps,
-    longestHeavy: longestGap(heavyGaps),
-    longestTruck: longestGap(truckGaps),
   };
 }
 
@@ -132,16 +56,6 @@ export interface RouteSummary {
   truckOpen: number;
   longestHeavy: GapView | null;
   longestTruck: GapView | null;
-}
-
-export interface PhaseStat extends PhaseInfo {
-  /** Open sites within 5 miles of this phase's corridors (corridors are cumulative). */
-  heavyOpen: number;
-  truckOpen: number;
-  heavyPlanned: number;
-  hubAreas: { name: string; reached: boolean }[];
-  /** Whether this phase shares its hub file with another (phases 1 and 2 do). */
-  sharedHubFile: Phase[];
 }
 
 export interface MapMark {
@@ -181,26 +95,8 @@ export async function getCorridorOverview(): Promise<CorridorOverview> {
   const sites = stations.map(toSite);
   const index = corridorsIndex();
 
-  const withPhase = stations.map((station, i) => ({
-    site: sites[i],
-    phase: earliestPhaseNear(index, [station.lng, station.lat], ON_ROUTE_MILES),
-    point: [station.lng, station.lat] as [number, number],
-  }));
-
-  const phases: PhaseStat[] = CORRIDORS.phases.map((info) => {
-    const on = withPhase.filter((entry) => entry.phase !== null && entry.phase <= info.phase);
-    const set = HUBS.sets.find((entry) => entry.phases.includes(info.phase))!;
-    const heavyPoints = withPhase.filter((entry) => isOpenHeavy(entry.site)).map((entry) => entry.point);
-    const reached = hubsReached(set.areas, heavyPoints);
-    return {
-      ...info,
-      heavyOpen: on.filter((entry) => isOpenHeavy(entry.site)).length,
-      truckOpen: on.filter((entry) => isOpenTruck(entry.site)).length,
-      heavyPlanned: on.filter((entry) => entry.site.vehicleClass === "HD" && entry.site.status === "P").length,
-      hubAreas: set.areas.map((area, i) => ({ name: area.name, reached: reached[i] })),
-      sharedHubFile: set.phases.length > 1 ? set.phases : [],
-    };
-  });
+  const withPhase = sitesOnCorridors(index, sites, ON_ROUTE_MILES);
+  const phases: PhaseStat[] = phaseStats(CORRIDORS.phases, HUBS, withPhase);
 
   const routes: RouteSummary[] = INTERSTATES.routes.map((route) => {
     const { placed, longestHeavy, longestTruck } = analyseRoute(route, sites);

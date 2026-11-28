@@ -41,8 +41,8 @@ export interface CorridorMapPhase {
 
 const PHASES: Phase[] = [1, 2, 3, 4];
 
-/** One gray per phase, earliest strongest: the ramp runs from ink to the hairline gray. */
-const PHASE_COLOR: Record<Phase, string> = { 1: "bg-ink", 2: "bg-ink-2", 3: "bg-ink-3", 4: "bg-line-strong" };
+/** Grays from ink to ink-3, earliest strongest; Phases 3 and 4 differ by line weight. */
+const PHASE_COLOR: Record<Phase, string> = { 1: "bg-ink", 2: "bg-ink-2", 3: "bg-ink-3", 4: "bg-ink-3" };
 const PHASE_LEGEND_HEIGHT: Record<Phase, string> = { 1: "h-[3px]", 2: "h-[2.5px]", 3: "h-[2px]", 4: "h-[1.5px]" };
 /** Phases 1 and 2 share one federal hub file. */
 const HUB_LAYER: Record<Phase, string> = { 1: "hubs-1", 2: "hubs-1", 3: "hubs-3", 4: "hubs-4" };
@@ -73,18 +73,21 @@ function PhaseNotes({ stat, national, threshold }: { stat: CorridorMapPhase; nat
         {stat.phase === 4
           ? `The Phase 4 hub map is ${plural(stat.hubAreas.length, "area")}, the contiguous states drawn as one, so a count of hubs says little here; ${formatNumber(reached)} of them ${reached === 1 ? "holds" : "hold"} an open heavy-duty site.`
           : `${formatNumber(reached)} of the ${formatNumber(stat.hubAreas.length)} hub areas drawn for ${
-              shared ? "Phases 1 and 2" : `Phase ${stat.phase}`
+              shared ? `Phases ${stat.sharedHubFile.join(" and ")}` : `Phase ${stat.phase}`
             } ${reached === 1 ? "holds" : "hold"} at least one open heavy-duty site.`}
       </p>
       {stat.phase !== 4 ? (
-        <ul className="mt-5 grid grid-cols-1 border-t border-line-strong text-sm sm:grid-cols-2">
-          {stat.hubAreas.map((area) => (
-            <li key={area.name} className="flex items-baseline justify-between gap-3 border-b border-line py-1.5 pr-3">
-              <span className={area.reached ? "text-ink" : "text-ink-3"}>{area.name}</span>
-              <span className="note shrink-0 text-ink-3">{area.reached ? "Has one" : "None"}</span>
-            </li>
-          ))}
-        </ul>
+        <>
+          <p className="note mt-6 text-ink-3">Hub areas, named by the two largest places inside</p>
+          <ul className="mt-2 grid grid-cols-1 border-t border-line-strong text-sm sm:grid-cols-2">
+            {stat.hubAreas.map((area) => (
+              <li key={area.name} className="flex items-baseline justify-between gap-3 border-b border-line py-1.5 pr-3">
+                <span className={area.reached ? "text-ink" : "text-ink-3"}>{area.name}</span>
+                <span className="note shrink-0 text-ink-3">{area.reached ? "Has one" : "None"}</span>
+              </li>
+            ))}
+          </ul>
+        </>
       ) : null}
     </div>
   );

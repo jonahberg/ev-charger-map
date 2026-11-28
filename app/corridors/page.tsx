@@ -21,6 +21,8 @@ export default async function CorridorsPage() {
   const [first] = overview.phases;
   const firstHubs = first.hubAreas.filter((area) => area.reached).length;
   const routesWithNone = overview.routes.filter((route) => route.heavyOpen === 0).length;
+  const last = overview.phases[overview.phases.length - 1];
+  const span = `${first.years.split("–")[0]} to ${last.years.split("–").pop()}`;
 
   return (
     <Page>
@@ -32,7 +34,8 @@ export default async function CorridorsPage() {
         </h1>
         <p className="mt-8 max-w-[62ch] text-xl leading-snug">
           The Joint Office of Energy and Transportation&rsquo;s strategy names the roads and hub areas where truck
-          charging should come first, in four phases from 2024 to 2040. {formatNumber(firstHubs)} of the{" "}
+          charging should come first, in {formatNumber(overview.phases.length)} phases from {span}.{" "}
+          {formatNumber(firstHubs)} of the{" "}
           {formatNumber(first.hubAreas.length)} hub areas it draws for the first phase{" "}
           {firstHubs === 1 ? "holds" : "hold"} an open heavy-duty site.
           Counts as of {formatDate(overview.date, "long")}, within {overview.thresholdMiles} miles of a corridor.
@@ -149,7 +152,8 @@ export default async function CorridorsPage() {
                       {route.name}
                     </Link>
                     <span className="block text-sm text-ink-2">
-                      {route.from.name}, {route.from.state} to {route.to.name}, {route.to.state}
+                      {route.qualifier ? `${route.qualifier}. ` : ""}Near {route.from.name}, {route.from.state} to near{" "}
+                      {route.to.name}, {route.to.state}
                     </span>
                   </th>
                   <td className="num py-3 pr-4 text-right">{formatNumber(Math.round(route.miles))}</td>

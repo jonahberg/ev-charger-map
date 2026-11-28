@@ -5,7 +5,9 @@ import { Suspense } from "react";
 import { CorridorMethod } from "@/components/corridors/method";
 import { RouteStrip, type StripGap } from "@/components/corridors/route-strip";
 import { Page, Section } from "@/components/page";
+import { endLabel } from "@/lib/corridors/coverage";
 import { findRoute, ROUTE_IDS } from "@/lib/corridors/data";
+import { ON_ROUTE_MILES } from "@/lib/corridors/place";
 import { getRouteDetail, type GapView } from "@/lib/corridors/queries";
 import { networkName, STATUS_LABEL } from "@/lib/data/labels";
 import { formatDate, formatNumber, formatPower, plural } from "@/lib/format";
@@ -21,7 +23,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!route) return { title: "Route not found" };
   return {
     title: `${route.name}${route.qualifier ? ` (${route.qualifier})` : ""} truck charging`,
-    description: `Every charging site federal records mark for trucks within 5 miles of ${route.name}, from ${route.from.name}, ${route.from.state} to ${route.to.name}, ${route.to.state}, and the gaps between them.`,
+    description: `Every charging site federal records mark for trucks within ${ON_ROUTE_MILES} miles of ${route.name}, from ${endLabel(route, "start")} to ${endLabel(route, "end")}, and the gaps between them.`,
   };
 }
 
@@ -37,6 +39,59 @@ function gapEnds(gap: GapView) {
   return `${gap.start.label} to ${gap.end.label}`;
 }
 
+function GapEndCell({ end, mile }: { end: GapView["start"]; mile: number }) {
+  return (
+    <td className="py-2.5 pr-4">
+      {end.site ? (
+        <Link href={`/sites/${end.site.id}`} className="underline decoration-line-strong hover:decoration-ink">
+          {end.label}
+        </Link>
+      ) : (
+        <span className="text-ink-2">{end.label}</span>
+      )}
+      <span className="num block text-sm text-ink-3">Mile {formatNumber(Math.round(mile))}</span>
+    </td>
+  );
+}
+
+/** Every gap along the route, in order, with the longest set in medium weight. */
+function GapTable({ gaps, longest }: { gaps: GapView[]; longest: GapView | null }) {
+  return (
+    <div className="overflow-x-auto border-t border-line-strong">
+      <table className="w-full min-w-[40rem] border-collapse text-left text-[0.9375rem]">
+        <thead>
+          <tr className="border-b border-line-strong text-ink-3">
+            <th scope="col" className="note py-3 pr-4 text-right font-normal">
+              Miles
+            </th>
+            <th scope="col" className="note py-3 pr-4 font-normal">
+              From
+            </th>
+            <th scope="col" className="note py-3 pr-4 font-normal">
+              To
+            </th>
+            <th scope="col" className="note py-3 font-normal">
+              States
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {gaps.map((gap) => (
+            <tr key={gap.from} className="border-b border-line">
+              <td className={`num py-2.5 pr-4 text-right ${gap.from === longest?.from ? "font-medium" : ""}`}>
+                {formatNumber(Math.round(gap.miles))}
+              </td>
+              <GapEndCell end={gap.start} mile={gap.from} />
+              <GapEndCell end={gap.end} mile={gap.to} />
+              <td className="py-2.5 text-ink-2">{gap.states.join(", ")}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 function stripGaps(gaps: GapView[], longest: GapView | null): StripGap[] {
   return gaps.map((gap) => ({ from: gap.from, to: gap.to, miles: gap.miles, longest: gap.from === longest?.from }));
 }
@@ -46,8 +101,10 @@ async function RouteContent({ params }: Params) {
   if (!detail) notFound();
   const { route, sites, heavyGaps, truckGaps, longestHeavy, longestTruck, thresholdMiles: threshold } = detail;
   const title = `${route.name}${route.qualifier ? `, ${route.qualifier}` : ""}`;
-  const fromLabel = `${route.from.name}, ${route.from.state}`;
-  const toLabel = `${route.to.name}, ${route.to.state}`;
+  // Route ends are labelled by the nearest Census place, so always "near".
+  const ends = `from ${endLabel(route, "start")} to ${endLabel(route, "end")}`;
+  const fromLabel = `near ${route.from.name}, ${route.from.state}`;
+  const toLabel = `near ${route.to.name}, ${route.to.state}`;
   const heavyOpen = sites.filter((site) => site.vehicleClass === "HD" && site.status === "E");
   const truckOpen = sites.filter((site) => site.status === "E");
   const planned = sites.filter((site) => site.status === "P");
@@ -75,8 +132,8 @@ async function RouteContent({ params }: Params) {
         <h1 className="mt-5 max-w-[22ch] text-display text-balance">{title}</h1>
         <p className="mt-8 max-w-[64ch] text-xl leading-snug">
           {heavyOpen.length === 0
-            ? `No open site that federal records mark for heavy-duty trucks lies within ${threshold} miles of the ${formatNumber(Math.round(route.miles))} miles from ${fromLabel} to ${toLabel}.`
-            : `${plural(heavyOpen.length, "open site")} that federal records mark for heavy-duty trucks ${heavyOpen.length === 1 ? "lies" : "lie"} within ${threshold} miles of the ${formatNumber(Math.round(route.miles))} miles from ${fromLabel} to ${toLabel}. The longest stretch without one runs ${formatNumber(Math.round(longestHeavy!.miles))} miles, from ${gapEnds(longestHeavy!)}.`}{" "}
+            ? `No open site that federal records mark for heavy-duty trucks lies within ${threshold} miles of its ${formatNumber(Math.round(route.miles))} miles, ${ends}.`
+            : `${plural(heavyOpen.length, "open site")} that federal records mark for heavy-duty trucks ${heavyOpen.length === 1 ? "lies" : "lie"} within ${threshold} miles of its ${formatNumber(Math.round(route.miles))} miles, ${ends}. The longest stretch without one runs ${formatNumber(Math.round(longestHeavy!.miles))} miles, from ${gapEnds(longestHeavy!)}.`}{" "}
           {longestTruck && truckOpen.length
             ? `Counting medium-duty sites too, the longest stretch is ${formatNumber(Math.round(longestTruck.miles))} miles, from ${gapEnds(longestTruck)}.`
             : ""}
@@ -204,56 +261,15 @@ async function RouteContent({ params }: Params) {
         id="gaps"
         lede="Measured along the centerline, from each end of the route and between consecutive open sites marked for heavy-duty trucks."
       >
-        <div className="overflow-x-auto border-t border-line-strong">
-          <table className="w-full min-w-[40rem] border-collapse text-left text-[0.9375rem]">
-            <thead>
-              <tr className="border-b border-line-strong text-ink-3">
-                <th scope="col" className="note py-3 pr-4 text-right font-normal">
-                  Miles
-                </th>
-                <th scope="col" className="note py-3 pr-4 font-normal">
-                  From
-                </th>
-                <th scope="col" className="note py-3 pr-4 font-normal">
-                  To
-                </th>
-                <th scope="col" className="note py-3 font-normal">
-                  States
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {heavyGaps.map((gap) => (
-                <tr key={gap.from} className="border-b border-line">
-                  <td className={`num py-2.5 pr-4 text-right ${gap.from === longestHeavy?.from ? "font-medium" : ""}`}>
-                    {formatNumber(Math.round(gap.miles))}
-                  </td>
-                  <td className="py-2.5 pr-4">
-                    {gap.start.site ? (
-                      <Link href={`/sites/${gap.start.site.id}`} className="underline decoration-line-strong hover:decoration-ink">
-                        {gap.start.label}
-                      </Link>
-                    ) : (
-                      <span className="text-ink-2">{gap.start.label}</span>
-                    )}
-                    <span className="num block text-sm text-ink-3">Mile {formatNumber(Math.round(gap.from))}</span>
-                  </td>
-                  <td className="py-2.5 pr-4">
-                    {gap.end.site ? (
-                      <Link href={`/sites/${gap.end.site.id}`} className="underline decoration-line-strong hover:decoration-ink">
-                        {gap.end.label}
-                      </Link>
-                    ) : (
-                      <span className="text-ink-2">{gap.end.label}</span>
-                    )}
-                    <span className="num block text-sm text-ink-3">Mile {formatNumber(Math.round(gap.to))}</span>
-                  </td>
-                  <td className="py-2.5 text-ink-2">{gap.states.join(", ")}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <GapTable gaps={heavyGaps} longest={longestHeavy} />
+      </Section>
+
+      <Section
+        title="Gaps between open sites, medium-duty or larger"
+        id="gaps-medium"
+        lede="The same measure counting every open site marked for medium-duty or heavy-duty trucks."
+      >
+        <GapTable gaps={truckGaps} longest={longestTruck} />
       </Section>
 
       <Section title="How this route is drawn" id="drawing">

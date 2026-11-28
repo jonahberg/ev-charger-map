@@ -30,11 +30,18 @@ describe("placeLabels", () => {
   });
 
   it("moves a colliding label to a second lane when there is one", () => {
-    const placed = placeLabels([city("Fontana", 100, 1), city("Los Angeles", 110, 9)], { lanes: 2 });
+    // The labels overlap, but Fontana's tick (x = 160) clears the Los Angeles label (x = 69..151).
+    const placed = placeLabels([city("Fontana", 160, 1), city("Los Angeles", 110, 9)], { lanes: 2 });
     expect(placed.map((label) => [label.item, label.lane])).toEqual([
-      ["Fontana", 1],
       ["Los Angeles", 0],
+      ["Fontana", 1],
     ]);
+  });
+
+  it("never lets a label sit across the tick of a label in a farther lane", () => {
+    // Los Angeles slides in from the edge to cover x = 0..82; Fontana's tick at x = 60 would cross it.
+    const placed = placeLabels([city("Los Angeles", 5, 9), city("Fontana", 60, 1)], { lanes: 2, min: 0, max: 900 });
+    expect(placed.map((label) => label.item)).toEqual(["Los Angeles"]);
   });
 
   it("slides labels at the edges back inside the strip", () => {
