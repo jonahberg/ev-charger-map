@@ -163,7 +163,7 @@ export function Finder({ sites }: { sites: Station[] }) {
     <div className="grid h-[calc(100dvh-3.5rem-1px)] min-h-[32rem] md:grid-cols-[22rem_minmax(0,1fr)]">
       <aside className="hidden min-h-0 flex-col border-r border-line md:flex">
         <div className="border-b border-line p-4">
-          <h1 className="text-lg font-bold tracking-tight">Truck charging sites</h1>
+          <h1 className="text-lg font-medium tracking-tight">Truck charging sites</h1>
           <SegmentedControl
             aria-label="Sites to show"
             className="mt-3"
@@ -189,7 +189,7 @@ export function Finder({ sites }: { sites: Station[] }) {
                 <span
                   aria-hidden
                   className={cx(
-                    "mt-1.5 size-3 rounded-full",
+                    "mt-1.5 size-2.5",
                     site.vehicleClass === "HD" ? "border-hd" : "border-md",
                     site.status === "E"
                       ? site.vehicleClass === "HD"
@@ -199,7 +199,7 @@ export function Finder({ sites }: { sites: Station[] }) {
                   )}
                 />
                 <span>
-                  <span className="block leading-snug font-semibold">{site.name}</span>
+                  <span className="block leading-snug font-medium">{site.name}</span>
                   <span className="num block text-sm text-ink-2">
                     {site.city}, {site.state}. {formatPower(site.maxKw)}, {plural(site.ports, "port")}
                     {site.status === "P" ? ", planned" : ""}
