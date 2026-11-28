@@ -1,0 +1,229 @@
+@layer ui-sdk;
+
+@import "tailwindcss";
+
+/*
+ * Design tokens. The site is a lamp board: a black panel of small lamps, lit
+ * where the data is. Words are set plainly in Geist so they read easily; the
+ * dot-matrix face (Doto) is kept for the big figures only.
+ * Two data colors do one job each and nothing else:
+ *   --hd  amber  sites federal records mark for heavy-duty trucks
+ *   --md  blue   sites federal records mark for medium-duty trucks
+ */
+:root {
+  color-scheme: dark;
+  --paper: #0a0a0a;
+  --panel: #050505;
+  --ink: #f4f1ea;
+  --ink-2: #b9b6ae;
+  --ink-3: #8e8b84;
+  --line: #222222;
+  --line-strong: #353535;
+  --sign: #ffb000;
+  --sign-hover: #ffc440;
+  --on-sign: #0a0a0a;
+  --hd: #ffb000;
+  --md: #5aa2ff;
+  --ok: #3ecf8e;
+  --lamp-off: #2a2a2a;
+  --land: #111111;
+  --dust: #8f8f8f;
+}
+
+/*
+ * The same light values in two more places, so they never drift apart in
+ * meaning: "System" on a device set to light (the theme preference writes
+ * data-color-scheme on <html>, see components/theme/color-scheme.ts), and
+ * print, which always uses the light sheet. Keep in step with the block above.
+ */
+@custom-variant light-elsewhere {
+  @media print {
+    @slot;
+  }
+}
+
+:root {
+  @variant light-elsewhere {
+    color-scheme: light;
+    --paper: #ffffff;
+    --panel: #f7f7f7;
+    --ink: #0a0a0a;
+    --ink-2: #555555;
+    --ink-3: #737373;
+    --line: #e4e4e4;
+    --line-strong: #bdbdbd;
+    --sign: #0a0a0a;
+    --sign-hover: #2b2b2b;
+    --on-sign: #ffffff;
+    --hd: #c77700;
+    --md: #2f5fd0;
+    --land: #f1f1f1;
+    --dust: #8f8f8f;
+    --grid: rgb(0 0 0 / 0.045);
+    --ok: #15803d;
+    --lamp-off: #d6d6d6;
+  }
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-panel: var(--panel);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-sign: var(--sign);
+  --color-sign-hover: var(--sign-hover);
+  --color-on-sign: var(--on-sign);
+  --color-hd: var(--hd);
+  --color-md: var(--md);
+  --color-ok: var(--ok);
+  --color-lamp-off: var(--lamp-off);
+  --color-land: var(--land);
+  --color-dust: var(--dust);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", monospace;
+  --font-lamp: var(--font-doto), var(--font-geist-mono), ui-monospace, monospace;
+  --text-display: clamp(2rem, 1.2rem + 2.6vw, 3rem);
+  --text-display--line-height: 1.08;
+  --text-display--letter-spacing: -0.03em;
+  --text-display--font-weight: 600;
+}
+
+@layer base {
+  html {
+    background: var(--paper);
+    color: var(--ink);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--hd) 45%, transparent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--md);
+    outline-offset: 2px;
+  }
+
+  a {
+    text-underline-offset: 0.2em;
+  }
+}
+
+/* Motion answers a press; with reduced motion, nothing slides or fades. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/*
+ * Print: the page content on white, without the site's chrome. Elements that
+ * only make sense on screen carry `print:hidden`; links in running text print
+ * their address.
+ */
+@media print {
+  @page {
+    margin: 16mm 14mm;
+  }
+
+  body {
+    font-size: 10.5pt;
+  }
+
+  .sheet {
+    background-image: none;
+  }
+
+  main a[href^="http"]:not([class*="inline-flex"])::after {
+    content: " (" attr(href) ")";
+    font-size: 0.85em;
+    color: var(--ink-2);
+    word-break: break-all;
+  }
+
+  table,
+  figure,
+  tr,
+  li {
+    break-inside: avoid;
+  }
+
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+}
+
+/* Figures that must line up in columns. */
+@utility num {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* A figure shown as a lit readout: the one place the dot-matrix face is used. */
+@utility readout {
+  font-family: var(--font-lamp);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+/* A quiet label: table column heads, legends, short captions under figures. */
+@utility note {
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  color: var(--ink-2);
+}
+
+/* Kept so older markup still builds: figure plates no longer carry a grid. */
+@utility sheet {
+  background-image: none;
+}
+
+/*
+ * A run of lamps. Set the width to (count × --lamp-size) and the height to a
+ * multiple of --lamp-size; --lamp is the color. `lamps-hollow` draws rings,
+ * used for anything planned.
+ */
+@utility lamps {
+  --lamp-size: 10px;
+  background-image: radial-gradient(circle closest-side, var(--lamp, var(--ink)) 62%, transparent 72%);
+  background-size: var(--lamp-size) var(--lamp-size);
+}
+
+@utility lamps-hollow {
+  --lamp-size: 10px;
+  background-image: radial-gradient(
+    circle closest-side,
+    transparent 40%,
+    var(--lamp, var(--ink)) 46%,
+    var(--lamp, var(--ink)) 66%,
+    transparent 74%
+  );
+  background-size: var(--lamp-size) var(--lamp-size);
+}
+
+/* A map layer served as an SVG and painted in a theme color through a mask. */
+@utility map-layer {
+  position: absolute;
+  inset: 0;
+  mask-repeat: no-repeat;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+}
