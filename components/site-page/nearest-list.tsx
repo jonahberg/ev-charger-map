@@ -9,7 +9,9 @@ import { ClassMark } from "./class-mark";
 /** The closest public truck sites, by great-circle distance, as a ruled list edge to edge in its card. */
 export function NearestList({ sites }: { sites: NearbySite[] }) {
   if (sites.length === 0) {
-    return <p className="border-t border-line px-5 py-4 text-ink-2">No other public truck sites are on record.</p>;
+    return (
+      <p className="border-t border-line px-5 py-4 text-ink-2">No other public truck sites are on record.</p>
+    );
   }
   return (
     <ol className="border-t border-line-strong">

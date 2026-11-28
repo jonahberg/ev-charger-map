@@ -37,7 +37,11 @@ export function YearColumns({ growth }: { growth: Growth }) {
     <div aria-hidden>
       <div className="flex min-h-40 items-end justify-between gap-1 border-b border-line-strong pb-1">
         {buckets.map((bucket) => (
-          <div key={bucket.key} className="flex flex-col items-center gap-2" data-tip={bucketTip(bucket, growth)}>
+          <div
+            key={bucket.key}
+            className="flex flex-col items-center gap-2"
+            data-tip={bucketTip(bucket, growth)}
+          >
             <span className="num text-sm font-medium sm:text-[0.9375rem]">
               {formatNumber(bucket.HD + bucket.MD)}
             </span>
@@ -73,7 +77,9 @@ export function YearColumns({ growth }: { growth: Growth }) {
               )}
             </span>
             {index === buckets.length - 1 ? (
-              <span className="note block whitespace-nowrap max-sm:hidden">to {formatDate(growth.through).replace(/, \d{4}$/, "")}</span>
+              <span className="note block whitespace-nowrap max-sm:hidden">
+                to {formatDate(growth.through).replace(/, \d{4}$/, "")}
+              </span>
             ) : null}
           </div>
         ))}

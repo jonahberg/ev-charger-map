@@ -21,7 +21,8 @@ function label(row: StateRow): string {
   if (row.hd > 0) {
     return `${row.name}: ${plural(row.hd, "open site")} marked for heavy-duty trucks, ${formatNumber(row.md)} for medium-duty.`;
   }
-  if (row.md > 0) return `${row.name}: ${plural(row.md, "open site")} marked for medium-duty trucks, none for heavy-duty.`;
+  if (row.md > 0)
+    return `${row.name}: ${plural(row.md, "open site")} marked for medium-duty trucks, none for heavy-duty.`;
   return `${row.name}: no open site marked for trucks.`;
 }
 

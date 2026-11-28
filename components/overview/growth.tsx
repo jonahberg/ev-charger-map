@@ -72,8 +72,8 @@ export function Growth({ overview }: { overview: Overview }) {
         ) : null}
         <p className="mt-3 text-ink-2">
           The chart counts today&rsquo;s records by the open date each one lists. It cannot show when a record
-          gained its truck tag, sites that have closed are gone from the data, and AFDC says some open dates are
-          approximate.{" "}
+          gained its truck tag, sites that have closed are gone from the data, and AFDC says some open dates
+          are approximate.{" "}
           {growth.undated === 0
             ? "Every open site marked for trucks lists an open date."
             : `${plural(growth.undated, "open site")} marked for trucks ${growth.undated === 1 ? "lists" : "list"} no open date and ${growth.undated === 1 ? "is" : "are"} left out.`}

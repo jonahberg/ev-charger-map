@@ -94,7 +94,9 @@ function PhaseNotes({
       {stat.phase !== 4 ? (
         <div className="mt-auto pt-6">
           <h3 className="font-semibold">Hub areas</h3>
-          <p className="note mt-0.5">Named by the two largest places inside. A lit lamp holds an open heavy-duty site.</p>
+          <p className="note mt-0.5">
+            Named by the two largest places inside. A lit lamp holds an open heavy-duty site.
+          </p>
           <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm">
             {stat.hubAreas.map((area) => (
               <li key={area.name} className="flex items-center gap-2">

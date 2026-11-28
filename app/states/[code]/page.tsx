@@ -86,7 +86,8 @@ async function StateContent({ params }: { params: Promise<{ code: string }> }) {
   const nearestFar = nearest.length > 0 && nearest[0].miles > 500;
   const hasTrucks = row.md + row.hd > 0;
   const count = (status: string, vehicleClass?: string) =>
-    sites.filter((site) => site.status === status && (!vehicleClass || site.vehicleClass === vehicleClass)).length;
+    sites.filter((site) => site.status === status && (!vehicleClass || site.vehicleClass === vehicleClass))
+      .length;
   const sitesBy = {
     hd: count("E", "HD"),
     md: count("E", "MD"),
@@ -151,7 +152,8 @@ async function StateContent({ params }: { params: Promise<{ code: string }> }) {
           />
         </div>
         <p className="note mt-3">
-          Ranks are among the 50 states, DC and Puerto Rico. Counts are open public sites unless marked planned.
+          Ranks are among the 50 states, DC and Puerto Rico. Counts are open public sites unless marked
+          planned.
         </p>
       </div>
 
@@ -215,8 +217,8 @@ async function StateContent({ params }: { params: Promise<{ code: string }> }) {
                   <Link href={`/sites/${nearestHeavy.site.id}`} className={TEXT_LINK}>
                     {nearestHeavy.site.name}
                   </Link>{" "}
-                  in {nearestHeavy.site.city}, {nearestHeavy.site.state}, {aboutMiles(nearestHeavy.miles)} from the{" "}
-                  {shortName(row.code)} line.
+                  in {nearestHeavy.site.city}, {nearestHeavy.site.state}, {aboutMiles(nearestHeavy.miles)}{" "}
+                  from the {shortName(row.code)} line.
                 </p>
               ) : null}
             </>
@@ -259,7 +261,8 @@ async function StateContent({ params }: { params: Promise<{ code: string }> }) {
                       ))}
                     </ol>
                     <p className="note mt-auto pt-4">
-                      Straight-line distance to the nearest point of the {shortName(row.code)} border or coast.
+                      Straight-line distance to the nearest point of the {shortName(row.code)} border or
+                      coast.
                     </p>
                   </>
                 )

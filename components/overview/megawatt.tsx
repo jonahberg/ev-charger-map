@@ -51,7 +51,9 @@ export function Megawatt({ overview }: { overview: Overview }) {
           })}
         </ol>
       ) : (
-        <p className="py-5 text-ink-2">No site in the records lists an MCS connector or a port of 1 MW or more.</p>
+        <p className="py-5 text-ink-2">
+          No site in the records lists an MCS connector or a port of 1 MW or more.
+        </p>
       )}
     </Figure>
   );

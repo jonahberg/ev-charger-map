@@ -66,7 +66,11 @@ export function RankTable({
               </th>
             ) : null}
             {heads.map((head) => (
-              <th key={head} scope="col" className="py-2.5 pr-3 text-right font-normal whitespace-nowrap last:pr-5">
+              <th
+                key={head}
+                scope="col"
+                className="py-2.5 pr-3 text-right font-normal whitespace-nowrap last:pr-5"
+              >
                 {head}
               </th>
             ))}

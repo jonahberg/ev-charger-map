@@ -123,15 +123,7 @@ export function LampGrid({ segments, className }: { segments: LampSegment[]; cla
 }
 
 export type LampKind =
-  | "hd"
-  | "md"
-  | "hd-planned"
-  | "md-planned"
-  | "ink"
-  | "ink-planned"
-  | "gray"
-  | "off"
-  | "dust";
+  "hd" | "md" | "hd-planned" | "md-planned" | "ink" | "ink-planned" | "gray" | "off" | "dust";
 
 const KIND: Record<LampKind, string> = {
   hd: "size-2.5 bg-hd",

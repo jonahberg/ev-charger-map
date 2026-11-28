@@ -20,8 +20,8 @@ export function HeavySites({ overview }: { overview: Overview }) {
           <>
             {formatNumber(open.length)} open with {plural(ports, "fast port")} between them,{" "}
             {formatNumber(planned)} planned
-            {unavailable ? ` and ${formatNumber(unavailable)} temporarily unavailable` : ""}. Each row gives the
-            record&rsquo;s power and ports, so you can judge each tag for yourself.
+            {unavailable ? ` and ${formatNumber(unavailable)} temporarily unavailable` : ""}. Each row gives
+            the record&rsquo;s power and ports, so you can judge each tag for yourself.
           </>
         }
       />

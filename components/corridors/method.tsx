@@ -38,9 +38,9 @@ export function CorridorMethod({
       title: "Counts come from federal station records.",
       body: (
         <>
-          A site counts as heavy-duty or medium-duty when its record says a vehicle of that size can physically
-          reach it. The field is blank on {formatNumber(notReportedShare)}% of open fast-charging records, and
-          private fleet depots are often missing, so real gaps may be shorter than these.
+          A site counts as heavy-duty or medium-duty when its record says a vehicle of that size can
+          physically reach it. The field is blank on {formatNumber(notReportedShare)}% of open fast-charging
+          records, and private fleet depots are often missing, so real gaps may be shorter than these.
         </>
       ),
     },
@@ -49,7 +49,8 @@ export function CorridorMethod({
       body: (
         <>
           Phase 2 includes the Phase 1 corridors, and so on. Lines are drawn by the first phase that includes
-          them, as in the federal map files. Hub areas are the shapes in those files; Phases 1 and 2 share one.
+          them, as in the federal map files. Hub areas are the shapes in those files; Phases 1 and 2 share
+          one.
         </>
       ),
     },

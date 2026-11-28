@@ -32,7 +32,8 @@ function rows(table: NetworkTable, kind: "hd" | "md"): RankRow[] {
   }));
 }
 
-const INDEPENDENT = "* Independent groups the sites whose records list no network. Separate operators run them.";
+const INDEPENDENT =
+  "* Independent groups the sites whose records list no network. Separate operators run them.";
 
 /** The networks behind the truck sites, ranked by fast ports. */
 export function Networks({ overview }: { overview: Overview }) {

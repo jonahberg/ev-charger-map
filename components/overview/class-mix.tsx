@@ -94,17 +94,17 @@ export function ClassMix({ overview }: { overview: Overview }) {
         </div>
         <div className="mt-auto space-y-3 pt-6 text-ink-2">
           <p>
-            AFDC defines the class as the largest vehicle that &ldquo;can physically access&rdquo; the site and
-            says it &ldquo;does not take into account station capacity or other considerations&rdquo;. Real
-            truck hubs carry the tag, and so do some small chargers at gas stations, so every table here shows
-            each site&rsquo;s power and ports beside it. AFDC moved Class 6 from heavy- to medium-duty in
-            October 2024.
+            AFDC defines the class as the largest vehicle that &ldquo;can physically access&rdquo; the site
+            and says it &ldquo;does not take into account station capacity or other considerations&rdquo;.
+            Real truck hubs carry the tag, and so do some small chargers at gas stations, so every table here
+            shows each site&rsquo;s power and ports beside it. AFDC moved Class 6 from heavy- to medium-duty
+            in October 2024.
           </p>
           <p>
             These are open public sites. {formatNumber(overview.plannedAll)} more are planned and{" "}
             {formatNumber(overview.unavailableAll)} are temporarily unavailable. The data also lists{" "}
-            {formatNumber(overview.privateSites)} private sites, such as fleet depots. Federal records miss many
-            of those, so they stay out of every public count here.
+            {formatNumber(overview.privateSites)} private sites, such as fleet depots. Federal records miss
+            many of those, so they stay out of every public count here.
           </p>
         </div>
       </Figure>

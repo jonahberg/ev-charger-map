@@ -109,8 +109,8 @@ export default async function StatesPage() {
         <StatesTable rows={rows} />
         <p className="note border-t border-line-strong px-5 py-3.5">
           Medium-duty and heavy-duty count open sites the record marks for that class; fast ports counts the
-          ports at those sites. Planned sites are counted on their own. Private sites, such as fleet depots, are
-          left out.
+          ports at those sites. Planned sites are counted on their own. Private sites, such as fleet depots,
+          are left out.
         </p>
       </Card>
     </Page>

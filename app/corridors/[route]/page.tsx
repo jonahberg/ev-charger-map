@@ -289,7 +289,10 @@ async function RouteContent({ params }: Params) {
                   const heavy = site.vehicleClass === "HD";
                   const isPlanned = site.status === "P";
                   return (
-                    <tr key={site.id} className="border-b border-line align-top last:border-b-0 hover:bg-paper">
+                    <tr
+                      key={site.id}
+                      className="border-b border-line align-top last:border-b-0 hover:bg-paper"
+                    >
                       <td className="num py-2.5 pr-4 pl-5 text-right">{miles(site.mile)}</td>
                       <th scope="row" className="py-2.5 pr-4 font-normal">
                         <Link href={`/sites/${site.id}`} className={`font-medium ${LINK}`}>
@@ -308,7 +311,9 @@ async function RouteContent({ params }: Params) {
                         </span>
                       </td>
                       <td className="py-2.5 pr-4 text-ink-2">{STATUS_LABEL[site.status]}</td>
-                      <td className="num py-2.5 pr-4 text-right whitespace-nowrap">{formatPower(site.maxKw)}</td>
+                      <td className="num py-2.5 pr-4 text-right whitespace-nowrap">
+                        {formatPower(site.maxKw)}
+                      </td>
                       <td className="num py-2.5 pr-4 text-right">{formatNumber(site.ports)}</td>
                       <td className="num py-2.5 pr-5 text-right">{site.offMiles.toFixed(1)}</td>
                     </tr>
@@ -342,39 +347,43 @@ async function RouteContent({ params }: Params) {
       <Card id="drawing" className="p-5">
         <CardTitle title="How this route is drawn" />
         <div className="mt-4 gap-10 leading-relaxed text-ink-2 md:columns-2 [&>p]:mb-3 [&>p]:max-w-[35rem] [&>p]:break-inside-avoid">
-            <p className="text-ink">
-              The centerline runs {miles(route.miles)} miles. {miles(route.ownMiles)} of them are segments the
-              National Highway Freight Network files under {route.name} itself (their LENGTH field sums to{" "}
-              {miles(route.lengthFieldMiles)} miles, including {miles(route.offChainMiles)} miles of ramps or
-              second carriageways left off the line).
-              {published
-                ? ` FHWA's Interstate route log gives ${miles(published.miles)} miles under this number and lists ${miles(published.sharedMiles)} miles shared with other routes.`
-                : ""}
+          <p className="text-ink">
+            The centerline runs {miles(route.miles)} miles. {miles(route.ownMiles)} of them are segments the
+            National Highway Freight Network files under {route.name} itself (their LENGTH field sums to{" "}
+            {miles(route.lengthFieldMiles)} miles, including {miles(route.offChainMiles)} miles of ramps or
+            second carriageways left off the line).
+            {published
+              ? ` FHWA's Interstate route log gives ${miles(published.miles)} miles under this number and lists ${miles(published.sharedMiles)} miles shared with other routes.`
+              : ""}
+          </p>
+          {viaStretches.length ? (
+            <p>
+              Where the network files shared road under another number, the centerline follows that road:{" "}
+              {viaStretches
+                .map(
+                  (stretch) =>
+                    `${miles(stretch.to - stretch.from)} mi on ${stretch.via} from mile ${miles(stretch.from)}`,
+                )
+                .join("; ")}
+              .
             </p>
-            {viaStretches.length ? (
-              <p>
-                Where the network files shared road under another number, the centerline follows that road:{" "}
-                {viaStretches
-                  .map(
-                    (stretch) =>
-                      `${miles(stretch.to - stretch.from)} mi on ${stretch.via} from mile ${miles(stretch.from)}`,
-                  )
-                  .join("; ")}
-                .
-              </p>
-            ) : null}
-            {straightStretches.length ? (
-              <p>
-                {plural(straightStretches.length, "stretch", "stretches")} with no mapped road{" "}
-                {straightStretches.length === 1 ? "is" : "are"} joined straight, and no site is placed on{" "}
-                {straightStretches.length === 1 ? "it" : "them"}:{" "}
-                {straightStretches
-                  .map((stretch) => `${(stretch.to - stretch.from).toFixed(1)} mi at mile ${miles(stretch.from)}`)
-                  .join("; ")}
-                .
-              </p>
-            ) : null}
-            <p>Ends are labelled with the nearest Census place. Counts as of {formatDate(detail.date, "long")}.</p>
+          ) : null}
+          {straightStretches.length ? (
+            <p>
+              {plural(straightStretches.length, "stretch", "stretches")} with no mapped road{" "}
+              {straightStretches.length === 1 ? "is" : "are"} joined straight, and no site is placed on{" "}
+              {straightStretches.length === 1 ? "it" : "them"}:{" "}
+              {straightStretches
+                .map(
+                  (stretch) => `${(stretch.to - stretch.from).toFixed(1)} mi at mile ${miles(stretch.from)}`,
+                )
+                .join("; ")}
+              .
+            </p>
+          ) : null}
+          <p>
+            Ends are labelled with the nearest Census place. Counts as of {formatDate(detail.date, "long")}.
+          </p>
         </div>
       </Card>
       <CorridorMethod threshold={threshold} notReportedShare={detail.notReportedShare} />

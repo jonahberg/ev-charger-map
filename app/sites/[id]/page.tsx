@@ -67,8 +67,10 @@ function powerParts(kw: number): { value: string; unit?: string } {
 }
 
 function statusCaption(station: Station): string | undefined {
-  if (station.status === "E") return station.opened ? `Since ${formatMonth(station.opened)}` : "Opening date not reported";
-  if (station.expected) return `${station.status === "P" ? "Expected" : "Expected to reopen"} ${formatMonth(station.expected)}`;
+  if (station.status === "E")
+    return station.opened ? `Since ${formatMonth(station.opened)}` : "Opening date not reported";
+  if (station.expected)
+    return `${station.status === "P" ? "Expected" : "Expected to reopen"} ${formatMonth(station.expected)}`;
   return station.status === "P" ? "Permitted or under construction" : undefined;
 }
 
@@ -85,7 +87,11 @@ export default async function SitePage({ params }: Props) {
       <JsonLd data={siteJsonLd(station, date)} />
 
       <PageHeader
-        trail={<span className="num">AFDC station {station.id}, record as of {formatDate(date, "long")}</span>}
+        trail={
+          <span className="num">
+            AFDC station {station.id}, record as of {formatDate(date, "long")}
+          </span>
+        }
         title={station.name}
         lede={address}
         actions={
@@ -120,7 +126,9 @@ export default async function SitePage({ params }: Props) {
           label="Vehicle class on the record"
           value={VEHICLE_CLASS_LABEL[classKey]}
           caption={
-            classKey === "none" ? CLASS_LINE.none : `${VEHICLE_CLASS_DETAIL[classKey]}. ${CLASS_LINE[classKey]}`
+            classKey === "none"
+              ? CLASS_LINE.none
+              : `${VEHICLE_CLASS_DETAIL[classKey]}. ${CLASS_LINE[classKey]}`
           }
           tone={classKey === "HD" ? "hd" : classKey === "MD" ? "md" : undefined}
         />
@@ -188,8 +196,8 @@ export default async function SitePage({ params }: Props) {
         <div className="mt-4 grid gap-x-10 md:grid-cols-2">
           <Prose className="text-ink-2">
             <p>
-              The record belongs to the Department of Energy, so corrections go to AFDC, not to ChargeFleet. Use
-              the{" "}
+              The record belongs to the Department of Energy, so corrections go to AFDC, not to ChargeFleet.
+              Use the{" "}
               <a href={afdcReportUrl(station.id)} target="_blank" rel="noreferrer">
                 &ldquo;Report a change&rdquo; form for station {station.id}
               </a>{" "}

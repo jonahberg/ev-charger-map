@@ -95,7 +95,11 @@ export function StateMap({ detail }: { detail: StateDetail }) {
               })}
               className={cx(
                 "absolute block -translate-x-1/2 -translate-y-1/2 transition-[scale] duration-200 hover:scale-150 focus-visible:scale-150 motion-reduce:transition-none",
-                siteLampClass({ heavy: mark.vehicleClass === "HD", planned: mark.planned, megawatt: mark.megawatt }),
+                siteLampClass({
+                  heavy: mark.vehicleClass === "HD",
+                  planned: mark.planned,
+                  megawatt: mark.megawatt,
+                }),
               )}
               style={{ left: `${mark.x}%`, top: `${mark.y}%` }}
             />

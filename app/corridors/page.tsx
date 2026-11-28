@@ -36,10 +36,10 @@ export default async function CorridorsPage() {
         lede={
           <>
             {plural(first.heavyOpen, "open charging site")} on the Phase 1 freight corridors{" "}
-            {first.heavyOpen === 1 ? "is" : "are"} marked for heavy-duty trucks, counting sites within {threshold}{" "}
-            miles of a corridor. The Joint Office of Energy and Transportation&rsquo;s National Zero-Emission
-            Freight Corridor Strategy names the roads and hub areas where truck charging should come first, in{" "}
-            {formatNumber(overview.phases.length)} phases from {span}.
+            {first.heavyOpen === 1 ? "is" : "are"} marked for heavy-duty trucks, counting sites within{" "}
+            {threshold} miles of a corridor. The Joint Office of Energy and Transportation&rsquo;s National
+            Zero-Emission Freight Corridor Strategy names the roads and hub areas where truck charging should
+            come first, in {formatNumber(overview.phases.length)} phases from {span}.
           </>
         }
         actions={
@@ -135,7 +135,9 @@ export default async function CorridorsPage() {
                     </td>
                     <td className="py-3 pr-4">
                       <span className="flex items-center gap-3">
-                        <span className="num w-6 text-right font-medium">{formatNumber(phase.heavyOpen)}</span>
+                        <span className="num w-6 text-right font-medium">
+                          {formatNumber(phase.heavyOpen)}
+                        </span>
                         <LampBar count={phase.heavyOpen} color="var(--hd)" glow />
                       </span>
                     </td>
@@ -156,8 +158,8 @@ export default async function CorridorsPage() {
           </table>
         </div>
         <p className="note border-t border-line-strong px-5 py-3.5">
-          One lamp is one site, or one hub area. Corridor miles are measured on the federal map file; Table 1 is
-          the strategy&rsquo;s own round figure and its share of the freight network. Nationally,{" "}
+          One lamp is one site, or one hub area. Corridor miles are measured on the federal map file; Table 1
+          is the strategy&rsquo;s own round figure and its share of the freight network. Nationally,{" "}
           {formatNumber(overview.national.heavyOpen)} open sites are marked for heavy-duty trucks and{" "}
           {formatNumber(overview.national.truckOpen)} for medium-duty or larger.
         </p>
@@ -204,8 +206,8 @@ export default async function CorridorsPage() {
                       {route.name}
                     </Link>
                     <span className="block text-sm text-ink-2">
-                      {route.qualifier ? `${route.qualifier}. ` : ""}Near {route.from.name}, {route.from.state} to
-                      near {route.to.name}, {route.to.state}
+                      {route.qualifier ? `${route.qualifier}. ` : ""}Near {route.from.name},{" "}
+                      {route.from.state} to near {route.to.name}, {route.to.state}
                     </span>
                   </th>
                   <td className="num py-3 pr-4 text-right">{formatNumber(Math.round(route.miles))}</td>

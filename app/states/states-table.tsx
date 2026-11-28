@@ -72,7 +72,10 @@ export function StatesTable({ rows }: { rows: StateRow[] }) {
                   key={column.key}
                   scope="col"
                   aria-sort={active ? (sort.descending ? "descending" : "ascending") : "none"}
-                  className={cx("py-1.5 pr-2 font-normal first:pl-5 last:pr-5", column.numeric && "text-right")}
+                  className={cx(
+                    "py-1.5 pr-2 font-normal first:pl-5 last:pr-5",
+                    column.numeric && "text-right",
+                  )}
                 >
                   <Button
                     variant="quiet"

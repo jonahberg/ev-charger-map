@@ -51,7 +51,10 @@ export function SiteTable({
   className?: string;
 }) {
   const head = (label: ReactNode, right = false) => (
-    <th scope="col" className={cx("py-2.5 pr-4 font-normal whitespace-nowrap first:pl-5 last:pr-5", right && "text-right")}>
+    <th
+      scope="col"
+      className={cx("py-2.5 pr-4 font-normal whitespace-nowrap first:pl-5 last:pr-5", right && "text-right")}
+    >
       {label}
     </th>
   );
