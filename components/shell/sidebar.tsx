@@ -36,16 +36,14 @@ async function DataStatus() {
 export function Sidebar() {
   return (
     <aside className="z-20 border-b border-line-strong bg-panel lg:sticky lg:top-0 lg:flex lg:h-dvh lg:flex-col lg:border-r lg:border-b-0">
-      <div className="flex items-center justify-between gap-4 px-5 pt-4 lg:px-6 lg:pt-6">
-        <Link href="/" className="readout text-[1.375rem] tracking-[0.04em] text-hd">
+      {/* One search trigger: beside the wordmark on narrow screens, under it in the sidebar. */}
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-5 px-5 pt-4 lg:px-4 lg:pt-6">
+        <Link href="/" className="readout text-[1.375rem] tracking-[0.04em] text-hd lg:px-2">
           {SITE.name.toUpperCase()}
         </Link>
-        <div className="lg:hidden">
+        <div className="lg:w-full">
           <CommandMenu />
         </div>
-      </div>
-      <div className="hidden px-4 pt-5 lg:block">
-        <CommandMenu />
       </div>
       <nav
         aria-label="Main"
