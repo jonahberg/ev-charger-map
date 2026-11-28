@@ -1,4 +1,5 @@
 import { networkName, STATE_NAMES } from "@/lib/data/labels";
+import { hasMegawatt } from "@/lib/data/stats";
 import type { Station, Status } from "@/lib/data/types";
 
 /**
@@ -19,6 +20,8 @@ export interface SearchSite {
   status: Status;
   maxKw: number;
   ports: number;
+  /** A megawatt (MCS) connector or a port rated at 1 MW or more. */
+  megawatt: boolean;
 }
 
 export interface SearchState {
@@ -68,6 +71,7 @@ export function buildSearchIndex(truckSites: Station[], date: string): SearchInd
       status: site.status,
       maxKw: site.maxKw,
       ports: site.ports,
+      megawatt: hasMegawatt(site),
     }))
     // Heavy-duty first, then open before planned, then the biggest sites.
     .sort(
@@ -81,9 +85,21 @@ export function buildSearchIndex(truckSites: Station[], date: string): SearchInd
   return { date, states, sites };
 }
 
-/** The words a site can be found by, besides its name. */
+/**
+ * The words a site can be found by, besides its name: where it is, its
+ * network, the vehicle class the federal record gives, whether it is
+ * planned, and megawatt charging.
+ */
 export function siteKeywords(site: SearchSite): string[] {
-  return [site.city, site.state, STATE_NAMES[site.state] ?? site.state, site.network];
+  return [
+    site.city,
+    site.state,
+    STATE_NAMES[site.state] ?? site.state,
+    ...(site.network === "Not reported" ? [] : [site.network]),
+    site.vehicleClass === "HD" ? "heavy-duty" : "medium-duty",
+    ...(site.status === "P" ? ["planned"] : []),
+    ...(site.megawatt ? ["megawatt", "MCS"] : []),
+  ];
 }
 
 /** The words a state can be found by, besides its name. */

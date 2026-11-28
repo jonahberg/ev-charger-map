@@ -1,20 +1,23 @@
 "use client";
 
 import "./globals.css";
+import { Geist } from "next/font/google";
 import { SITE } from "@/lib/site";
+
+const geistSans = Geist({ subsets: ["latin"], variable: "--font-geist-sans", display: "swap" });
 
 /**
  * Shown when the root layout itself fails, so it brings its own document and
- * styles. It has no header or theme script; the tokens follow the system
- * setting.
+ * styles. It has no header and no theme script, so it shows the default,
+ * dark, sheet.
  */
 export default function GlobalError({ retry }: { error: unknown; retry: () => void }) {
   return (
     <html lang="en">
-      <body className="min-h-dvh bg-paper font-sans text-ink antialiased">
+      <body className={`${geistSans.variable} min-h-dvh bg-paper font-sans text-ink antialiased`}>
         <title>{`${SITE.name} could not load`}</title>
-        <main className="mx-auto w-full max-w-[84rem] px-5 pt-14 sm:px-8">
-          <h1 className="max-w-[24ch] text-4xl leading-[1.08] font-extrabold tracking-tight sm:text-5xl">
+        <main className="mx-auto w-full max-w-[90rem] px-5 pt-14 sm:px-10">
+          <h1 className="max-w-[22ch] text-5xl leading-[1.02] font-medium tracking-[-0.04em] sm:text-7xl">
             {SITE.name} could not load
           </h1>
           <p className="mt-4 max-w-[64ch] text-lg text-ink-2">
@@ -24,13 +27,13 @@ export default function GlobalError({ retry }: { error: unknown; retry: () => vo
             <button
               type="button"
               onClick={() => retry()}
-              className="inline-flex h-10 items-center bg-sign px-4 font-semibold text-on-sign hover:bg-sign-hover"
+              className="inline-flex h-11 items-center bg-sign px-5 font-medium text-on-sign hover:bg-sign-hover"
             >
               Try again
             </button>
             <a
               href={SITE.issues}
-              className="inline-flex h-10 items-center border border-line-strong px-4 font-semibold text-ink hover:bg-panel"
+              className="inline-flex h-11 items-center border border-line-strong px-5 font-medium text-ink hover:bg-panel"
             >
               Report a problem
             </a>

@@ -23,4 +23,4 @@ export default function manifest(): MetadataRoute.Manifest {
 }
 
 /** The page color of the default theme, for the splash screen and title bar. */
-const THEME = { background: "#ffffff" };
+const THEME = { background: "#0a0a0a" };

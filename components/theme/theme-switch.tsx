@@ -3,24 +3,30 @@
 import { colorScheme, COLOR_SCHEMES, isColorScheme } from "@/components/theme/color-scheme";
 import { usePreference } from "@/components/ui/preferences";
 import { SegmentedControl, SegmentedItem } from "@/components/ui/segmented-control";
+import { useState } from "react";
 import { cx } from "@/lib/cx";
 
 /**
- * Light, Dark or System, as a segmented control (one choice of three, arrow
- * keys between them). `compact` shows icons with accessible names, for the
- * header; otherwise each choice is written out.
+ * The theme choices from color-scheme.ts as a segmented control (one choice
+ * of a few, arrow keys between them). `compact` shows icons with accessible
+ * names, for the header; otherwise each choice is written out.
  */
 export function ThemeSwitch({ compact = false, className }: { compact?: boolean; className?: string }) {
   const { value } = usePreference(colorScheme);
+  // The server renders the default theme; a saved one arrives after hydration.
+  // Until someone presses a choice, the indicator jumps instead of sliding, so
+  // nothing moves on its own as the page loads.
+  const [pressed, setPressed] = useState(false);
 
   return (
     <SegmentedControl
       aria-label="Theme"
       value={value}
       onValueChange={(next) => {
+        setPressed(true);
         if (isColorScheme(next)) colorScheme.set(next);
       }}
-      className={className}
+      className={cx(!pressed && "[&>[data-slot=segmented-control-indicator]]:transition-none", className)}
     >
       {COLOR_SCHEMES.map((scheme) => (
         <SegmentedItem
@@ -28,7 +34,7 @@ export function ThemeSwitch({ compact = false, className }: { compact?: boolean;
           value={scheme.value}
           aria-label={compact ? scheme.label : undefined}
           title={compact ? scheme.label : undefined}
-          className={cx(compact && "grid place-items-center px-2")}
+          className={cx(compact && "grid size-[1.875rem] place-items-center p-0!")}
         >
           {compact ? <SchemeIcon value={scheme.value} /> : scheme.label}
         </SegmentedItem>
@@ -37,7 +43,8 @@ export function ThemeSwitch({ compact = false, className }: { compact?: boolean;
   );
 }
 
-function SchemeIcon({ value }: { value: string }) {
+/** Sun, moon and screen, for Light, Dark and System. */
+export function SchemeIcon({ value }: { value: string }) {
   const common = {
     "aria-hidden": true,
     viewBox: "0 0 16 16",

@@ -49,6 +49,44 @@
   --grid: rgb(0 0 0 / 0.045);
 }
 
+/*
+ * The same light values in two more places, so they never drift apart in
+ * meaning: "System" on a device set to light (the theme preference writes
+ * data-color-scheme on <html>, see components/theme/color-scheme.ts), and
+ * print, which always uses the light sheet. Keep in step with the block above.
+ */
+@custom-variant light-elsewhere {
+  @media (prefers-color-scheme: light) {
+    &:where([data-color-scheme="system"]) {
+      @slot;
+    }
+  }
+  @media print {
+    @slot;
+  }
+}
+
+:root {
+  @variant light-elsewhere {
+    color-scheme: light;
+    --paper: #ffffff;
+    --panel: #f7f7f7;
+    --ink: #0a0a0a;
+    --ink-2: #555555;
+    --ink-3: #737373;
+    --line: #e4e4e4;
+    --line-strong: #bdbdbd;
+    --sign: #0a0a0a;
+    --sign-hover: #2b2b2b;
+    --on-sign: #ffffff;
+    --hd: #c77700;
+    --md: #2f5fd0;
+    --land: #f1f1f1;
+    --dust: #8f8f8f;
+    --grid: rgb(0 0 0 / 0.045);
+  }
+}
+
 @theme inline {
   --color-paper: var(--paper);
   --color-panel: var(--panel);
@@ -96,6 +134,57 @@
 
   a {
     text-underline-offset: 0.2em;
+  }
+}
+
+/* Motion answers a press; with reduced motion, nothing slides or fades. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/*
+ * Print: the page content on white, without the site's chrome. Elements that
+ * only make sense on screen carry `print:hidden`; links in running text print
+ * their address.
+ */
+@media print {
+  @page {
+    margin: 16mm 14mm;
+  }
+
+  body {
+    font-size: 10.5pt;
+  }
+
+  .sheet {
+    background-image: none;
+  }
+
+  main a[href^="http"]:not([class*="inline-flex"])::after {
+    content: " (" attr(href) ")";
+    font-size: 0.85em;
+    color: var(--ink-2);
+    word-break: break-all;
+  }
+
+  table,
+  figure,
+  tr,
+  li {
+    break-inside: avoid;
+  }
+
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
   }
 }
 

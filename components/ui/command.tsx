@@ -22,6 +22,11 @@ export type { CommandData, CommandDataItem } from "@ui-sdk/react/command";
  * A search field over a list of commands. Put it in a Dialog for a command
  * palette. Give CommandInput an aria-label and each CommandItem a unique value;
  * `onAction` on Command receives the value of the command that ran.
+ *
+ * With `items`, give Command its children as a function, `{() => <>…</>}`.
+ * Command only recognises the package's own CommandList among plain
+ * children; next to this styled one it renders a default list on the first
+ * render, and the highlight is lost until the query changes.
  */
 export const Command = Root;
 export { createCommandController };
@@ -52,16 +57,14 @@ export function CommandGroup({ className, ...props }: ComponentProps<typeof Grou
 }
 
 export function CommandGroupLabel({ className, ...props }: ComponentProps<typeof GroupLabel>) {
-  return (
-    <GroupLabel className={withClass("px-3 pt-2 pb-1 text-sm font-semibold text-ink-3", className)} {...props} />
-  );
+  return <GroupLabel className={withClass("note px-3 pt-3 pb-2 text-ink-3", className)} {...props} />;
 }
 
 export function CommandItem({ className, ...props }: ComponentProps<typeof Item>) {
   return (
     <Item
       className={withClass(
-        "flex cursor-default items-center gap-3 px-3 py-2 text-[0.9375rem] text-ink no-underline outline-none data-disabled:opacity-50 data-highlighted:bg-panel data-pending:opacity-70",
+        "flex min-h-11 cursor-default items-center gap-3 border-l border-transparent px-3 py-2 text-[0.9375rem] text-ink no-underline outline-none data-disabled:opacity-50 data-highlighted:border-ink data-highlighted:bg-line/70 data-pending:opacity-70",
         className,
       )}
       {...props}
@@ -82,14 +85,14 @@ export function CommandItemIcon({ className, ...props }: ComponentProps<typeof I
 export function CommandItemText({ className, ...props }: ComponentProps<typeof ItemText>) {
   return (
     <ItemText
-      className={withClass("[&_mark]:bg-transparent [&_mark]:font-bold [&_mark]:text-inherit", className)}
+      className={withClass("[&_mark]:bg-transparent [&_mark]:text-inherit [&_mark]:underline", className)}
       {...props}
     />
   );
 }
 
 export function CommandShortcut({ className, ...props }: ComponentProps<typeof Shortcut>) {
-  return <Shortcut className={withClass("num ml-auto text-xs text-ink-3", className)} {...props} />;
+  return <Shortcut className={withClass("note ml-auto text-ink-3", className)} {...props} />;
 }
 
 export function CommandSeparator({ className, ...props }: ComponentProps<typeof Separator>) {
@@ -97,7 +100,12 @@ export function CommandSeparator({ className, ...props }: ComponentProps<typeof 
 }
 
 export function CommandEmpty({ className, ...props }: ComponentProps<typeof Empty>) {
-  return <Empty className={withClass("px-5 py-6 text-[0.9375rem] text-ink-2", className)} {...props} />;
+  return (
+    <Empty
+      className={withClass("text-[0.9375rem] text-ink-2 data-empty:px-5 data-empty:py-6", className)}
+      {...props}
+    />
+  );
 }
 
 export function CommandStatus({ className, ...props }: ComponentProps<typeof Status>) {

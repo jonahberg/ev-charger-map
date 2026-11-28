@@ -5,27 +5,29 @@ import { colorScheme } from "@/components/theme/color-scheme";
 import { Preferences } from "@/components/ui/preferences";
 
 /**
- * Applies the saved theme to <html> before the first paint, and keeps the
- * browser's toolbar color (<meta name="theme-color">) on the theme in use.
- * The viewport export gives one meta per prefers-color-scheme; when the
- * reader picks a theme other than the system's, both follow the page.
+ * Applies the saved theme to <html> before the first paint (Preferences
+ * renders the script on the server), and keeps the browser's toolbar color,
+ * <meta name="theme-color">, on the page color of the theme in use.
  */
 export function ThemePreferences({ children }: { children: ReactNode }) {
   useEffect(() => {
-    const metas = [...document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')];
-    const original = metas.map((meta) => meta.content);
+    const system = window.matchMedia("(prefers-color-scheme: light)");
     const sync = () => {
-      const { value } = colorScheme.get();
-      // Wait a frame so the attribute, and the tokens it switches, have landed.
+      // A frame later, the attribute and the tokens it switches have applied.
       requestAnimationFrame(() => {
-        const paper = getComputedStyle(document.documentElement).getPropertyValue("--paper").trim();
-        metas.forEach((meta, index) => {
-          meta.content = value === "system" || !paper ? original[index] : paper;
-        });
+        const color = getComputedStyle(document.documentElement).backgroundColor;
+        for (const meta of document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')) {
+          meta.content = color;
+        }
       });
     };
     sync();
-    return colorScheme.subscribe(sync);
+    system.addEventListener("change", sync);
+    const stop = colorScheme.subscribe(sync);
+    return () => {
+      system.removeEventListener("change", sync);
+      stop();
+    };
   }, []);
 
   return <Preferences preferences={[colorScheme]}>{children}</Preferences>;

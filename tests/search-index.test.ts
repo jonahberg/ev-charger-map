@@ -1,13 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Station } from "@/lib/data/types";
-import {
-  buildSearchIndex,
-  matchScore,
-  siteHref,
-  siteKeywords,
-  stateHref,
-  words,
-} from "@/lib/search-index";
+import { buildSearchIndex, matchScore, siteHref, siteKeywords, stateHref, words } from "@/lib/search-index";
 import { navCurrent } from "@/lib/site";
 
 function station(overrides: Partial<Station>): Station {
@@ -47,7 +40,7 @@ describe("buildSearchIndex", () => {
   const index = buildSearchIndex(
     [
       station({ id: 1, name: "Small MD", vehicleClass: "MD", ports: 2 }),
-      station({ id: 2, name: "Planned hub", status: "P", ports: 40 }),
+      station({ id: 2, name: "Planned hub", status: "P", ports: 40, connectors: ["MCS"] }),
       station({ id: 3, name: "Big hub", ports: 24, network: "WATT_EV", state: "TX", city: "Laredo" }),
       station({ id: 4, name: "Car site", vehicleClass: null }),
     ],
@@ -72,8 +65,18 @@ describe("buildSearchIndex", () => {
     expect(index.date).toBe("2026-11-27");
   });
 
-  it("finds a site by its city, state and network", () => {
-    expect(siteKeywords(index.sites[0])).toEqual(["Laredo", "TX", "Texas", "WattEV"]);
+  it("finds a site by its city, state, network, class, status and megawatt charging", () => {
+    expect(siteKeywords(index.sites[0])).toEqual(["Laredo", "TX", "Texas", "WattEV", "heavy-duty"]);
+    expect(siteKeywords(index.sites[1])).toEqual([
+      "Town",
+      "CA",
+      "California",
+      "heavy-duty",
+      "planned",
+      "megawatt",
+      "MCS",
+    ]);
+    expect(siteKeywords(index.sites[2])).toContain("medium-duty");
   });
 });
 
@@ -86,7 +89,14 @@ describe("links", () => {
 
 describe("matchScore", () => {
   it("splits text into plain lower-case words", () => {
-    expect(words("Love's Travel Stop #612, San José")).toEqual(["loves", "travel", "stop", "612", "san", "jose"]);
+    expect(words("Love's Travel Stop #612, San José")).toEqual([
+      "loves",
+      "travel",
+      "stop",
+      "612",
+      "san",
+      "jose",
+    ]);
   });
 
   it("needs every typed word to start a word", () => {
