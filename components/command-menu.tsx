@@ -272,12 +272,16 @@ export function CommandMenu({ className }: { className?: string }) {
       <DialogTrigger
         shortcut="mod+k"
         className={cx(
-          "inline-flex h-8 cursor-default items-center gap-2.5 border border-line-strong text-sm text-ink-3 transition-colors hover:border-ink-3 hover:text-ink-2 data-open:border-ink-3 max-sm:size-8 max-sm:justify-center sm:w-56 sm:px-2.5 xl:w-64",
+          "inline-flex h-8 cursor-default items-center gap-2.5 border border-line-strong text-sm text-ink-3 transition-colors hover:border-ink-3 hover:text-ink-2 data-open:border-ink-3 max-sm:size-8 max-sm:justify-center sm:w-56 sm:px-2.5 lg:w-32 xl:w-64",
           className,
         )}
       >
         <SearchIcon />
-        <span className="max-sm:sr-only">Search sites and states</span>
+        {/* Where the header is tight (phones, and beside the full nav below xl),
+            fewer words show; the accessible name stays whole. */}
+        <span className="max-sm:sr-only">
+          Search<span className="lg:max-xl:sr-only"> sites and states</span>
+        </span>
         <DialogShortcut className="ml-auto max-sm:hidden" />
       </DialogTrigger>
       <DialogBackdrop />

@@ -19,8 +19,11 @@ import { createColorScheme, createLocalStorage, type ColorSchemeValue } from "@u
  * - Token values per theme: the [data-color-scheme="…"] blocks in
  *   globals.css; "system" reuses the light block through the
  *   light-elsewhere variant. Token names stay the same in every theme.
- * Nothing else reads a theme by name: the toolbar color follows the page
- * background, and components use tokens.
+ * - Fixed colors that cannot read tokens: the default page color in
+ *   `viewport.themeColor` (app/layout.tsx) and app/manifest.ts, and the
+ *   mark in app/icon.svg and app/apple-icon.tsx.
+ * Nothing else reads a theme by name: after load the toolbar color follows
+ * the page background, and components use tokens.
  */
 export const colorScheme = createColorScheme({
   defaultValue: "dark",
