@@ -35,13 +35,12 @@ export function SiteMark({ site, className }: { site: FinderSite; className?: st
             ? "size-1 rounded-full bg-dust"
             : size === "md"
               ? planned
-                ? "size-[5px] border border-md"
-                : "size-[5px] bg-md"
+                ? "size-2 rounded-full border-[1.25px] border-md"
+                : "size-2 rounded-full bg-md"
               : cx(
+                  "rounded-full",
                   size === "mw" ? "size-3.5" : "size-2.5",
-                  planned
-                    ? "border-[1.5px] border-hd"
-                    : "bg-hd shadow-[0_0_10px_1px_color-mix(in_oklab,var(--hd)_45%,transparent)]",
+                  planned ? "border-[1.5px] border-hd" : "bg-hd shadow-[0_0_6px_var(--hd)]",
                 ),
         )}
       />

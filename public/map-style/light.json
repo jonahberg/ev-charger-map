@@ -25,11 +25,16 @@
    "id": "background",
    "type": "background",
    "paint": {
-    "background-color": "#f1f1f1"
+    "background-color": "rgb(229,229,229)"
    },
    "metadata": {
     "chargefleet:paint": {
-     "background-color": "land"
+     "background-color": [
+      "mix",
+      "land",
+      "ink",
+      0.05
+     ]
     }
    }
   },
@@ -51,7 +56,7 @@
     false
    ],
    "paint": {
-    "fill-color": "rgb(235,235,235)",
+    "fill-color": "rgb(226,226,226)",
     "fill-opacity": 1
    },
    "metadata": {
@@ -60,7 +65,7 @@
       "mix",
       "land",
       "ink",
-      0.025
+      0.065
      ]
     }
    }
@@ -233,7 +238,7 @@
     ]
    ],
    "paint": {
-    "fill-color": "rgb(236,236,236)",
+    "fill-color": "rgb(226,226,226)",
     "fill-opacity": [
      "interpolate",
      [
@@ -255,7 +260,7 @@
       "mix",
       "land",
       "ink",
-      0.02
+      0.065
      ]
     }
    }
@@ -290,7 +295,7 @@
     ]
    ],
    "paint": {
-    "fill-color": "rgb(235,235,235)",
+    "fill-color": "rgb(226,226,226)",
     "fill-opacity": 1
    },
    "metadata": {
@@ -299,7 +304,7 @@
       "mix",
       "land",
       "ink",
-      0.025
+      0.065
      ]
     }
    }
@@ -1664,12 +1669,38 @@
    "filter": [
     "all",
     [
-     "==",
+     "all",
      [
-      "get",
-      "admin_level"
+      "==",
+      [
+       "get",
+       "admin_level"
+      ],
+      2
      ],
-     2
+     [
+      "!=",
+      [
+       "get",
+       "maritime"
+      ],
+      1
+     ],
+     [
+      "!=",
+      [
+       "get",
+       "disputed"
+      ],
+      1
+     ],
+     [
+      "!",
+      [
+       "has",
+       "claimed_by"
+      ]
+     ]
     ],
     [
      "!=",
@@ -1678,21 +1709,6 @@
       "maritime"
      ],
      1
-    ],
-    [
-     "!=",
-     [
-      "get",
-      "disputed"
-     ],
-     1
-    ],
-    [
-     "!",
-     [
-      "has",
-      "claimed_by"
-     ]
     ]
    ],
    "layout": {
@@ -1744,18 +1760,29 @@
    "filter": [
     "all",
     [
+     "all",
+     [
+      "!=",
+      [
+       "get",
+       "maritime"
+      ],
+      1
+     ],
+     [
+      "==",
+      [
+       "get",
+       "disputed"
+      ],
+      1
+     ]
+    ],
+    [
      "!=",
      [
       "get",
       "maritime"
-     ],
-     1
-    ],
-    [
-     "==",
-     [
-      "get",
-      "disputed"
      ],
      1
     ]
@@ -1848,14 +1875,19 @@
    },
    "paint": {
     "text-color": "#737373",
-    "text-halo-color": "#f1f1f1",
+    "text-halo-color": "rgb(229,229,229)",
     "text-halo-width": 1.25,
     "text-halo-blur": 0
    },
    "metadata": {
     "chargefleet:paint": {
      "text-color": "ink-3",
-     "text-halo-color": "land"
+     "text-halo-color": [
+      "mix",
+      "land",
+      "ink",
+      0.05
+     ]
     }
    }
   },
@@ -1928,14 +1960,19 @@
    },
    "paint": {
     "text-color": "#737373",
-    "text-halo-color": "#f1f1f1",
+    "text-halo-color": "rgb(229,229,229)",
     "text-halo-width": 1.25,
     "text-halo-blur": 0
    },
    "metadata": {
     "chargefleet:paint": {
      "text-color": "ink-3",
-     "text-halo-color": "land"
+     "text-halo-color": [
+      "mix",
+      "land",
+      "ink",
+      0.05
+     ]
     }
    }
   },
@@ -1998,14 +2035,19 @@
    },
    "paint": {
     "text-color": "#737373",
-    "text-halo-color": "#f1f1f1",
+    "text-halo-color": "rgb(229,229,229)",
     "text-halo-width": 1.25,
     "text-halo-blur": 0
    },
    "metadata": {
     "chargefleet:paint": {
      "text-color": "ink-3",
-     "text-halo-color": "land"
+     "text-halo-color": [
+      "mix",
+      "land",
+      "ink",
+      0.05
+     ]
     }
    }
   },
@@ -2075,14 +2117,19 @@
    },
    "paint": {
     "text-color": "#737373",
-    "text-halo-color": "#f1f1f1",
+    "text-halo-color": "rgb(229,229,229)",
     "text-halo-width": 1.25,
     "text-halo-blur": 0
    },
    "metadata": {
     "chargefleet:paint": {
      "text-color": "ink-3",
-     "text-halo-color": "land"
+     "text-halo-color": [
+      "mix",
+      "land",
+      "ink",
+      0.05
+     ]
     }
    }
   },
@@ -2175,12 +2222,17 @@
     "text-color": "#737373",
     "text-halo-blur": 0,
     "text-halo-width": 1.25,
-    "text-halo-color": "#f1f1f1"
+    "text-halo-color": "rgb(229,229,229)"
    },
    "metadata": {
     "chargefleet:paint": {
      "text-color": "ink-3",
-     "text-halo-color": "land"
+     "text-halo-color": [
+      "mix",
+      "land",
+      "ink",
+      0.05
+     ]
     }
    }
   },
@@ -2259,12 +2311,17 @@
     "text-color": "#737373",
     "text-halo-blur": 0,
     "text-halo-width": 1.25,
-    "text-halo-color": "#f1f1f1"
+    "text-halo-color": "rgb(229,229,229)"
    },
    "metadata": {
     "chargefleet:paint": {
      "text-color": "ink-3",
-     "text-halo-color": "land"
+     "text-halo-color": [
+      "mix",
+      "land",
+      "ink",
+      0.05
+     ]
     }
    }
   },
@@ -2491,13 +2548,18 @@
    "paint": {
     "text-color": "#737373",
     "text-halo-blur": 0,
-    "text-halo-color": "#f1f1f1",
+    "text-halo-color": "rgb(229,229,229)",
     "text-halo-width": 1.25
    },
    "metadata": {
     "chargefleet:paint": {
      "text-color": "ink-3",
-     "text-halo-color": "land"
+     "text-halo-color": [
+      "mix",
+      "land",
+      "ink",
+      0.05
+     ]
     }
    }
   },
@@ -2558,7 +2620,6 @@
     "text-font": [
      "Noto Sans Italic"
     ],
-    "text-letter-spacing": 0.1,
     "text-max-width": 9,
     "text-size": [
      "interpolate",
@@ -2572,19 +2633,23 @@
      9,
      12,
      10
-    ],
-    "text-transform": "uppercase"
+    ]
    },
    "paint": {
     "text-color": "#737373",
     "text-halo-blur": 0,
-    "text-halo-color": "#f1f1f1",
+    "text-halo-color": "rgb(229,229,229)",
     "text-halo-width": 1.25
    },
    "metadata": {
     "chargefleet:paint": {
      "text-color": "ink-3",
-     "text-halo-color": "land"
+     "text-halo-color": [
+      "mix",
+      "land",
+      "ink",
+      0.05
+     ]
     }
    }
   },
@@ -2656,13 +2721,18 @@
    "paint": {
     "text-color": "#737373",
     "text-halo-blur": 0,
-    "text-halo-color": "#f1f1f1",
+    "text-halo-color": "rgb(229,229,229)",
     "text-halo-width": 1.25
    },
    "metadata": {
     "chargefleet:paint": {
      "text-color": "ink-3",
-     "text-halo-color": "land"
+     "text-halo-color": [
+      "mix",
+      "land",
+      "ink",
+      0.05
+     ]
     }
    }
   },
@@ -2734,13 +2804,18 @@
    "paint": {
     "text-color": "#737373",
     "text-halo-blur": 0,
-    "text-halo-color": "#f1f1f1",
+    "text-halo-color": "rgb(229,229,229)",
     "text-halo-width": 1.25
    },
    "metadata": {
     "chargefleet:paint": {
      "text-color": "ink-3",
-     "text-halo-color": "land"
+     "text-halo-color": [
+      "mix",
+      "land",
+      "ink",
+      0.05
+     ]
     }
    }
   },
@@ -2793,7 +2868,6 @@
     "text-font": [
      "Noto Sans Italic"
     ],
-    "text-letter-spacing": 0.2,
     "text-max-width": 9,
     "text-size": [
      "interpolate",
@@ -2807,19 +2881,23 @@
      10,
      8,
      14
-    ],
-    "text-transform": "uppercase"
+    ]
    },
    "paint": {
     "text-color": "#737373",
     "text-halo-blur": 0,
-    "text-halo-color": "#f1f1f1",
+    "text-halo-color": "rgb(229,229,229)",
     "text-halo-width": 1.25
    },
    "metadata": {
     "chargefleet:paint": {
      "text-color": "ink-3",
-     "text-halo-color": "land"
+     "text-halo-color": [
+      "mix",
+      "land",
+      "ink",
+      0.05
+     ]
     }
    }
   },
@@ -2904,13 +2982,18 @@
    "paint": {
     "text-color": "#555555",
     "text-halo-blur": 0,
-    "text-halo-color": "#f1f1f1",
+    "text-halo-color": "rgb(229,229,229)",
     "text-halo-width": 1.25
    },
    "metadata": {
     "chargefleet:paint": {
      "text-color": "ink-2",
-     "text-halo-color": "land"
+     "text-halo-color": [
+      "mix",
+      "land",
+      "ink",
+      0.05
+     ]
     }
    }
   },
@@ -2995,13 +3078,18 @@
    "paint": {
     "text-color": "#555555",
     "text-halo-blur": 0,
-    "text-halo-color": "#f1f1f1",
+    "text-halo-color": "rgb(229,229,229)",
     "text-halo-width": 1.25
    },
    "metadata": {
     "chargefleet:paint": {
      "text-color": "ink-2",
-     "text-halo-color": "land"
+     "text-halo-color": [
+      "mix",
+      "land",
+      "ink",
+      0.05
+     ]
     }
    }
   },
@@ -3083,13 +3171,18 @@
    "paint": {
     "text-color": "#737373",
     "text-halo-blur": 0,
-    "text-halo-color": "#f1f1f1",
+    "text-halo-color": "rgb(229,229,229)",
     "text-halo-width": 1.25
    },
    "metadata": {
     "chargefleet:paint": {
      "text-color": "ink-3",
-     "text-halo-color": "land"
+     "text-halo-color": [
+      "mix",
+      "land",
+      "ink",
+      0.05
+     ]
     }
    }
   },
@@ -3170,13 +3263,18 @@
    "paint": {
     "text-color": "#737373",
     "text-halo-blur": 0,
-    "text-halo-color": "#f1f1f1",
+    "text-halo-color": "rgb(229,229,229)",
     "text-halo-width": 1.25
    },
    "metadata": {
     "chargefleet:paint": {
      "text-color": "ink-3",
-     "text-halo-color": "land"
+     "text-halo-color": [
+      "mix",
+      "land",
+      "ink",
+      0.05
+     ]
     }
    }
   },
@@ -3257,13 +3355,18 @@
    "paint": {
     "text-color": "#737373",
     "text-halo-blur": 0,
-    "text-halo-color": "#f1f1f1",
+    "text-halo-color": "rgb(229,229,229)",
     "text-halo-width": 1.25
    },
    "metadata": {
     "chargefleet:paint": {
      "text-color": "ink-3",
-     "text-halo-color": "land"
+     "text-halo-color": [
+      "mix",
+      "land",
+      "ink",
+      0.05
+     ]
     }
    }
   }

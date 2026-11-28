@@ -25,11 +25,16 @@
    "id": "background",
    "type": "background",
    "paint": {
-    "background-color": "#121212"
+    "background-color": "rgb(28,28,28)"
    },
    "metadata": {
     "chargefleet:paint": {
-     "background-color": "land"
+     "background-color": [
+      "mix",
+      "land",
+      "ink",
+      0.05
+     ]
     }
    }
   },
@@ -101,7 +106,7 @@
     ]
    ],
    "paint": {
-    "fill-color": "rgb(26,26,26)",
+    "fill-color": "rgb(25,25,25)",
     "fill-opacity": 0.7
    },
    "metadata": {
@@ -145,7 +150,7 @@
     ]
    ],
    "paint": {
-    "fill-color": "rgb(26,26,26)",
+    "fill-color": "rgb(25,25,25)",
     "fill-opacity": [
      "interpolate",
      [
@@ -201,7 +206,7 @@
     ]
    ],
    "paint": {
-    "fill-color": "rgb(22,22,22)",
+    "fill-color": "rgb(32,32,31)",
     "fill-opacity": 0.4
    },
    "metadata": {
@@ -210,7 +215,7 @@
       "mix",
       "land",
       "ink",
-      0.02
+      0.065
      ]
     }
    }
@@ -245,7 +250,7 @@
     ]
    ],
    "paint": {
-    "fill-color": "rgb(23,23,23)",
+    "fill-color": "rgb(32,32,31)",
     "fill-opacity": 1,
     "fill-pattern": "wood-pattern",
     "fill-translate": [
@@ -259,7 +264,7 @@
       "mix",
       "land",
       "ink",
-      0.025
+      0.065
      ]
     }
    }
@@ -293,7 +298,7 @@
     ]
    ],
    "paint": {
-    "fill-color": "rgb(23,23,23)",
+    "fill-color": "rgb(32,32,31)",
     "fill-opacity": 1
    },
    "metadata": {
@@ -302,7 +307,7 @@
       "mix",
       "land",
       "ink",
-      0.025
+      0.065
      ]
     }
    }
@@ -390,15 +395,20 @@
     "text-size": 12
    },
    "paint": {
-    "text-color": "#7c7c7c",
-    "text-halo-color": "#121212",
+    "text-color": "#8e8b84",
+    "text-halo-color": "rgb(28,28,28)",
     "text-halo-width": 1.25,
     "text-halo-blur": 0
    },
    "metadata": {
     "chargefleet:paint": {
      "text-color": "ink-3",
-     "text-halo-color": "land"
+     "text-halo-color": [
+      "mix",
+      "land",
+      "ink",
+      0.05
+     ]
     }
    }
   },
@@ -422,8 +432,8 @@
    ],
    "paint": {
     "fill-antialias": true,
-    "fill-color": "rgb(31,31,31)",
-    "fill-outline-color": "rgb(38,38,38)"
+    "fill-color": "rgb(31,30,30)",
+    "fill-outline-color": "rgb(37,37,37)"
    },
    "metadata": {
     "chargefleet:paint": {
@@ -465,7 +475,7 @@
     "line-join": "round"
    },
    "paint": {
-    "line-color": "rgb(49,49,49)",
+    "line-color": "rgb(49,48,47)",
     "line-opacity": 1,
     "line-width": [
      "interpolate",
@@ -528,7 +538,7 @@
     ]
    ],
    "paint": {
-    "fill-color": "rgb(29,29,29)",
+    "fill-color": "rgb(28,28,28)",
     "fill-opacity": 1
    },
    "metadata": {
@@ -580,7 +590,7 @@
     "line-join": "round"
    },
    "paint": {
-    "line-color": "rgb(49,49,49)",
+    "line-color": "rgb(49,48,47)",
     "line-opacity": 1,
     "line-width": [
      "interpolate",
@@ -638,7 +648,7 @@
    ],
    "paint": {
     "fill-antialias": true,
-    "fill-color": "#121212"
+    "fill-color": "#111111"
    },
    "metadata": {
     "chargefleet:paint": {
@@ -683,7 +693,7 @@
     "line-join": "round"
    },
    "paint": {
-    "line-color": "#121212",
+    "line-color": "#111111",
     "line-width": [
      "interpolate",
      [
@@ -738,7 +748,7 @@
     "line-join": "round"
    },
    "paint": {
-    "line-color": "rgb(40,40,40)",
+    "line-color": "rgb(40,39,39)",
     "line-dasharray": [
      1.5,
      1.5
@@ -810,7 +820,7 @@
     "line-join": "round"
    },
    "paint": {
-    "line-color": "rgb(46,46,46)",
+    "line-color": "rgb(47,46,45)",
     "line-opacity": 0.9,
     "line-width": [
      "interpolate",
@@ -879,7 +889,7 @@
     "line-join": "round"
    },
    "paint": {
-    "line-color": "rgb(71,71,71)",
+    "line-color": "rgb(71,71,69)",
     "line-width": [
      "interpolate",
      [
@@ -948,7 +958,7 @@
     "line-join": "round"
    },
    "paint": {
-    "line-color": "rgb(71,71,71)",
+    "line-color": "rgb(71,71,69)",
     "line-width": [
      "interpolate",
      [
@@ -1008,7 +1018,7 @@
     "line-join": "round"
    },
    "paint": {
-    "line-color": "rgb(128,128,128)",
+    "line-color": "rgb(131,129,126)",
     "line-width": [
      "interpolate",
      [
@@ -1077,7 +1087,7 @@
     "line-join": "round"
    },
    "paint": {
-    "line-color": "rgb(110,110,110)",
+    "line-color": "rgb(112,111,108)",
     "line-width": [
      "interpolate",
      [
@@ -1154,7 +1164,7 @@
     "line-join": "round"
    },
    "paint": {
-    "line-color": "rgb(51,51,51)",
+    "line-color": "rgb(51,51,50)",
     "line-width": 3
    },
    "metadata": {
@@ -1216,7 +1226,7 @@
     "line-join": "round"
    },
    "paint": {
-    "line-color": "rgb(51,51,51)",
+    "line-color": "rgb(51,51,50)",
     "line-dasharray": [
      3,
      3
@@ -1274,7 +1284,7 @@
     "line-join": "round"
    },
    "paint": {
-    "line-color": "rgb(51,51,51)",
+    "line-color": "rgb(51,51,50)",
     "line-width": 3
    },
    "metadata": {
@@ -1328,7 +1338,7 @@
     "line-join": "round"
    },
    "paint": {
-    "line-color": "rgb(51,51,51)",
+    "line-color": "rgb(51,51,50)",
     "line-dasharray": [
      3,
      3
@@ -1386,7 +1396,7 @@
     "line-join": "round"
    },
    "paint": {
-    "line-color": "rgb(51,51,51)",
+    "line-color": "rgb(51,51,50)",
     "line-width": [
      "interpolate",
      [
@@ -1453,7 +1463,7 @@
     "line-join": "round"
    },
    "paint": {
-    "line-color": "rgb(51,51,51)",
+    "line-color": "rgb(51,51,50)",
     "line-dasharray": [
      3,
      3
@@ -1551,13 +1561,12 @@
     "text-max-angle": 30,
     "text-pitch-alignment": "viewport",
     "text-rotation-alignment": "map",
-    "text-size": 10,
-    "text-transform": "uppercase"
+    "text-size": 10
    },
    "paint": {
-    "text-color": "#7c7c7c",
+    "text-color": "#8e8b84",
     "text-halo-blur": 0,
-    "text-halo-color": "#121212",
+    "text-halo-color": "rgb(28,28,28)",
     "text-halo-width": 1.25,
     "text-translate": [
      0,
@@ -1567,7 +1576,12 @@
    "metadata": {
     "chargefleet:paint": {
      "text-color": "ink-3",
-     "text-halo-color": "land"
+     "text-halo-color": [
+      "mix",
+      "land",
+      "ink",
+      0.05
+     ]
     }
    }
   },
@@ -1590,7 +1604,7 @@
    },
    "paint": {
     "line-blur": 0,
-    "line-color": "#3d3d3d",
+    "line-color": "#353535",
     "line-dasharray": [
      1
     ],
@@ -1627,19 +1641,30 @@
    "filter": [
     "all",
     [
-     "==",
+     "all",
      [
-      "get",
-      "admin_level"
+      "==",
+      [
+       "get",
+       "admin_level"
+      ],
+      2
      ],
-     2
+     [
+      "!",
+      [
+       "has",
+       "claimed_by"
+      ]
+     ]
     ],
     [
-     "!",
+     "!=",
      [
-      "has",
-      "claimed_by"
-     ]
+      "get",
+      "maritime"
+     ],
+     1
     ]
    ],
    "layout": {
@@ -1660,7 +1685,7 @@
      22,
      4
     ],
-    "line-color": "#7c7c7c",
+    "line-color": "#8e8b84",
     "line-opacity": 1,
     "line-width": [
      "interpolate",
@@ -1690,12 +1715,23 @@
    "source-layer": "boundary",
    "minzoom": 5,
    "filter": [
-    "==",
+    "all",
     [
-     "get",
-     "admin_level"
+     "==",
+     [
+      "get",
+      "admin_level"
+     ],
+     2
     ],
-    2
+    [
+     "!=",
+     [
+      "get",
+      "maritime"
+     ],
+     1
+    ]
    ],
    "layout": {
     "line-cap": "round",
@@ -1715,7 +1751,7 @@
      22,
      4
     ],
-    "line-color": "#7c7c7c",
+    "line-color": "#8e8b84",
     "line-opacity": 1,
     "line-width": [
      "interpolate",
@@ -1974,19 +2010,23 @@
      0.5,
      0
     ],
-    "text-size": 10,
-    "text-transform": "uppercase"
+    "text-size": 10
    },
    "paint": {
-    "text-color": "#7c7c7c",
+    "text-color": "#8e8b84",
     "text-halo-blur": 0,
-    "text-halo-color": "#121212",
+    "text-halo-color": "rgb(28,28,28)",
     "text-halo-width": 1.25
    },
    "metadata": {
     "chargefleet:paint": {
      "text-color": "ink-3",
-     "text-halo-color": "land"
+     "text-halo-color": [
+      "mix",
+      "land",
+      "ink",
+      0.05
+     ]
     }
    }
   },
@@ -2059,19 +2099,23 @@
      0.5,
      0
     ],
-    "text-size": 10,
-    "text-transform": "uppercase"
+    "text-size": 10
    },
    "paint": {
-    "text-color": "#7c7c7c",
+    "text-color": "#8e8b84",
     "text-halo-blur": 0,
-    "text-halo-color": "#121212",
+    "text-halo-color": "rgb(28,28,28)",
     "text-halo-width": 1.25
    },
    "metadata": {
     "chargefleet:paint": {
      "text-color": "ink-3",
-     "text-halo-color": "land"
+     "text-halo-color": [
+      "mix",
+      "land",
+      "ink",
+      0.05
+     ]
     }
    }
   },
@@ -2145,20 +2189,24 @@
      0.5,
      0.2
     ],
-    "text-size": 10,
-    "text-transform": "uppercase"
+    "text-size": 10
    },
    "paint": {
     "icon-opacity": 0.7,
-    "text-color": "#7c7c7c",
+    "text-color": "#8e8b84",
     "text-halo-blur": 0,
-    "text-halo-color": "#121212",
+    "text-halo-color": "rgb(28,28,28)",
     "text-halo-width": 1.25
    },
    "metadata": {
     "chargefleet:paint": {
      "text-color": "ink-3",
-     "text-halo-color": "land"
+     "text-halo-color": [
+      "mix",
+      "land",
+      "ink",
+      0.05
+     ]
     }
    }
   },
@@ -2226,19 +2274,23 @@
     "text-font": [
      "Noto Sans Regular"
     ],
-    "text-size": 10,
-    "text-transform": "uppercase"
+    "text-size": 10
    },
    "paint": {
-    "text-color": "#7c7c7c",
+    "text-color": "#8e8b84",
     "text-halo-blur": 0,
-    "text-halo-color": "#121212",
+    "text-halo-color": "rgb(28,28,28)",
     "text-halo-width": 1.25
    },
    "metadata": {
     "chargefleet:paint": {
      "text-color": "ink-3",
-     "text-halo-color": "land"
+     "text-halo-color": [
+      "mix",
+      "land",
+      "ink",
+      0.05
+     ]
     }
    }
   },
@@ -2314,19 +2366,23 @@
     "text-font": [
      "Noto Sans Regular"
     ],
-    "text-size": 10,
-    "text-transform": "uppercase"
+    "text-size": 10
    },
    "paint": {
-    "text-color": "#a1a1a1",
+    "text-color": "#b9b6ae",
     "text-halo-blur": 0,
-    "text-halo-color": "#121212",
+    "text-halo-color": "rgb(28,28,28)",
     "text-halo-width": 1.25
    },
    "metadata": {
     "chargefleet:paint": {
      "text-color": "ink-2",
-     "text-halo-color": "land"
+     "text-halo-color": [
+      "mix",
+      "land",
+      "ink",
+      0.05
+     ]
     }
    }
   },
@@ -2402,19 +2458,23 @@
     "text-font": [
      "Noto Sans Regular"
     ],
-    "text-size": 14,
-    "text-transform": "uppercase"
+    "text-size": 14
    },
    "paint": {
-    "text-color": "#a1a1a1",
+    "text-color": "#b9b6ae",
     "text-halo-blur": 0,
-    "text-halo-color": "#121212",
+    "text-halo-color": "rgb(28,28,28)",
     "text-halo-width": 1.25
    },
    "metadata": {
     "chargefleet:paint": {
      "text-color": "ink-2",
-     "text-halo-color": "land"
+     "text-halo-color": [
+      "mix",
+      "land",
+      "ink",
+      0.05
+     ]
     }
    }
   },
@@ -2481,19 +2541,23 @@
     "text-font": [
      "Noto Sans Regular"
     ],
-    "text-size": 10,
-    "text-transform": "uppercase"
+    "text-size": 10
    },
    "paint": {
-    "text-color": "#7c7c7c",
+    "text-color": "#8e8b84",
     "text-halo-blur": 0,
-    "text-halo-color": "#121212",
+    "text-halo-color": "rgb(28,28,28)",
     "text-halo-width": 1.25
    },
    "metadata": {
     "chargefleet:paint": {
      "text-color": "ink-3",
-     "text-halo-color": "land"
+     "text-halo-color": [
+      "mix",
+      "land",
+      "ink",
+      0.05
+     ]
     }
    }
   },
@@ -2579,19 +2643,23 @@
      9,
      1,
      11
-    ],
-    "text-transform": "uppercase"
+    ]
    },
    "paint": {
-    "text-color": "#7c7c7c",
-    "text-halo-color": "#121212",
+    "text-color": "#8e8b84",
+    "text-halo-color": "rgb(28,28,28)",
     "text-halo-width": 1.25,
     "text-halo-blur": 0
    },
    "metadata": {
     "chargefleet:paint": {
      "text-color": "ink-3",
-     "text-halo-color": "land"
+     "text-halo-color": [
+      "mix",
+      "land",
+      "ink",
+      0.05
+     ]
     }
    }
   },
@@ -2682,19 +2750,23 @@
      10,
      6,
      12
-    ],
-    "text-transform": "uppercase"
+    ]
    },
    "paint": {
-    "text-color": "#7c7c7c",
-    "text-halo-color": "#121212",
+    "text-color": "#8e8b84",
+    "text-halo-color": "rgb(28,28,28)",
     "text-halo-width": 1.25,
     "text-halo-blur": 0
    },
    "metadata": {
     "chargefleet:paint": {
      "text-color": "ink-3",
-     "text-halo-color": "land"
+     "text-halo-color": [
+      "mix",
+      "land",
+      "ink",
+      0.05
+     ]
     }
    }
   },
@@ -2789,19 +2861,23 @@
      12,
      4,
      14
-    ],
-    "text-transform": "uppercase"
+    ]
    },
    "paint": {
-    "text-color": "#7c7c7c",
-    "text-halo-color": "#121212",
+    "text-color": "#8e8b84",
+    "text-halo-color": "rgb(28,28,28)",
     "text-halo-width": 1.25,
     "text-halo-blur": 0
    },
    "metadata": {
     "chargefleet:paint": {
      "text-color": "ink-3",
-     "text-halo-color": "land"
+     "text-halo-color": [
+      "mix",
+      "land",
+      "ink",
+      0.05
+     ]
     }
    }
   }

@@ -2,7 +2,16 @@
 
 import "./finder.css";
 import { useSearchParams } from "next/navigation";
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+  type KeyboardEvent,
+  type ReactNode,
+} from "react";
 import { Button } from "@/components/ui/button";
 import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { Drawer, DrawerContent, DrawerHandle, DrawerTitle, type SnapPoint } from "@/components/ui/drawer";
@@ -38,12 +47,14 @@ import { FinderMap, type FinderMapHandle, type MapMove } from "./finder-map";
 import { PlaceSearch } from "./place-search";
 import { SiteList } from "./site-list";
 import { SiteSheet } from "./site-sheet";
-import { useContextSites, useSavedSites } from "./use-finder-data";
+import { useContextSites, useSavedSites, useTopOffset } from "./use-finder-data";
 
 /** With every fast-charging site on, the list stops after this many rows and says so. */
 const LIST_CAP = 200;
 /** How much of the phone sheet shows at rest, in CSS pixels. Matches the first snap point. */
 const SHEET_PEEK = 152;
+/** Width of the details sheet on wide screens (26rem), in CSS pixels. */
+const SHEET_WIDTH = 416;
 const SNAP_POINTS: SnapPoint[] = [`${SHEET_PEEK}px`, 0.55, 1];
 
 function boundsAround(sites: readonly FinderSite[]): Bounds | null {
@@ -75,7 +86,9 @@ async function copyText(text: string): Promise<boolean> {
 export function Finder({ stations, meta }: { stations: Station[]; meta: FinderMeta }) {
   const params = useSearchParams();
   const [state, setState] = useState<FinderState>(() => parseState(new URLSearchParams(params.toString())));
-  const wide = useMediaQuery("(min-width: 768px)", true);
+  const wide = useMediaQuery("(min-width: 1024px)", true);
+  const root = useRef<HTMLDivElement>(null);
+  const top = useTopOffset(root);
   const map = useRef<FinderMapHandle>(null);
   const [mapReady, setMapReady] = useState(false);
   const [move, setMove] = useState<MapMove | null>(null);
@@ -176,16 +189,30 @@ export function Finder({ stations, meta }: { stations: Station[]; meta: FinderMe
     [toaster],
   );
 
+  // On wide screens the details sheet covers the right of the map; center sites beside it.
+  const sheetInset = wide ? SHEET_WIDTH : 0;
+
   const select = useCallback(
     (id: number | null, options: { fly?: boolean } = {}) => {
       update({ site: id });
       if (id && options.fly) {
         const site = siteById.get(id);
-        if (site) map.current?.flyTo(site.lng, site.lat);
+        if (site) map.current?.flyTo(site.lng, site.lat, undefined, sheetInset);
       }
       if (id && !wide) setSnap(SNAP_POINTS[0]);
     },
-    [siteById, update, wide],
+    [siteById, update, wide, sheetInset],
+  );
+
+  // Escape anywhere in the finder closes the details sheet, unless a field or popup used it first.
+  const onKeyDown = useCallback(
+    (event: KeyboardEvent<HTMLDivElement>) => {
+      if (event.key !== "Escape" || event.defaultPrevented || !latest.current.state.site) return;
+      const target = event.target as HTMLElement;
+      if (target.closest("input, textarea, select, [role=menu], [role=listbox][data-slot$=content]")) return;
+      update({ site: null });
+    },
+    [update],
   );
 
   const onMove = useCallback((next: MapMove) => {
@@ -195,10 +222,10 @@ export function Finder({ stations, meta }: { stations: Station[]; meta: FinderMe
 
   const onPlace = useCallback(
     (place: Place) => {
-      map.current?.flyTo(place.lng, place.lat, place.zoom);
+      map.current?.flyTo(place.lng, place.lat, place.zoom, latest.current.state.site ? sheetInset : 0);
       if (!wide) setSnap(SNAP_POINTS[0]);
     },
-    [wide],
+    [wide, sheetInset],
   );
 
   const nearMe = useCallback(() => {
@@ -238,15 +265,14 @@ export function Finder({ stations, meta }: { stations: Station[]; meta: FinderMe
     else notify("The link could not be copied", "Copy it from the address bar instead.", "error");
   }, [notify]);
 
+  // Every public site has its own page, so that is the link to share.
   const copySite = useCallback(
     async (id: number) => {
-      const url = stationById.has(id)
-        ? `${window.location.origin}/sites/${id}`
-        : `${window.location.origin}/map?reach=every&site=${id}`;
+      const url = `${window.location.origin}/sites/${id}`;
       if (await copyText(url)) notify("Link copied", url);
       else notify("The link could not be copied", url, "error");
     },
-    [notify, stationById],
+    [notify],
   );
 
   const toggleSaved = useCallback(
@@ -264,12 +290,13 @@ export function Finder({ stations, meta }: { stations: Station[]; meta: FinderMe
   }, []);
 
   // A shared link to one site, with no saved view, opens on that site.
+  const [linkedView] = useState(() => state.view);
   const deepLinked = useRef(false);
   useEffect(() => {
-    if (deepLinked.current || !mapReady || !selected || state.view) return;
+    if (deepLinked.current || !mapReady || !selected || linkedView) return;
     deepLinked.current = true;
-    map.current?.flyTo(selected.lng, selected.lat, 9);
-  }, [mapReady, selected, state.view]);
+    map.current?.flyTo(selected.lng, selected.lat, 9, sheetInset);
+  }, [mapReady, selected, linkedView, sheetInset]);
 
   const prepareExport = useCallback(async () => {
     const now = latest.current;
@@ -427,8 +454,15 @@ export function Finder({ stations, meta }: { stations: Station[]; meta: FinderMe
 
   return (
     <div
-      className="relative h-[calc(100dvh-4.25rem)] min-h-[30rem] md:grid md:grid-cols-[25rem_minmax(0,1fr)]"
-      style={{ "--finder-sheet-peek": `${SHEET_PEEK}px` } as CSSProperties}
+      ref={root}
+      onKeyDown={onKeyDown}
+      className="relative h-[calc(100dvh-var(--finder-top))] min-h-[28rem] [--finder-top:6.5rem] lg:grid lg:grid-cols-[22rem_minmax(0,1fr)] lg:[--finder-top:0px] xl:grid-cols-[25rem_minmax(0,1fr)]"
+      style={
+        {
+          "--finder-sheet-peek": `${SHEET_PEEK}px`,
+          ...(top === null ? {} : { "--finder-top": `${top}px` }),
+        } as CSSProperties
+      }
     >
       <h1 className="sr-only">Map of truck charging sites</h1>
       {wide ? (
@@ -448,7 +482,7 @@ export function Finder({ stations, meta }: { stations: Station[]; meta: FinderMe
           initialView={state.view}
           bottomInset={wide ? 0 : SHEET_PEEK}
           lookup={lookup}
-          onSelect={select}
+          onSelect={(id) => select(id, { fly: true })}
           onHover={setHoveredId}
           onMove={onMove}
           onReady={() => setMapReady(true)}
@@ -496,7 +530,7 @@ export function Finder({ stations, meta }: { stations: Station[]; meta: FinderMe
         >
           <DrawerContent
             initialFocus="none"
-            className="h-[calc(100dvh-4.25rem)] border-t border-line-strong data-[side=bottom]:max-h-[calc(100dvh-4.25rem)]"
+            className="h-[calc(100dvh-var(--finder-top))] border-t border-line-strong data-[side=bottom]:max-h-[calc(100dvh-var(--finder-top))]"
           >
             <DrawerHandle aria-label="Resize the list of sites" />
             <DrawerTitle className="sr-only">Find sites</DrawerTitle>
@@ -510,7 +544,6 @@ export function Finder({ stations, meta }: { stations: Station[]; meta: FinderMe
         known={state.site ? stationById.get(state.site) : undefined}
         wide={wide}
         saved={state.site ? saved.has(state.site) : false}
-        hasPage={state.site ? stationById.has(state.site) : false}
         onClose={() => update({ site: null })}
         onToggleSaved={toggleSaved}
         onCopyLink={copySite}
@@ -523,10 +556,10 @@ export function Finder({ stations, meta }: { stations: Station[]; meta: FinderMe
 
 function Legend({ every, className }: { every: boolean; className: string }) {
   const items: { mark: string; label: string }[] = [
-    { mark: "size-2.5 bg-hd", label: "Heavy-duty" },
-    { mark: "size-3.5 bg-hd", label: "Heavy-duty, megawatt" },
-    { mark: "size-[5px] bg-md", label: "Medium-duty" },
-    { mark: "size-2.5 border-[1.5px] border-hd", label: "Planned" },
+    { mark: "size-2.5 rounded-full bg-hd shadow-[0_0_6px_var(--hd)]", label: "Heavy-duty" },
+    { mark: "size-3.5 rounded-full bg-hd shadow-[0_0_6px_var(--hd)]", label: "Heavy-duty, megawatt" },
+    { mark: "size-2 rounded-full bg-md", label: "Medium-duty" },
+    { mark: "size-2.5 rounded-full border-[1.5px] border-hd", label: "Planned" },
   ];
   if (every) items.push({ mark: "size-1 rounded-full bg-dust", label: "Any other fast charger" });
   return (

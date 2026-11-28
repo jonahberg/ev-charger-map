@@ -1,6 +1,14 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type RefObject,
+} from "react";
 import {
   decodeContext,
   withNames,
@@ -107,6 +115,31 @@ export function usePlaces() {
   }, []);
 
   return { places, zips, status, loadPlaces, loadZips };
+}
+
+/**
+ * How far down the page an element starts, in CSS pixels, measured after
+ * layout and again on resize. Below the `lg` breakpoint the site's navigation
+ * is a bar across the top whose height depends on the screen; the finder
+ * sizes itself to the space under it. Null until measured.
+ */
+export function useTopOffset(element: RefObject<HTMLElement | null>): number | null {
+  const [top, setTop] = useState<number | null>(null);
+  useLayoutEffect(() => {
+    const measure = () => {
+      const node = element.current;
+      if (node) setTop(Math.max(0, Math.round(node.getBoundingClientRect().top + window.scrollY)));
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(document.body);
+    window.addEventListener("resize", measure);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", measure);
+    };
+  }, [element]);
+  return top;
 }
 
 const SAVED_KEY = "chargefleet:saved-sites";

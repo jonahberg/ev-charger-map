@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Button, buttonClass } from "@/components/ui/button";
 import { Drawer, DrawerClose, DrawerContent, DrawerDescription, DrawerTitle } from "@/components/ui/drawer";
@@ -54,7 +55,6 @@ export function SiteSheet({
   known,
   wide,
   saved,
-  hasPage,
   onClose,
   onToggleSaved,
   onCopyLink,
@@ -64,8 +64,6 @@ export function SiteSheet({
   known: Station | undefined;
   wide: boolean;
   saved: boolean;
-  /** Whether the site has its own page on this site (truck sites do). */
-  hasPage: boolean;
   onClose: () => void;
   onToggleSaved: (id: number) => void;
   onCopyLink: (id: number) => void;
@@ -94,7 +92,7 @@ export function SiteSheet({
     >
       <DrawerContent
         initialFocus="none"
-        className="data-[side=bottom]:max-h-[78dvh] data-[side=bottom]:border-t data-[side=bottom]:border-line-strong data-[side=right]:mt-[4.25rem] data-[side=right]:h-[calc(100dvh-4.25rem)] data-[side=right]:border-l data-[side=right]:border-line-strong"
+        className="data-[side=bottom]:max-h-[78dvh] data-[side=bottom]:border-t data-[side=bottom]:border-line-strong data-[side=right]:mt-(--finder-top) data-[side=right]:h-[calc(100dvh-var(--finder-top))] data-[side=right]:border-l data-[side=right]:border-line-strong"
       >
         <div className="flex items-start justify-between gap-3 border-b border-line px-5 pt-4 pb-3">
           <div className="min-w-0">
@@ -129,11 +127,9 @@ export function SiteSheet({
               site={station}
               actions={
                 <>
-                  {hasPage ? (
-                    <a href={`/sites/${station.id}`} className={buttonClass("solid", "sm")}>
-                      Open the site page
-                    </a>
-                  ) : null}
+                  <Link href={`/sites/${station.id}`} prefetch={false} className={buttonClass("solid", "sm")}>
+                    Open the site page
+                  </Link>
                   <Button size="sm" onClick={() => onCopyLink(station.id)}>
                     Copy link
                   </Button>

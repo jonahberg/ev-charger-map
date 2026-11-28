@@ -7,6 +7,8 @@
  * TileJSON carries the required credit, "OpenFreeMap © OpenMapTiles Data from
  * OpenStreetMap", which the map's attribution control shows.
  */
+import { parseColor } from "./theme";
+
 export type ColorScheme = "dark" | "light";
 
 export const BASEMAP = {
@@ -20,7 +22,14 @@ export const BASEMAP = {
 
 export const MAP_WORKER_URL = "/vendor/maplibre-gl-worker.mjs";
 
-/** The page's color scheme: dark unless the root element says light. */
+/**
+ * The page's color scheme, read from the paper token itself: light paper means
+ * the light basemap. This follows whatever sets the tokens (a theme choice, the
+ * device setting, print) without knowing the rules.
+ */
 export function currentScheme(): ColorScheme {
-  return document.documentElement.dataset.colorScheme === "light" ? "light" : "dark";
+  const paper = parseColor(getComputedStyle(document.documentElement).getPropertyValue("--paper"));
+  if (!paper) return "dark";
+  const [r, g, b] = paper;
+  return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255 > 0.5 ? "light" : "dark";
 }

@@ -23,7 +23,7 @@ describe("finder URL state", () => {
     };
     const query = stateQuery(state);
     expect(query).toBe(
-      "?reach=every&kw=350&conn=mcs,nacs&status=planned&network=WATT_EV&state=CA&saved=1&sort=nearest&site=347218&map=7.25/36.1234/-119.5678",
+      "?class=every&kw=350&conn=mcs,nacs&status=planned&network=WATT_EV&state=CA&saved=1&sort=nearest&site=347218&map=7.25/36.1234/-119.5678",
     );
     expect(parseState(new URLSearchParams(query))).toEqual(state);
   });
@@ -38,6 +38,13 @@ describe("finder URL state", () => {
       new URLSearchParams("reach=cars&kw=200&status=closed&state=California&site=-4&sort=random&map=99/0/0"),
     );
     expect(state).toEqual(DEFAULT_STATE);
+  });
+
+  it("reads the links other pages make, and the older reach parameter", () => {
+    expect(parseState(new URLSearchParams("class=hd")).reach).toBe("hd");
+    expect(parseState(new URLSearchParams("class=md")).reach).toBe("trucks");
+    expect(parseState(new URLSearchParams("reach=every")).reach).toBe("every");
+    expect(parseState(new URLSearchParams("site=347218")).site).toBe(347218);
   });
 
   it("leaves defaults out of the query", () => {

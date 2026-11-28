@@ -61,9 +61,9 @@ export function SiteDetails({ site, actions }: { site: Station; actions?: ReactN
             aria-hidden
             className={
               classKey === "HD"
-                ? "size-2.5 bg-hd"
+                ? "size-2.5 rounded-full bg-hd"
                 : classKey === "MD"
-                  ? "size-[5px] bg-md"
+                  ? "size-2 rounded-full bg-md"
                   : "size-1.5 rounded-full bg-dust"
             }
           />

@@ -33,7 +33,8 @@ export interface MapMove {
 }
 
 export interface FinderMapHandle {
-  flyTo(lng: number, lat: number, zoom?: number): void;
+  /** `right`: pixels of the map hidden behind a sheet on the right, to center beside it. */
+  flyTo(lng: number, lat: number, zoom?: number, right?: number): void;
   fitTo(bounds: Bounds, maxZoom?: number): void;
   showUser(lng: number, lat: number): void;
   view(): MapMove | null;
@@ -191,8 +192,8 @@ export function FinderMap({
       source: "cf-context",
       paint: {
         "circle-color": tokens.dust,
-        "circle-opacity": 0.8,
-        "circle-radius": ["interpolate", ["linear"], ["zoom"], 3, 1, 7, 1.6, 11, 2.6, 15, 3.5],
+        "circle-opacity": 0.9,
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 3, 1.2, 6, 1.8, 9, 2.6, 13, 3.6],
       },
     });
     map.addLayer({
@@ -249,6 +250,8 @@ export function FinderMap({
     let cancelled = false;
     let map: MapLibreMap | undefined;
     let observer: MutationObserver | undefined;
+    let media: MediaQueryList | undefined;
+    let stopMedia: (() => void) | undefined;
 
     void (async () => {
       let maplibre: typeof import("maplibre-gl");
@@ -291,6 +294,9 @@ export function FinderMap({
         "bottom-right",
       );
       map.setPadding({ top: 0, left: 0, right: 0, bottom: inset });
+      // Data can arrive before or after the style: install() reads the latest data when the
+      // style loads, and the data effects below write to the sources once they exist.
+      mapRef.current = map;
 
       map.on("style.load", () => install(map!));
       map.on("error", (event) => {
@@ -299,7 +305,6 @@ export function FinderMap({
       });
       map.once("load", () => {
         if (cancelled || !map) return;
-        mapRef.current = map;
         handlers.current.onMove({ bounds: boundsOf(map), view: viewOf(map) });
         handlers.current.onReady();
       });
@@ -374,22 +379,28 @@ export function FinderMap({
         if (feature) handlers.current.onSelect(Number(feature.properties.id));
       });
 
-      // Swap the basemap when the page's color scheme changes, then put the site layers back.
-      observer = new MutationObserver(() => {
+      // Swap the basemap when the page's color scheme changes (a theme choice, or the
+      // device setting under "System"); install() puts the site layers back after the swap.
+      const restyle = () => {
         const next = currentScheme();
         if (!map || next === scheme) return;
         scheme = next;
         map.setStyle(BASEMAP.styles[next], { diff: false, transformStyle });
-      });
+      };
+      observer = new MutationObserver(restyle);
       observer.observe(document.documentElement, {
         attributes: true,
         attributeFilter: ["data-color-scheme", "class", "style"],
       });
+      media = window.matchMedia("(prefers-color-scheme: light)");
+      media.addEventListener("change", restyle);
+      stopMedia = () => media?.removeEventListener("change", restyle);
     })();
 
     return () => {
       cancelled = true;
       observer?.disconnect();
+      stopMedia?.();
       mapRef.current = null;
       map?.remove();
     };
@@ -412,19 +423,23 @@ export function FinderMap({
   }, [selected, hovered, numbers]);
 
   useEffect(() => {
-    mapRef.current?.setPadding({ top: 0, left: 0, right: 0, bottom: bottomInset });
+    const map = mapRef.current;
+    if (map) map.setPadding({ ...map.getPadding(), bottom: bottomInset });
   }, [bottomInset]);
 
   useImperativeHandle(
     ref,
     () => ({
-      flyTo(lng, lat, zoom) {
+      flyTo(lng, lat, zoom, right = 0) {
         const map = mapRef.current;
         if (!map) return;
         const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        // `right` keeps the place clear of a sheet open on that side: it lands
+        // in the middle of the part of the map still showing.
         map.flyTo({
           center: [lng, lat],
           zoom: zoom ?? Math.max(map.getZoom(), 8),
+          offset: [-right / 2, 0],
           duration: reduce ? 0 : 900,
           essential: false,
         });
@@ -466,8 +481,9 @@ export function FinderMap({
           The map could not load. The list still works; reload the page to try the map again.
         </p>
       ) : null}
+      {/* Hover is the only way to open this; the list and the details sheet carry the same facts. */}
       <Tooltip controller={tooltip} type="description">
-        <TooltipContent<number> side="top">
+        <TooltipContent<number> side="top" sideOffset={8} className="pointer-events-none">
           {(state) => {
             const site = state.payload ? lookup(state.payload) : undefined;
             if (!site) return null;

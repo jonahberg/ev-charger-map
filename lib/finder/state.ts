@@ -47,7 +47,14 @@ export const DEFAULT_FILTERS: Filters = {
 
 export const DEFAULT_STATE: FinderState = { ...DEFAULT_FILTERS, sort: "ports", site: null, view: null };
 
-const REACH: Record<string, Reach> = { hd: "hd", every: "every" };
+/** `class` in the address: hd, md (the default, medium-duty or larger) or every. `reach` is read too. */
+const REACH: Record<string, Reach> = {
+  hd: "hd",
+  md: "trucks",
+  trucks: "trucks",
+  every: "every",
+  all: "every",
+};
 const STATUS: Record<string, StatusFilter> = { open: "open", planned: "planned" };
 const SORT: Record<string, SortKey> = { power: "power", nearest: "nearest" };
 const CONNECTOR_KEYS: Record<string, FilterConnector> = Object.fromEntries(
@@ -80,7 +87,7 @@ export function parseState(params: URLSearchParams): FinderState {
   const state = params.get("state")?.trim().toUpperCase() ?? "";
   const network = params.get("network")?.trim() ?? "";
   return {
-    reach: REACH[params.get("reach") ?? ""] ?? DEFAULT_STATE.reach,
+    reach: REACH[(params.get("class") ?? params.get("reach") ?? "").toLowerCase()] ?? DEFAULT_STATE.reach,
     minKw: (POWER_STOPS as readonly number[]).includes(kw) ? (kw as MinPower) : 0,
     connectors: FILTER_CONNECTORS.filter((connector) => connectors.has(connector)),
     status: STATUS[params.get("status") ?? ""] ?? DEFAULT_STATE.status,
@@ -96,7 +103,7 @@ export function parseState(params: URLSearchParams): FinderState {
 /** Writes a finder state as query parameters, leaving out defaults, in a stable order. */
 export function serializeState(state: FinderState): URLSearchParams {
   const params = new URLSearchParams();
-  if (state.reach !== "trucks") params.set("reach", state.reach);
+  if (state.reach !== "trucks") params.set("class", state.reach);
   if (state.minKw) params.set("kw", String(state.minKw));
   if (state.connectors.length) {
     params.set("conn", state.connectors.map((connector) => connector.toLowerCase()).join(","));

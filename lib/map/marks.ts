@@ -1,15 +1,15 @@
 import { withAlpha, type Tokens } from "./theme";
 
 /**
- * The map's site marks, drawn as square images in the page's tokens: amber
- * heavy-duty squares with a soft glow (larger for megawatt sites), small blue
- * medium-duty squares, hollow squares for planned sites, and square rings for
+ * The map's site marks, drawn as lamps in the page's tokens, as on the front
+ * page: amber heavy-duty lamps with a soft glow (larger for megawatt sites),
+ * smaller blue medium-duty lamps, rings for planned sites, and rings around
  * the hovered and selected site. Regenerated whenever the color scheme changes.
  */
 export type MarkSize = "mw" | "hd" | "md" | "ctx";
 
-/** Side of each mark in CSS pixels. */
-export const MARK_PX: Record<MarkSize, number> = { mw: 14, hd: 10, md: 5, ctx: 4 };
+/** Diameter of each mark in CSS pixels. */
+export const MARK_PX: Record<MarkSize, number> = { mw: 14, hd: 10, md: 8, ctx: 4 };
 
 export interface MarkImage {
   id: string;
@@ -34,65 +34,63 @@ function image(id: string, context: CanvasRenderingContext2D, ratio: number): Ma
   };
 }
 
-/** A filled square with a hairline ring of paper around it, and an optional glow. */
-function filled(
-  id: string,
-  side: number,
-  color: string,
-  ring: number,
-  tokens: Tokens,
-  ratio: number,
-  glow: boolean,
-) {
-  const pad = glow ? 14 : ring + 1;
-  const size = side + pad * 2;
-  const context = canvas(size, ratio);
+function disc(context: CanvasRenderingContext2D, center: number, radius: number, color: string) {
+  context.beginPath();
+  context.arc(center, center, radius, 0, Math.PI * 2);
+  context.fillStyle = color;
+  context.fill();
+}
+
+/** A lit lamp with a hairline of paper around it, and an optional glow. */
+function lit(id: string, size: number, color: string, tokens: Tokens, ratio: number, glow: boolean) {
+  const pad = glow ? 12 : 2;
+  const extent = size + pad * 2;
+  const center = extent / 2;
+  const context = canvas(extent, ratio);
   if (glow) {
-    context.shadowColor = withAlpha(color, 0.55);
-    context.shadowBlur = 12 * ratio;
-    context.fillStyle = withAlpha(color, 0.35);
-    context.fillRect(pad, pad, side, side);
+    context.shadowColor = withAlpha(color, 0.7);
+    context.shadowBlur = 10 * ratio;
+    disc(context, center, size / 2, withAlpha(color, 0.5));
     context.shadowColor = "transparent";
     context.shadowBlur = 0;
   }
-  context.fillStyle = tokens.paper;
-  context.fillRect(pad - ring, pad - ring, side + ring * 2, side + ring * 2);
-  context.fillStyle = color;
-  context.fillRect(pad, pad, side, side);
+  disc(context, center, size / 2 + 1, tokens.paper);
+  disc(context, center, size / 2, color);
   return image(id, context, ratio);
 }
 
-/** A hollow square: paper inside, a border in the class color. */
-function hollow(id: string, side: number, color: string, border: number, tokens: Tokens, ratio: number) {
-  const pad = 2;
-  const context = canvas(side + pad * 2, ratio);
-  context.fillStyle = tokens.paper;
-  context.fillRect(pad - 1, pad - 1, side + 2, side + 2);
-  context.fillStyle = color;
-  context.fillRect(pad, pad, side, side);
-  context.fillStyle = tokens.paper;
-  context.fillRect(pad + border, pad + border, side - border * 2, side - border * 2);
+/** A planned site: a ring in the class color around a dark middle. */
+function hollow(id: string, size: number, color: string, border: number, tokens: Tokens, ratio: number) {
+  const extent = size + 4;
+  const center = extent / 2;
+  const context = canvas(extent, ratio);
+  disc(context, center, size / 2 + 1, tokens.paper);
+  disc(context, center, size / 2, color);
+  disc(context, center, size / 2 - border, tokens.paper);
   return image(id, context, ratio);
 }
 
-/** A square outline drawn `gap` pixels outside a mark of the given side. */
-function ring(id: string, side: number, gap: number, width: number, color: string, ratio: number) {
-  const outer = side + (gap + width) * 2;
-  const context = canvas(outer + 2, ratio);
+/** A ring drawn `gap` pixels outside a mark of the given size. */
+function ring(id: string, size: number, gap: number, width: number, color: string, ratio: number) {
+  const radius = size / 2 + gap + width / 2;
+  const extent = Math.ceil(radius * 2 + width + 2);
+  const context = canvas(extent, ratio);
+  context.beginPath();
+  context.arc(extent / 2, extent / 2, radius, 0, Math.PI * 2);
   context.strokeStyle = color;
   context.lineWidth = width;
-  context.strokeRect(1 + width / 2, 1 + width / 2, outer - width, outer - width);
+  context.stroke();
   return image(id, context, ratio);
 }
 
 export function markImages(tokens: Tokens, ratio: number): MarkImage[] {
   const images = [
-    filled("cf-mw", MARK_PX.mw, tokens.hd, 2, tokens, ratio, true),
-    filled("cf-hd", MARK_PX.hd, tokens.hd, 2, tokens, ratio, true),
-    filled("cf-md", MARK_PX.md, tokens.md, 1, tokens, ratio, false),
-    hollow("cf-mw-planned", MARK_PX.mw, tokens.hd, 1.5, tokens, ratio),
+    lit("cf-mw", MARK_PX.mw, tokens.hd, tokens, ratio, true),
+    lit("cf-hd", MARK_PX.hd, tokens.hd, tokens, ratio, true),
+    lit("cf-md", MARK_PX.md, tokens.md, tokens, ratio, false),
+    hollow("cf-mw-planned", MARK_PX.mw, tokens.hd, 1.75, tokens, ratio),
     hollow("cf-hd-planned", MARK_PX.hd, tokens.hd, 1.5, tokens, ratio),
-    hollow("cf-md-planned", MARK_PX.md, tokens.md, 1, tokens, ratio),
+    hollow("cf-md-planned", MARK_PX.md, tokens.md, 1.25, tokens, ratio),
   ];
   // The numbered badge that ties a list row to its mark: an 18px ink square.
   const badge = canvas(18, ratio);
@@ -106,7 +104,7 @@ export function markImages(tokens: Tokens, ratio: number): MarkImage[] {
   return images;
 }
 
-/** Which mark a truck site gets. */
+/** Which mark a site gets. */
 export function markSize(site: {
   vehicleClass: string | null;
   maxKw: number;
