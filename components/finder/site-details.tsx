@@ -28,15 +28,11 @@ export function SiteDetails({ site }: { site: Station }) {
   return (
     <div>
       <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.9375rem]">
-        <span className="flex items-center gap-2 font-semibold">
+        <span className="flex items-center gap-2 font-medium">
           <span
             aria-hidden
             className={
-              classKey === "HD"
-                ? "size-3 rounded-full bg-hd"
-                : classKey === "MD"
-                  ? "size-3 rounded-full bg-md"
-                  : "size-3 rounded-full bg-dust"
+              classKey === "HD" ? "size-2.5 bg-hd" : classKey === "MD" ? "size-2.5 bg-md" : "size-2.5 bg-dust"
             }
           />
           {VEHICLE_CLASS_LABEL[classKey]}
