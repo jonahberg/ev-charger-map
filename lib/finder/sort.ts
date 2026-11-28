@@ -12,7 +12,7 @@ export function inBounds(site: { lng: number; lat: number }, [west, south, east,
 const EARTH_KM = 6371.0088;
 const RAD = Math.PI / 180;
 
-/** Great-circle distance in kilometres. */
+/** Great-circle distance in kilometers. */
 export function distanceKm(a: { lng: number; lat: number }, b: { lng: number; lat: number }): number {
   const dLat = (b.lat - a.lat) * RAD;
   const dLng = (b.lng - a.lng) * RAD;

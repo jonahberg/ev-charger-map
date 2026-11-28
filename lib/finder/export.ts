@@ -38,10 +38,29 @@ function row(site: FinderSite): Row {
   };
 }
 
-/** Quotes a CSV field when it holds a comma, quote or line break (RFC 4180). */
-function csvField(value: string | number | null): string {
+/** Columns written as plain numbers. Every other column is text from the federal record. */
+const NUMERIC_COLUMNS: ReadonlySet<(typeof COLUMNS)[number]> = new Set([
+  "afdc_id",
+  "latitude",
+  "longitude",
+  "max_power_kw",
+  "dc_fast_ports",
+]);
+
+/** Characters that make a spreadsheet read a cell as a formula. */
+const FORMULA_START = /^[=+\-@\t\r]/;
+
+/**
+ * One CSV field. Text that a spreadsheet would run as a formula gets a leading
+ * single quote, since operators fill in these records; then any field holding a
+ * comma, quote or line break is quoted (RFC 4180). Numbers stay numbers, so a
+ * negative longitude still reads as one.
+ */
+export function csvField(value: string | number | null, numeric: boolean): string {
   if (value === null) return "";
-  const text = String(value);
+  if (numeric && typeof value === "number") return Number.isFinite(value) ? String(value) : "";
+  let text = String(value);
+  if (FORMULA_START.test(text)) text = `'${text}`;
   return /[",\r\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
 }
 
@@ -49,7 +68,7 @@ export function toCsv(sites: readonly FinderSite[]): string {
   const lines = [COLUMNS.join(",")];
   for (const site of sites) {
     const values = row(site);
-    lines.push(COLUMNS.map((column) => csvField(values[column])).join(","));
+    lines.push(COLUMNS.map((column) => csvField(values[column], NUMERIC_COLUMNS.has(column))).join(","));
   }
   return `${lines.join("\r\n")}\r\n`;
 }
