@@ -19,7 +19,7 @@ export function DrawerContent({ className, ...props }: ComponentProps<typeof Con
   return (
     <Content
       className={withClass(
-        "flex flex-col bg-paper text-ink shadow-[0_0_0_1px_var(--line),0_12px_40px_rgb(20_33_27/0.16)] outline-none data-[side=bottom]:max-h-[82dvh] data-[side=bottom]:w-full data-[side=bottom]:rounded-t-2xl data-[side=right]:h-full data-[side=right]:w-[26rem] data-[side=right]:max-w-[92vw]",
+        "flex flex-col bg-paper text-ink shadow-[0_0_0_1px_var(--line-strong),0_24px_60px_rgb(0_0_0/0.45)] outline-none data-[side=bottom]:max-h-[82dvh] data-[side=bottom]:w-full data-[side=right]:h-full data-[side=right]:w-[26rem] data-[side=right]:max-w-[92vw]",
         className,
       )}
       {...props}
@@ -29,7 +29,7 @@ export function DrawerContent({ className, ...props }: ComponentProps<typeof Con
 
 export function DrawerTitle({ className, ...props }: ComponentProps<typeof Title>) {
   return (
-    <Title className={withClass("text-xl leading-tight font-bold tracking-tight", className)} {...props} />
+    <Title className={withClass("text-xl leading-tight font-medium tracking-tight", className)} {...props} />
   );
 }
 
@@ -41,7 +41,7 @@ export function DrawerClose({ className, ...props }: ComponentProps<typeof Close
   return (
     <Close
       className={withClass(
-        "grid size-9 shrink-0 cursor-default place-items-center rounded-md text-ink-2 hover:bg-panel hover:text-ink",
+        "grid size-9 shrink-0 cursor-default place-items-center border border-line-strong text-ink-2 hover:bg-panel hover:text-ink",
         className,
       )}
       {...props}
