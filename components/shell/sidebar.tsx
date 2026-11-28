@@ -8,6 +8,7 @@ import { NAV, SITE } from "@/lib/site";
 const ICONS: Record<string, string> = {
   "/": "M2.5 7 8 2.5 13.5 7v6.5h-11z",
   "/map": "M1.5 4 6 2.5l4 1.5 4.5-1.5V12L10 13.5 6 12l-4.5 1.5zM6 2.5V12M10 4v9.5",
+  "/report": "M3 13.500V8M6.500 13.500V4.500M10 13.500v-7M13.500 13.500V2.500",
   "/states": "M2.5 2.5H7V7H2.5zM9 2.5h4.500V7H9zM2.5 9H7v4.500H2.500zM9 9h4.500v4.500H9z",
   "/corridors": "M5.5 14 7 2M10.500 14 9 2M8 3.500V5M8 7v2M8 11v2",
   "/methodology": "M4 2.500h6l2.500 2.500v8.500H4zM6.500 8H10M6.500 10.500H10",
