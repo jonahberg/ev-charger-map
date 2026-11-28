@@ -35,6 +35,6 @@ export function nearest<T extends LatLng & { id: number }>(
 
 /** "0.4 mi" under ten miles, whole miles above: "12 mi", "1,204 mi". */
 export function formatMiles(miles: number): string {
-  if (miles < 10) return `${miles.toFixed(1)} mi`;
+  if (miles < 9.95) return `${miles.toFixed(1)} mi`;
   return `${new Intl.NumberFormat("en-US").format(Math.round(miles))} mi`;
 }
