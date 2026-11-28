@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Suspense } from "react";
+import { CommandMenu } from "@/components/command-menu";
 import { NavLink } from "@/components/shell/nav-link";
 import { getSummary } from "@/lib/data/queries";
 import { formatDate, formatNumber } from "@/lib/format";
@@ -39,6 +40,12 @@ export function Sidebar() {
         <Link href="/" className="readout text-[1.375rem] tracking-[0.04em] text-hd">
           {SITE.name.toUpperCase()}
         </Link>
+        <div className="lg:hidden">
+          <CommandMenu />
+        </div>
+      </div>
+      <div className="hidden px-4 pt-5 lg:block">
+        <CommandMenu />
       </div>
       <nav
         aria-label="Main"

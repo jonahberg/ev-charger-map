@@ -7,7 +7,8 @@ import { parseSiteId } from "@/lib/data/site-page";
 import { formatNumber, formatPower } from "@/lib/format";
 import { sitePlace } from "@/lib/seo";
 
-export const alt = "A charging site's name, place, vehicle class from its federal record, top power and fast ports";
+export const alt =
+  "A charging site's name, place, vehicle class from its federal record, top power and fast ports";
 export const size = OG_SIZE;
 export const contentType = "image/png";
 

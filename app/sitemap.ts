@@ -33,7 +33,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const sites: MetadataRoute.Sitemap = truckSites
     .map((site) => site.id)
     .sort((a, b) => a - b)
-    .map((id) => ({ url: absoluteUrl(`/sites/${id}`), lastModified, changeFrequency: "daily", priority: 0.5 }));
+    .map((id) => ({
+      url: absoluteUrl(`/sites/${id}`),
+      lastModified,
+      changeFrequency: "daily",
+      priority: 0.5,
+    }));
 
   return [...fixed, ...states, ...sites];
 }

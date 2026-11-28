@@ -136,7 +136,11 @@ export async function getCorridorOverview(): Promise<CorridorOverview> {
       ];
     })
     // Planned under open, medium under heavy, so the marks that matter most sit on top.
-    .sort((a, b) => Number(b.planned) - Number(a.planned) || Number(a.vehicleClass === "HD") - Number(b.vehicleClass === "HD"));
+    .sort(
+      (a, b) =>
+        Number(b.planned) - Number(a.planned) ||
+        Number(a.vehicleClass === "HD") - Number(b.vehicleClass === "HD"),
+    );
 
   const ports = PORTS.ports.flatMap((port) => {
     const point = projectUsa(port.lng, port.lat);
@@ -175,7 +179,10 @@ export async function getRouteDetail(id: string): Promise<RouteDetail | null> {
   const route = findRoute(id);
   if (!route) return null;
   const [summary, stations] = await Promise.all([getSummary(), getTruckSites()]);
-  const { placed, heavyGaps, truckGaps, longestHeavy, longestTruck } = analyseRoute(route, stations.map(toSite));
+  const { placed, heavyGaps, truckGaps, longestHeavy, longestTruck } = analyseRoute(
+    route,
+    stations.map(toSite),
+  );
   const { line, ...rest } = route;
   void line;
   return {

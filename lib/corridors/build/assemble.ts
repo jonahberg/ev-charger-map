@@ -178,7 +178,8 @@ function components(own: Segment[], snapMiles: number): { chains: Chain[]; offCh
       const result = graph.dijkstra(from);
       let best = from;
       for (const node of nodes) {
-        if (Number.isFinite(result.distance[node]) && result.distance[node] > result.distance[best]) best = node;
+        if (Number.isFinite(result.distance[node]) && result.distance[node] > result.distance[best])
+          best = node;
       }
       return { node: best, result };
     };
@@ -281,8 +282,16 @@ export function findRoadPath(
       const to = segment.coords[k];
       link(previous, current, [from, to], segment);
       const index = spans.push({ u: previous, v: current, from, to, segment }) - 1;
-      for (let x = Math.floor(Math.min(from[0], to[0]) / cell); x <= Math.floor(Math.max(from[0], to[0]) / cell); x += 1) {
-        for (let y = Math.floor(Math.min(from[1], to[1]) / cell); y <= Math.floor(Math.max(from[1], to[1]) / cell); y += 1) {
+      for (
+        let x = Math.floor(Math.min(from[0], to[0]) / cell);
+        x <= Math.floor(Math.max(from[0], to[0]) / cell);
+        x += 1
+      ) {
+        for (
+          let y = Math.floor(Math.min(from[1], to[1]) / cell);
+          y <= Math.floor(Math.max(from[1], to[1]) / cell);
+          y += 1
+        ) {
           const key = `${x}:${y}`;
           const list = grid.get(key);
           if (list) list.push(index);
@@ -392,12 +401,16 @@ export function assembleRoute(own: Segment[], network: Segment[], options: Assem
       ),
   );
   const chains = found.chains.filter((chain) => !redundant.includes(chain));
-  const offChainMiles = found.offChainMiles + redundant.reduce((sum, chain) => sum + lineMiles(chain.coords), 0);
+  const offChainMiles =
+    found.offChainMiles + redundant.reduce((sum, chain) => sum + lineMiles(chain.coords), 0);
 
   const score = (p: LngLat) => (options.direction === "west-east" ? p[0] : p[1]);
   const first = (chain: Chain) => chain.coords[0];
   const last = (chain: Chain) => chain.coords[chain.coords.length - 1];
-  const reverse = (chain: Chain): Chain => ({ coords: [...chain.coords].reverse(), states: [...chain.states].reverse() });
+  const reverse = (chain: Chain): Chain => ({
+    coords: [...chain.coords].reverse(),
+    states: [...chain.states].reverse(),
+  });
 
   // Start at the west or south end of the whole route.
   const remaining = [...chains];
@@ -405,8 +418,10 @@ export function assembleRoute(own: Segment[], network: Segment[], options: Assem
   let startReversed = false;
   let startScore = Infinity;
   remaining.forEach((chain, index) => {
-    if (score(first(chain)) < startScore) [startIndex, startReversed, startScore] = [index, false, score(first(chain))];
-    if (score(last(chain)) < startScore) [startIndex, startReversed, startScore] = [index, true, score(last(chain))];
+    if (score(first(chain)) < startScore)
+      [startIndex, startReversed, startScore] = [index, false, score(first(chain))];
+    if (score(last(chain)) < startScore)
+      [startIndex, startReversed, startScore] = [index, true, score(last(chain))];
   });
   const ordered: Chain[] = [];
   const [start] = remaining.splice(startIndex, 1);
@@ -455,7 +470,9 @@ export function assembleRoute(own: Segment[], network: Segment[], options: Assem
       const straight = haversineMiles(a, b);
       const ends = [previous.states[previous.states.length - 1], chain.states[0]];
       if (straight > maxHoleMiles) {
-        throw new Error(`Hole of ${straight.toFixed(1)} mi at ${a.join(",")}: longer than ${maxHoleMiles} mi`);
+        throw new Error(
+          `Hole of ${straight.toFixed(1)} mi at ${a.join(",")}: longer than ${maxHoleMiles} mi`,
+        );
       }
       if (straight <= seamMiles) {
         pieces.push({ kind: "seam", via: null, coords: [a, b], states: ends });
@@ -477,7 +494,13 @@ export function assembleRoute(own: Segment[], network: Segment[], options: Assem
               const kind = partMiles <= seamMiles ? "seam" : "straight";
               pieces.push({ kind, via: null, coords: part.coords, states: part.states });
               if (kind === "straight") {
-                holes.push({ at: part.coords[0], straightMiles: partMiles, kind, miles: partMiles, via: null });
+                holes.push({
+                  at: part.coords[0],
+                  straightMiles: partMiles,
+                  kind,
+                  miles: partMiles,
+                  via: null,
+                });
               }
             }
           }

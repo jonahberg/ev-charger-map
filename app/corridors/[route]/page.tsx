@@ -43,7 +43,10 @@ function GapEndCell({ end, mile }: { end: GapView["start"]; mile: number }) {
   return (
     <td className="py-2.5 pr-4">
       {end.site ? (
-        <Link href={`/sites/${end.site.id}`} className="underline decoration-line-strong hover:decoration-ink">
+        <Link
+          href={`/sites/${end.site.id}`}
+          className="underline decoration-line-strong hover:decoration-ink"
+        >
           {end.label}
         </Link>
       ) : (
@@ -93,13 +96,26 @@ function GapTable({ gaps, longest }: { gaps: GapView[]; longest: GapView | null 
 }
 
 function stripGaps(gaps: GapView[], longest: GapView | null): StripGap[] {
-  return gaps.map((gap) => ({ from: gap.from, to: gap.to, miles: gap.miles, longest: gap.from === longest?.from }));
+  return gaps.map((gap) => ({
+    from: gap.from,
+    to: gap.to,
+    miles: gap.miles,
+    longest: gap.from === longest?.from,
+  }));
 }
 
 async function RouteContent({ params }: Params) {
   const detail = await getRouteDetail((await params).route);
   if (!detail) notFound();
-  const { route, sites, heavyGaps, truckGaps, longestHeavy, longestTruck, thresholdMiles: threshold } = detail;
+  const {
+    route,
+    sites,
+    heavyGaps,
+    truckGaps,
+    longestHeavy,
+    longestTruck,
+    thresholdMiles: threshold,
+  } = detail;
   const title = `${route.name}${route.qualifier ? `, ${route.qualifier}` : ""}`;
   // Route ends are labelled by the nearest Census place, so always "near".
   const ends = `from ${endLabel(route, "start")} to ${endLabel(route, "end")}`;
@@ -117,7 +133,10 @@ async function RouteContent({ params }: Params) {
     ["Heavy-duty, open", formatNumber(heavyOpen.length)],
     ["Medium-duty or larger, open", formatNumber(truckOpen.length)],
     ["Longest gap, heavy-duty", longestHeavy ? `${formatNumber(Math.round(longestHeavy.miles))} mi` : "None"],
-    ["Longest gap, medium-duty or larger", longestTruck ? `${formatNumber(Math.round(longestTruck.miles))} mi` : "None"],
+    [
+      "Longest gap, medium-duty or larger",
+      longestTruck ? `${formatNumber(Math.round(longestTruck.miles))} mi` : "None",
+    ],
   ];
 
   return (
@@ -140,7 +159,10 @@ async function RouteContent({ params }: Params) {
         </p>
         <dl className="mt-10 grid grid-cols-2 border-t border-l border-line-strong sm:grid-cols-3 lg:grid-cols-5">
           {facts.map(([label, value]) => (
-            <div key={label} className="flex flex-col justify-between border-r border-b border-line-strong px-4 py-3.5">
+            <div
+              key={label}
+              className="flex flex-col justify-between border-r border-b border-line-strong px-4 py-3.5"
+            >
               <dt className="note text-ink-3">{label}</dt>
               <dd className="num mt-2 text-2xl font-medium tracking-tight">{value}</dd>
             </div>
@@ -275,10 +297,12 @@ async function RouteContent({ params }: Params) {
       <Section title="How this route is drawn" id="drawing">
         <div className="max-w-[68ch] text-[1.0625rem] leading-relaxed">
           <p>
-            The centerline runs {formatNumber(Math.round(route.miles))} miles. {formatNumber(Math.round(route.ownMiles))}{" "}
-            of them are segments the National Highway Freight Network files under {route.name} itself (their LENGTH
-            field sums to {formatNumber(Math.round(route.lengthFieldMiles))} miles, including{" "}
-            {formatNumber(Math.round(route.offChainMiles))} miles of ramps or second carriageways left off the line).
+            The centerline runs {formatNumber(Math.round(route.miles))} miles.{" "}
+            {formatNumber(Math.round(route.ownMiles))} of them are segments the National Highway Freight
+            Network files under {route.name} itself (their LENGTH field sums to{" "}
+            {formatNumber(Math.round(route.lengthFieldMiles))} miles, including{" "}
+            {formatNumber(Math.round(route.offChainMiles))} miles of ramps or second carriageways left off the
+            line).
             {published
               ? ` FHWA's Interstate route log gives ${formatNumber(Math.round(published.miles))} miles under this number and lists ${formatNumber(Math.round(published.sharedMiles))} miles shared with other routes.`
               : ""}

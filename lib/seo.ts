@@ -73,7 +73,8 @@ export function siteJsonLd(station: Station, snapshotDate: string): object {
     { name: "Status (AFDC)", value: STATUS_LABEL[station.status] },
     { name: "DC fast ports", value: station.ports },
   ];
-  if (station.maxKw > 0) properties.push({ name: "Highest rated DC power", value: station.maxKw, unitText: "kW" });
+  if (station.maxKw > 0)
+    properties.push({ name: "Highest rated DC power", value: station.maxKw, unitText: "kW" });
   if (station.network) properties.push({ name: "Charging network", value: networkName(station.network) });
 
   return {

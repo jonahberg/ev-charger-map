@@ -5,7 +5,15 @@ import { CORRIDORS, HUBS } from "./data";
 import { projectUsa } from "@/lib/geo/usa";
 import type { Phase } from "./types";
 
-export const CORRIDOR_LAYERS = ["phase-1", "phase-2", "phase-3", "phase-4", "hubs-1", "hubs-3", "hubs-4"] as const;
+export const CORRIDOR_LAYERS = [
+  "phase-1",
+  "phase-2",
+  "phase-3",
+  "phase-4",
+  "hubs-1",
+  "hubs-3",
+  "hubs-4",
+] as const;
 export type CorridorLayer = (typeof CORRIDOR_LAYERS)[number];
 
 /** Line weight of each phase on the map, in map units (about pixels at full width). Earlier is heavier. */

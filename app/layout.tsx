@@ -1,7 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Doto, Geist, Geist_Mono } from "next/font/google";
+import { AgentBridge } from "@/components/agent-bridge";
 import { Sidebar } from "@/components/shell/sidebar";
 import { SiteFooter } from "@/components/site-footer";
+import { ThemePreferences } from "@/components/theme/theme-preferences";
 import { SITE } from "@/lib/site";
 import "./globals.css";
 
@@ -20,23 +22,30 @@ export const viewport: Viewport = { themeColor: "#0a0a0a", colorScheme: "dark" }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} ${doto.variable}`}>
+    <html
+      lang="en"
+      className={`${geistSans.variable} ${geistMono.variable} ${doto.variable}`}
+      suppressHydrationWarning
+    >
       <body className="bg-paper text-ink antialiased">
-        <a
-          href="#main"
-          className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:bg-sign focus:px-3 focus:py-2 focus:text-on-sign"
-        >
-          Skip to content
-        </a>
-        <div className="lg:grid lg:min-h-dvh lg:grid-cols-[15rem_minmax(0,1fr)]">
-          <Sidebar />
-          <div className="flex min-w-0 flex-col">
-            <main id="main" className="flex-1">
-              {children}
-            </main>
-            <SiteFooter />
+        <ThemePreferences>
+          <a
+            href="#main"
+            className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:bg-sign focus:px-3 focus:py-2 focus:text-on-sign"
+          >
+            Skip to content
+          </a>
+          <div className="lg:grid lg:min-h-dvh lg:grid-cols-[15rem_minmax(0,1fr)]">
+            <Sidebar />
+            <div className="flex min-w-0 flex-col">
+              <main id="main" className="flex-1">
+                {children}
+              </main>
+              <SiteFooter />
+            </div>
           </div>
-        </div>
+          <AgentBridge />
+        </ThemePreferences>
       </body>
     </html>
   );

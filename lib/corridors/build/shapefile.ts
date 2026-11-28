@@ -69,7 +69,10 @@ export interface DbfField {
 export type DbfRecord = Record<string, string | number | null>;
 
 /** Reads a .dbf attribute table. Numeric fields become numbers; blanks and asterisks become null. */
-export function readDbf(buffer: Uint8Array, encoding = "utf-8"): { fields: DbfField[]; records: DbfRecord[] } {
+export function readDbf(
+  buffer: Uint8Array,
+  encoding = "utf-8",
+): { fields: DbfField[]; records: DbfRecord[] } {
   const view = new DataView(buffer.buffer, buffer.byteOffset, buffer.byteLength);
   const count = view.getUint32(4, true);
   const headerBytes = view.getUint16(8, true);

@@ -62,7 +62,8 @@ export function gapsAlong<S>(length: number, stops: { mile: number; site: S }[])
     from = mile;
     start = stop.site;
   }
-  if (length - from > 1e-9 || !gaps.length) gaps.push({ from, to: length, miles: length - from, start, end: null });
+  if (length - from > 1e-9 || !gaps.length)
+    gaps.push({ from, to: length, miles: length - from, start, end: null });
   return gaps;
 }
 
@@ -91,8 +92,16 @@ export function indexCorridors(lines: PhaseLine[], cell = 0.25): CorridorIndex {
       const a = line.coords[i - 1];
       const b = line.coords[i];
       const entry = { a, b, phase: line.phase };
-      for (let x = Math.floor(Math.min(a[0], b[0]) / cell); x <= Math.floor(Math.max(a[0], b[0]) / cell); x += 1) {
-        for (let y = Math.floor(Math.min(a[1], b[1]) / cell); y <= Math.floor(Math.max(a[1], b[1]) / cell); y += 1) {
+      for (
+        let x = Math.floor(Math.min(a[0], b[0]) / cell);
+        x <= Math.floor(Math.max(a[0], b[0]) / cell);
+        x += 1
+      ) {
+        for (
+          let y = Math.floor(Math.min(a[1], b[1]) / cell);
+          y <= Math.floor(Math.max(a[1], b[1]) / cell);
+          y += 1
+        ) {
           const key = `${x}:${y}`;
           const list = cells.get(key);
           if (list) list.push(entry);
@@ -109,12 +118,24 @@ export function indexCorridors(lines: PhaseLine[], cell = 0.25): CorridorIndex {
  * null. Corridors are cumulative, so a point near a Phase 1 corridor is on the
  * corridors of every phase.
  */
-export function earliestPhaseNear(index: CorridorIndex, point: LngLat, maxMiles = ON_ROUTE_MILES): Phase | null {
+export function earliestPhaseNear(
+  index: CorridorIndex,
+  point: LngLat,
+  maxMiles = ON_ROUTE_MILES,
+): Phase | null {
   const pad = degreesAround(point[1], maxMiles);
   const { cell } = index;
   let best: Phase | null = null;
-  for (let x = Math.floor((point[0] - pad.lng) / cell); x <= Math.floor((point[0] + pad.lng) / cell); x += 1) {
-    for (let y = Math.floor((point[1] - pad.lat) / cell); y <= Math.floor((point[1] + pad.lat) / cell); y += 1) {
+  for (
+    let x = Math.floor((point[0] - pad.lng) / cell);
+    x <= Math.floor((point[0] + pad.lng) / cell);
+    x += 1
+  ) {
+    for (
+      let y = Math.floor((point[1] - pad.lat) / cell);
+      y <= Math.floor((point[1] + pad.lat) / cell);
+      y += 1
+    ) {
       for (const entry of index.cells.get(`${x}:${y}`) ?? []) {
         if (best !== null && entry.phase >= best) continue;
         if (nearestOnSegment(point, entry.a, entry.b).miles <= maxMiles) best = entry.phase;

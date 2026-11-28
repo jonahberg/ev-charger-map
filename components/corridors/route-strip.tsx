@@ -48,7 +48,11 @@ export interface StripProps {
 type GapSet = "heavy" | "truck";
 const GAP_SETS: { value: GapSet; label: string; legend: string }[] = [
   { value: "heavy", label: "Heavy-duty", legend: "Miles between open heavy-duty sites" },
-  { value: "truck", label: "Medium-duty or larger", legend: "Miles between open sites, medium-duty or larger" },
+  {
+    value: "truck",
+    label: "Medium-duty or larger",
+    legend: "Miles between open sites, medium-duty or larger",
+  },
 ];
 
 /** Width the horizontal strip is laid out for (it is never drawn narrower; it scrolls instead). */
@@ -103,7 +107,12 @@ export function RouteStrip(props: StripProps) {
   // Horizontal layout, in pixels at STRIP_WIDTH.
   const px = (mile: number) => (mile / miles) * STRIP_WIDTH;
   const cityLabels = placeLabels(
-    cities.map((city) => ({ at: px(city.mile), size: noteWidth(city.name), priority: city.population, item: city })),
+    cities.map((city) => ({
+      at: px(city.mile),
+      size: noteWidth(city.name),
+      priority: city.population,
+      item: city,
+    })),
     { lanes: 2, gap: 10, min: 0, max: STRIP_WIDTH },
   );
   const gapFits = (gap: StripGap) => px(gap.miles) >= noteWidth(formatNumber(Math.round(gap.miles))) + 14;
@@ -137,13 +146,14 @@ export function RouteStrip(props: StripProps) {
       </li>
       {notable.some((stretch) => stretch.kind === "via") ? (
         <li className="flex items-center gap-2">
-          <span aria-hidden className="w-6 border-t-2 border-dashed border-ink" /> On another route&rsquo;s road
+          <span aria-hidden className="w-6 border-t-2 border-dashed border-ink" /> On another route&rsquo;s
+          road
         </li>
       ) : null}
       {notable.some((stretch) => stretch.kind === "straight") ? (
         <li className="flex items-center gap-2">
-          <span aria-hidden className="w-6 border-t-2 border-dotted border-ink-3" /> Not in the federal map, joined
-          straight
+          <span aria-hidden className="w-6 border-t-2 border-dotted border-ink-3" /> Not in the federal map,
+          joined straight
         </li>
       ) : null}
     </ul>
@@ -188,11 +198,17 @@ export function RouteStrip(props: StripProps) {
               <div
                 key={run.state}
                 aria-hidden
-                className={cx("absolute inset-y-0 border-line", index % 2 ? "bg-panel" : "", index > 0 && "border-l")}
+                className={cx(
+                  "absolute inset-y-0 border-line",
+                  index % 2 ? "bg-panel" : "",
+                  index > 0 && "border-l",
+                )}
                 style={{ left: pct(run.from, miles), width: pct(run.to - run.from, miles) }}
               >
                 {px(run.to - run.from) >= 26 ? (
-                  <span className="note absolute bottom-1 left-1/2 -translate-x-1/2 text-ink-3">{run.state}</span>
+                  <span className="note absolute bottom-1 left-1/2 -translate-x-1/2 text-ink-3">
+                    {run.state}
+                  </span>
                 ) : null}
               </div>
             ))}
@@ -232,7 +248,8 @@ export function RouteStrip(props: StripProps) {
                     stretch.kind === "via" ? "border-dashed border-ink" : "border-dotted border-ink-3",
                   )}
                 />
-                {stretch.kind === "via" && px(stretch.to - stretch.from) >= noteWidth(`on ${stretch.via}`) + 4 ? (
+                {stretch.kind === "via" &&
+                px(stretch.to - stretch.from) >= noteWidth(`on ${stretch.via}`) + 4 ? (
                   <span className="note absolute -top-4 left-1/2 -translate-x-1/2 whitespace-nowrap text-ink-3">
                     on {stretch.via}
                   </span>
@@ -265,7 +282,9 @@ export function RouteStrip(props: StripProps) {
                 style={{ left: pct(gap.from, miles), width: pct(gap.miles, miles) }}
               >
                 <span className={cx("absolute top-0 left-0 h-4 w-px", gap.longest ? "bg-ink" : "bg-ink-3")} />
-                <span className={cx("absolute top-0 right-0 h-4 w-px", gap.longest ? "bg-ink" : "bg-ink-3")} />
+                <span
+                  className={cx("absolute top-0 right-0 h-4 w-px", gap.longest ? "bg-ink" : "bg-ink-3")}
+                />
                 <span className={cx("absolute inset-x-0 top-2 h-px", gap.longest ? "bg-ink" : "bg-ink-3")} />
                 {gapFits(gap) ? (
                   <span
@@ -311,7 +330,11 @@ export function RouteStrip(props: StripProps) {
                 <div
                   key={run.state}
                   aria-hidden
-                  className={cx("absolute inset-x-0 border-line", index % 2 ? "bg-panel" : "", index > 0 && "border-t")}
+                  className={cx(
+                    "absolute inset-x-0 border-line",
+                    index % 2 ? "bg-panel" : "",
+                    index > 0 && "border-t",
+                  )}
                   style={{ top: py(run.from), height: py(run.to - run.from) }}
                 >
                   {py(run.to - run.from) >= 16 ? (
@@ -328,7 +351,10 @@ export function RouteStrip(props: StripProps) {
                   >
                     {city.name}
                   </span>
-                  <span className="absolute left-[9.25rem] h-px w-3 bg-line-strong" style={{ top: py(city.mile) }} />
+                  <span
+                    className="absolute left-[9.25rem] h-px w-3 bg-line-strong"
+                    style={{ top: py(city.mile) }}
+                  />
                 </div>
               ))}
 
@@ -354,7 +380,10 @@ export function RouteStrip(props: StripProps) {
               {ticks.ticks.map((tick) => (
                 <div key={tick.mile} aria-hidden>
                   <span
-                    className={cx("absolute left-[10.375rem] h-px", tick.major ? "w-2 bg-ink-2" : "w-1 bg-ink-3")}
+                    className={cx(
+                      "absolute left-[10.375rem] h-px",
+                      tick.major ? "w-2 bg-ink-2" : "w-1 bg-ink-3",
+                    )}
                     style={{ top: py(tick.mile) }}
                   />
                   {tick.major ? (
@@ -375,9 +404,15 @@ export function RouteStrip(props: StripProps) {
                   className="absolute left-[14rem] w-4"
                   style={{ top: py(gap.from), height: py(gap.miles) }}
                 >
-                  <span className={cx("absolute top-0 left-0 h-px w-4", gap.longest ? "bg-ink" : "bg-ink-3")} />
-                  <span className={cx("absolute bottom-0 left-0 h-px w-4", gap.longest ? "bg-ink" : "bg-ink-3")} />
-                  <span className={cx("absolute inset-y-0 left-2 w-px", gap.longest ? "bg-ink" : "bg-ink-3")} />
+                  <span
+                    className={cx("absolute top-0 left-0 h-px w-4", gap.longest ? "bg-ink" : "bg-ink-3")}
+                  />
+                  <span
+                    className={cx("absolute bottom-0 left-0 h-px w-4", gap.longest ? "bg-ink" : "bg-ink-3")}
+                  />
+                  <span
+                    className={cx("absolute inset-y-0 left-2 w-px", gap.longest ? "bg-ink" : "bg-ink-3")}
+                  />
                   {py(gap.miles) >= 16 ? (
                     <span
                       className={cx(
@@ -415,8 +450,9 @@ export function RouteStrip(props: StripProps) {
               {tipSite.place}, {tipSite.network}
             </p>
             <p className="num mt-1 text-ink-2">
-              {tipSite.vehicleClass === "HD" ? "Heavy-duty" : "Medium-duty"}, {tipSite.open ? "open" : "planned"}.{" "}
-              {formatPower(tipSite.maxKw)}, {plural(tipSite.ports, "fast port")}
+              {tipSite.vehicleClass === "HD" ? "Heavy-duty" : "Medium-duty"},{" "}
+              {tipSite.open ? "open" : "planned"}. {formatPower(tipSite.maxKw)},{" "}
+              {plural(tipSite.ports, "fast port")}
             </p>
             <p className="num mt-1 text-ink-2">
               Mile {formatNumber(Math.round(tipSite.mile))}, {tipSite.offMiles.toFixed(1)} mi off the route

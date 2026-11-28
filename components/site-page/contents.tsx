@@ -1,7 +1,13 @@
 import type { ReactNode } from "react";
 
 /** A framed in-page contents list. Each item links to a section's id. */
-export function Contents({ items, label = "On this page" }: { items: { id: string; title: string }[]; label?: string }) {
+export function Contents({
+  items,
+  label = "On this page",
+}: {
+  items: { id: string; title: string }[];
+  label?: string;
+}) {
   return (
     <nav aria-label={label} className="border border-line-strong">
       <h2 className="note border-b border-line-strong px-4 py-3 text-ink-3">{label}</h2>

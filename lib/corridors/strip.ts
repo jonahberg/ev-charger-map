@@ -17,7 +17,8 @@ const STEPS: [number, number][] = [
 export function mileTicks(miles: number): { minor: number; major: number; ticks: Tick[] } {
   const [minor, major] = STEPS.find(([step]) => miles / step <= 30) ?? STEPS[STEPS.length - 1];
   const ticks: Tick[] = [];
-  for (let mile = minor; mile < miles - minor / 4; mile += minor) ticks.push({ mile, major: mile % major === 0 });
+  for (let mile = minor; mile < miles - minor / 4; mile += minor)
+    ticks.push({ mile, major: mile % major === 0 });
   return { minor, major, ticks };
 }
 
@@ -44,7 +45,12 @@ export interface LabelCandidate<T> {
  */
 export function placeLabels<T>(
   candidates: LabelCandidate<T>[],
-  { lanes = 1, gap = 6, min = 0, max = Infinity }: { lanes?: number; gap?: number; min?: number; max?: number } = {},
+  {
+    lanes = 1,
+    gap = 6,
+    min = 0,
+    max = Infinity,
+  }: { lanes?: number; gap?: number; min?: number; max?: number } = {},
 ): { item: T; at: number; lane: number }[] {
   const placed: { item: T; at: number; lane: number; from: number; to: number; tick: number }[] = [];
   for (const candidate of [...candidates].sort((a, b) => b.priority - a.priority)) {

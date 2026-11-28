@@ -31,13 +31,15 @@ const fontFile = (name: string) => readFile(join(process.cwd(), "components", "s
 let fonts: Promise<{ name: string; data: Buffer; weight: 400 | 500; style: "normal" }[]> | undefined;
 
 export function ogFonts() {
-  fonts ??= Promise.all([fontFile("geist-400.ttf"), fontFile("geist-500.ttf"), fontFile("geist-mono-500.ttf")]).then(
-    ([regular, medium, mono]) => [
-      { name: "Geist", data: regular, weight: 400, style: "normal" },
-      { name: "Geist", data: medium, weight: 500, style: "normal" },
-      { name: "Geist Mono", data: mono, weight: 500, style: "normal" },
-    ],
-  );
+  fonts ??= Promise.all([
+    fontFile("geist-400.ttf"),
+    fontFile("geist-500.ttf"),
+    fontFile("geist-mono-500.ttf"),
+  ]).then(([regular, medium, mono]) => [
+    { name: "Geist", data: regular, weight: 400, style: "normal" },
+    { name: "Geist", data: medium, weight: 500, style: "normal" },
+    { name: "Geist Mono", data: mono, weight: 500, style: "normal" },
+  ]);
   return fonts;
 }
 
@@ -124,7 +126,17 @@ export function OgFact({ label, value, mark }: { label: string; value: string; m
       }}
     >
       <OgNote>{label}</OgNote>
-      <div style={{ display: "flex", alignItems: "center", gap: 16, marginTop: 12, fontSize: 46, fontWeight: 500, letterSpacing: "-0.03em" }}>
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          gap: 16,
+          marginTop: 12,
+          fontSize: 46,
+          fontWeight: 500,
+          letterSpacing: "-0.03em",
+        }}
+      >
         {mark}
         {value}
       </div>
@@ -133,7 +145,13 @@ export function OgFact({ label, value, mark }: { label: string; value: string; m
 }
 
 /** A square class mark at card scale. */
-export function OgMark({ vehicleClass, planned }: { vehicleClass: "HD" | "MD" | "LD" | null; planned?: boolean }) {
+export function OgMark({
+  vehicleClass,
+  planned,
+}: {
+  vehicleClass: "HD" | "MD" | "LD" | null;
+  planned?: boolean;
+}) {
   const color = vehicleClass === "HD" ? OG_COLORS.hd : vehicleClass === "MD" ? OG_COLORS.md : OG_COLORS.dust;
   const size = vehicleClass === "HD" ? 26 : vehicleClass === "MD" ? 18 : 12;
   return (

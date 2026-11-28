@@ -33,12 +33,11 @@ export default async function CorridorsPage() {
           {first.heavyOpen === 1 ? "is" : "are"} marked for heavy-duty trucks.
         </h1>
         <p className="mt-8 max-w-[62ch] text-xl leading-snug">
-          The Joint Office of Energy and Transportation&rsquo;s strategy names the roads and hub areas where truck
-          charging should come first, in {formatNumber(overview.phases.length)} phases from {span}.{" "}
-          {formatNumber(firstHubs)} of the{" "}
-          {formatNumber(first.hubAreas.length)} hub areas it draws for the first phase{" "}
-          {firstHubs === 1 ? "holds" : "hold"} an open heavy-duty site.
-          Counts as of {formatDate(overview.date, "long")}, within {overview.thresholdMiles} miles of a corridor.
+          The Joint Office of Energy and Transportation&rsquo;s strategy names the roads and hub areas where
+          truck charging should come first, in {formatNumber(overview.phases.length)} phases from {span}.{" "}
+          {formatNumber(firstHubs)} of the {formatNumber(first.hubAreas.length)} hub areas it draws for the
+          first phase {firstHubs === 1 ? "holds" : "hold"} an open heavy-duty site. Counts as of{" "}
+          {formatDate(overview.date, "long")}, within {overview.thresholdMiles} miles of a corridor.
         </p>
       </header>
 
@@ -109,9 +108,10 @@ export default async function CorridorsPage() {
           </table>
         </div>
         <p className="mt-3 max-w-[70ch] text-sm text-ink-2">
-          Corridor miles are measured on the federal map file; Table 1 is the strategy&rsquo;s own round figure and
-          its share of the freight network. Nationally, {formatNumber(overview.national.heavyOpen)} open sites are
-          marked for heavy-duty trucks and {formatNumber(overview.national.truckOpen)} for medium-duty or larger.
+          Corridor miles are measured on the federal map file; Table 1 is the strategy&rsquo;s own round
+          figure and its share of the freight network. Nationally, {formatNumber(overview.national.heavyOpen)}{" "}
+          open sites are marked for heavy-duty trucks and {formatNumber(overview.national.truckOpen)} for
+          medium-duty or larger.
         </p>
       </Section>
 
@@ -148,12 +148,15 @@ export default async function CorridorsPage() {
               {overview.routes.map((route) => (
                 <tr key={route.id} className="border-b border-line">
                   <th scope="row" className="py-3 pr-4 font-normal">
-                    <Link href={`/corridors/${route.id}`} className="font-medium underline decoration-line-strong hover:decoration-ink">
+                    <Link
+                      href={`/corridors/${route.id}`}
+                      className="font-medium underline decoration-line-strong hover:decoration-ink"
+                    >
                       {route.name}
                     </Link>
                     <span className="block text-sm text-ink-2">
-                      {route.qualifier ? `${route.qualifier}. ` : ""}Near {route.from.name}, {route.from.state} to near{" "}
-                      {route.to.name}, {route.to.state}
+                      {route.qualifier ? `${route.qualifier}. ` : ""}Near {route.from.name},{" "}
+                      {route.from.state} to near {route.to.name}, {route.to.state}
                     </span>
                   </th>
                   <td className="num py-3 pr-4 text-right">{formatNumber(Math.round(route.miles))}</td>

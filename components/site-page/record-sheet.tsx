@@ -23,7 +23,9 @@ const CLASS_RANGE = { HD: "Class 7–8", MD: "Class 3–6", LD: "Class 1–2" } 
 
 function status(site: Station): { text: string; detail?: string } {
   if (site.status === "E") {
-    return { text: site.opened ? `Open since ${formatDate(site.opened)}` : "Open, opening date not reported" };
+    return {
+      text: site.opened ? `Open since ${formatDate(site.opened)}` : "Open, opening date not reported",
+    };
   }
   if (site.status === "P") {
     return {
@@ -41,10 +43,16 @@ function status(site: Station): { text: string; detail?: string } {
 /** AFDC's own wording for its access values. */
 function access(site: Station): { text: string; detail?: string } {
   if (site.access === "private") {
-    return { text: "Private", detail: "AFDC uses this for sites reserved for fleets, workplaces and apartment buildings." };
+    return {
+      text: "Private",
+      detail: "AFDC uses this for sites reserved for fleets, workplaces and apartment buildings.",
+    };
   }
   if (site.restricted) {
-    return { text: "Public, restricted", detail: "Reserved for patrons of a business, such as hotel guests or shoppers." };
+    return {
+      text: "Public, restricted",
+      detail: "Reserved for patrons of a business, such as hotel guests or shoppers.",
+    };
   }
   return { text: "Public" };
 }
@@ -116,8 +124,8 @@ export function RecordSheet({ site }: { site: Station }) {
         )}
         {site.portGroups.length > 0 ? (
           <Detail>
-            <span className="num">{plural(site.ports, "fast port")}</span> in all. AFDC gives most power figures
-            as the rated maximum.
+            <span className="num">{plural(site.ports, "fast port")}</span> in all. AFDC gives most power
+            figures as the rated maximum.
           </Detail>
         ) : null}
       </Row>

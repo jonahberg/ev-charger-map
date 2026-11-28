@@ -83,7 +83,9 @@ export default async function SitePage({ params }: Props) {
               {VEHICLE_CLASS_LABEL[classKey]}
             </span>
             <span className="text-ink-2">
-              {classKey === "none" ? CLASS_LINE.none : `${VEHICLE_CLASS_DETAIL[classKey]}. ${CLASS_LINE[classKey]}`}
+              {classKey === "none"
+                ? CLASS_LINE.none
+                : `${VEHICLE_CLASS_DETAIL[classKey]}. ${CLASS_LINE[classKey]}`}
             </span>
           </p>
           <div className="mt-8 flex flex-wrap gap-2">
@@ -95,7 +97,12 @@ export default async function SitePage({ params }: Props) {
             >
               Get directions
             </a>
-            <a href={afdcRecordUrl(station.id)} target="_blank" rel="noreferrer" className={buttonClass("outline")}>
+            <a
+              href={afdcRecordUrl(station.id)}
+              target="_blank"
+              rel="noreferrer"
+              className={buttonClass("outline")}
+            >
               View the federal record
             </a>
             {truck ? (
@@ -120,7 +127,10 @@ export default async function SitePage({ params }: Props) {
               ))}
             </Prose>
             <p className="mt-6 text-sm text-ink-2">
-              <Link href="/methodology#classes" className="text-ink underline decoration-ink-3 hover:decoration-ink">
+              <Link
+                href="/methodology#classes"
+                className="text-ink underline decoration-ink-3 hover:decoration-ink"
+              >
                 How ChargeFleet reads the vehicle class
               </Link>
             </p>

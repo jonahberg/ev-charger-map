@@ -43,14 +43,27 @@ const PHASES: Phase[] = [1, 2, 3, 4];
 
 /** Grays from ink to ink-3, earliest strongest; Phases 3 and 4 differ by line weight. */
 const PHASE_COLOR: Record<Phase, string> = { 1: "bg-ink", 2: "bg-ink-2", 3: "bg-ink-3", 4: "bg-ink-3" };
-const PHASE_LEGEND_HEIGHT: Record<Phase, string> = { 1: "h-[3px]", 2: "h-[2.5px]", 3: "h-[2px]", 4: "h-[1.5px]" };
+const PHASE_LEGEND_HEIGHT: Record<Phase, string> = {
+  1: "h-[3px]",
+  2: "h-[2.5px]",
+  3: "h-[2px]",
+  4: "h-[1.5px]",
+};
 /** Phases 1 and 2 share one federal hub file. */
 const HUB_LAYER: Record<Phase, string> = { 1: "hubs-1", 2: "hubs-1", 3: "hubs-3", 4: "hubs-4" };
 
 const percent = (value: number, total: number) => `${(value / total) * 100}%`;
 
 /** What the figure says about the chosen phase, every number computed from the data. */
-function PhaseNotes({ stat, national, threshold }: { stat: CorridorMapPhase; national: number; threshold: number }) {
+function PhaseNotes({
+  stat,
+  national,
+  threshold,
+}: {
+  stat: CorridorMapPhase;
+  national: number;
+  threshold: number;
+}) {
   const reached = stat.hubAreas.filter((area) => area.reached).length;
   const shared = stat.sharedHubFile.length > 1;
   return (
@@ -60,14 +73,14 @@ function PhaseNotes({ stat, national, threshold }: { stat: CorridorMapPhase; nat
       </p>
       <h3 className="mt-3 text-3xl leading-[1.05] font-medium tracking-[-0.03em]">{stat.outcome}</h3>
       <p className="mt-5 text-xl leading-snug">
-        {formatNumber(stat.heavyOpen)} of the {formatNumber(national)} open sites that federal records mark for
-        heavy-duty trucks sit within {threshold} miles of the Phase {stat.phase} corridors.
+        {formatNumber(stat.heavyOpen)} of the {formatNumber(national)} open sites that federal records mark
+        for heavy-duty trucks sit within {threshold} miles of the Phase {stat.phase} corridors.
       </p>
       <p className="mt-4 text-[1.0625rem] leading-relaxed text-ink-2">
         {formatNumber(stat.truckOpen)} open sites there take a medium-duty truck or larger, and{" "}
-        {plural(stat.heavyPlanned, "more heavy-duty site is", "more heavy-duty sites are")} planned. The corridors
-        run {formatNumber(stat.miles)} miles in the federal map file; the strategy&rsquo;s Table 1 gives about{" "}
-        {formatNumber(stat.strategyMiles)} ({stat.strategyShare}% of the freight network).
+        {plural(stat.heavyPlanned, "more heavy-duty site is", "more heavy-duty sites are")} planned. The
+        corridors run {formatNumber(stat.miles)} miles in the federal map file; the strategy&rsquo;s Table 1
+        gives about {formatNumber(stat.strategyMiles)} ({stat.strategyShare}% of the freight network).
       </p>
       <p className="mt-4 text-[1.0625rem] leading-relaxed text-ink-2">
         {stat.phase === 4
@@ -81,7 +94,10 @@ function PhaseNotes({ stat, national, threshold }: { stat: CorridorMapPhase; nat
           <p className="note mt-6 text-ink-3">Hub areas, named by the two largest places inside</p>
           <ul className="mt-2 grid grid-cols-1 border-t border-line-strong text-sm sm:grid-cols-2">
             {stat.hubAreas.map((area) => (
-              <li key={area.name} className="flex items-baseline justify-between gap-3 border-b border-line py-1.5 pr-3">
+              <li
+                key={area.name}
+                className="flex items-baseline justify-between gap-3 border-b border-line py-1.5 pr-3"
+              >
                 <span className={area.reached ? "text-ink" : "text-ink-3"}>{area.name}</span>
                 <span className="note shrink-0 text-ink-3">{area.reached ? "Has one" : "None"}</span>
               </li>
@@ -135,7 +151,11 @@ export function CorridorMap({
             aria-label={`Map of the Phase ${phase} zero-emission freight corridors and the truck charging sites near them`}
           >
             <div aria-hidden className="map-layer bg-land" style={{ maskImage: "url(/layers/land.svg)" }} />
-            <div aria-hidden className="map-layer bg-line" style={{ maskImage: "url(/layers/borders.svg)" }} />
+            <div
+              aria-hidden
+              className="map-layer bg-line"
+              style={{ maskImage: "url(/layers/borders.svg)" }}
+            />
             {(["hubs-1", "hubs-3", "hubs-4"] as const).map((layer) => (
               <div
                 key={layer}
@@ -217,7 +237,8 @@ export function CorridorMap({
           <ul className="note flex flex-wrap gap-x-5 gap-y-2 px-4 pb-3.5 text-ink-2">
             {PHASES.filter((p) => p <= phase).map((p) => (
               <li key={p} className="flex items-center gap-2">
-                <span aria-hidden className={cx("w-5", PHASE_COLOR[p], PHASE_LEGEND_HEIGHT[p])} /> Phase {p} corridor
+                <span aria-hidden className={cx("w-5", PHASE_COLOR[p], PHASE_LEGEND_HEIGHT[p])} /> Phase {p}{" "}
+                corridor
               </li>
             ))}
             <li className="flex items-center gap-2">
@@ -236,7 +257,8 @@ export function CorridorMap({
               <span aria-hidden className="size-2.5 border-[1.5px] border-hd" /> Planned
             </li>
             <li className="flex items-center gap-2">
-              <span aria-hidden className="size-2.5 bg-hd opacity-25" /> More than {threshold} mi from these corridors
+              <span aria-hidden className="size-2.5 bg-hd opacity-25" /> More than {threshold} mi from these
+              corridors
             </li>
           </ul>
 
@@ -245,7 +267,8 @@ export function CorridorMap({
               <p className="font-medium">{tipMark.name}</p>
               <p className="text-ink-2">{tipMark.place}</p>
               <p className="num mt-1 text-ink-2">
-                {tipMark.vehicleClass === "HD" ? "Heavy-duty" : "Medium-duty"}, {tipMark.planned ? "planned" : "open"}
+                {tipMark.vehicleClass === "HD" ? "Heavy-duty" : "Medium-duty"},{" "}
+                {tipMark.planned ? "planned" : "open"}
                 {". "}
                 {formatPower(tipMark.maxKw)}, {plural(tipMark.ports, "fast port")}
               </p>

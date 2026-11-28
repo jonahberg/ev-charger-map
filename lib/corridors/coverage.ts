@@ -53,14 +53,26 @@ export interface GapView {
 }
 
 /** "the west end near Santa Monica, CA": route ends are labelled by the nearest Census place. */
-export function endLabel(route: Pick<RouteData, "direction" | "from" | "to">, which: "start" | "end"): string {
+export function endLabel(
+  route: Pick<RouteData, "direction" | "from" | "to">,
+  which: "start" | "end",
+): string {
   const side =
-    route.direction === "west-east" ? (which === "start" ? "west" : "east") : which === "start" ? "south" : "north";
+    route.direction === "west-east"
+      ? which === "start"
+        ? "west"
+        : "east"
+      : which === "start"
+        ? "south"
+        : "north";
   const place: PlaceRef = which === "start" ? route.from : route.to;
   return `the ${side} end near ${place.name}, ${place.state}`;
 }
 
-export function gapView(gap: Gap<CorridorSite>, route: Pick<RouteData, "direction" | "from" | "to" | "states">): GapView {
+export function gapView(
+  gap: Gap<CorridorSite>,
+  route: Pick<RouteData, "direction" | "from" | "to" | "states">,
+): GapView {
   const side = (site: CorridorSite | null, which: "start" | "end"): GapEnd =>
     site
       ? { label: `${site.city}, ${site.state}`, site: { id: site.id, name: site.name } }
@@ -90,7 +102,11 @@ export interface RouteAnalysis {
 }
 
 /** Sites on a route and the gaps between open heavy-duty sites, and between open sites of medium-duty or larger. */
-export function analyseRoute(route: RouteData, sites: CorridorSite[], threshold = ON_ROUTE_MILES): RouteAnalysis {
+export function analyseRoute(
+  route: RouteData,
+  sites: CorridorSite[],
+  threshold = ON_ROUTE_MILES,
+): RouteAnalysis {
   const placed: PlacedSite[] = placeSites(route, sites, threshold).map((entry) => ({
     ...entry.site,
     mile: entry.mile,
@@ -100,7 +116,13 @@ export function analyseRoute(route: RouteData, sites: CorridorSite[], threshold 
     placed.filter(keep).map((site) => ({ mile: site.mile, site: site as CorridorSite }));
   const heavyGaps = gapsAlong(route.miles, stops(isOpenHeavy)).map((gap) => gapView(gap, route));
   const truckGaps = gapsAlong(route.miles, stops(isOpenTruck)).map((gap) => gapView(gap, route));
-  return { placed, heavyGaps, truckGaps, longestHeavy: longestGap(heavyGaps), longestTruck: longestGap(truckGaps) };
+  return {
+    placed,
+    heavyGaps,
+    truckGaps,
+    longestHeavy: longestGap(heavyGaps),
+    longestTruck: longestGap(truckGaps),
+  };
 }
 
 export interface PhaseStat extends PhaseInfo {
@@ -142,7 +164,8 @@ export function phaseStats(phases: PhaseInfo[], hubs: HubsFile, sites: SiteOnCor
       ...info,
       heavyOpen: on.filter((entry) => isOpenHeavy(entry.site)).length,
       truckOpen: on.filter((entry) => isOpenTruck(entry.site)).length,
-      heavyPlanned: on.filter((entry) => entry.site.vehicleClass === "HD" && entry.site.status === "P").length,
+      heavyPlanned: on.filter((entry) => entry.site.vehicleClass === "HD" && entry.site.status === "P")
+        .length,
       hubAreas: set ? set.areas.map((area, i) => ({ name: area.name, reached: reached[i] })) : [],
       sharedHubFile: set && set.phases.length > 1 ? set.phases : [],
     };

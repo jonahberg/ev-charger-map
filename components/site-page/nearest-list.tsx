@@ -9,7 +9,11 @@ import { ClassMark } from "./class-mark";
 /** The closest public truck sites, by great-circle distance, as a ruled list. */
 export function NearestList({ sites }: { sites: NearbySite[] }) {
   if (sites.length === 0) {
-    return <p className="border-t border-line-strong pt-3 text-ink-2">No other public truck sites are on record.</p>;
+    return (
+      <p className="border-t border-line-strong pt-3 text-ink-2">
+        No other public truck sites are on record.
+      </p>
+    );
   }
   return (
     <ol className="border-t border-line-strong">
@@ -26,7 +30,8 @@ export function NearestList({ sites }: { sites: NearbySite[] }) {
               <span className="block truncate font-medium group-hover:underline">{site.name}</span>
               <span className="block text-sm text-ink-2">
                 {sitePlace(site)}. {VEHICLE_CLASS_LABEL[site.vehicleClass ?? "none"]},{" "}
-                {STATUS_LABEL[site.status].toLowerCase()}, <span className="num">{plural(site.ports, "port")}</span>
+                {STATUS_LABEL[site.status].toLowerCase()},{" "}
+                <span className="num">{plural(site.ports, "port")}</span>
                 {site.maxKw > 0 ? (
                   <>
                     {" "}
