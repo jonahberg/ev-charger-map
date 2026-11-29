@@ -1,67 +1,79 @@
+import { connection } from "next/server";
+import { QUERY_VALUES, STATUS_NAME } from "@/lib/data/export";
+import { FEDERAL_LABEL } from "@/lib/hubs/federal";
+import { KIND_ORDER } from "@/lib/hubs/federal-summary";
+import { HUB_QUERY_VALUES } from "@/lib/hubs/export";
+import { ACCESS_LABEL, STATUS_LABEL } from "@/lib/hubs/labels";
+import { getCheckedDate } from "@/lib/hubs/queries";
+import { HUB_ACCESS, HUB_STATUSES } from "@/lib/hubs/types";
 import { SITE } from "@/lib/site";
 
+const list = (values: readonly string[]) => values.join(", ");
+
+/** "building (shown as Being built)", or the value alone when the site shows the same word. */
+const named = (value: string, label: string) =>
+  label.toLowerCase() === value ? value : `${value} (shown as ${label})`;
+
 /** GET /llms.txt: what the site is and how to take its data, for AI agents and other programs. */
-function body(): string {
-  const api = `${SITE.url}/api/v1`;
+function body(checked: string): string {
+  const base = SITE.url.replace(/\/$/, "");
+  const api = `${base}/api/v1`;
   return `# ${SITE.name}
 
 > ${SITE.description}
 
-${SITE.name} lists truck charging hubs: places where medium- and heavy-duty trucks from more than one fleet can charge. Each hub is read from its operator's own page or announcement and carries its sources and the date it was checked. The ${SITE.source.agency}'s ${SITE.source.name} (AFDC) station records (${SITE.source.url}) are a cross-check, not the source. ${SITE.name} is independent and not affiliated with the Department of Energy.
+${SITE.name} is a checked list of truck charging hubs in the United States: places built for medium- or heavy-duty trucks where trucks from more than one fleet can charge. Each hub is read from its operator's own page or announcement and carries its sources (address, publisher, date read and the supporting words) and the date it was checked. The list was last checked on ${checked}. ${SITE.name} is independent and not affiliated with the ${SITE.source.agency}.
+
+## Reading a hub
+
+- status: ${list(HUB_STATUSES.map((status) => named(status, STATUS_LABEL[status])))}.
+- access: ${list(HUB_ACCESS.map((access) => named(access, ACCESS_LABEL[access])))}.
+- confidence: confirmed by the operator or another first-hand source, or reported when it rests on press reports alone. Count both when you count hubs.
+- coordsFrom: operator (its own page), geocoder (U.S. Census Bureau geocoder on the street address), federal (a reviewed federal record) or city (the city's center, approximate).
+- federal: what the ${SITE.source.agency}'s ${SITE.source.name} station records say about the hub, one of ${list(KIND_ORDER.map((kind) => FEDERAL_LABEL[kind]))}. Federal records are a cross-check, not the source. Their vehicle-class field is the largest vehicle that can physically reach a site, not a statement that the site serves trucks.
 
 ## Pages
 
-- ${SITE.url}/: the hub list.
-- ${SITE.url}/hubs/{slug}: one hub, with its sources and its federal record.
-- ${SITE.url}/routes: hubs along an interstate.
-- ${SITE.url}/federal-records: how each hub appears in federal station records.
-- ${SITE.url}/download: the list as a file.
-- ${SITE.url}/method: how a hub gets on the list.
-
-## The federal station records API
-
-The API below serves the AFDC station records the site cross-checks against, not the hub list.
-
-## Reading the station records
-
-- A site is one location. A port is one plug a vehicle can use. Fast charging means DC fast charging.
-- vehicleClass is AFDC's maximum_vehicle_class: the largest vehicle that can physically reach the site. HD is heavy-duty (Class 7-8), MD is medium-duty (Class 3-6), LD is light-duty (Class 1-2). AFDC says the field does not take station capacity or other considerations into account, so HD means federal records say a heavy-duty truck can reach the site, not that the site was built for trucks.
-- Most records leave vehicleClass blank (null). Blank means not reported, not cars only.
-- status is open, planned (permitted or under construction) or temporarily_unavailable. Open dates are sometimes approximate.
-- Networked sites are updated daily; others are checked every year or two. Private fleet depots are often missing from AFDC entirely.
-- maxKw is the highest rated DC fast power at the site; 0 means not reported. ports counts DC fast ports.
+- ${base}/: the hub list and map.
+- ${base}/hubs/{slug}: one hub, with its sources and its federal record.
+- ${base}/routes: hubs along an interstate.
+- ${base}/federal-records: what federal records miss, hub by hub.
+- ${base}/download: the list as CSV, JSON and GeoJSON.
+- ${base}/method: how a hub gets on the list and how it is checked.
 
 ## API
 
-Read-only, no key, CORS open to any origin. Every payload carries asOf (the snapshot date) and source ("U.S. Department of Energy, Alternative Fuels Data Center").
+Read-only, no key, CORS open to any origin.
 
-- ${api}/summary.json: counts by status, vehicle class and state, plus source and method links.
-- ${api}/sites.json: sites as JSON.
-- ${api}/sites.csv: the same sites as CSV, one row per site, with as_of and source columns.
-- ${api}/sites.geojson: the same sites as a GeoJSON FeatureCollection.
-- ${api}/sites/{id}.json: one site by its AFDC id.
-- ${api}/changes.json: what changed between daily snapshots over the last 180 days, newest first.
+- ${api}/hubs.json: every hub, with checked and federalAsOf dates.
+- ${api}/hubs.csv: the same hubs as CSV, one row per hub.
+- ${api}/hubs.geojson: the same hubs as a GeoJSON FeatureCollection; a hub with no point yet has a null geometry.
+- ${api}/hubs/{slug}.json: one hub.
+- ${api}/summary.json: the list in counts.
 
-Filters for the three sites endpoints, as query parameters:
+Filters for the three list endpoints, as query parameters; each takes one value or a comma-separated list:
 
-- class: hd (heavy-duty only), truck (medium- or heavy-duty, the default) or all.
-- state: two-letter code, for example TX.
-- status: open, planned or all (the default).
-- access: public (the default), private or all.
+- status: ${list(HUB_QUERY_VALUES.status)} (the default).
+- access: ${list(HUB_QUERY_VALUES.access)} (the default).
 
-Example: ${api}/sites.csv?class=hd&state=CA&status=open
+Example: ${api}/hubs.csv?status=open&access=any-truck,reservation
+
+## Federal station records
+
+The site also serves the federal station records it cross-checks against: ${api}/sites.json, .csv and .geojson (filters class: ${list(QUERY_VALUES.class)}; state; status: ${list(QUERY_VALUES.status)}; access: ${list(QUERY_VALUES.access)}), ${api}/sites/{id}.json and ${api}/changes.json. A record's status is ${list(Object.values(STATUS_NAME))}.
 
 ## More
 
-- Method: ${SITE.repo}/blob/main/lib/data/README.md
-- AFDC field definitions: https://developer.nlr.gov/docs/transportation/alt-fuel-stations-v1/all/
+- Method: ${base}/method
+- Corrections: ${SITE.issues}
 - Source code: ${SITE.repo}
 - Built by ${SITE.author.name} (${SITE.author.url})
 `;
 }
 
-export function GET() {
-  return new Response(body(), {
+export async function GET() {
+  await connection();
+  return new Response(body(await getCheckedDate()), {
     headers: {
       "Content-Type": "text/plain; charset=utf-8",
       "Cache-Control": "public, max-age=3600",

@@ -1,10 +1,23 @@
 # ChargeFleet
 
-Where medium- and heavy-duty trucks can fast-charge in the United States, counted every day from the U.S.
-Department of Energy's [Alternative Fuels Data Center](https://afdc.energy.gov/stations) station records.
+A checked list of truck charging hubs in the United States: places built for medium- and heavy-duty trucks
+where trucks from more than one fleet can charge. Each hub is read from its operator's own page or
+announcement, and carries its sources and the date it was checked. Federal station records from the U.S.
+Department of Energy's [Alternative Fuels Data Center](https://afdc.energy.gov/stations) are a cross-check,
+not the source.
 
-Most public fast charging in the country was built for cars. ChargeFleet separates the sites federal records
-mark for trucks from the rest, shows where they are, and says plainly what the records leave out.
+## How the list is built
+
+The researched records live in `data/hubs/research/`, each with its source URL, publisher, date read and the
+words that support it. Two scripts turn them into `data/hubs/hubs.json`, the list the site serves:
+
+```bash
+npm run hubs:geocode   # once, when records gain street addresses: U.S. Census Bureau geocoder
+npm run hubs           # normalize, dedupe, place and validate, then write data/hubs/hubs.json
+```
+
+`/method` on the site explains what counts as a hub and how each one is checked. To correct a hub, open an
+issue with a link to the source.
 
 ## Run it
 
@@ -13,27 +26,12 @@ npm install
 npm run dev
 ```
 
-The repository includes a snapshot of the station data, so no API key is needed to run or build the site.
+The repository includes the hub list and a snapshot of the federal station data, so no API key is needed to
+run or build the site. Before committing: `npm run typecheck && npm run lint && npm test && npm run build`.
+`AGENTS.md` describes the conventions.
 
-## Checks
+## Data and credit
 
-```bash
-npm run typecheck
-npm run lint
-npm test
-npm run build
-```
-
-## How it is built
-
-Next.js 16, React 19, Tailwind CSS 4, [UI SDK](https://ui-sdk.dev) components and MapLibre GL JS, hosted on
-Vercel. `AGENTS.md` describes the conventions.
-
-## Data
-
-Station records are public data from the U.S. Department of Energy. ChargeFleet is an independent project and
-is not affiliated with the Department of Energy.
-
-## Author
-
-Built by [Jonah Berg](https://jonahberg.com).
+Hub facts come from operators' public pages and announcements and are free to use with credit to ChargeFleet.
+Federal station records are public data from the U.S. Department of Energy; ChargeFleet is independent and not
+affiliated with it. Built by [Jonah Berg](https://jonahberg.com).
