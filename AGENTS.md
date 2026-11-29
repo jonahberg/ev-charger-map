@@ -10,29 +10,77 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 # ChargeFleet
 
-A public reference on where medium- and heavy-duty trucks can fast-charge in the United States, built from
-the U.S. Department of Energy's Alternative Fuels Data Center (AFDC) station records. Readers are people who
-work in clean transportation: utility program staff, fleet consultants, charging companies, reporters. They
-know the field, so a wrong or inflated number costs the site its credibility.
+A checked list of truck charging hubs in the United States: the places where an electric truck can charge
+away from its own depot. Each hub is read from its operator's own page or announcement, and the site shows
+that source and the date it was checked.
+
+Federal station records are a cross-check, not the source. A review on November 28, 2026 found that the
+federal data lists fewer than half of the hubs operators say are open, and that most of the sites it marks
+for trucks are ordinary car chargers. The first version of this site reported that federal field faithfully
+and was not useful. Do not rebuild it.
+
+Readers plan, fund, build, run or report on truck charging: fleet managers, charging developers, state and
+utility planners, analysts, reporters. They know the field, so one wrong hub costs the site its credibility.
+The site does three jobs for them:
+
+1. **Find a hub** and see who may use it, what it offers, and where that information came from.
+2. **Check a route** on an interstate: the hubs in order, and the gaps measured against a truck's range.
+3. **Take the list away** as a file.
+
+## What counts as a hub
+
+- Built for medium- or heavy-duty trucks, and trucks from more than one fleet can charge there: any truck,
+  by reservation, with an account, or on one truck maker's network.
+- Three statuses: **open**, **being built**, **announced** (with a named location).
+- Left out: depots that serve a single fleet, car-only fast chargers, anything without a named location.
+- One record per street address. Two yards at two addresses are two hubs.
+
+## Pages
+
+| Path                      | Job                                                                                                     |
+| ------------------------- | ------------------------------------------------------------------------------------------------------- |
+| `/`                       | Hubs: the map, the list, and filters that carry the counts.                                             |
+| `/hubs/[slug]`            | One hub: who can use it, chargers, pull-through, its source and date checked, the federal record.       |
+| `/routes`, `/routes/[id]` | An interstate from the federal freight network file, with a start and end along it. No general routing. |
+| `/federal-records`        | What federal records list, mark wrongly or miss, hub by hub.                                            |
+| `/download`               | The list as CSV, JSON and GeoJSON, and the API.                                                         |
+| `/method`                 | How a hub gets on the list and how it is checked. The only place method is explained.                   |
+
+Every page that was removed redirects (see `next.config.ts`). Do not bring back the report, the state
+pages, the corridor phase pages or the 16,000-site finder.
 
 ## Rules for words and numbers
 
-- Every number on a page is computed from the dataset at render time. Never type a count into copy.
-- Say what the federal record says, no more. AFDC's `maximum_vehicle_class` is "the maximum vehicle size
-  that can physically access the fueling infrastructure" (LD = Class 1-2, MD = Class 3-6, HD = Class 7-8), and
-  AFDC adds that it "does not take into account station capacity or other considerations". So write "federal
-  records say a heavy-duty truck can reach it" or "marked for heavy-duty trucks". Never "built for trucks",
-  "truck-ready" or "can charge a truck". Three quarters of records leave the field blank; blank means "not
-  reported", never "cars only". The tag is also uneven: real truck hubs carry it, and so do a few small
-  gas-station chargers. Show each site's power and port count beside its tag so readers can judge.
-- Other AFDC facts worth knowing: planned means "permitted or under construction"; open dates are sometimes
-  approximate; networked sites refresh daily, others are checked every year or two; private fleet depots are
-  often missing from the data entirely.
-- One word per thing: **site** (a location), **port** (one plug a vehicle can use), **fast charging** (DC
-  fast), **medium-duty** (Class 3-6), **heavy-duty** (Class 7-8), **open / planned / temporarily unavailable**.
+- Every number on a page is computed at render time from `data/hubs/hubs.json` or the federal snapshot.
+  Never type a count into copy.
+- Every fact about a hub comes from a source on its record. Say what the source says, in plain words, and
+  no more.
+- A hub that rests on press reports alone is **reported**, not confirmed. Wherever hubs are counted, the
+  count says how many are confirmed by their operators and how many are reported.
+- The federal label for a hub is one of: **Matches**, **Differs** (say how, for example "Lists 24 ports"),
+  **Says planned**, **No truck mark**, **Missing**, **Possible match**. "Missing" and "Matches" are only for
+  hubs whose federal record ids a person has reviewed. An unreviewed record nearby is a possible match.
+- One word per thing: **hub**, **charger** (one plug a truck uses), **megawatt** (an MCS or Megacharger
+  plug), **pull-through**, **open / being built / announced**, **any truck / by reservation / account
+  needed / Tesla Semi only**.
 - Plain sentences in sentence case. No dots or arrows as separators, no em dashes, no marketing voice.
-  Capitals only in `note` annotations (see Look).
-- Credit "Jonah Berg" only. Do not name any employer, client, conference or trade publication.
+- Credit "Jonah Berg" only. Never name the author's employer, its conferences or its publications.
+  Operators, agencies and other organizations may be named when they are a source.
+
+### Word budget
+
+The first version carried 5,083 words, 52% of them caveats, and repeated one number 15 times. These limits
+are not style advice; a page that breaks them is not done.
+
+- A page opens with a title and at most one sentence of 30 words.
+- A block's heading is a label of at most 8 words, not a finding written as a sentence. A block has no
+  description unless it cannot be read without one.
+- At most one line of small print per block, 16 words or fewer. If a block needs a paragraph to explain how
+  to read it, redraw the block.
+- A number appears once on a page. Do not repeat the opening sentence in stat cards. Put a count on the
+  control that filters by it.
+- Method and caveats live on `/method`. Pages link to it once, in the footer.
+- The first screen of any page holds 120 words or fewer outside table rows.
 
 ## Stack
 
@@ -63,18 +111,43 @@ Shared pieces: `components/ui/button.tsx` (`Button`, and `buttonClass` for links
 
 ## Data
 
-- `lib/data/types.ts` is the site's own station shape; `lib/data/slim.ts` converts raw AFDC records to it.
-- `data/seed/stations.json.gz` is a committed snapshot, so builds never wait on a federal server.
-- `lib/data/load.ts` returns the whole dataset (about 17,000 sites). It stays on the server.
-- `lib/data/queries.ts` holds the cached reads pages use. Each starts with `"use cache"`,
-  `cacheLife("hours")` and `cacheTag(DATASET_TAG)`, and returns a small derived value.
-- Pure logic goes in `lib/` with a test in `tests/`.
+### The hub list
+
+- `data/hubs/hubs.json` is the product. One record per hub; the shape is `Hub` in `lib/hubs/types.ts`.
+  Every record carries at least one source with its URL, publisher, the date it was read and the exact
+  words that support the record. `tests/hubs-data.test.ts` fails the build on a record without them, on an
+  unknown status or access value, and on duplicates.
+- `data/hubs/research/` holds the raw research files and the audit tables the list was built from. Keep
+  them; they are the evidence trail.
+- **Coordinates.** `coordsFrom` says where a hub's point came from: `operator` (its own page), `geocoder`
+  (the U.S. Census Bureau geocoder, run by `scripts/geocode-hubs.ts` from the street address), `federal`
+  (a reviewed federal record) or `city` (the city's center, approximate). Route distances use a `city`
+  point only when nothing better exists, and the page says so.
+- **Federal match.** A hub's `federalIds` are AFDC station ids a person has reviewed. The label shown on the
+  site is computed from the daily snapshot with those ids (`lib/hubs/federal.ts`). Proximity alone never
+  decides "Matches" or "Missing"; an unreviewed federal record within 300 m is a possible match.
+- `lib/hubs/` holds the reads and the pure logic (counts, filters, the federal label, placing hubs on a
+  route, gaps against a range). Pure logic has a test in `tests/`.
+
+### Federal station records
+
+- `lib/data/` is the federal pipeline, unchanged: `types.ts` (the station shape), `slim.ts` (raw AFDC to
+  that shape), `load.ts` (the whole snapshot, about 17,000 sites, server only), `queries.ts` (cached reads).
+  `data/seed/stations.json.gz` is a committed snapshot so builds never wait on a federal server. A daily
+  schedule refreshes it into Vercel Blob.
+- What the federal fields mean: `maximum_vehicle_class` is "the maximum vehicle size that can physically
+  access the fueling infrastructure" and "does not take into account station capacity or other
+  considerations" (LD = Class 1-2, MD = Class 3-6, HD = Class 7-8). It is blank on about three quarters of
+  records, and several networks mark nearly all of their sites medium-duty. Planned means "permitted or
+  under construction".
+- Cached reads start with `"use cache"`, `cacheLife("hours")` and `cacheTag(DATASET_TAG)`, and return a
+  small derived value.
 
 ## Look
 
 The site is a lamp board: a black panel of small lamps, lit where the data is, with a plain dashboard
-around it. The owner chose this from five mockups and then asked for readability first, so the lamps are
-for figures and maps and the words stay plain.
+around it. The owner chose this look from five mockups and it stays. What he rejected afterwards was the
+amount of explanation on each page, so the word budget above outranks everything in this section.
 
 - **Tokens only.** Colors live in `app/globals.css` and are used through Tailwind (`bg-paper`, `bg-panel`,
   `text-ink`, `text-ink-2`, `text-ink-3`, `border-line`, `border-line-strong`, `bg-sign text-on-sign`,
@@ -84,21 +157,21 @@ for figures and maps and the words stay plain.
   column heads and captions use the `note` utility (13px, quiet). No uppercase labels, no monospace labels.
 - **The dot-matrix face is for big figures only.** The `readout` utility (Doto) sets a headline number or
   the wordmark. Never a sentence, a label or a table cell.
-- **Lamps carry the data.** Use `LampBar`, `LampTrack` and `LampStack` from `components/ui/lamps.tsx`.
-  Every lamp chart states its unit beside it ("One lamp is one site"), keeps the real number as text next to
-  the lamps, and uses exact counts wherever the unit allows. Planned things are hollow lamps.
-- **Two data colors, one job each.** Amber `--hd` for heavy-duty, blue `--md` for medium-duty, on maps and
-  in charts alike. Everything else is ink or gray. Green `--ok` only says "open" or "up to date".
+- **Lamps carry the data.** Use the parts in `components/ui/lamps.tsx`. Keep the real number as text beside
+  the lamps. A lamp chart gets a one-line legend at most; if it needs a rounding note, show the number
+  instead. Hubs being built or announced are hollow lamps.
+- **Color has one job each.** Amber `--hd` marks a hub and anything open to any truck. Green `--ok` says a
+  federal record matches or the list is up to date. Blue `--md` is free for a second series when a chart
+  needs one. Everything else is ink or gray.
 - **Cards.** Square corners, a `border-line-strong` hairline, `bg-panel`, 20px padding, 16px gaps. No
   shadows, no gradients. Fill a card with something useful rather than leaving a gap; anchor a closing note
   to the bottom with `mt-auto`.
 - **Actions.** `Button` / `buttonClass` from `components/ui/button.tsx`. One solid amber action per screen;
   the rest are outlines.
-- **The map.** The static US map is a board of lamps, one per 26-mile cell, generated from the snapshot
-  (`lib/geo/lamps.ts`, `lib/data/lamps.ts`) and served as `/layers/lamps-*.svg`, painted through CSS masks.
-  The interactive map is MapLibre with the site's own dark style in `public/map-style/`.
+- **The map.** The US map is a board of lamps, one per 26-mile cell (`lib/geo/lamps.ts`), lit where hubs
+  are and served as SVG layers painted through CSS masks. MapLibre with the dark style in
+  `public/map-style/` is available where a reader needs to zoom to street level.
 - **Shell.** A left sidebar from `lg` up (`components/shell/sidebar.tsx`); below that, a bar across the top.
-  Full-height tools such as the finder fill the viewport beside it.
 - **Motion** answers a press and nothing else, and `prefers-reduced-motion` turns it off.
 
 The dev server does not always pick up edits to `app/globals.css`: restart it after changing tokens.
@@ -111,7 +184,9 @@ which cannot know whether "mod" is Command or Control. Add them once the page is
 
 - Basemap: OpenFreeMap vector tiles (no key; attribution "OpenFreeMap © OpenMapTiles Data from
   OpenStreetMap"), with a style JSON this site hosts. Configured in `lib/map/basemap.ts` only.
-- Place search uses bundled U.S. Census gazetteer data, not a geocoding service. Do not call Nominatim,
-  the OSRM demo server or any other free public API from the browser; their terms forbid it.
+- Place search uses bundled U.S. Census gazetteer data. Do not call Nominatim, the OSRM demo server or any
+  other free public API from the browser; their terms forbid it.
+- Hub street addresses are geocoded once, at build time on a developer machine, with the U.S. Census
+  Bureau geocoder (`scripts/geocode-hubs.ts`). The result is committed; nothing geocodes at runtime.
 - Station data: AFDC API on `developer.nlr.gov` (1,000 requests an hour per key). Only the daily refresh
   calls it, with the key in `AFDC_API_KEY`. Pages never do.

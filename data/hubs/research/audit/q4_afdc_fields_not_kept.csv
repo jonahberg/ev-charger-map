@@ -1,0 +1,17 @@
+field,type,what_the_docs_say,truck_relevance,population_per_docs
+cards_accepted,string,"Space-separated payment codes. List includes trucking fleet cards: Comdata, EFS, TCH, T-Chek, Fleet One, Fuelman, WEX, Voyager, CFN, Pacific Pride.",High: a fleet or trucker fuel card is direct evidence the site sells to commercial fleets.,Not stated; not measured (no API key used).
+access_detail_code,string,"CALL, KEY_AFTER_HOURS, KEY_ALWAYS, CREDIT_CARD_AFTER_HOURS, CREDIT_CARD_ALWAYS, FLEET (Fleet customers only), GOVERNMENT, LIMITED_HOURS, RESIDENTIAL.",High: FLEET separates reservation or fleet-only truck depots from open sites.,Not stated.
+intersection_directions,string,Brief additional information about how to locate the station.,"Medium: free text can mention rear lots, truck entrances, pull-through lanes.",Not stated.
+related_stations,array,"For stations with multiple fuel types, other station objects (id, access code, fuel type).","Medium-high: a co-located diesel-substitute, CNG, LNG or hydrogen record with its own maximum_vehicle_class is a cross-check for truck access.",Not stated; only multi-fuel sites.
+ev_network_ids,record,"Network-provided station, post and port identifiers.",High for counting: groups one-record-per-post listings into sites and links to network APIs for live status.,"Not stated; only networked stations, 'if available'."
+ev_power_sharing,boolean,Whether power is shared across ports; per-vehicle power may vary.,Medium: rated kW overstates truck charging speed when power is shared.,Docs: blank means unknown or not captured yet.
+geocode_status,string,"Accuracy of the coordinates: GPS, address, street, ZIP, city and coarser levels.",Medium: needed before clustering records into sites or plotting.,Not stated.
+ev_level1_evse_num / ev_level2_evse_num,integer,Level 1 and Level 2 port counts.,Low-medium: overnight depot context.,Not stated.
+ev_other_evse,string,"Other EVSE types (inductive, conductive).",Low.,Not stated.
+ev_network_web,string,Network website.,Low-medium: link for the practitioner to check access rules.,Not stated.
+ev_workplace_charging,boolean,Workplace site primarily for employees.,Low-medium: excludes employee-only lots.,Not stated.
+ev_renewable_source,string,On-site renewable generation type.,Low.,Not stated.
+federal_agency,record,"Owning federal agency, if any.",Low.,Only federally owned stations.
+ev_charging_units[].network / [].funding_sources,per unit,Network and funding per charging unit.,Low-medium: unit-level CFI/NEVI funding; snapshot keeps station-level funding only.,Not stated.
+groups_with_access_code (+_fr),string,Deprecated legacy free-text access description.,Low-medium: legacy text sometimes says 'fleet use only' etc.,Deprecated; kept for legacy support.
+"country, plus4, fuel_type_code, *_fr translations",string,Location detail and French text.,None for truck suitability.,Not stated.
