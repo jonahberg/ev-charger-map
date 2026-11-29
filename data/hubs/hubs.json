@@ -1,9 +1,9 @@
 {
-  "generated": "2026-11-29T10:02:40.975Z",
+  "generated": "2026-11-29T17:16:08.794Z",
   "hubs": [
     {
       "slug": "forum-mobility-fm-phoenix",
-      "name": "FM Phoenix",
+      "name": "Forum Mobility FM Phoenix",
       "operator": "Forum Mobility",
       "host": null,
       "street": null,
@@ -48,7 +48,7 @@
     },
     {
       "slug": "greenlane-greater-phoenix-az",
-      "name": "Greater Phoenix, AZ",
+      "name": "Greenlane Phoenix",
       "operator": "Greenlane",
       "host": null,
       "street": null,
@@ -101,44 +101,8 @@
       "notes": "Named only in Greenlane releases (Aug 2025: 'Greater Phoenix, Arizona'; Jan 2026: 'upcoming charging sites in Phoenix'). It is NOT a card on Greenlane's current locations page (only a 'Phoenix' waypoint in the page's highway-overlay script), so it may have been dropped or not yet listed. Location is metro-level only; no address or charger plan."
     },
     {
-      "slug": "wattev-baker",
-      "name": "Baker",
-      "operator": "WattEV",
-      "host": null,
-      "street": null,
-      "city": "Baker",
-      "state": "CA",
-      "lat": 35.2755,
-      "lng": -116.0694,
-      "coordsFrom": "city",
-      "status": "announced",
-      "opened": null,
-      "expected": null,
-      "access": "unknown",
-      "accessNote": null,
-      "chargers": [],
-      "pullThrough": null,
-      "trailerNote": null,
-      "sources": [
-        {
-          "url": "https://wattev.wattsystems.com/locations",
-          "publisher": "WattEV (Watt Systems)",
-          "kind": "operator-page",
-          "published": null,
-          "read": "2026-11-28",
-          "supports": "status (Planned), corridor, no address",
-          "quote": "Baker San Bernardino County, CA Planned Corridor Address to be announced. I-15 corridor stop between Southern California and Nevada freight lanes."
-        }
-      ],
-      "confidence": "confirmed",
-      "federalIds": [],
-      "federalReviewed": true,
-      "checked": "2026-11-28",
-      "notes": "WattEV's page gives no street address ('Address to be announced.'); the map pin comes from the page's own location data, but with no address it is probably a city-level placeholder, so treat it as approximate. Operator label is 'Planned'. Separate from Greenlane's planned Baker site."
-    },
-    {
       "slug": "greenlane-baker-ca",
-      "name": "Baker, CA",
+      "name": "Greenlane Baker",
       "operator": "Greenlane",
       "host": null,
       "street": null,
@@ -197,8 +161,44 @@
       "notes": "Page label 'Coming Soon' (legend: 'Under development'); no street address or construction start given. Connector and power not stated. Separate from WattEV's planned Baker site."
     },
     {
+      "slug": "wattev-baker",
+      "name": "WattEV Baker",
+      "operator": "WattEV",
+      "host": null,
+      "street": null,
+      "city": "Baker",
+      "state": "CA",
+      "lat": 35.2755,
+      "lng": -116.0694,
+      "coordsFrom": "city",
+      "status": "announced",
+      "opened": null,
+      "expected": null,
+      "access": "unknown",
+      "accessNote": null,
+      "chargers": [],
+      "pullThrough": null,
+      "trailerNote": null,
+      "sources": [
+        {
+          "url": "https://wattev.wattsystems.com/locations",
+          "publisher": "WattEV (Watt Systems)",
+          "kind": "operator-page",
+          "published": null,
+          "read": "2026-11-28",
+          "supports": "status (Planned), corridor, no address",
+          "quote": "Baker San Bernardino County, CA Planned Corridor Address to be announced. I-15 corridor stop between Southern California and Nevada freight lanes."
+        }
+      ],
+      "confidence": "confirmed",
+      "federalIds": [],
+      "federalReviewed": true,
+      "checked": "2026-11-28",
+      "notes": "WattEV's page gives no street address ('Address to be announced.'); the map pin comes from the page's own location data, but with no address it is probably a city-level placeholder, so treat it as approximate. Operator label is 'Planned'. Separate from Greenlane's planned Baker site."
+    },
+    {
       "slug": "wattev-bakersfield",
-      "name": "Bakersfield",
+      "name": "WattEV Bakersfield",
       "operator": "WattEV",
       "host": null,
       "street": "18836 Highway 65",
@@ -270,7 +270,7 @@
     },
     {
       "slug": "greenlane-barstow-ca",
-      "name": "Barstow, CA",
+      "name": "Greenlane Barstow",
       "operator": "Greenlane",
       "host": null,
       "street": null,
@@ -330,7 +330,7 @@
     },
     {
       "slug": "tesla-bloomington-ca-megacharger",
-      "name": "Bloomington, CA Megacharger",
+      "name": "Tesla Megacharger, Bloomington",
       "operator": "Tesla",
       "host": null,
       "street": "18434 Valley Blvd",
@@ -380,55 +380,8 @@
       "notes": "Opened by July 17, 2026 (article date). tesla.com (incl. the Find Us map and the Semi page) returned Access Denied to every automated reader tried, so this rests on press reading Tesla's map and Tesla's X posts."
     },
     {
-      "slug": "wattev-blythe",
-      "name": "Blythe",
-      "operator": "WattEV",
-      "host": null,
-      "street": null,
-      "city": "Blythe",
-      "state": "CA",
-      "lat": 33.60706,
-      "lng": -114.56414,
-      "coordsFrom": "federal",
-      "status": "announced",
-      "opened": null,
-      "expected": null,
-      "access": "any-truck",
-      "accessNote": "earmarked for the establishment of a publicly accessible, multi-class electric vehicle charging facility on a 127-acre parcel of land in Riverside County, California, near the state line with Arizona",
-      "chargers": [],
-      "pullThrough": null,
-      "trailerNote": null,
-      "sources": [
-        {
-          "url": "https://wattev.wattsystems.com/locations",
-          "publisher": "WattEV (Watt Systems)",
-          "kind": "operator-page",
-          "published": null,
-          "read": "2026-11-28",
-          "supports": "status (Under Development), corridor, no address",
-          "quote": "Blythe Riverside County, CA Under Development Corridor Address to be announced. Eastern gateway on I-10 connecting California to Arizona freight routes."
-        },
-        {
-          "url": "https://www.wattsystems.com/news/wattev-secures-record-breaking-75-6-million-in-federal-grants-to-expand-west-coast-electric-truck-charging-corridor",
-          "publisher": "WattEV (Watt Systems)",
-          "kind": "operator-release",
-          "published": "2024-01-26",
-          "read": "2026-11-28",
-          "supports": "planned site and charger plan",
-          "quote": "The second CFI grant of $19.6 million, awarded to the City of Blythe and WattEV as project partners ... At full capacity, the Blythe station will enable charging for more than 46,000 trucks annually with 30 CCS chargers, and more than 38,000 trucks annually with six MCS chargers."
-        }
-      ],
-      "confidence": "confirmed",
-      "federalIds": [
-        347219
-      ],
-      "federalReviewed": true,
-      "checked": "2026-11-28",
-      "notes": "WattEV's page gives no street address ('Address to be announced.'); the map pin comes from the page's own location data, but with no address it is probably a city-level placeholder, so treat it as approximate. Operator label is 'Under Development'; no source read says construction has begun, so recorded as announced. Planned at full capacity (Jan 2024 release): 30 CCS and 6 MCS chargers on a 127-acre parcel near the Arizona line. Separate from Greenlane's Blythe site."
-    },
-    {
       "slug": "greenlane-blythe-ca",
-      "name": "Blythe, CA",
+      "name": "Greenlane Blythe",
       "operator": "Greenlane",
       "host": null,
       "street": "241 S Neighbours Blvd",
@@ -496,8 +449,55 @@
       "notes": "Page labels it Open but only for 'select customers' with one pull-through charger; the May 2026 release said it was 'expected to open later this year', so it looks like a soft opening. Connector and power not stated. Address conflict: the page says '241 S Neighbours Blvd' but its 'Get directions' link points to '13241 N Neighbours Blvd'; the coordinates are that link's place pin, so treat them with care. Separate from WattEV's planned Blythe site."
     },
     {
+      "slug": "wattev-blythe",
+      "name": "WattEV Blythe",
+      "operator": "WattEV",
+      "host": null,
+      "street": null,
+      "city": "Blythe",
+      "state": "CA",
+      "lat": 33.60706,
+      "lng": -114.56414,
+      "coordsFrom": "federal",
+      "status": "announced",
+      "opened": null,
+      "expected": null,
+      "access": "any-truck",
+      "accessNote": "earmarked for the establishment of a publicly accessible, multi-class electric vehicle charging facility on a 127-acre parcel of land in Riverside County, California, near the state line with Arizona",
+      "chargers": [],
+      "pullThrough": null,
+      "trailerNote": null,
+      "sources": [
+        {
+          "url": "https://wattev.wattsystems.com/locations",
+          "publisher": "WattEV (Watt Systems)",
+          "kind": "operator-page",
+          "published": null,
+          "read": "2026-11-28",
+          "supports": "status (Under Development), corridor, no address",
+          "quote": "Blythe Riverside County, CA Under Development Corridor Address to be announced. Eastern gateway on I-10 connecting California to Arizona freight routes."
+        },
+        {
+          "url": "https://www.wattsystems.com/news/wattev-secures-record-breaking-75-6-million-in-federal-grants-to-expand-west-coast-electric-truck-charging-corridor",
+          "publisher": "WattEV (Watt Systems)",
+          "kind": "operator-release",
+          "published": "2024-01-26",
+          "read": "2026-11-28",
+          "supports": "planned site and charger plan",
+          "quote": "The second CFI grant of $19.6 million, awarded to the City of Blythe and WattEV as project partners ... At full capacity, the Blythe station will enable charging for more than 46,000 trucks annually with 30 CCS chargers, and more than 38,000 trucks annually with six MCS chargers."
+        }
+      ],
+      "confidence": "confirmed",
+      "federalIds": [
+        347219
+      ],
+      "federalReviewed": true,
+      "checked": "2026-11-28",
+      "notes": "WattEV's page gives no street address ('Address to be announced.'); the map pin comes from the page's own location data, but with no address it is probably a city-level placeholder, so treat it as approximate. Operator label is 'Under Development'; no source read says construction has begun, so recorded as announced. Planned at full capacity (Jan 2024 release): 30 CCS and 6 MCS chargers on a 127-acre parcel near the Arizona line. Separate from Greenlane's Blythe site."
+    },
+    {
       "slug": "greenlane-colton-ca-greenlane-center",
-      "name": "Colton, CA (Greenlane Center)",
+      "name": "Greenlane Colton",
       "operator": "Greenlane",
       "host": null,
       "street": "1650 Fairway Drive",
@@ -564,8 +564,8 @@
     },
     {
       "slug": "terawatt-infrastructure-commerce",
-      "name": "Commerce",
-      "operator": "Terawatt Infrastructure",
+      "name": "Terawatt Commerce",
+      "operator": "Terawatt",
       "host": null,
       "street": null,
       "city": "Commerce",
@@ -638,7 +638,7 @@
     },
     {
       "slug": "forum-mobility-fm-santa-fe-compton",
-      "name": "FM Santa Fe",
+      "name": "Forum Mobility FM Santa Fe",
       "operator": "Forum Mobility",
       "host": null,
       "street": "18601 S Santa Fe Ave",
@@ -721,7 +721,7 @@
     },
     {
       "slug": "wattev-fresno",
-      "name": "Fresno",
+      "name": "WattEV Fresno",
       "operator": "WattEV",
       "host": null,
       "street": "4131 S Chestnut Ave",
@@ -786,7 +786,7 @@
     },
     {
       "slug": "wattev-gardena",
-      "name": "Gardena",
+      "name": "WattEV Gardena",
       "operator": "WattEV",
       "host": null,
       "street": "14611 S Broadway",
@@ -848,7 +848,7 @@
     },
     {
       "slug": "wattev-gustine",
-      "name": "Gustine",
+      "name": "WattEV Gustine",
       "operator": "WattEV",
       "host": null,
       "street": null,
@@ -895,8 +895,8 @@
     },
     {
       "slug": "zeem-solutions-zeem-los-angeles-lax-aviation-blvd-yard-inglewood",
-      "name": "Zeem Los Angeles (LAX) – Aviation Blvd yard",
-      "operator": "Zeem Solutions",
+      "name": "Zeem LAX, Aviation Blvd",
+      "operator": "Zeem",
       "host": null,
       "street": "8831 Aviation Blvd",
       "city": "Inglewood",
@@ -946,8 +946,8 @@
     },
     {
       "slug": "zeem-solutions-zeem-los-angeles-lax-isis-ave-yard-inglewood",
-      "name": "Zeem Los Angeles (LAX) – Isis Ave yard",
-      "operator": "Zeem Solutions",
+      "name": "Zeem LAX, Isis Ave",
+      "operator": "Zeem",
       "host": null,
       "street": "626 S Isis Ave",
       "city": "Inglewood",
@@ -997,7 +997,7 @@
     },
     {
       "slug": "forum-mobility-fm-lathrop",
-      "name": "FM Lathrop",
+      "name": "Forum Mobility FM Lathrop",
       "operator": "Forum Mobility",
       "host": null,
       "street": null,
@@ -1042,7 +1042,7 @@
     },
     {
       "slug": "forum-mobility-fm-harbor-long-beach",
-      "name": "FM Harbor",
+      "name": "Forum Mobility FM Harbor",
       "operator": "Forum Mobility",
       "host": null,
       "street": "260 Pico Ave",
@@ -1125,7 +1125,7 @@
     },
     {
       "slug": "greenlane-long-beach-ca",
-      "name": "Long Beach, CA",
+      "name": "Greenlane Long Beach",
       "operator": "Greenlane",
       "host": null,
       "street": "1265 Harbor Ave",
@@ -1179,7 +1179,7 @@
     },
     {
       "slug": "wattev-port-of-long-beach",
-      "name": "Port of Long Beach",
+      "name": "WattEV Port of Long Beach",
       "operator": "WattEV",
       "host": null,
       "street": "2410 Pier A Way",
@@ -1250,8 +1250,8 @@
     },
     {
       "slug": "zeem-solutions-zeem-long-beach-terminal-island",
-      "name": "Zeem Long Beach (Terminal Island)",
-      "operator": "Zeem Solutions",
+      "name": "Zeem Long Beach, Terminal Island",
+      "operator": "Zeem",
       "host": null,
       "street": "121 Pier T Lane",
       "city": "Long Beach",
@@ -1306,7 +1306,7 @@
     },
     {
       "slug": "skycharger-ehub-national-city-tidelands-avenue-electric-truck-hub",
-      "name": "Skycharger eHub National City (Tidelands Avenue Electric Truck Hub)",
+      "name": "Skycharger National City",
       "operator": "Skycharger",
       "host": "Port of San Diego",
       "street": "19th Street and Tidelands Avenue (intersection)",
@@ -1319,7 +1319,7 @@
       "opened": null,
       "expected": "2027",
       "access": "unknown",
-      "accessNote": "Aims to \"Support small fleets and independent truckers\"; no access terms stated.",
+      "accessNote": "Support small fleets and independent truckers",
       "chargers": [
         {
           "count": 70,
@@ -1366,7 +1366,7 @@
     },
     {
       "slug": "forum-mobility-fm-adeline-oakland",
-      "name": "FM Adeline",
+      "name": "Forum Mobility FM Adeline",
       "operator": "Forum Mobility",
       "host": "Port of Oakland",
       "street": "1401 Middle Harbor Rd",
@@ -1458,7 +1458,7 @@
     },
     {
       "slug": "forum-mobility-fm-coliseum-oakland",
-      "name": "FM Coliseum",
+      "name": "Forum Mobility FM Coliseum",
       "operator": "Forum Mobility",
       "host": null,
       "street": "5051 Coliseum Wy",
@@ -1536,7 +1536,7 @@
     },
     {
       "slug": "wattev-port-of-oakland",
-      "name": "Port of Oakland",
+      "name": "WattEV Port of Oakland",
       "operator": "WattEV",
       "host": null,
       "street": "8407 Edgewater Dr",
@@ -1612,7 +1612,7 @@
     },
     {
       "slug": "ev-realty-ontario-powered-properties",
-      "name": "EV Realty Ontario (Powered Properties)",
+      "name": "EV Realty Ontario",
       "operator": "EV Realty",
       "host": null,
       "street": "2151 E. Philadelphia Street",
@@ -1657,7 +1657,7 @@
     },
     {
       "slug": "forum-mobility-fm-ontario-fm-francis",
-      "name": "FM Ontario (FM Francis)",
+      "name": "Forum Mobility FM Ontario",
       "operator": "Forum Mobility",
       "host": null,
       "street": null,
@@ -1711,7 +1711,7 @@
     },
     {
       "slug": "bp-pulse-ta-ontario-truck-charging-station",
-      "name": "TA Ontario truck charging station",
+      "name": "TA Ontario (bp pulse)",
       "operator": "bp pulse",
       "host": "TravelCenters of America (TA Ontario travel center)",
       "street": "4265 East Guasti Road",
@@ -1794,7 +1794,7 @@
     },
     {
       "slug": "wattev-otay-mesa",
-      "name": "Otay Mesa",
+      "name": "WattEV Otay Mesa",
       "operator": "WattEV",
       "host": null,
       "street": null,
@@ -1830,7 +1830,7 @@
     },
     {
       "slug": "wattev-oxnard",
-      "name": "Oxnard",
+      "name": "WattEV Oxnard",
       "operator": "WattEV",
       "host": null,
       "street": "3898 Carnegie St",
@@ -1888,7 +1888,7 @@
     },
     {
       "slug": "greenlane-palm-springs-ca-greenlane-center",
-      "name": "Palm Springs, CA (Greenlane Center)",
+      "name": "Greenlane Palm Springs",
       "operator": "Greenlane",
       "host": null,
       "street": null,
@@ -1939,7 +1939,7 @@
     },
     {
       "slug": "wattev-perris",
-      "name": "Perris",
+      "name": "WattEV Perris",
       "operator": "WattEV",
       "host": null,
       "street": null,
@@ -1977,8 +1977,8 @@
     },
     {
       "slug": "terawatt-infrastructure-rancho-dominguez",
-      "name": "Rancho Dominguez",
-      "operator": "Terawatt Infrastructure",
+      "name": "Terawatt Rancho Dominguez",
+      "operator": "Terawatt",
       "host": null,
       "street": null,
       "city": "Rancho Dominguez",
@@ -2042,8 +2042,8 @@
     },
     {
       "slug": "terawatt-infrastructure-rialto-inland-empire-hub",
-      "name": "Rialto (Inland Empire Hub)",
-      "operator": "Terawatt Infrastructure",
+      "name": "Terawatt Rialto",
+      "operator": "Terawatt",
       "host": null,
       "street": null,
       "city": "Rialto",
@@ -2102,7 +2102,7 @@
     },
     {
       "slug": "wattev-sacramento",
-      "name": "Sacramento",
+      "name": "WattEV Sacramento",
       "operator": "WattEV",
       "host": null,
       "street": null,
@@ -2158,7 +2158,7 @@
     },
     {
       "slug": "ev-realty-san-bernardino-powered-properties",
-      "name": "EV Realty San Bernardino (Powered Properties)",
+      "name": "EV Realty San Bernardino",
       "operator": "EV Realty",
       "host": null,
       "street": "580 W Mill Street",
@@ -2232,7 +2232,7 @@
     },
     {
       "slug": "wattev-san-bernardino",
-      "name": "San Bernardino",
+      "name": "WattEV San Bernardino",
       "operator": "WattEV",
       "host": null,
       "street": "1388 S. E Street",
@@ -2313,8 +2313,8 @@
     },
     {
       "slug": "truck-net-llc-truck-net-truck-stop-otay-mesa-public-dc-fast-chargers-san-diego",
-      "name": "Truck Net truck stop (Otay Mesa) public DC fast chargers",
-      "operator": "Truck Net LLC",
+      "name": "Truck Net, Otay Mesa",
+      "operator": "Truck Net",
       "host": null,
       "street": "8490 Avenida de la Fuente",
       "city": "San Diego",
@@ -2365,7 +2365,7 @@
     },
     {
       "slug": "toms-truck-center-charging-corridor-santa-ana",
-      "name": "Tom's Truck Center Charging Corridor (Santa Ana)",
+      "name": "Tom's Truck Center, Santa Ana",
       "operator": "Tom's Truck Center",
       "host": null,
       "street": "909 N Grand Ave",
@@ -2378,7 +2378,7 @@
       "opened": "2025-07-01",
       "expected": null,
       "access": "account",
-      "accessNote": "Federal locator: \"7am-5pm M-F, 8am-1pm Sat, closed Sun; for fleet use only; Call 714-338-6010 for access\"; \"Private - Fleet customers only\".",
+      "accessNote": "Fleet customers only (RFID account required) … Mon–Fri 7am–5pm, Sat 8am–1pm",
       "chargers": [
         {
           "count": 12,
@@ -2418,7 +2418,7 @@
     },
     {
       "slug": "toms-truck-center-charging-corridor-santa-fe-springs",
-      "name": "Tom's Truck Center Charging Corridor (Santa Fe Springs)",
+      "name": "Tom's Truck Center, Santa Fe Springs",
       "operator": "Tom's Truck Center",
       "host": null,
       "street": "13443 Freeway Dr",
@@ -2431,7 +2431,7 @@
       "opened": "2025-07-01",
       "expected": null,
       "access": "account",
-      "accessNote": "Federal locator: \"7am-5pm M-F, 8am-1pm Sat, closed Sun; for fleet use only; call 462-977-2243 for acccess\"; \"Private - Fleet customers only\".",
+      "accessNote": "Fleet customers only (RFID account required) … Mon–Fri 7am–5pm, Sat 8am–1pm",
       "chargers": [
         {
           "count": 14,
@@ -2471,7 +2471,7 @@
     },
     {
       "slug": "ev-realty-stockton-powered-properties",
-      "name": "EV Realty Stockton (Powered Properties)",
+      "name": "EV Realty Stockton",
       "operator": "EV Realty",
       "host": null,
       "street": "1549 Industrial Dr",
@@ -2516,7 +2516,7 @@
     },
     {
       "slug": "wattev-stockton",
-      "name": "Stockton",
+      "name": "WattEV Stockton",
       "operator": "WattEV",
       "host": null,
       "street": null,
@@ -2579,7 +2579,7 @@
     },
     {
       "slug": "wattev-taft",
-      "name": "Taft",
+      "name": "WattEV Taft",
       "operator": "WattEV",
       "host": null,
       "street": null,
@@ -2635,7 +2635,7 @@
     },
     {
       "slug": "ev-realty-torrance-powered-properties",
-      "name": "EV Realty Torrance (Powered Properties)",
+      "name": "EV Realty Torrance",
       "operator": "EV Realty",
       "host": null,
       "street": "18715 S Western Ave",
@@ -2700,7 +2700,7 @@
     },
     {
       "slug": "tesla-flying-j-1071-tulare",
-      "name": "Flying J #1071 Tulare",
+      "name": "Tesla Megacharger at Flying J, Tulare",
       "operator": "Tesla",
       "host": "Pilot Company (Flying J #1071)",
       "street": "979 E. Paige Ave.",
@@ -2778,8 +2778,8 @@
     },
     {
       "slug": "prologis-mobility-prologis-vernon-hub-vernon-public-charging-hub",
-      "name": "Prologis Vernon Hub (Vernon Public Charging Hub)",
-      "operator": "Prologis Mobility",
+      "name": "Prologis Vernon Hub",
+      "operator": "Prologis",
       "host": null,
       "street": "4515 Loma Vista Avenue",
       "city": "Vernon",
@@ -2819,66 +2819,8 @@
       "notes": "prologis.com (Prologis Mobility pages) blocked automated access (Cloudflare), so the operator's own page was not read; the joint LACI/Prologis Energy Solutions release is the source. kW and connectors not stated in the release. Release names the operator 'Prologis Energy Solutions'; recorded under Prologis Mobility per the task list."
     },
     {
-      "slug": "wattev-vernon",
-      "name": "Vernon",
-      "operator": "WattEV",
-      "host": null,
-      "street": "4199 Bandini Blvd",
-      "city": "Vernon",
-      "state": "CA",
-      "lat": 34.003,
-      "lng": -118.1887,
-      "coordsFrom": "operator",
-      "status": "open",
-      "opened": null,
-      "expected": null,
-      "access": "reservation",
-      "accessNote": "Reservation only … Access Reservation Only",
-      "chargers": [
-        {
-          "count": 4,
-          "connector": "CCS",
-          "kw": 240
-        },
-        {
-          "count": 1,
-          "connector": "MCS",
-          "kw": 1200
-        }
-      ],
-      "pullThrough": null,
-      "trailerNote": "Trailers: Not permitted",
-      "sources": [
-        {
-          "url": "https://wattev.wattsystems.com/locations",
-          "publisher": "WattEV (Watt Systems)",
-          "kind": "operator-page",
-          "published": null,
-          "read": "2026-11-28",
-          "supports": "status, address, CCS and MCS counts, access, trailers",
-          "quote": "Vernon Los Angeles County, CA Operating Industrial / middle mile Reservation only ADDRESS 4199 Bandini Blvd, Vernon, CA 90058 ... CCS charging 4 cords · 240 kW MCS Charging 1 cords · up to 1.2 MW Access Reservation Only Vehicle class Heavy-duty Class 8 Trailers Not permitted"
-        },
-        {
-          "url": "https://www.wattsystems.com/news/wattev-breaks-ground-at-port-of-oakland",
-          "publisher": "WattEV (Watt Systems)",
-          "kind": "operator-release",
-          "published": "2025-06-25",
-          "read": "2026-11-28",
-          "supports": "open by June 2025",
-          "quote": "The Port of Oakland depot expands WattEV’s existing network of five charging depots located at the Port of Long Beach, Bakersfield, San Bernardino, Gardena and Vernon."
-        }
-      ],
-      "confidence": "confirmed",
-      "federalIds": [
-        347229
-      ],
-      "federalReviewed": true,
-      "checked": "2026-11-28",
-      "notes": "No opening date in WattEV's newsroom; listed as an existing depot in the June 2025 Oakland release. Not to be confused with Tesla's separate six-stall Vernon Megacharger (see Tesla record); no source read here says whether the two share a site."
-    },
-    {
       "slug": "tesla-vernon-ca-megacharger",
-      "name": "Vernon, CA Megacharger",
+      "name": "Tesla Megacharger, Vernon",
       "operator": "Tesla",
       "host": null,
       "street": null,
@@ -2937,8 +2879,66 @@
       "notes": "No street address in any source read. WattEV also runs a Vernon depot (4199 Bandini Blvd, 1 MCS cord); no source says whether Tesla's six stalls are at that site, so keep the two records separate unless a merger source settles it. Announced around Aug 21-22, 2026. tesla.com (incl. the Find Us map and the Semi page) returned Access Denied to every automated reader tried, so this rests on press reading Tesla's map and Tesla's X posts."
     },
     {
+      "slug": "wattev-vernon",
+      "name": "WattEV Vernon",
+      "operator": "WattEV",
+      "host": null,
+      "street": "4199 Bandini Blvd",
+      "city": "Vernon",
+      "state": "CA",
+      "lat": 34.003,
+      "lng": -118.1887,
+      "coordsFrom": "operator",
+      "status": "open",
+      "opened": null,
+      "expected": null,
+      "access": "reservation",
+      "accessNote": "Reservation only … Access Reservation Only",
+      "chargers": [
+        {
+          "count": 4,
+          "connector": "CCS",
+          "kw": 240
+        },
+        {
+          "count": 1,
+          "connector": "MCS",
+          "kw": 1200
+        }
+      ],
+      "pullThrough": null,
+      "trailerNote": "Trailers: Not permitted",
+      "sources": [
+        {
+          "url": "https://wattev.wattsystems.com/locations",
+          "publisher": "WattEV (Watt Systems)",
+          "kind": "operator-page",
+          "published": null,
+          "read": "2026-11-28",
+          "supports": "status, address, CCS and MCS counts, access, trailers",
+          "quote": "Vernon Los Angeles County, CA Operating Industrial / middle mile Reservation only ADDRESS 4199 Bandini Blvd, Vernon, CA 90058 ... CCS charging 4 cords · 240 kW MCS Charging 1 cords · up to 1.2 MW Access Reservation Only Vehicle class Heavy-duty Class 8 Trailers Not permitted"
+        },
+        {
+          "url": "https://www.wattsystems.com/news/wattev-breaks-ground-at-port-of-oakland",
+          "publisher": "WattEV (Watt Systems)",
+          "kind": "operator-release",
+          "published": "2025-06-25",
+          "read": "2026-11-28",
+          "supports": "open by June 2025",
+          "quote": "The Port of Oakland depot expands WattEV’s existing network of five charging depots located at the Port of Long Beach, Bakersfield, San Bernardino, Gardena and Vernon."
+        }
+      ],
+      "confidence": "confirmed",
+      "federalIds": [
+        347229
+      ],
+      "federalReviewed": true,
+      "checked": "2026-11-28",
+      "notes": "No opening date in WattEV's newsroom; listed as an existing depot in the June 2025 Oakland release. Not to be confused with Tesla's separate six-stall Vernon Megacharger (see Tesla record); no source read here says whether the two share a site."
+    },
+    {
       "slug": "tesla-conley-ga-megacharger",
-      "name": "Conley, GA Megacharger",
+      "name": "Tesla Megacharger, Conley",
       "operator": "Tesla",
       "host": null,
       "street": "1820 Rock Cut Road",
@@ -2998,7 +2998,7 @@
     },
     {
       "slug": "tesla-pilot-1390-ellabell",
-      "name": "Pilot #1390 Ellabell",
+      "name": "Tesla Megacharger at Pilot, Ellabell",
       "operator": "Tesla",
       "host": "Pilot Company (Pilot #1390)",
       "street": "130 Interstate Exchange Way",
@@ -3058,7 +3058,7 @@
     },
     {
       "slug": "tesla-hodgkins-il-megacharger",
-      "name": "Hodgkins, IL Megacharger",
+      "name": "Tesla Megacharger, Hodgkins",
       "operator": "Tesla",
       "host": null,
       "street": null,
@@ -3118,7 +3118,7 @@
     },
     {
       "slug": "ev-edison-kearny-point-fleet-charging-hub",
-      "name": "Kearny Point Fleet Charging Hub",
+      "name": "Kearny Point (EV Edison)",
       "operator": "EV Edison",
       "host": "Hugo Neu Realty (Kearny Point Innovation Campus)",
       "street": "78 John Miller Way, Ste 427",
@@ -3131,7 +3131,7 @@
       "opened": "2025-06-24",
       "expected": null,
       "access": "any-truck",
-      "accessNote": "\"Open 24/7\". Public drivers: \"No membership or contract needed. Open the EV Edison app, select a stall, and pay\". Fleets can charge under a master account. Vehicle class \"Multi-class — light, medium, Class 4–8 heavy-duty\".",
+      "accessNote": "Open 24/7 … No membership or contract needed. Open the EV Edison app, select a stall, and pay",
       "chargers": [
         {
           "count": 30,
@@ -3180,8 +3180,8 @@
     },
     {
       "slug": "port-authority-of-new-york-and-new-jersey-port-newark-electric-truck-charging-station",
-      "name": "Port Newark electric truck charging station",
-      "operator": "Port Authority of New York and New Jersey",
+      "name": "Port Newark truck charging",
+      "operator": "Port Authority of NY and NJ",
       "host": null,
       "street": "272 Marlin Street (truck welcome center, Marlin and Kellogg streets)",
       "city": "Newark",
@@ -3193,7 +3193,7 @@
       "opened": "2025-07-06",
       "expected": null,
       "access": "any-truck",
-      "accessNote": "Opportunity top-off for drayage trucks. \"The chargers will be available for use from 6 p.m. to 5 a.m. daily initially ... Hours will be expanded to around-the-clock availability in late 2025. Charging cost is $0.45/kilowatt per hour plus tax.\"",
+      "accessNote": "The chargers will be available for use from 6 p.m. to 5 a.m. daily initially ... Hours will be expanded to around-the-clock availability in late 2025. Charging cost is $0.45/kilowatt per hour plus tax.",
       "chargers": [
         {
           "count": 4,
@@ -3227,8 +3227,8 @@
     },
     {
       "slug": "terawatt-infrastructure-lordsburg-charging-center-i-10-electric-corridor",
-      "name": "Lordsburg charging center (I-10 Electric Corridor)",
-      "operator": "Terawatt Infrastructure",
+      "name": "Terawatt Lordsburg",
+      "operator": "Terawatt",
       "host": null,
       "street": null,
       "city": "Lordsburg",
@@ -3272,8 +3272,8 @@
     },
     {
       "slug": "terawatt-infrastructure-vado-charging-center-i-10-electric-corridor",
-      "name": "Vado charging center (I-10 Electric Corridor)",
-      "operator": "Terawatt Infrastructure",
+      "name": "Terawatt Vado",
+      "operator": "Terawatt",
       "host": null,
       "street": null,
       "city": "Vado",
@@ -3317,7 +3317,7 @@
     },
     {
       "slug": "greenlane-las-vegas-nv",
-      "name": "Las Vegas, NV",
+      "name": "Greenlane Las Vegas",
       "operator": "Greenlane",
       "host": null,
       "street": null,
@@ -3371,7 +3371,7 @@
     },
     {
       "slug": "forum-mobility-north-las-vegas",
-      "name": "North Las Vegas",
+      "name": "Forum Mobility North Las Vegas",
       "operator": "Forum Mobility",
       "host": null,
       "street": null,
@@ -3422,7 +3422,7 @@
     },
     {
       "slug": "tesla-pilot-341-north-las-vegas",
-      "name": "Pilot #341 North Las Vegas",
+      "name": "Tesla Megacharger, North Las Vegas",
       "operator": "Tesla",
       "host": "Pilot Company (Pilot #341)",
       "street": "3812 E. Craig Road",
@@ -3473,7 +3473,7 @@
     },
     {
       "slug": "mn8-energy-gateway-to-hunts-point-fdc-bronx",
-      "name": "Gateway to Hunts Point FDC",
+      "name": "MN8 Energy Hunts Point",
       "operator": "MN8 Energy",
       "host": null,
       "street": null,
@@ -3521,7 +3521,7 @@
     {
       "slug": "portland-general-electric-and-daimler-truck-north-america-electric-island",
       "name": "Electric Island",
-      "operator": "Portland General Electric and Daimler Truck North America",
+      "operator": "PGE and Daimler Truck",
       "host": null,
       "street": "4717 N. Lagoon Ave.",
       "city": "Portland",
@@ -3533,7 +3533,7 @@
       "opened": "2021-04-21",
       "expected": null,
       "access": "any-truck",
-      "accessNote": "\"will be open to public for all levels of EV charging\"; eight stations, \"a majority of which are available for public use\". Hours not stated.",
+      "accessNote": "will be open to public for all levels of EV charging … a majority of which are available for public use",
       "chargers": [
         {
           "count": 1,
@@ -3600,7 +3600,7 @@
     },
     {
       "slug": "wattev-salem",
-      "name": "Salem",
+      "name": "WattEV Salem",
       "operator": "WattEV",
       "host": null,
       "street": null,
@@ -3647,7 +3647,7 @@
     },
     {
       "slug": "greenlane-dallas-tx",
-      "name": "Dallas, TX",
+      "name": "Greenlane Dallas",
       "operator": "Greenlane",
       "host": null,
       "street": null,
@@ -3698,7 +3698,7 @@
     },
     {
       "slug": "tesla-flying-j-553-fort-stockton",
-      "name": "Flying J #553 Fort Stockton",
+      "name": "Tesla Megacharger, Fort Stockton",
       "operator": "Tesla",
       "host": "Pilot Company (Flying J #553)",
       "street": "2571 N Front St",
@@ -3758,7 +3758,7 @@
     },
     {
       "slug": "greenlane-houston-tx",
-      "name": "Houston, TX",
+      "name": "Greenlane Houston",
       "operator": "Greenlane",
       "host": null,
       "street": null,
@@ -3809,7 +3809,7 @@
     },
     {
       "slug": "tesla-mesquite-tx-megacharger",
-      "name": "Mesquite, TX Megacharger",
+      "name": "Tesla Megacharger, Mesquite",
       "operator": "Tesla",
       "host": null,
       "street": "2175 S Town East Blvd",
@@ -3861,7 +3861,7 @@
     {
       "slug": "trellis-properties-trellis-fife-charging-commons",
       "name": "Trellis Fife Charging Commons",
-      "operator": "Trellis Properties",
+      "operator": "Trellis",
       "host": null,
       "street": "7801 26th St E",
       "city": "Fife",
@@ -3873,7 +3873,7 @@
       "opened": null,
       "expected": "Q1 2027",
       "access": "any-truck",
-      "accessNote": "Public: \"Pull in, plug in, tap to pay. No membership required.\" Fleets: accounts with \"digital reservations\". Built for \"commercial fleets, delivery vans, Class 4–8 trucks, and everyday drivers.\"",
+      "accessNote": "Pull in, plug in, tap to pay. No membership required.",
       "chargers": [
         {
           "count": 20,
@@ -3912,7 +3912,7 @@
     {
       "slug": "zeem-solutions-zeem-seatac",
       "name": "Zeem SeaTac",
-      "operator": "Zeem Solutions",
+      "operator": "Zeem",
       "host": null,
       "street": "2612 S. 208th Street",
       "city": "SeaTac",

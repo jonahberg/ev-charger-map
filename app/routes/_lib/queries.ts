@@ -16,8 +16,8 @@ import type { Hub } from "@/lib/hubs/types";
 /** What the route page's client needs about one hub: no geometry, no sources. */
 export interface RouteHub {
   slug: string;
-  /** The operator and the hub's name, e.g. "WattEV Vernon". */
-  label: string;
+  /** The hub's name, e.g. "WattEV Vernon". */
+  name: string;
   city: string;
   state: string;
   status: Hub["status"];
@@ -38,16 +38,10 @@ export function routeName(route: Pick<RouteData, "name" | "qualifier">): string 
   return route.qualifier ? `${route.name} (${route.qualifier})` : route.name;
 }
 
-function hubLabel(hub: Hub): string {
-  return hub.name.toLowerCase().startsWith(hub.operator.toLowerCase())
-    ? hub.name
-    : `${hub.operator} ${hub.name}`;
-}
-
 function toRouteHub(hub: Hub): RouteHub {
   return {
     slug: hub.slug,
-    label: hubLabel(hub),
+    name: hub.name,
     city: hub.city,
     state: hub.state,
     status: hub.status,

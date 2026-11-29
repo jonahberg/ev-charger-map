@@ -15,7 +15,7 @@ export interface StripLabel {
 
 interface StripHub {
   slug: string;
-  label: string;
+  name: string;
   city: string;
 }
 

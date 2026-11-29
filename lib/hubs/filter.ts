@@ -87,25 +87,8 @@ export function compareBySize(a: Hub, b: Hub): number {
   return (
     sizeRank(a) - sizeRank(b) ||
     chargerTotal(b).total - chargerTotal(a).total ||
-    hubTitle(a).localeCompare(hubTitle(b))
+    a.name.localeCompare(b.name)
   );
-}
-
-/**
- * The name a hub goes by on the site: its operator and its name, as in
- * "WattEV San Bernardino". A state code the name repeats is dropped, since the
- * place is shown beside it. When the name already starts with the operator, or
- * the operator is a long joint name, the name stands alone.
- */
-export function hubTitle(hub: Pick<Hub, "name" | "operator" | "state">): string {
-  const name = hub.name
-    .replace(new RegExp(`,\\s*${hub.state}\\b`, "g"), "")
-    .replace(/\s{2,}/g, " ")
-    .trim();
-  const operator = hub.operator.trim();
-  if (name.toLowerCase().startsWith(operator.toLowerCase())) return name;
-  if (operator.split(/\s+/).length > 3) return name;
-  return `${operator} ${name}`;
 }
 
 const isMegawattConnector = (connector: HubConnector | null) =>

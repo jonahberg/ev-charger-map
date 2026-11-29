@@ -41,4 +41,28 @@ describe("data/hubs/hubs.json", () => {
   it("gives a reviewed federal id only to a reviewed hub", () => {
     for (const hub of list.hubs) if (hub.federalIds.length) expect(hub.federalReviewed).toBe(true);
   });
+
+  // Pages show hub.name as it is, so a name has to read well on its own (see decisions.json).
+  describe("names", () => {
+    it.each(list.hubs.map((hub) => [hub.slug, hub] as const))("%s has a short name and operator", (_, hub) => {
+      expect(hub.name.length).toBeLessThanOrEqual(40);
+      expect(hub.operator.length).toBeLessThanOrEqual(30);
+    });
+
+    it.each(list.hubs.map((hub) => [hub.slug, hub] as const))("%s names no state", (_, hub) => {
+      expect(hub.name).not.toMatch(new RegExp(`(,|\\s)${hub.state}\\b`));
+      expect(hub.name).not.toMatch(/,\s*[A-Z]{2}\b/);
+    });
+
+    it.each(list.hubs.map((hub) => [hub.slug, hub] as const))("%s names its operator once", (_, hub) => {
+      const name = hub.name.toLowerCase();
+      const operator = hub.operator.toLowerCase();
+      expect(name.indexOf(operator)).toBe(name.lastIndexOf(operator));
+    });
+
+    it("gives every hub its own name", () => {
+      const names = list.hubs.map((hub) => hub.name);
+      expect(new Set(names).size).toBe(names.length);
+    });
+  });
 });

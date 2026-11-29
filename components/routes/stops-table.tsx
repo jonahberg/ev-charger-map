@@ -81,7 +81,7 @@ export function StopsTable({
                       <Lamp kind={stop.usable ? "hd" : "hd-planned"} className="translate-y-[-1px]" />
                       <span className="min-w-0">
                         <Link href={`/hubs/${stop.hub.slug}`} className={cx(LINK, "font-medium")}>
-                          {stop.hub.label}
+                          {stop.hub.name}
                         </Link>
                         {/* On a phone the last two columns fold in under the name. */}
                         <span className="block text-sm text-ink-2 sm:hidden">

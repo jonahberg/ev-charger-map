@@ -117,7 +117,7 @@ export function HubTableView({
                     {row.name}
                   </Link>
                   <span className="note mt-1 block">
-                    {row.operator}, {row.city}, {row.state}
+                    {row.city}, {row.state}
                     {row.chargers ? `, ${row.chargers}` : null}
                   </span>
                   {row.record ? (

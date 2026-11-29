@@ -8,7 +8,6 @@ import { hubSentence, mapsUrl } from "@/components/hubs/hub-words";
 import { Card, CardTitle, Page, PageHeader } from "@/components/page";
 import { cx } from "@/lib/cx";
 import { formatDate } from "@/lib/format";
-import { hubTitle } from "@/lib/hubs/filter";
 import { ACCESS_LABEL, STATUS_LABEL } from "@/lib/hubs/labels";
 import { distanceText, nearbyHubs } from "@/lib/hubs/nearby";
 import { getHub, getHubFederal, getHubs, getHubSlugs } from "@/lib/hubs/queries";
@@ -34,7 +33,7 @@ async function load(params: Props["params"]) {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const hub = await load(params);
   return {
-    title: `${hubTitle(hub)}, ${hub.city}, ${hub.state}`,
+    title: `${hub.name}, ${hub.city}, ${hub.state}`,
     description: hubSentence(hub),
     alternates: { canonical: `/hubs/${hub.slug}` },
   };
@@ -56,7 +55,7 @@ export default async function HubPage({ params }: Props) {
             Hubs
           </Link>
         }
-        title={hubTitle(hub)}
+        title={hub.name}
         lede={hubSentence(hub)}
       />
 
@@ -168,7 +167,7 @@ export default async function HubPage({ params }: Props) {
                   <tr key={other.slug} className={STACK_ROW}>
                     <th scope="row" className="py-3 pr-3 pl-5 text-left align-top font-medium max-md:p-0">
                       <Link href={`/hubs/${other.slug}`} className={LINK}>
-                        {hubTitle(other)}
+                        {other.name}
                       </Link>
                       <span className="note block font-normal">
                         {other.city}, {other.state}. {STATUS_LABEL[other.status]}.

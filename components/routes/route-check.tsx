@@ -42,7 +42,7 @@ function endName(leg: Leg<RouteHub>, side: "start" | "end", from: RoutePlace, to
   if (!stop) return side === "start" ? from.name : to.name;
   const other = leg[side === "start" ? "end" : "start"];
   // Two hubs in one town would read "from Long Beach to Long Beach"; name the hubs instead.
-  return other && other.hub.city === stop.hub.city ? stop.hub.label : stop.hub.city;
+  return other && other.hub.city === stop.hub.city ? stop.hub.name : stop.hub.city;
 }
 
 function Controls({

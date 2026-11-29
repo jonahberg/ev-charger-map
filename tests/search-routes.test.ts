@@ -1,5 +1,4 @@
 import { describe, expect, it } from "vitest";
-import { hubTitle } from "@/lib/hubs/filter";
 import {
   buildSearchIndex,
   hubKeywords,
@@ -17,11 +16,11 @@ const I84W: SearchRoute = { id: "i-84-west", name: "I-84", qualifier: "Oregon to
 describe("route search", () => {
   const index = buildSearchIndex(
     [
-      hub({ slug: "rialto", name: "Rialto I-10 hub", operator: "Terawatt Infrastructure", city: "Rialto" }),
-      hub({ slug: "sb", name: "San Bernardino", operator: "WattEV", city: "San Bernardino" }),
+      hub({ slug: "rialto", name: "Terawatt Rialto I-10 hub", operator: "Terawatt", city: "Rialto" }),
+      hub({ slug: "sb", name: "WattEV San Bernardino", operator: "WattEV", city: "San Bernardino" }),
       hub({
         slug: "urbandale",
-        name: "Urbandale, IA Megacharger",
+        name: "Tesla Megacharger, Urbandale",
         operator: "Tesla",
         city: "Urbandale",
         state: "IA",
@@ -35,7 +34,7 @@ describe("route search", () => {
   const routeScore = (query: string, route: SearchRoute) => score(query, route.name, routeKeywords(route));
   const hubScore = (query: string, slug: string) => {
     const entry = index.hubs.find((item) => item.slug === slug)!;
-    return score(query, hubTitle(entry), [entry.name, ...hubKeywords(entry)]);
+    return score(query, entry.name, hubKeywords(entry));
   };
 
   it("keeps each interstate's id, name, qualifier and sign", () => {

@@ -226,8 +226,10 @@ function main() {
   if (existsSync(decisionsFile)) {
     for (const [slug, decision] of Object.entries(readJson(decisionsFile) as Record<string, ReviewEntry>)) {
       const entry = touch(slug);
-      const { set, ...rest } = decision;
+      const { set, note, ...rest } = decision;
       Object.assign(entry, rest);
+      // The checker's note stays; a person's reason is added after it.
+      if (note) entry.note = entry.note ? `${entry.note} | ${note}` : note;
       if (set) entry.set = { ...(entry.set ?? {}), ...set };
       if (rest.drop === false) {
         delete entry.drop;

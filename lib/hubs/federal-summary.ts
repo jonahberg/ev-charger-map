@@ -163,7 +163,6 @@ export function blanketLine(marks: MediumDutyMarks, rule: BlanketRule = BLANKET_
 export interface FederalRow {
   slug: string;
   name: string;
-  operator: string;
   city: string;
   state: string;
   /** The hub's own charger count, in words, or null when no source gives one. */
@@ -237,7 +236,6 @@ export function federalRows(hubs: readonly Hub[], labels: Record<string, Federal
     .map(({ hub, label }) => ({
       slug: hub.slug,
       name: hub.name,
-      operator: hub.operator,
       city: hub.city,
       state: hub.state,
       chargers: chargerWords(hub),

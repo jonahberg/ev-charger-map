@@ -126,7 +126,7 @@ function LampHubs({ lamp }: { lamp: HubLamp }) {
               href={`/hubs/${row.slug}`}
               className="font-medium underline decoration-line-strong underline-offset-[0.2em] hover:decoration-ink"
             >
-              {row.title}
+              {row.name}
             </Link>
             <span className="note block">
               {row.city}, {row.state}. {STATUS_LABEL[row.status]}

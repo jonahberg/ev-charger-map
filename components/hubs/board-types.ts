@@ -5,8 +5,8 @@ import type { HubStatus } from "@/lib/hubs/types";
 /** One hub as the front page's map and list show it. Built on the server. */
 export interface BoardRow {
   slug: string;
-  /** "WattEV San Bernardino". */
-  title: string;
+  /** "WattEV San Bernardino", as the list names it. */
+  name: string;
   city: string;
   state: string;
   status: HubStatus;

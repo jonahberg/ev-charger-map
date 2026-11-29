@@ -29,7 +29,6 @@ import {
 import { usePreference } from "@/components/ui/preferences";
 import { cx } from "@/lib/cx";
 import { plural } from "@/lib/format";
-import { hubTitle } from "@/lib/hubs/filter";
 import { ACCESS_LABEL, STATUS_LABEL } from "@/lib/hubs/labels";
 import {
   hubHref,
@@ -146,7 +145,7 @@ export function CommandMenu({ className }: { className?: string }) {
     const hubs: CommandDataItem[] = (index?.hubs ?? []).map((hub) => {
       const value = hubHref(hub.slug);
       entries.set(value, { kind: "hub", hub });
-      return { value, label: hubTitle(hub), keywords: [hub.name, ...hubKeywords(hub)] };
+      return { value, label: hub.name, keywords: hubKeywords(hub) };
     });
 
     const base: CommandData = [

@@ -8,7 +8,6 @@ import {
   filterCounts,
   filterHref,
   filtersOf,
-  hubTitle,
   openingSentence,
   parseFilter,
 } from "@/lib/hubs/filter";
@@ -78,34 +77,6 @@ describe("compareBySize", () => {
       "uncounted",
       "none",
     ]);
-  });
-});
-
-describe("hubTitle", () => {
-  it("puts the operator before a bare place name", () => {
-    expect(hubTitle({ name: "San Bernardino", operator: "WattEV", state: "CA" })).toBe(
-      "WattEV San Bernardino",
-    );
-  });
-
-  it("drops a state code the name repeats", () => {
-    expect(hubTitle({ name: "Baker, CA", operator: "Greenlane", state: "CA" })).toBe("Greenlane Baker");
-    expect(hubTitle({ name: "Bloomington, CA Megacharger", operator: "Tesla", state: "CA" })).toBe(
-      "Tesla Bloomington Megacharger",
-    );
-  });
-
-  it("keeps a name that already starts with the operator, or follows a long joint operator", () => {
-    expect(hubTitle({ name: "Greenlane Center", operator: "Greenlane", state: "CA" })).toBe(
-      "Greenlane Center",
-    );
-    expect(
-      hubTitle({
-        name: "Electric Island",
-        operator: "Daimler Truck North America and Portland General Electric",
-        state: "OR",
-      }),
-    ).toBe("Electric Island");
   });
 });
 

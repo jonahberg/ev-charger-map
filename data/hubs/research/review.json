@@ -4,11 +4,13 @@
       "status": "open",
       "confidence": "reported",
       "access": "any-truck",
-      "accessNote": "designed to service other electric heavy-duty trucks"
+      "accessNote": "designed to service other electric heavy-duty trucks",
+      "name": "TA Ontario (bp pulse)",
+      "operator": "bp pulse"
     },
     "federalIds": [],
     "federalReviewed": true,
-    "note": "None. Searched street 'Guasti' in Ontario, a 1.5 km radius around Guasti Rd/Milliken Ave (nearest: Tesla Supercharger 391767, 641 m, light-duty), and BP_PULSE/TA names statewide. bp pulse's other TA truck stops are listed (448296 Livingston, 450976 Redding, 452318 Corning, 472094 Santa Nella) but Ontario is not."
+    "note": "None. Searched street 'Guasti' in Ontario, a 1.5 km radius around Guasti Rd/Milliken Ave (nearest: Tesla Supercharger 391767, 641 m, light-duty), and BP_PULSE/TA names statewide. bp pulse's other TA truck stops are listed (448296 Livingston, 450976 Redding, 452318 Corning, 472094 Santa Nella) but Ontario is not. | Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
   },
   "dte-energy-mobility-charging-hub-redford": {
     "drop": true,
@@ -29,13 +31,16 @@
     "set": {
       "status": "open",
       "confidence": "confirmed",
-      "access": "any-truck"
+      "access": "any-truck",
+      "name": "Kearny Point (EV Edison)",
+      "operator": "EV Edison",
+      "accessNote": "Open 24/7 … No membership or contract needed. Open the EV Edison app, select a stall, and pay"
     },
     "federalIds": [
       450926
     ],
     "federalReviewed": true,
-    "note": "Street match 78 John Miller Way: 450926 (30 CCS, 180 kW, HD, public). Other Kearny records are Tesla/Electrify America car sites on Harrison and Passaic Ave. | Federal id 450926 places the hub at 40.72448, -74.10953."
+    "note": "Street match 78 John Miller Way: 450926 (30 CCS, 180 kW, HD, public). Other Kearny records are Tesla/Electrify America car sites on Harrison and Passaic Ave. | Federal id 450926 places the hub at 40.72448, -74.10953. | Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is. Decision, Nov 29 2026: the access note held the researcher's own words around the source's; the hub page quotes it, so it keeps only the source's words."
   },
   "ev-realty-livermore-powered-properties": {
     "drop": true,
@@ -50,11 +55,13 @@
       "accessNote": "Dedicated Stall: Private stalls fully dedicated to your EV fleet [...] Pricing: stall rental fee + zero markup energy passthrough [...] On Route [...] Pricing: $/kWh",
       "lat": null,
       "lng": null,
-      "coordsFrom": null
+      "coordsFrom": null,
+      "name": "EV Realty Ontario",
+      "operator": "EV Realty"
     },
     "federalIds": [],
     "federalReviewed": true,
-    "note": "No record within 500 m; no Philadelphia St record in CA. Not the TA/bp Ontario site at 4265 E Guasti Rd (sibling file). | Census matched 2151 E PHILADELPHIA ST, ONTARIO, CA, 91761."
+    "note": "No record within 500 m; no Philadelphia St record in CA. Not the TA/bp Ontario site at 4265 E Guasti Rd (sibling file). | Census matched 2151 E PHILADELPHIA ST, ONTARIO, CA, 91761. | Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
   },
   "ev-realty-san-bernardino-powered-properties": {
     "set": {
@@ -102,11 +109,13 @@
           "supports": "opening, multi-fleet, 76 ports, CCS and MCS (replaces the Energy Digital copy, which returns 403)",
           "quote": "EV Realty today announced the opening of its flagship multi-fleet truck charging hub in San Bernardino with 76 high-power charging ports and 9 MW of capacity [...] with both CCS charging ports that are standard today and MCS charging ports for next-generation big rigs. [...] By serving multiple fleets on shared infrastructure"
         }
-      ]
+      ],
+      "name": "EV Realty San Bernardino",
+      "operator": "EV Realty"
     },
     "federalIds": [],
     "federalReviewed": true,
-    "note": "No record within 500 m; none names EV Realty or W Mill St. WattEV San Bernardino, 1388 S E St (347227), ~2 km away, is a different site. | Census matched 580 W MILL ST, SAN BERNARDINO, CA, 92410. The Kempower '1.2 MW for MCS and 500kW for CCS' line could not be verified (Energy Digital and GlobeNewswire both 403); keep kW at the page's 400 kW or cite only the EV Realty post."
+    "note": "No record within 500 m; none names EV Realty or W Mill St. WattEV San Bernardino, 1388 S E St (347227), ~2 km away, is a different site. | Census matched 580 W MILL ST, SAN BERNARDINO, CA, 92410. The Kempower '1.2 MW for MCS and 500kW for CCS' line could not be verified (Energy Digital and GlobeNewswire both 403); keep kW at the page's 400 kW or cite only the EV Realty post. | Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
   },
   "ev-realty-stockton-powered-properties": {
     "set": {
@@ -116,11 +125,13 @@
       "accessNote": "Dedicated Stall: Private stalls fully dedicated to your EV fleet [...] Pricing: stall rental fee + zero markup energy passthrough [...] On Route [...] Pricing: $/kWh",
       "lat": null,
       "lng": null,
-      "coordsFrom": null
+      "coordsFrom": null,
+      "name": "EV Realty Stockton",
+      "operator": "EV Realty"
     },
     "federalIds": [],
     "federalReviewed": true,
-    "note": "No record within 800 m. Stockton (SJVAPCD), 1145 W Charter Way (367940) is a private HD fleet site, different. | Census matched 1549 INDUSTRIAL DR, STOCKTON, CA, 95206."
+    "note": "No record within 800 m. Stockton (SJVAPCD), 1145 W Charter Way (367940) is a private HD fleet site, different. | Census matched 1549 INDUSTRIAL DR, STOCKTON, CA, 95206. | Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
   },
   "ev-realty-torrance-powered-properties": {
     "set": {
@@ -130,43 +141,51 @@
       "accessNote": "Dedicated Stall: Private stalls fully dedicated to your EV fleet [...] Pricing: stall rental fee + zero markup energy passthrough [...] On Route [...] Pricing: $/kWh",
       "lat": null,
       "lng": null,
-      "coordsFrom": null
+      "coordsFrom": null,
+      "name": "EV Realty Torrance",
+      "operator": "EV Realty"
     },
     "federalIds": [],
     "federalReviewed": true,
-    "note": "No record within 600 m; only a US Bank EVCS at 15800 S Western Ave, Gardena (348762), far north. None match. | Census matched 18715 S WESTERN AVE, GARDENA, CA, 90248; operator calls it Torrance."
+    "note": "No record within 600 m; only a US Bank EVCS at 15800 S Western Ave, Gardena (348762), far north. None match. | Census matched 18715 S WESTERN AVE, GARDENA, CA, 90248; operator calls it Torrance. | Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
   },
   "forum-mobility-fm-adeline-oakland": {
     "set": {
       "status": "building",
       "confidence": "confirmed",
       "access": "account",
-      "accessNote": "Tesla will operate public Megacharging sites at three locations—FM Francis in Ontario, CA and FM Adeline and FM Coliseum in Oakland, CA. … Both will be open 24-7 to serve carrier needs."
+      "accessNote": "Tesla will operate public Megacharging sites at three locations—FM Francis in Ontario, CA and FM Adeline and FM Coliseum in Oakland, CA. … Both will be open 24-7 to serve carrier needs.",
+      "name": "Forum Mobility FM Adeline",
+      "operator": "Forum Mobility"
     },
     "federalIds": [],
     "federalReviewed": true,
-    "note": "Address conflict stands: map 1401 Middle Harbor Rd, Forum blog 1407 Middle Harbor Rd; CEQA location field 'Water Street and Adeline Street' (530 Water St is the Port's own address). Operator pin is on Middle Harbor Rd but ~1.4 km from the Census geocode of 1401 (37.797329, -122.300754). No record within 500 m of either point."
+    "note": "Address conflict stands: map 1401 Middle Harbor Rd, Forum blog 1407 Middle Harbor Rd; CEQA location field 'Water Street and Adeline Street' (530 Water St is the Port's own address). Operator pin is on Middle Harbor Rd but ~1.4 km from the Census geocode of 1401 (37.797329, -122.300754). No record within 500 m of either point. | Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
   },
   "forum-mobility-fm-coliseum-oakland": {
     "set": {
       "status": "building",
       "confidence": "confirmed",
       "access": "account",
-      "accessNote": "Tesla will operate public Megacharging sites at three locations—FM Francis in Ontario, CA and FM Adeline and FM Coliseum in Oakland, CA."
+      "accessNote": "Tesla will operate public Megacharging sites at three locations—FM Francis in Ontario, CA and FM Adeline and FM Coliseum in Oakland, CA.",
+      "name": "Forum Mobility FM Coliseum",
+      "operator": "Forum Mobility"
     },
     "federalIds": [],
     "federalReviewed": true,
-    "note": "Pin falls on Coliseum Way lots; Census could not match 5051 Coliseum Way. Within 800 m only a 24 kW ChargePoint at 7273 Oakport St (434845). WattEV Oakland 8407 Edgewater Dr is a different site. None match."
+    "note": "Pin falls on Coliseum Way lots; Census could not match 5051 Coliseum Way. Within 800 m only a 24 kW ChargePoint at 7273 Oakport St (434845). WattEV Oakland 8407 Edgewater Dr is a different site. None match. | Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
   },
   "forum-mobility-fm-harbor-long-beach": {
     "federalReviewed": true,
     "federalIds": [],
-    "note": "Operator pin is ~170 m from the Census geocode of 260 Pico Ave (33.768177, -118.209328). No record within 800 m of either point; none names Forum or sits on Pico Ave.",
+    "note": "Operator pin is ~170 m from the Census geocode of 260 Pico Ave (33.768177, -118.209328). No record within 800 m of either point; none names Forum or sits on Pico Ave. | Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is.",
     "set": {
       "status": "open",
       "confidence": "confirmed",
       "access": "account",
-      "accessNote": "Site is operational; accepting new reservations now"
+      "accessNote": "Site is operational; accepting new reservations now",
+      "name": "Forum Mobility FM Harbor",
+      "operator": "Forum Mobility"
     }
   },
   "forum-mobility-fm-lathrop": {
@@ -174,11 +193,13 @@
       "status": "announced",
       "confidence": "confirmed",
       "access": "account",
-      "accessNote": "In development, contact Forum for details"
+      "accessNote": "In development, contact Forum for details",
+      "name": "Forum Mobility FM Lathrop",
+      "operator": "Forum Mobility"
     },
     "federalIds": [],
     "federalReviewed": true,
-    "note": "Operator pin is on S Howland Rd (industrial), 2.4 km from the town centre, but the map gives only 'Lathrop, CA', so the pin is unverified. No record within 800 m. Lathrop records are light-duty (Flying J eVgo 345 Roth Rd, Chevron/Walmart Golden Valley Pkwy, Tesla 192 Lathrop Rd). None match."
+    "note": "Operator pin is on S Howland Rd (industrial), 2.4 km from the town centre, but the map gives only 'Lathrop, CA', so the pin is unverified. No record within 800 m. Lathrop records are light-duty (Flying J eVgo 345 Roth Rd, Chevron/Walmart Golden Valley Pkwy, Tesla 192 Lathrop Rd). None match. | Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
   },
   "forum-mobility-fm-ontario-fm-francis": {
     "set": {
@@ -186,33 +207,39 @@
       "confidence": "confirmed",
       "access": "account",
       "accessNote": "Tesla will operate public Megacharging sites at three locations—FM Francis in Ontario, CA and FM Adeline and FM Coliseum in Oakland, CA.",
-      "coordsFrom": "city"
+      "coordsFrom": "city",
+      "name": "Forum Mobility FM Ontario",
+      "operator": "Forum Mobility"
     },
     "federalIds": [],
     "federalReviewed": true,
-    "note": "Pin 34.063344, -117.650887 is the standard geocode for 'Ontario, CA' (downtown, Holt Blvd); map location field says only 'Ontario, CA'. Within 1.5 km only a Tesla Supercharger (155 E C St) and Ontario City Hall ChargePoint units. No Francis St record. None match."
+    "note": "Pin 34.063344, -117.650887 is the standard geocode for 'Ontario, CA' (downtown, Holt Blvd); map location field says only 'Ontario, CA'. Within 1.5 km only a Tesla Supercharger (155 E C St) and Ontario City Hall ChargePoint units. No Francis St record. None match. | Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
   },
   "forum-mobility-fm-phoenix": {
     "set": {
       "status": "announced",
       "confidence": "confirmed",
       "access": "account",
-      "accessNote": "In development, contact Forum for details"
+      "accessNote": "In development, contact Forum for details",
+      "name": "Forum Mobility FM Phoenix",
+      "operator": "Forum Mobility"
     },
     "federalIds": [],
     "federalReviewed": true,
-    "note": "Operator pin is at N 75th Ave, Estrella (industrial), not the city centre, but the map gives only 'Phoenix, AZ', so unverified. No record within 800 m. Greenlane Greater Phoenix (sibling file) is a different operator."
+    "note": "Operator pin is at N 75th Ave, Estrella (industrial), not the city centre, but the map gives only 'Phoenix, AZ', so unverified. No record within 800 m. Greenlane Greater Phoenix (sibling file) is a different operator. | Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
   },
   "forum-mobility-fm-santa-fe-compton": {
     "set": {
       "status": "building",
       "confidence": "confirmed",
       "access": "account",
-      "accessNote": "contracted fleet offtake for over 330 Tesla Semis, while maintaining open public access for the broader commercial drayage community"
+      "accessNote": "contracted fleet offtake for over 330 Tesla Semis, while maintaining open public access for the broader commercial drayage community",
+      "name": "Forum Mobility FM Santa Fe",
+      "operator": "Forum Mobility"
     },
     "federalIds": [],
     "federalReviewed": true,
-    "note": "Operator pin is ~500 m from the Census geocode of 18601 S Santa Fe Ave (33.862200, -118.214134; unincorporated Rancho Dominguez, postal city Compton). No record within 500 m of either. Not the same site as Terawatt Rancho Dominguez (index 0)."
+    "note": "Operator pin is ~500 m from the Census geocode of 18601 S Santa Fe Ave (33.862200, -118.214134; unincorporated Rancho Dominguez, postal city Compton). No record within 500 m of either. Not the same site as Terawatt Rancho Dominguez (index 0). | Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
   },
   "forum-mobility-north-las-vegas": {
     "set": {
@@ -220,11 +247,13 @@
       "confidence": "confirmed",
       "access": "account",
       "accessNote": "In development, taking reservations now",
-      "coordsFrom": "city"
+      "coordsFrom": "city",
+      "name": "Forum Mobility North Las Vegas",
+      "operator": "Forum Mobility"
     },
     "federalIds": [],
     "federalReviewed": true,
-    "note": "Pin 36.198859, -115.117501 is the standard geocode for 'North Las Vegas, NV' (2158 Civic Center Dr, downtown). No record within 300 m of it. Tesla's Pilot #341 at 3812 E Craig Rd (sibling file) is a different operator; nothing ties them."
+    "note": "Pin 36.198859, -115.117501 is the standard geocode for 'North Las Vegas, NV' (2158 Civic Center Dr, downtown). No record within 300 m of it. Tesla's Pilot #341 at 3812 E Craig Rd (sibling file) is a different operator; nothing ties them. | Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
   },
   "gage-zero-alliancetexas-ev-fleet-charging-hub-fort-worth": {
     "drop": true,
@@ -274,11 +303,13 @@
           "supports": "network-wide public claim; Phoenix appears only as a route waypoint",
           "quote": "We’re building and rolling out a public network of charging stations through a data-driven corridor strategy"
         }
-      ]
+      ],
+      "name": "Greenlane Baker",
+      "operator": "Greenlane"
     },
     "federalIds": [],
     "federalReviewed": true,
-    "note": "None. No Greenlane record in Baker; 461337 \"PowerStation - Rasor Rd\" is another operator's site. | City-level only: no street, parcel or coordinates in any source; do not pin it. | Network-wide only: locations page \"We’re building and rolling out a public network of charging stations\". Not site-specific (Greenlane Blythe opened for \"select customers\" only)."
+    "note": "None. No Greenlane record in Baker; 461337 \"PowerStation - Rasor Rd\" is another operator's site. | City-level only: no street, parcel or coordinates in any source; do not pin it. | Network-wide only: locations page \"We’re building and rolling out a public network of charging stations\". Not site-specific (Greenlane Blythe opened for \"select customers\" only). | Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
   },
   "greenlane-barstow-ca": {
     "set": {
@@ -313,16 +344,18 @@
           "supports": "network-wide public claim; Phoenix appears only as a route waypoint",
           "quote": "We’re building and rolling out a public network of charging stations through a data-driven corridor strategy"
         }
-      ]
+      ],
+      "name": "Greenlane Barstow",
+      "operator": "Greenlane"
     },
     "federalIds": [],
     "federalReviewed": true,
-    "note": "None. No Greenlane or heavy-duty record in Barstow. | City-level only: no street, parcel or coordinates in any source; do not pin it. The Apr 2025 release made it \"pending site viability assessments\". | Network-wide only: locations page \"We’re building and rolling out a public network of charging stations\". Not site-specific (Greenlane Blythe opened for \"select customers\" only)."
+    "note": "None. No Greenlane or heavy-duty record in Barstow. | City-level only: no street, parcel or coordinates in any source; do not pin it. The Apr 2025 release made it \"pending site viability assessments\". | Network-wide only: locations page \"We’re building and rolling out a public network of charging stations\". Not site-specific (Greenlane Blythe opened for \"select customers\" only). | Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
   },
   "greenlane-blythe-ca": {
     "federalReviewed": true,
     "federalIds": [],
-    "note": "None. Nothing within 500 m of the pin or the CEQA point. Federal 347219 \"WattEV - Blythe\" (2100 E Donlon St, planned) is a different operator's site ~9 km east. | No change. The address conflict is settled for the page: the City of Blythe filing puts Greenlane's project \"South of Hobsonway, west of Neighbors Boulevard\" at 33°36'29\"N 114°39'34\"W (33.6081, -114.6594), which is within ~50 m of the record pin and fits \"241 S Neighbours Blvd\" (south side). The \"13241 N Neighbours Blvd\" label in the page's map link is wrong; its pin is right. Small: one charger, select customers, more than one fleet implied (\"customers\").",
+    "note": "None. Nothing within 500 m of the pin or the CEQA point. Federal 347219 \"WattEV - Blythe\" (2100 E Donlon St, planned) is a different operator's site ~9 km east. | No change. The address conflict is settled for the page: the City of Blythe filing puts Greenlane's project \"South of Hobsonway, west of Neighbors Boulevard\" at 33°36'29\"N 114°39'34\"W (33.6081, -114.6594), which is within ~50 m of the record pin and fits \"241 S Neighbours Blvd\" (south side). The \"13241 N Neighbours Blvd\" label in the page's map link is wrong; its pin is right. Small: one charger, select customers, more than one fleet implied (\"customers\"). | Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is.",
     "set": {
       "status": "open",
       "confidence": "confirmed",
@@ -365,7 +398,9 @@
           "supports": "site location confirms the map pin and the south-of-Hobsonway street number",
           "quote": "Greenlane Infrastructure, LLC (Greenlane) has applied to the City of Blythe to develop an electric vehicle (EV) Fast Charging Station ... Coordinates 33°36'29\"N 114°39'34\"W ... Cross Streets South of Hobsonway, west of Neighbors Boulevard"
         }
-      ]
+      ],
+      "name": "Greenlane Blythe",
+      "operator": "Greenlane"
     }
   },
   "greenlane-colton-ca-greenlane-center": {
@@ -373,7 +408,7 @@
     "federalIds": [
       391821
     ],
-    "note": "Address match: 391821 \"Greenlane Charging Center\", 1650 Fairway Dr; HD, open, public, 12 CCS 400 kW + 29 CCS 240 kW, truck stop, \"24 hours daily; 10pm-6am requires telecom system to enter the gate\". Pin ~70 m from the record's. | The researcher read \"Contact us to learn how\" as account-only, but Greenlane's own FAQ says the site is open to the public and takes credit cards (quoted in accessWords). Bobtail power: keep 240 kW from the site page (federal 391821 also says 240 kW); the 2025 release said 180 kW.",
+    "note": "Address match: 391821 \"Greenlane Charging Center\", 1650 Fairway Dr; HD, open, public, 12 CCS 400 kW + 29 CCS 240 kW, truck stop, \"24 hours daily; 10pm-6am requires telecom system to enter the gate\". Pin ~70 m from the record's. | The researcher read \"Contact us to learn how\" as account-only, but Greenlane's own FAQ says the site is open to the public and takes credit cards (quoted in accessWords). Bobtail power: keep 240 kW from the site page (federal 391821 also says 240 kW); the 2025 release said 180 kW. | Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is.",
     "set": {
       "status": "open",
       "confidence": "confirmed",
@@ -407,18 +442,22 @@
           "supports": "public access and card payment at Colton (FAQ written when Colton was the only site)",
           "quote": "How many charging stations do you have? Our first station is in Colton, CA ... Is your site open to public? Yes, we are open 24/7. ... How do I pay for charging? You can pay through our mobile app, RFID fob, or credit card."
         }
-      ]
+      ],
+      "name": "Greenlane Colton",
+      "operator": "Greenlane"
     }
   },
   "greenlane-dallas-tx": {
     "set": {
       "status": "announced",
       "confidence": "confirmed",
-      "access": "unknown"
+      "access": "unknown",
+      "name": "Greenlane Dallas",
+      "operator": "Greenlane"
     },
     "federalIds": [],
     "federalReviewed": true,
-    "note": "None. No Greenlane record in Texas; Dallas heavy-duty-class hits (7Charge, a car dealer) are car sites. | City-level only: no street, parcel or coordinates in any source; do not pin it. The release says the Texas sites are \"along the I-45 corridor\", so the Dallas site may sit outside the city. | Network-wide only: May 2026 release \"Greenlane is expanding its nationwide public charging network ... The public charging infrastructure developer and operator is entering Texas with new high-power sites planned in Dallas and Houston\". Not a statement about who may use these sites (Greenlane Blythe opened for \"select customers\" only)."
+    "note": "None. No Greenlane record in Texas; Dallas heavy-duty-class hits (7Charge, a car dealer) are car sites. | City-level only: no street, parcel or coordinates in any source; do not pin it. The release says the Texas sites are \"along the I-45 corridor\", so the Dallas site may sit outside the city. | Network-wide only: May 2026 release \"Greenlane is expanding its nationwide public charging network ... The public charging infrastructure developer and operator is entering Texas with new high-power sites planned in Dallas and Houston\". Not a statement about who may use these sites (Greenlane Blythe opened for \"select customers\" only). | Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
   },
   "greenlane-greater-phoenix-az": {
     "set": {
@@ -453,21 +492,25 @@
           "supports": "network-wide public claim; Phoenix appears only as a route waypoint",
           "quote": "We’re building and rolling out a public network of charging stations through a data-driven corridor strategy"
         }
-      ]
+      ],
+      "name": "Greenlane Phoenix",
+      "operator": "Greenlane"
     },
     "federalIds": [],
     "federalReviewed": true,
-    "note": "None. No Greenlane record in Arizona. | City-level only: no street, parcel or coordinates in any source; do not pin it. Same test as the other city-level Greenlane sites: an operator release names the city and nothing retracts it. Weaker than Las Vegas: the current locations page has no Phoenix card (only a route waypoint, \"Phoenix → Blythe → Palm Springs → Colton\"), and the May 2026 release does not mention Phoenix. Drop it if the orchestrator requires a current operator listing. | Network-wide only: locations page \"We’re building and rolling out a public network of charging stations\". Not site-specific (Greenlane Blythe opened for \"select customers\" only)."
+    "note": "None. No Greenlane record in Arizona. | City-level only: no street, parcel or coordinates in any source; do not pin it. Same test as the other city-level Greenlane sites: an operator release names the city and nothing retracts it. Weaker than Las Vegas: the current locations page has no Phoenix card (only a route waypoint, \"Phoenix → Blythe → Palm Springs → Colton\"), and the May 2026 release does not mention Phoenix. Drop it if the orchestrator requires a current operator listing. | Network-wide only: locations page \"We’re building and rolling out a public network of charging stations\". Not site-specific (Greenlane Blythe opened for \"select customers\" only). | Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
   },
   "greenlane-houston-tx": {
     "set": {
       "status": "announced",
       "confidence": "confirmed",
-      "access": "unknown"
+      "access": "unknown",
+      "name": "Greenlane Houston",
+      "operator": "Greenlane"
     },
     "federalIds": [],
     "federalReviewed": true,
-    "note": "None. No Greenlane record in Texas. | City-level only: no street, parcel or coordinates in any source; do not pin it. | Network-wide only: May 2026 release \"Greenlane is expanding its nationwide public charging network ... The public charging infrastructure developer and operator is entering Texas with new high-power sites planned in Dallas and Houston\". Not a statement about who may use these sites (Greenlane Blythe opened for \"select customers\" only)."
+    "note": "None. No Greenlane record in Texas. | City-level only: no street, parcel or coordinates in any source; do not pin it. | Network-wide only: May 2026 release \"Greenlane is expanding its nationwide public charging network ... The public charging infrastructure developer and operator is entering Texas with new high-power sites planned in Dallas and Houston\". Not a statement about who may use these sites (Greenlane Blythe opened for \"select customers\" only). | Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
   },
   "greenlane-las-vegas-nv": {
     "set": {
@@ -502,11 +545,13 @@
           "supports": "network-wide public claim; Phoenix appears only as a route waypoint",
           "quote": "We’re building and rolling out a public network of charging stations through a data-driven corridor strategy"
         }
-      ]
+      ],
+      "name": "Greenlane Las Vegas",
+      "operator": "Greenlane"
     },
     "federalIds": [],
     "federalReviewed": true,
-    "note": "None. No Greenlane record in Nevada. | City-level only: no street, parcel or coordinates in any source; do not pin it. No charger count or corridor on the card. | Network-wide only: locations page \"We’re building and rolling out a public network of charging stations\". Not site-specific (Greenlane Blythe opened for \"select customers\" only)."
+    "note": "None. No Greenlane record in Nevada. | City-level only: no street, parcel or coordinates in any source; do not pin it. No charger count or corridor on the card. | Network-wide only: locations page \"We’re building and rolling out a public network of charging stations\". Not site-specific (Greenlane Blythe opened for \"select customers\" only). | Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
   },
   "greenlane-long-beach-ca": {
     "set": {
@@ -541,11 +586,13 @@
           "supports": "network-wide public claim; Phoenix appears only as a route waypoint",
           "quote": "We’re building and rolling out a public network of charging stations through a data-driven corridor strategy"
         }
-      ]
+      ],
+      "name": "Greenlane Long Beach",
+      "operator": "Greenlane"
     },
     "federalIds": [],
     "federalReviewed": true,
-    "note": "None. No Greenlane record in Long Beach. Within 500 m: 323547 \"POLB Maintenance\" (EV Connect, 1108 Caspian Ave, 200 kW, temporarily unavailable), a port fleet/car site, not a match. WattEV Long Beach (347225) is 1.9 km away, a different site. | Network-wide only: locations page \"We’re building and rolling out a public network of charging stations\"; May 2026 release calls Greenlane \"The public charging infrastructure developer and operator\". Not site-specific (Greenlane Blythe opened for \"select customers\" only)."
+    "note": "None. No Greenlane record in Long Beach. Within 500 m: 323547 \"POLB Maintenance\" (EV Connect, 1108 Caspian Ave, 200 kW, temporarily unavailable), a port fleet/car site, not a match. WattEV Long Beach (347225) is 1.9 km away, a different site. | Network-wide only: locations page \"We’re building and rolling out a public network of charging stations\"; May 2026 release calls Greenlane \"The public charging infrastructure developer and operator\". Not site-specific (Greenlane Blythe opened for \"select customers\" only). | Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
   },
   "greenlane-palm-springs-ca-greenlane-center": {
     "set": {
@@ -571,11 +618,13 @@
           "supports": "network-wide public claim; Phoenix appears only as a route waypoint",
           "quote": "We’re building and rolling out a public network of charging stations through a data-driven corridor strategy"
         }
-      ]
+      ],
+      "name": "Greenlane Palm Springs",
+      "operator": "Greenlane"
     },
     "federalIds": [],
     "federalReviewed": true,
-    "note": "None. No Greenlane or heavy-duty record in Palm Springs. | City-level only: no street, parcel or coordinates in any source; do not pin it. Only the locations page names it; no release does. | Network-wide only: locations page \"We’re building and rolling out a public network of charging stations\". Not site-specific (Greenlane Blythe opened for \"select customers\" only)."
+    "note": "None. No Greenlane or heavy-duty record in Palm Springs. | City-level only: no street, parcel or coordinates in any source; do not pin it. Only the locations page names it; no release does. | Network-wide only: locations page \"We’re building and rolling out a public network of charging stations\". Not site-specific (Greenlane Blythe opened for \"select customers\" only). | Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
   },
   "miller-ev-solutions-miller-electric-company-electric-vehicle-innovation-design-center-evidc-jacksonville": {
     "drop": true,
@@ -605,11 +654,13 @@
       "accessNote": "The facility will be accessible 24/7 and include advanced reservation systems, mobile app integration … Discounted charging rates for Food Distribution Center tenants",
       "lat": 40.81,
       "lng": -73.88,
-      "coordsFrom": "city"
+      "coordsFrom": "city",
+      "name": "MN8 Energy Hunts Point",
+      "operator": "MN8 Energy"
     },
     "federalIds": [],
     "federalReviewed": true,
-    "note": "Decision, Nov 29 2026: the Bronx is a borough, not a census place, so the point is the Hunts Point peninsula to two decimals, marked approximate."
+    "note": "No address. Near miss: EVOKE 'Parking Lot', 298 Halleck St (468267), 2 × 120 kW, opened Sept 2026, not the MN8 hub (operations 2029). Hunts Point Municipal Parking Field EV Connect (463467) is also different. | Access is a judgment call: the release does not say booking is required. The sibling file c-rest-of-country.json records the same site as any-truck. Location lead (not opened, NY DEC page blocks automated reads): a July 22 2026 DEC notice reportedly places it at Food Center Drive, Bronx Block 2778 Lot 100. | Decision, Nov 29 2026: the Bronx is a borough, not a census place, so the point is the Hunts Point peninsula to two decimals, marked approximate. Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
   },
   "nxu-inc-nxu-one-charging-site-mesa-field-trial": {
     "drop": true,
@@ -633,7 +684,10 @@
           "connector": "CCS",
           "kw": 350
         }
-      ]
+      ],
+      "name": "Port Newark truck charging",
+      "operator": "Port Authority of NY and NJ",
+      "accessNote": "The chargers will be available for use from 6 p.m. to 5 a.m. daily initially ... Hours will be expanded to around-the-clock availability in late 2025. Charging cost is $0.45/kilowatt per hour plus tax."
     },
     "federalIds": [
       450178,
@@ -642,7 +696,7 @@
       450181
     ],
     "federalReviewed": true,
-    "note": "Name/street search in Newark: four 'PANYNJ PN WC TRUCK' records at 272 Marlin St, one per charger. | Federal ids 450178-450181: '272 Marlin Street', 'CCS' (plus CHAdeMO), '24 hours daily'. The release says four 350 kW chargers; the federal records list 175 kW per CCS port, so kW is left at the operator's 350 with this note."
+    "note": "Name/street search in Newark: four 'PANYNJ PN WC TRUCK' records at 272 Marlin St, one per charger. | Federal ids 450178-450181: '272 Marlin Street', 'CCS' (plus CHAdeMO), '24 hours daily'. The release says four 350 kW chargers; the federal records list 175 kW per CCS port, so kW is left at the operator's 350 with this note. | Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is. Decision, Nov 29 2026: the access note held the researcher's own words around the source's; the hub page quotes it, so it keeps only the source's words."
   },
   "port-of-long-beach-clean-truck-program-terminal-access-center-charging-station": {
     "drop": true,
@@ -665,13 +719,16 @@
           "connector": "CCS",
           "kw": 200
         }
-      ]
+      ],
+      "name": "Electric Island",
+      "operator": "PGE and Daimler Truck",
+      "accessNote": "will be open to public for all levels of EV charging … a majority of which are available for public use"
     },
     "federalIds": [
       302789
     ],
     "federalReviewed": true,
-    "note": "Street match '4717 North Lagoon Avenue': 302789 only. No other record at the address; other PGE-named records in Portland are elsewhere (e.g. 260399 NE Airport Way). | The only charger any source shows today is federal id 302789 (one public unit, CCS + NACS, 200 kW, 24 hours). The eight stations are from the April 2021 release and no later source repeats them; if the orchestrator keeps 8, label it as the 2021 count."
+    "note": "Street match '4717 North Lagoon Avenue': 302789 only. No other record at the address; other PGE-named records in Portland are elsewhere (e.g. 260399 NE Airport Way). | The only charger any source shows today is federal id 302789 (one public unit, CCS + NACS, 200 kW, 24 hours). The eight stations are from the April 2021 release and no later source repeats them; if the orchestrator keeps 8, label it as the 2021 count. | Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is. Decision, Nov 29 2026: the access note held the researcher's own words around the source's; the hub page quotes it, so it keeps only the source's words."
   },
   "prologis-mobility-prologis-vernon-hub-vernon-public-charging-hub": {
     "set": {
@@ -681,11 +738,13 @@
       "accessNote": "the Vernon Hub is open to all fleets, including the ability to reserve chargers through a subscription-based model … new public charging hub",
       "lat": null,
       "lng": null,
-      "coordsFrom": null
+      "coordsFrom": null,
+      "name": "Prologis Vernon Hub",
+      "operator": "Prologis"
     },
     "federalIds": [],
     "federalReviewed": true,
-    "note": "No record within 500 m; none on Loma Vista Ave. WattEV Vernon, 4199 Bandini Blvd (347229), ~0.9 km, is a different site. Open question: the sibling file's Tesla Vernon Megacharger (6 stalls, opened Aug 2026, no address) could be here or at WattEV; nothing settles it. | Census matched 4515 LOMA VISTA AVE, VERNON, CA, 90058. Release names the operator 'Prologis Energy Solutions'."
+    "note": "No record within 500 m; none on Loma Vista Ave. WattEV Vernon, 4199 Bandini Blvd (347229), ~0.9 km, is a different site. Open question: the sibling file's Tesla Vernon Megacharger (6 stalls, opened Aug 2026, no address) could be here or at WattEV; nothing settles it. | Census matched 4515 LOMA VISTA AVE, VERNON, CA, 90058. Release names the operator 'Prologis Energy Solutions'. | Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
   },
   "san-diego-gas-and-electric-truck-net-otay-mesa-public-dc-fast-chargers": {
     "drop": true,
@@ -725,11 +784,14 @@
           "supports": "host approval, location, 70 ports, lease pending",
           "quote": "The Port of San Diego Board of Port Commissioners has certified the Environmental Impact Report (EIR) and has authorized issuance of a Coastal Development Permit (CDP) for the Tidelands Avenue Electric Truck Hub proposed by Skychargers, LLC (Skycharger). [...] the facility would have 70 charging ports of varying levels to support opportunity and overnight charging. [...] The proposed project site is at 19th Street and Tidelands Avenue near the National City Marine Terminal [...] Construction cannot begin until a lease is executed and other building permits are secured."
         }
-      ]
+      ],
+      "name": "Skycharger National City",
+      "operator": "Skycharger",
+      "accessNote": "Support small fleets and independent truckers"
     },
     "federalIds": [],
     "federalReviewed": true,
-    "note": "No record on Tidelands Ave; National City records are light-duty (Walmart EA, ChargePoint parks, Navy base). None match. | Expected '2027' is the operator's target ('Charging ports by 2027'); the host says construction cannot begin until a lease is executed, so treat it as at risk. | Operator: \"Support small fleets and independent truckers\"; host: \"intended to primarily serve trucks visiting the Port's two marine cargo terminals\" (no terms)"
+    "note": "No record on Tidelands Ave; National City records are light-duty (Walmart EA, ChargePoint parks, Navy base). None match. | Expected '2027' is the operator's target ('Charging ports by 2027'); the host says construction cannot begin until a lease is executed, so treat it as at risk. | Operator: \"Support small fleets and independent truckers\"; host: \"intended to primarily serve trucks visiting the Port's two marine cargo terminals\" (no terms) | Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is. Decision, Nov 29 2026: the access note held the researcher's own words around the source's; the hub page quotes it, so it keeps only the source's words."
   },
   "terawatt-infrastructure-commerce": {
     "set": {
@@ -774,11 +836,13 @@
           "supports": "Rancho Dominguez, Rialto and Commerce live today; I-10 corridor next; access model (post is undated but cites diesel prices for the week ending 24 Aug 2026)",
           "quote": "Our sites across the LA Basin, live today in Rancho Dominguez, Rialto, and Commerce, with the I-10 corridor coming online next, are private and reserved for the fleets that use them, with pull-through access so trucks are not queuing or drop-and-hooking."
         }
-      ]
+      ],
+      "name": "Terawatt Commerce",
+      "operator": "Terawatt"
     },
     "federalIds": [],
     "federalReviewed": true,
-    "note": "No address published. Commerce city records are two Tesla Superchargers (100 Citadel Dr, 6131 Telegraph Rd). None match. Note: 'opened' 2024-02 is the temporary 450 kW pilot; the full-build reopening date is not published."
+    "note": "No address published. Commerce city records are two Tesla Superchargers (100 Citadel Dr, 6131 Telegraph Rd). None match. Note: 'opened' 2024-02 is the temporary 450 kW pilot; the full-build reopening date is not published. | Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
   },
   "terawatt-infrastructure-lordsburg-charging-center-i-10-electric-corridor": {
     "set": {
@@ -805,11 +869,13 @@
           "supports": "Rancho Dominguez, Rialto and Commerce live today; I-10 corridor next; access model (post is undated but cites diesel prices for the week ending 24 Aug 2026)",
           "quote": "Our sites across the LA Basin, live today in Rancho Dominguez, Rialto, and Commerce, with the I-10 corridor coming online next, are private and reserved for the fleets that use them, with pull-through access so trucks are not queuing or drop-and-hooking."
         }
-      ]
+      ],
+      "name": "Terawatt Lordsburg",
+      "operator": "Terawatt"
     },
     "federalIds": [],
     "federalReviewed": true,
-    "note": "No street site. No record names Terawatt. Lordsburg records: EA at Maverik 1882 Stagecoach Rd, Tesla 1316 Main St, eVgo at Flying J 11 Old Hwy 70 (all light-duty public). None match. | \"heavy-duty shared EV charging infrastructure\"; Terawatt's network is contract-based and its 2026 post groups the I-10 corridor with sites \"private and reserved for the fleets that use them\". Location is town-level only; the 2025 first-phase target (press) has passed."
+    "note": "No street site. No record names Terawatt. Lordsburg records: EA at Maverik 1882 Stagecoach Rd, Tesla 1316 Main St, eVgo at Flying J 11 Old Hwy 70 (all light-duty public). None match. | \"heavy-duty shared EV charging infrastructure\"; Terawatt's network is contract-based and its 2026 post groups the I-10 corridor with sites \"private and reserved for the fleets that use them\". Location is town-level only; the 2025 first-phase target (press) has passed. | Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
   },
   "terawatt-infrastructure-rancho-dominguez": {
     "set": {
@@ -848,11 +914,13 @@
       ],
       "lat": 33.9,
       "lng": -118.27,
-      "coordsFrom": "city"
+      "coordsFrom": "city",
+      "name": "Terawatt Rancho Dominguez",
+      "operator": "Terawatt"
     },
     "federalIds": [],
     "federalReviewed": true,
-    "note": "Decision, Nov 29 2026: Terawatt publishes no address and Rancho Dominguez is not a census place, so the point is the center of West Rancho Dominguez, marked approximate."
+    "note": "No address published, so no radius search. No record names Terawatt. City search Rancho Dominguez/Compton/Carson: only light-duty/public sites (Tesla, eVgo, EA, CHAEVI Mainfreight 1450 Glenn Curtiss St). None match. | Decision, Nov 29 2026: Terawatt publishes no address and Rancho Dominguez is not a census place, so the point is the center of West Rancho Dominguez, marked approximate. Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
   },
   "terawatt-infrastructure-rialto-inland-empire-hub": {
     "set": {
@@ -888,11 +956,13 @@
           "supports": "Rancho Dominguez, Rialto and Commerce live today; I-10 corridor next; access model (post is undated but cites diesel prices for the week ending 24 Aug 2026)",
           "quote": "Our sites across the LA Basin, live today in Rancho Dominguez, Rialto, and Commerce, with the I-10 corridor coming online next, are private and reserved for the fleets that use them, with pull-through access so trucks are not queuing or drop-and-hooking."
         }
-      ]
+      ],
+      "name": "Terawatt Rialto",
+      "operator": "Terawatt"
     },
     "federalIds": [],
     "federalReviewed": true,
-    "note": "No address published. No record names Terawatt. Rialto city records: eVgo 1310 W Baseline Rd, eVgo 1530 S Riverside Ave, ChargeLab 1135 W Renaissance Pkwy (all light-duty public). None match."
+    "note": "No address published. No record names Terawatt. Rialto city records: eVgo 1310 W Baseline Rd, eVgo 1530 S Riverside Ave, ChargeLab 1135 W Renaissance Pkwy (all light-duty public). None match. | Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
   },
   "terawatt-infrastructure-vado-charging-center-i-10-electric-corridor": {
     "set": {
@@ -919,16 +989,18 @@
           "supports": "Rancho Dominguez, Rialto and Commerce live today; I-10 corridor next; access model (post is undated but cites diesel prices for the week ending 24 Aug 2026)",
           "quote": "Our sites across the LA Basin, live today in Rancho Dominguez, Rialto, and Commerce, with the I-10 corridor coming online next, are private and reserved for the fleets that use them, with pull-through access so trucks are not queuing or drop-and-hooking."
         }
-      ]
+      ],
+      "name": "Terawatt Vado",
+      "operator": "Terawatt"
     },
     "federalIds": [],
     "federalReviewed": true,
-    "note": "No street site. No record names Terawatt. No records in Vado; nearest are ChargePoint in Anthony (855 Anthony Dr) and Las Cruces light-duty sites. None match. | \"heavy-duty shared EV charging infrastructure\"; Terawatt's network is contract-based and its 2026 post groups the I-10 corridor with sites \"private and reserved for the fleets that use them\". Location is town-level only; the 2025 first-phase target (press) has passed."
+    "note": "No street site. No record names Terawatt. No records in Vado; nearest are ChargePoint in Anthony (855 Anthony Dr) and Las Cruces light-duty sites. None match. | \"heavy-duty shared EV charging infrastructure\"; Terawatt's network is contract-based and its 2026 post groups the I-10 corridor with sites \"private and reserved for the fleets that use them\". Location is town-level only; the 2025 first-phase target (press) has passed. | Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
   },
   "tesla-bloomington-ca-megacharger": {
     "federalReviewed": true,
     "federalIds": [],
-    "note": "None. No record at 18434 Valley Blvd or within 500 m of its geocode; no Tesla Megacharger record exists in the federal snapshot. | Address from press reading Tesla's map; coordinates are a geocode of that address, not an operator pin.",
+    "note": "None. No record at 18434 Valley Blvd or within 500 m of its geocode; no Tesla Megacharger record exists in the federal snapshot. | Address from press reading Tesla's map; coordinates are a geocode of that address, not an operator pin. | Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is.",
     "set": {
       "status": "open",
       "confidence": "reported",
@@ -936,25 +1008,29 @@
       "accessNote": "fully open to all Tesla Semi customers",
       "lat": null,
       "lng": null,
-      "coordsFrom": null
+      "coordsFrom": null,
+      "name": "Tesla Megacharger, Bloomington",
+      "operator": "Tesla"
     }
   },
   "tesla-conley-ga-megacharger": {
     "federalReviewed": true,
     "federalIds": [],
-    "note": "None. No record on Rock Cut Road or in Conley. | Electrek (Oct 9): the Tesla Semi post announcing it is dated \"October 8, 2026\". Coordinates: the Census geocoder matched \"1820 Rock Cut Pl\", a different street, so no coordinates are offered.",
+    "note": "None. No record on Rock Cut Road or in Conley. | Electrek (Oct 9): the Tesla Semi post announcing it is dated \"October 8, 2026\". Coordinates: the Census geocoder matched \"1820 Rock Cut Pl\", a different street, so no coordinates are offered. | Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is.",
     "set": {
       "status": "open",
       "confidence": "reported",
       "access": "maker-network",
       "accessNote": "Megachargers currently support Tesla Semi trucks only.",
-      "opened": "2026-10-08"
+      "opened": "2026-10-08",
+      "name": "Tesla Megacharger, Conley",
+      "operator": "Tesla"
     }
   },
   "tesla-flying-j-1071-tulare": {
     "federalReviewed": true,
     "federalIds": [],
-    "note": "None. Searched 500 m around the Pilot coordinates and by address: only 459031/459032 \"LOVE'S 382\" ChargePoint car chargers at 2700 South Blackstone Street (~290 m), a different truck stop; not a match. | Pilot's own store page for 979 E Paige Ave shows \"Heavy Duty EV Charging EV charging for semi trucks, in partnership with Tesla. 4 MCS Chargers 1.2 Megawatts\". It does not use the word \"open\", but the Fort Stockton and North Las Vegas store pages (still building) show no such block, so the host lists Tulare as having chargers. Opening date Oct 9 rests on Pilot's scheduled date plus press (\"came online the next day\", The Drive).",
+    "note": "None. Searched 500 m around the Pilot coordinates and by address: only 459031/459032 \"LOVE'S 382\" ChargePoint car chargers at 2700 South Blackstone Street (~290 m), a different truck stop; not a match. | Pilot's own store page for 979 E Paige Ave shows \"Heavy Duty EV Charging EV charging for semi trucks, in partnership with Tesla. 4 MCS Chargers 1.2 Megawatts\". It does not use the word \"open\", but the Fort Stockton and North Las Vegas store pages (still building) show no such block, so the host lists Tulare as having chargers. Opening date Oct 9 rests on Pilot's scheduled date plus press (\"came online the next day\", The Drive). | Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is.",
     "set": {
       "status": "open",
       "confidence": "confirmed",
@@ -1016,13 +1092,15 @@
           "supports": "heavy-duty charging listed at the store; stall count, connector, power; coordinates",
           "quote": "Heavy Duty EV Charging EV charging for semi trucks, in partnership with Tesla. 4 MCS Chargers 1.2 Megawatts"
         }
-      ]
+      ],
+      "name": "Tesla Megacharger at Flying J, Tulare",
+      "operator": "Tesla"
     }
   },
   "tesla-flying-j-553-fort-stockton": {
     "federalReviewed": true,
     "federalIds": [],
-    "note": "None for truck chargers. Address match only to 116815 \"Fort Stockton, TX - Tesla Supercharger\", 2571 North Front Street, 8 NACS car stalls at 150 kW, 28 m from the Pilot point; a car Supercharger at the same truck stop, not a match. | Pilot release (Oct 8, 2026): \"Twelve additional heavy-duty charging locations are actively under construction, with three near completion\"; the store page shows no heavy-duty charger block, and Electrek (Nov 18): \"It’s still not live on Tesla’s map.\"",
+    "note": "None for truck chargers. Address match only to 116815 \"Fort Stockton, TX - Tesla Supercharger\", 2571 North Front Street, 8 NACS car stalls at 150 kW, 28 m from the Pilot point; a car Supercharger at the same truck stop, not a match. | Pilot release (Oct 8, 2026): \"Twelve additional heavy-duty charging locations are actively under construction, with three near completion\"; the store page shows no heavy-duty charger block, and Electrek (Nov 18): \"It’s still not live on Tesla’s map.\" | Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is.",
     "set": {
       "status": "building",
       "confidence": "confirmed",
@@ -1059,29 +1137,35 @@
           "supports": "coordinates; no heavy-duty charger block shown yet (consistent with building)",
           "quote": "Pilot Company | Location | 2571 N Front St, Fort Stockton, TX"
         }
-      ]
+      ],
+      "name": "Tesla Megacharger, Fort Stockton",
+      "operator": "Tesla"
     }
   },
   "tesla-hodgkins-il-megacharger": {
     "federalReviewed": true,
     "federalIds": [],
-    "note": "None. Hodgkins records are car chargers (123051 Electrify America at Target, 446287 dealer) and 472043 Jojo Superfast (planned, MD class, shopping center); none is a Tesla truck site. | No address in any source read. Unverified lead: a third-party tracker gives \"6800 Santa Fe Dr, Hodgkins, IL\". Not promoted. The record lists the same Tesla North URL twice.",
+    "note": "None. Hodgkins records are car chargers (123051 Electrify America at Target, 446287 dealer) and 472043 Jojo Superfast (planned, MD class, shopping center); none is a Tesla truck site. | No address in any source read. Unverified lead: a third-party tracker gives \"6800 Santa Fe Dr, Hodgkins, IL\". Not promoted. The record lists the same Tesla North URL twice. | Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is.",
     "set": {
       "status": "open",
       "confidence": "reported",
       "access": "maker-network",
-      "accessNote": "Megachargers currently support Tesla Semi trucks only."
+      "accessNote": "Megachargers currently support Tesla Semi trucks only.",
+      "name": "Tesla Megacharger, Hodgkins",
+      "operator": "Tesla"
     }
   },
   "tesla-mesquite-tx-megacharger": {
     "federalReviewed": true,
     "federalIds": [],
-    "note": "None. No record at the address or within 500 m of its geocode; 469484 Walmart car chargers at 915 N Town East Blvd are elsewhere. | Address from Electrek reading Tesla's map. The Census geocoder matched \"2175 Towneast Blvd, 75149\" (32.7887, -96.6545) without the \"S\"; not offered as a pin. A third-party tracker says the host is a Fuel City truck stop (unverified).",
+    "note": "None. No record at the address or within 500 m of its geocode; 469484 Walmart car chargers at 915 N Town East Blvd are elsewhere. | Address from Electrek reading Tesla's map. The Census geocoder matched \"2175 Towneast Blvd, 75149\" (32.7887, -96.6545) without the \"S\"; not offered as a pin. A third-party tracker says the host is a Fuel City truck stop (unverified). | Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is.",
     "set": {
       "status": "open",
       "confidence": "reported",
       "access": "maker-network",
-      "accessNote": "Megachargers currently support Tesla Semi trucks only."
+      "accessNote": "Megachargers currently support Tesla Semi trucks only.",
+      "name": "Tesla Megacharger, Mesquite",
+      "operator": "Tesla"
     }
   },
   "tesla-ogallala-ne-megacharger": {
@@ -1097,7 +1181,7 @@
   "tesla-pilot-1390-ellabell": {
     "federalReviewed": true,
     "federalIds": [],
-    "note": "None for the truck chargers. Searched 500 m around the Pilot page coordinates: 455876 \"Pilot Travel Center 1390\", U.S. Hwy 280, EVgo, 4 CCS at 350 kW, car chargers at the same truck stop, 69 m away; not a match. No Tesla Megacharger record exists anywhere in the federal snapshot. | Pilot store page: \"Heavy Duty EV Charging EV charging for semi trucks, in partnership with Tesla. 6 MCS Chargers 1.2 Megawatts\". Pilot release dated Oct 8, 2026 says the stalls \"are now open\"; Electrek (Oct 9): \"The first one opened on October 8.\" Connector: Pilot calls them MCS; normalise \"Megacharger\" across the Tesla records if preferred.",
+    "note": "None for the truck chargers. Searched 500 m around the Pilot page coordinates: 455876 \"Pilot Travel Center 1390\", U.S. Hwy 280, EVgo, 4 CCS at 350 kW, car chargers at the same truck stop, 69 m away; not a match. No Tesla Megacharger record exists anywhere in the federal snapshot. | Pilot store page: \"Heavy Duty EV Charging EV charging for semi trucks, in partnership with Tesla. 6 MCS Chargers 1.2 Megawatts\". Pilot release dated Oct 8, 2026 says the stalls \"are now open\"; Electrek (Oct 9): \"The first one opened on October 8.\" Connector: Pilot calls them MCS; normalise \"Megacharger\" across the Tesla records if preferred. | Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is.",
     "set": {
       "status": "open",
       "confidence": "confirmed",
@@ -1142,13 +1226,15 @@
           "supports": "heavy-duty charging listed at the store; stall count, connector, power; coordinates",
           "quote": "Heavy Duty EV Charging EV charging for semi trucks, in partnership with Tesla. 6 MCS Chargers 1.2 Megawatts"
         }
-      ]
+      ],
+      "name": "Tesla Megacharger at Pilot, Ellabell",
+      "operator": "Tesla"
     }
   },
   "tesla-pilot-341-north-las-vegas": {
     "federalReviewed": true,
     "federalIds": [],
-    "note": "None. Nothing within 500 m of the Pilot point; the Tesla Superchargers in North Las Vegas (314465 at 2575 E Craig Rd, 395415) are car sites elsewhere. | Pilot release (Oct 8, 2026) lists it among three sites \"near completion\"; the store page shows no heavy-duty charger block, and it is not on Electrek's Nov 18 list of live sites.",
+    "note": "None. Nothing within 500 m of the Pilot point; the Tesla Superchargers in North Las Vegas (314465 at 2575 E Craig Rd, 395415) are car sites elsewhere. | Pilot release (Oct 8, 2026) lists it among three sites \"near completion\"; the store page shows no heavy-duty charger block, and it is not on Electrek's Nov 18 list of live sites. | Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is.",
     "set": {
       "status": "building",
       "confidence": "confirmed",
@@ -1176,7 +1262,9 @@
           "supports": "coordinates; no heavy-duty charger block shown yet (consistent with building)",
           "quote": "Pilot Company | Location | 3812 E Craig Rd, North Las Vegas, NV"
         }
-      ]
+      ],
+      "name": "Tesla Megacharger, North Las Vegas",
+      "operator": "Tesla"
     }
   },
   "tesla-riverdale-ut-megacharger": {
@@ -1192,12 +1280,14 @@
   "tesla-vernon-ca-megacharger": {
     "federalReviewed": true,
     "federalIds": [],
-    "note": "None. No Tesla Megacharger record in Vernon; 302966 and 322837 are car Superchargers; WattEV Vernon 347229 is the other record's site. | No address in any source read. Unverified lead only: a third-party tracker (teslasemi.com) and a search snippet give \"3130 Bandini Blvd, Vernon, CA 90058\" (Census geocode 34.0087, -118.2115), ~2 km from WattEV's 4199 Bandini Blvd; if true the two Vernon records are different sites. Not promoted to a correction.",
+    "note": "None. No Tesla Megacharger record in Vernon; 302966 and 322837 are car Superchargers; WattEV Vernon 347229 is the other record's site. | No address in any source read. Unverified lead only: a third-party tracker (teslasemi.com) and a search snippet give \"3130 Bandini Blvd, Vernon, CA 90058\" (Census geocode 34.0087, -118.2115), ~2 km from WattEV's 4199 Bandini Blvd; if true the two Vernon records are different sites. Not promoted to a correction. | Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is.",
     "set": {
       "status": "open",
       "confidence": "reported",
       "access": "maker-network",
-      "accessNote": "Megachargers currently support Tesla Semi trucks only."
+      "accessNote": "Megachargers currently support Tesla Semi trucks only.",
+      "name": "Tesla Megacharger, Vernon",
+      "operator": "Tesla"
     }
   },
   "toms-truck-center-charging-corridor-santa-ana": {
@@ -1233,13 +1323,16 @@
           "supports": "status live, multi-fleet charging-as-a-service by RFID account, hours, 150 kW, pull-through",
           "quote": "Santa Ana: 909 North Grand Ave, Santa Ana, CA 92701 – \"Now Live\" ... \"Fleet customers only (RFID account required)\" ... \"Mon–Fri 7am–5pm, Sat 8am–1pm\" ... \"DC fast charging: 14 CCS ports, 2 Chadmo ports, up to 150 kW\" ... \"Pull-through, trailer friendly, no height restrictions\" (site blocks curl and headless browsers; read through a fetch tool, so the wording is as that tool returned it)"
         }
-      ]
+      ],
+      "name": "Tom's Truck Center, Santa Ana",
+      "operator": "Tom's Truck Center",
+      "accessNote": "Fleet customers only (RFID account required) … Mon–Fri 7am–5pm, Sat 8am–1pm"
     },
     "federalIds": [
       429833
     ],
     "federalReviewed": true,
-    "note": "Street match 909 N Grand Ave: 429833. | Tom's: \"up to 150 kW\" and \"Pull-through, trailer friendly, no height restrictions\". Federal 429833: maxKw 150, 12 CCS. Tom's page gives one shared spec (14 CCS, 2 CHAdeMO) for both sites, so the per-site count comes from the federal record."
+    "note": "Street match 909 N Grand Ave: 429833. | Tom's: \"up to 150 kW\" and \"Pull-through, trailer friendly, no height restrictions\". Federal 429833: maxKw 150, 12 CCS. Tom's page gives one shared spec (14 CCS, 2 CHAdeMO) for both sites, so the per-site count comes from the federal record. | Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is. Decision, Nov 29 2026: the access note held the researcher's own words around the source's; the hub page quotes it, so it keeps only the source's words."
   },
   "toms-truck-center-charging-corridor-santa-fe-springs": {
     "set": {
@@ -1274,23 +1367,29 @@
           "supports": "status live, multi-fleet charging-as-a-service by RFID account, hours, 150 kW, pull-through",
           "quote": "Santa Fe Springs: 13443 Freeway Drive, Santa Fe Springs, CA 90670 ... Call us: 562-977-2243 – \"Now Live\" ... \"Fleet customers only (RFID account required)\" ... \"Mon–Fri 7am–5pm, Sat 8am–1pm\" ... \"DC fast charging: 14 CCS ports, 2 Chadmo ports, up to 150 kW\" ... \"Pull-through, trailer friendly, no height restrictions\" (site blocks curl and headless browsers; read through a fetch tool, so the wording is as that tool returned it)"
         }
-      ]
+      ],
+      "name": "Tom's Truck Center, Santa Fe Springs",
+      "operator": "Tom's Truck Center",
+      "accessNote": "Fleet customers only (RFID account required) … Mon–Fri 7am–5pm, Sat 8am–1pm"
     },
     "federalIds": [
       445974
     ],
     "federalReviewed": true,
-    "note": "Street match 13443 Freeway Dr: 445974. | Tom's: \"Call us: 562-977-2243\" (the federal '462' is a typo), \"up to 150 kW\", \"Pull-through, trailer friendly, no height restrictions\"."
+    "note": "Street match 13443 Freeway Dr: 445974. | Tom's: \"Call us: 562-977-2243\" (the federal '462' is a typo), \"up to 150 kW\", \"Pull-through, trailer friendly, no height restrictions\". | Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is. Decision, Nov 29 2026: the access note held the researcher's own words around the source's; the hub page quotes it, so it keeps only the source's words."
   },
   "trellis-properties-trellis-fife-charging-commons": {
     "set": {
       "status": "announced",
       "confidence": "confirmed",
-      "access": "any-truck"
+      "access": "any-truck",
+      "name": "Trellis Fife Charging Commons",
+      "operator": "Trellis",
+      "accessNote": "Pull in, plug in, tap to pay. No membership required."
     },
     "federalIds": [],
     "federalReviewed": true,
-    "note": "None at 7801 26th St E. The only Fife DC record is 361045 Tahoma Market, 6006 Pacific Hwy E (EVCS car chargers)."
+    "note": "None at 7801 26th St E. The only Fife DC record is 361045 Tahoma Market, 6006 Pacific Hwy E (EVCS car chargers). | Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is. Decision, Nov 29 2026: the access note held the researcher's own words around the source's; the hub page quotes it, so it keeps only the source's words."
   },
   "truck-net-llc-truck-net-truck-stop-otay-mesa-public-dc-fast-chargers-san-diego": {
     "set": {
@@ -1312,7 +1411,9 @@
           "connector": "CCS",
           "kw": 40
         }
-      ]
+      ],
+      "name": "Truck Net, Otay Mesa",
+      "operator": "Truck Net"
     },
     "federalIds": [
       250470,
@@ -1321,7 +1422,7 @@
       250560
     ],
     "federalReviewed": true,
-    "note": "Address match: four ChargePoint records at 8490 Avenida de la Fuente, San Diego 92154, ~195 m from the Census geocode, status E, opened Jan 2023. | Federal records at 8490 Avenida de la Fuente, ChargePoint network, station names 'TRUCK.NET #1-#4': maxKw 63, 40, 63, 40, each one port with CCS and CHAdeMO. SDG&E's '250-kilowatt' looks like the ChargePoint Express 250 model name (62.5 kW); I believe the federal figures."
+    "note": "Address match: four ChargePoint records at 8490 Avenida de la Fuente, San Diego 92154, ~195 m from the Census geocode, status E, opened Jan 2023. | Federal records at 8490 Avenida de la Fuente, ChargePoint network, station names 'TRUCK.NET #1-#4': maxKw 63, 40, 63, 40, each one port with CCS and CHAdeMO. SDG&E's '250-kilowatt' looks like the ChargePoint Express 250 model name (62.5 kW); I believe the federal figures. | Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
   },
   "voltera-savannah-garden-city": {
     "drop": true,
@@ -1383,9 +1484,11 @@
       "coordsFrom": "city",
       "status": "announced",
       "confidence": "confirmed",
-      "access": "unknown"
+      "access": "unknown",
+      "name": "WattEV Baker",
+      "operator": "WattEV"
     },
-    "note": "None. No WattEV record in Baker. 461337 \"PowerStation - Rasor Rd\" (HD, open, 4 CCS 360 kW) is another operator's site, not a match. | Operator page: \"Address to be announced.\" No source gives a site; drop the city-centre pin rather than imply a location. Pin is the city centre the operator page uses for every site without an address (no street on the page).",
+    "note": "None. No WattEV record in Baker. 461337 \"PowerStation - Rasor Rd\" (HD, open, 4 CCS 360 kW) is another operator's site, not a match. | Operator page: \"Address to be announced.\" No source gives a site; drop the city-centre pin rather than imply a location. Pin is the city centre the operator page uses for every site without an address (no street on the page). | Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is.",
     "federalIds": [],
     "federalReviewed": true
   },
@@ -1394,7 +1497,7 @@
     "federalIds": [
       347218
     ],
-    "note": "Decision, Nov 29 2026: WattEV's card for this site says \"Access 24/7\" where its Gardena, Vernon and Oxnard cards say \"Reservation Only\", and WattEV says its public-facing sites take walk-up card payment. No WattEV page names this site as public-facing, so this is a reading of the access field, not a quote about the site.",
+    "note": "347218 \"WattEV - Bakersfield (HWY65)\", 18836 CA-65, 165 m from pin; HD, open, public, 50 ports. Federal 347228 \"WattEV - Taft\" is filed under Bakersfield but is the Taft project (see index 15), not this site. | May 6, 2024 release: \"16 dual-cord 360kW chargers connected to the grid and 15 single-cord 240kW CCS chargers, plus three MCS 1,200kW rapid chargers\". Federal 347218 portGroups agree (32 CCS 360 kW, 15 CCS 240 kW, 3 MCS 1200 kW). The record put all 47 at 360 kW. | Network-wide only, not site-specific: services page \"Opportunity charging Charge without a contract at your convenience. Simply use your credit card at one of our public-facing sites.\"; locations page \"Access for qualified third-party fleets\". The site card says only \"Access 24/7\" (hours), while Gardena, Vernon and Oxnard say \"Reservation Only\". No WattEV page names this site as public-facing. The May 2024 release speaks of \"freight corridors in the nation for public-access, MHD electric vehicle charging\" (network-level). | Decision, Nov 29 2026: WattEV's card for this site says \"Access 24/7\" where its Gardena, Vernon and Oxnard cards say \"Reservation Only\", and WattEV says its public-facing sites take walk-up card payment. No WattEV page names this site as public-facing, so this is a reading of the access field, not a quote about the site. Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is.",
     "set": {
       "status": "open",
       "confidence": "confirmed",
@@ -1445,7 +1548,9 @@
           "quote": "Opportunity charging Charge without a contract at your convenience. Simply use your credit card at one of our public-facing sites."
         }
       ],
-      "accessNote": "Access 24/7 … Charge without a contract at your convenience. Simply use your credit card at one of our public-facing sites."
+      "accessNote": "Access 24/7 … Charge without a contract at your convenience. Simply use your credit card at one of our public-facing sites.",
+      "name": "WattEV Bakersfield",
+      "operator": "WattEV"
     }
   },
   "wattev-blythe": {
@@ -1453,7 +1558,7 @@
     "federalIds": [
       347219
     ],
-    "note": "347219 \"WattEV - Blythe\", 2100 E Donlon St, status P, HD, 36 CCS 240 kW, expected 2024-12 (stale). 2.8 km from the record's city-centre pin. Greenlane Blythe (index 18) is a separate site ~9 km west. | Access from the operator's site-specific words above. Address and coordinates come only from federal record 347219 \"WattEV - Blythe\", 2100 E Donlon St (planned, expected 2024-12, stale); the operator page says \"Address to be announced.\" Use them only if federal-sourced pins are acceptable; otherwise show no pin. Pin is the city centre the operator page uses for every site without an address (no street on the page).",
+    "note": "347219 \"WattEV - Blythe\", 2100 E Donlon St, status P, HD, 36 CCS 240 kW, expected 2024-12 (stale). 2.8 km from the record's city-centre pin. Greenlane Blythe (index 18) is a separate site ~9 km west. | Access from the operator's site-specific words above. Address and coordinates come only from federal record 347219 \"WattEV - Blythe\", 2100 E Donlon St (planned, expected 2024-12, stale); the operator page says \"Address to be announced.\" Use them only if federal-sourced pins are acceptable; otherwise show no pin. Pin is the city centre the operator page uses for every site without an address (no street on the page). | Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is.",
     "set": {
       "coordsFrom": null,
       "status": "announced",
@@ -1461,13 +1566,15 @@
       "access": "any-truck",
       "accessNote": "earmarked for the establishment of a publicly accessible, multi-class electric vehicle charging facility on a 127-acre parcel of land in Riverside County, California, near the state line with Arizona",
       "lat": null,
-      "lng": null
+      "lng": null,
+      "name": "WattEV Blythe",
+      "operator": "WattEV"
     }
   },
   "wattev-fresno": {
     "federalReviewed": true,
     "federalIds": [],
-    "note": "None. No WattEV record in Fresno. Nearest within 500 m: 470334 Evolv truck-stop site at 3767 S Golden State Blvd (planned, LD class), a different site. | \"WattEV’s Fresno public charging depot\" (operator release) plus the services page's no-contract credit-card charging at public-facing sites. MCS count: keep 7 (page \"7 cords\" and release body \"seven MCS\"); the release's \"three Tesla Megawatt Charging System (MCS) chargers\" sits in the Flex Connect section describing the 3.6 MW load request, not the built count.",
+    "note": "None. No WattEV record in Fresno. Nearest within 500 m: 470334 Evolv truck-stop site at 3767 S Golden State Blvd (planned, LD class), a different site. | \"WattEV’s Fresno public charging depot\" (operator release) plus the services page's no-contract credit-card charging at public-facing sites. MCS count: keep 7 (page \"7 cords\" and release body \"seven MCS\"); the release's \"three Tesla Megawatt Charging System (MCS) chargers\" sits in the Flex Connect section describing the 3.6 MW load request, not the built count. | Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is.",
     "set": {
       "status": "open",
       "confidence": "confirmed",
@@ -1501,7 +1608,9 @@
           "supports": "network-wide walk-up payment (does not name which sites)",
           "quote": "Opportunity charging Charge without a contract at your convenience. Simply use your credit card at one of our public-facing sites."
         }
-      ]
+      ],
+      "name": "WattEV Fresno",
+      "operator": "WattEV"
     }
   },
   "wattev-gardena": {
@@ -1509,7 +1618,7 @@
     "federalIds": [
       347220
     ],
-    "note": "Address match: 347220 \"WattEV - Gardena\", 14611 S Broadway; HD, open, public, 12 CCS at 360 kW, hours \"24 hours daily\" (operator page says reservation only). | Apr 15, 2024 release: \"WattEV now has a total of 10 MW of charging power in aggregate at its charging sites in Long Beach, Gardena and San Bernardino\"; May 6, 2024 release: \"this is the third new electric truck charging depot WattEV has opened in California in the past month\". So Gardena opened in April 2024, before Apr 15. Federal record also says opened 2024-04-01.",
+    "note": "Address match: 347220 \"WattEV - Gardena\", 14611 S Broadway; HD, open, public, 12 CCS at 360 kW, hours \"24 hours daily\" (operator page says reservation only). | Apr 15, 2024 release: \"WattEV now has a total of 10 MW of charging power in aggregate at its charging sites in Long Beach, Gardena and San Bernardino\"; May 6, 2024 release: \"this is the third new electric truck charging depot WattEV has opened in California in the past month\". So Gardena opened in April 2024, before Apr 15. Federal record also says opened 2024-04-01. | Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is.",
     "set": {
       "status": "open",
       "confidence": "confirmed",
@@ -1544,7 +1653,9 @@
           "supports": "Gardena operating by April 15, 2024",
           "quote": "WattEV now has a total of 10 MW of charging power in aggregate at its charging sites in Long Beach, Gardena and San Bernardino"
         }
-      ]
+      ],
+      "name": "WattEV Gardena",
+      "operator": "WattEV"
     }
   },
   "wattev-gustine": {
@@ -1554,9 +1665,11 @@
       "confidence": "confirmed",
       "access": "unknown",
       "lat": null,
-      "lng": null
+      "lng": null,
+      "name": "WattEV Gustine",
+      "operator": "WattEV"
     },
-    "note": "347221 \"WattEV - Gustine\", status P, HD, 54 CCS 240 kW, expected 2026-12. | Federal record 347221 \"WattEV - Gustine\", Central Yosemite Hwy, 95322 (planned, expected 2026-12), ~7.6 km west of the record's city-centre pin, near I-5 as the page says (\"Central Valley I-5 corridor site\"). Use only if federal-sourced pins are acceptable.",
+    "note": "347221 \"WattEV - Gustine\", status P, HD, 54 CCS 240 kW, expected 2026-12. | Federal record 347221 \"WattEV - Gustine\", Central Yosemite Hwy, 95322 (planned, expected 2026-12), ~7.6 km west of the record's city-centre pin, near I-5 as the page says (\"Central Valley I-5 corridor site\"). Use only if federal-sourced pins are acceptable. | Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is.",
     "federalIds": [
       347221
     ],
@@ -1567,9 +1680,11 @@
       "coordsFrom": "city",
       "status": "announced",
       "confidence": "confirmed",
-      "access": "unknown"
+      "access": "unknown",
+      "name": "WattEV Otay Mesa",
+      "operator": "WattEV"
     },
-    "note": "None. No WattEV or heavy-duty record in Otay Mesa. | Operator page: \"Address to be announced.\" No source gives a site; drop the placeholder pin. Otay Mesa is a community of the City of San Diego. Pin is the city centre the operator page uses for every site without an address (no street on the page).",
+    "note": "None. No WattEV or heavy-duty record in Otay Mesa. | Operator page: \"Address to be announced.\" No source gives a site; drop the placeholder pin. Otay Mesa is a community of the City of San Diego. Pin is the city centre the operator page uses for every site without an address (no street on the page). | Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is.",
     "federalIds": [],
     "federalReviewed": true
   },
@@ -1578,12 +1693,14 @@
     "federalIds": [
       347223
     ],
-    "note": "347223 \"WattEV - Oxnard (Carnegie St)\", 14 m from pin; HD, 10 CCS 240 kW; federal status is still P (planned, expected 2024-08), stale against the operator, and it lists no MCS.",
+    "note": "347223 \"WattEV - Oxnard (Carnegie St)\", 14 m from pin; HD, 10 CCS 240 kW; federal status is still P (planned, expected 2024-08), stale against the operator, and it lists no MCS. | Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is.",
     "set": {
       "status": "open",
       "confidence": "confirmed",
       "access": "reservation",
-      "accessNote": "Reservation only … Access Reservation Only"
+      "accessNote": "Reservation only … Access Reservation Only",
+      "name": "WattEV Oxnard",
+      "operator": "WattEV"
     }
   },
   "wattev-perris": {
@@ -1593,9 +1710,11 @@
       "confidence": "confirmed",
       "access": "unknown",
       "lat": null,
-      "lng": null
+      "lng": null,
+      "name": "WattEV Perris",
+      "operator": "WattEV"
     },
-    "note": "347224 \"WattEV - Perris (Harley-Knox)\", status P, HD, 36 CCS 240 kW, expected 2024-12 (stale). | Federal record 347224 \"WattEV - Perris (Harley-Knox)\", 1173 Harley Knox Blvd, 92571 (planned, expected 2024-12, stale); fits the page's \"corridor depot on I-215\". The record pin is the city centre, ~8.7 km away. Use only if federal-sourced pins are acceptable.",
+    "note": "347224 \"WattEV - Perris (Harley-Knox)\", status P, HD, 36 CCS 240 kW, expected 2024-12 (stale). | Federal record 347224 \"WattEV - Perris (Harley-Knox)\", 1173 Harley Knox Blvd, 92571 (planned, expected 2024-12, stale); fits the page's \"corridor depot on I-215\". The record pin is the city centre, ~8.7 km away. Use only if federal-sourced pins are acceptable. | Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is.",
     "federalIds": [
       347224
     ],
@@ -1606,7 +1725,7 @@
     "federalIds": [
       347225
     ],
-    "note": "Decision, Nov 29 2026: WattEV's card for this site says \"Access 24/7\" where its Gardena, Vernon and Oxnard cards say \"Reservation Only\", and WattEV says its public-facing sites take walk-up card payment. No WattEV page names this site as public-facing, so this is a reading of the access field, not a quote about the site.",
+    "note": "Address match: 347225 \"WattEV - Port of Long Beach (Pier A)\", 2410 Pier A Way, HD, open, public, 26 CCS at 360 kW, 24 hours. Federal pin is ~30 m from the record pin. Census geocoder had no match for Pier A Way. | Network-wide only, not site-specific: services page \"Opportunity charging Charge without a contract at your convenience. Simply use your credit card at one of our public-facing sites.\"; locations page \"Access for qualified third-party fleets\". The site card says only \"Access 24/7\" (hours), while Gardena, Vernon and Oxnard say \"Reservation Only\". No WattEV page names this site as public-facing. | Decision, Nov 29 2026: WattEV's card for this site says \"Access 24/7\" where its Gardena, Vernon and Oxnard cards say \"Reservation Only\", and WattEV says its public-facing sites take walk-up card payment. No WattEV page names this site as public-facing, so this is a reading of the access field, not a quote about the site. Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is.",
     "set": {
       "status": "open",
       "confidence": "confirmed",
@@ -1649,7 +1768,9 @@
           "quote": "Opportunity charging Charge without a contract at your convenience. Simply use your credit card at one of our public-facing sites."
         }
       ],
-      "accessNote": "Access 24/7 … Charge without a contract at your convenience. Simply use your credit card at one of our public-facing sites."
+      "accessNote": "Access 24/7 … Charge without a contract at your convenience. Simply use your credit card at one of our public-facing sites.",
+      "name": "WattEV Port of Long Beach",
+      "operator": "WattEV"
     }
   },
   "wattev-port-of-oakland": {
@@ -1657,7 +1778,7 @@
     "federalIds": [
       347222
     ],
-    "note": "Address match: 347222 \"WattEV - Oakland (Edgewater)\", 8407 Edgewater Dr; HD, public, 25 CCS 240 kW + 6 MCS; federal status still P (expected 2025-12), now stale. Pin agrees with the Census geocode (~85 m) and the CEC filing's coordinates. | Port of Oakland release: \"Oakland, Calif. – November 23, 2026: The Port of Oakland, joined by WattEV ... celebrated the grand opening of a new heavy-duty electric truck charging depot ... The new WattEV public charging depot ... At today’s grand opening ceremony at 8407 Edgewater Drive\". The researcher's doubt (June release said \"later this year\") is settled: it opened this week.",
+    "note": "Address match: 347222 \"WattEV - Oakland (Edgewater)\", 8407 Edgewater Dr; HD, public, 25 CCS 240 kW + 6 MCS; federal status still P (expected 2025-12), now stale. Pin agrees with the Census geocode (~85 m) and the CEC filing's coordinates. | Port of Oakland release: \"Oakland, Calif. – November 23, 2026: The Port of Oakland, joined by WattEV ... celebrated the grand opening of a new heavy-duty electric truck charging depot ... The new WattEV public charging depot ... At today’s grand opening ceremony at 8407 Edgewater Drive\". The researcher's doubt (June release said \"later this year\") is settled: it opened this week. | Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is.",
     "set": {
       "status": "open",
       "confidence": "confirmed",
@@ -1701,7 +1822,9 @@
           "supports": "opened Nov 23, 2026; public access; address; charger capability",
           "quote": "Oakland, Calif. – November 23, 2026: The Port of Oakland, joined by WattEV ... celebrated the grand opening of a new heavy-duty electric truck charging depot at the Port ... The new WattEV public charging depot will be capable of charging 25 medium- and heavy-duty electric trucks concurrently at up to 240KW each or seven trucks at 1.2 MW. ... At today’s grand opening ceremony at 8407 Edgewater Drive in Oakland"
         }
-      ]
+      ],
+      "name": "WattEV Port of Oakland",
+      "operator": "WattEV"
     }
   },
   "wattev-sacramento": {
@@ -1711,9 +1834,11 @@
       "confidence": "confirmed",
       "access": "unknown",
       "lat": null,
-      "lng": null
+      "lng": null,
+      "name": "WattEV Sacramento",
+      "operator": "WattEV"
     },
-    "note": "347226 \"WattEV - Sacramento\", Bayou Way, status P, HD, 108 CCS 240 kW, expected 2026-07. The three ChargePoint car chargers within 500 m of the record pin are downtown car sites near a placeholder pin, not near misses. | Fresno release: \"directly across Interstate 5 from Sacramento International Airport\". Federal record 347226 \"WattEV - Sacramento\", Bayou Way, 95837 sits there; the record's pin is downtown Sacramento, ~12 km away. Use the federal point only if federal-sourced pins are acceptable. The Aug 2023 item is a WattEV post summarising Sacramento Bee coverage, not a full release.",
+    "note": "347226 \"WattEV - Sacramento\", Bayou Way, status P, HD, 108 CCS 240 kW, expected 2026-07. The three ChargePoint car chargers within 500 m of the record pin are downtown car sites near a placeholder pin, not near misses. | Fresno release: \"directly across Interstate 5 from Sacramento International Airport\". Federal record 347226 \"WattEV - Sacramento\", Bayou Way, 95837 sits there; the record's pin is downtown Sacramento, ~12 km away. Use the federal point only if federal-sourced pins are acceptable. The Aug 2023 item is a WattEV post summarising Sacramento Bee coverage, not a full release. | Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is.",
     "federalIds": [
       347226
     ],
@@ -1726,9 +1851,11 @@
       "confidence": "confirmed",
       "access": "unknown",
       "lat": null,
-      "lng": null
+      "lng": null,
+      "name": "WattEV Salem",
+      "operator": "WattEV"
     },
-    "note": "347230 \"WattEV - Salem\", status P, HD, 36 CCS 240 kW. The two PGE car chargers at 1040 State Street within 500 m of the record pin are downtown car sites near a placeholder pin, not near misses. | Federal record 347230 \"WattEV - Salem\", Airway Dr SE, 97302 (planned, expected 2026-12), by I-5 south of Salem as the page says (\"Pacific Northwest I-5 extension\"); the record pin is downtown, ~6 km away. Use only if federal-sourced pins are acceptable.",
+    "note": "347230 \"WattEV - Salem\", status P, HD, 36 CCS 240 kW. The two PGE car chargers at 1040 State Street within 500 m of the record pin are downtown car sites near a placeholder pin, not near misses. | Federal record 347230 \"WattEV - Salem\", Airway Dr SE, 97302 (planned, expected 2026-12), by I-5 south of Salem as the page says (\"Pacific Northwest I-5 extension\"); the record pin is downtown, ~6 km away. Use only if federal-sourced pins are acceptable. | Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is.",
     "federalIds": [
       347230
     ],
@@ -1739,7 +1866,7 @@
     "federalIds": [
       347227
     ],
-    "note": "Decision, Nov 29 2026: WattEV's card for this site says \"Access 24/7\" where its Gardena, Vernon and Oxnard cards say \"Reservation Only\", and WattEV says its public-facing sites take walk-up card payment. No WattEV page names this site as public-facing, so this is a reading of the access field, not a quote about the site.",
+    "note": "347227 \"WattEV - San Bernardino\", 1388 S E St, 52 m from pin; HD, open, public; federal still shows 24 CCS at 360 kW (pre-2026 expansion, no MCS). Near miss: 466000 ChargePoint 50 kW car charger at 1331 South E Street (158 m), not a match. Greenlane Colton (391821) is 0.9 km away, a different site. | Apr 15, 2024 release: \"will initially will host 12 dual cord CCS 360 kW chargers with the ability to charge 24 trucks at once\". Jan 28, 2026 release: \"30 250kW CCS ports, and six 1.2MW MCS ports added to its existing 24 ports.\" (Page total \"54 cords · 240–360 kW\" agrees; the record put all 54 at 360 kW.) | Network-wide only, not site-specific: services page \"Opportunity charging Charge without a contract at your convenience. Simply use your credit card at one of our public-facing sites.\"; locations page \"Access for qualified third-party fleets\". The site card says only \"Access 24/7\" (hours), while Gardena, Vernon and Oxnard say \"Reservation Only\". No WattEV page names this site as public-facing. | Decision, Nov 29 2026: WattEV's card for this site says \"Access 24/7\" where its Gardena, Vernon and Oxnard cards say \"Reservation Only\", and WattEV says its public-facing sites take walk-up card payment. No WattEV page names this site as public-facing, so this is a reading of the access field, not a quote about the site. Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is.",
     "set": {
       "status": "open",
       "confidence": "confirmed",
@@ -1799,7 +1926,9 @@
           "quote": "Opportunity charging Charge without a contract at your convenience. Simply use your credit card at one of our public-facing sites."
         }
       ],
-      "accessNote": "Access 24/7 … Charge without a contract at your convenience. Simply use your credit card at one of our public-facing sites."
+      "accessNote": "Access 24/7 … Charge without a contract at your convenience. Simply use your credit card at one of our public-facing sites.",
+      "name": "WattEV San Bernardino",
+      "operator": "WattEV"
     }
   },
   "wattev-stockton": {
@@ -1845,9 +1974,11 @@
           "supports": "site location (coordinates, cross streets)",
           "quote": "The project will install, commission and operate a public charging station in Stockton that will serve medium- and heavy-duty battery electric trucks. ... Coordinates 37°53'55\"N 121°15'44.5\"W ... Cross Streets Sperry Rd, Arch Airport Road Zip 95206"
         }
-      ]
+      ],
+      "name": "WattEV Stockton",
+      "operator": "WattEV"
     },
-    "note": "None. No WattEV record in Stockton; nothing within 500 m of the CEQA point. Hits near the record's downtown pin are meaningless (the pin is a placeholder); 367940 Shell Recharge refuse-fleet depot at 1145 W Charter Way is a private single-fleet site. | CEQA notice \"WattEV 3C: Stockton\": \"Coordinates 37°53'55\"N 121°15'44.5\"W ... Cross Streets Sperry Rd, Arch Airport Road Zip 95206\". The record's pin is downtown Stockton, ~7 km away. The filing calls it \"a public charging station\", but those are the state agency's words, so access stays unknown. Status stays announced: the page says Planned and no source shows construction, although WattEV twice said it would open in 2026.",
+    "note": "None. No WattEV record in Stockton; nothing within 500 m of the CEQA point. Hits near the record's downtown pin are meaningless (the pin is a placeholder); 367940 Shell Recharge refuse-fleet depot at 1145 W Charter Way is a private single-fleet site. | CEQA notice \"WattEV 3C: Stockton\": \"Coordinates 37°53'55\"N 121°15'44.5\"W ... Cross Streets Sperry Rd, Arch Airport Road Zip 95206\". The record's pin is downtown Stockton, ~7 km away. The filing calls it \"a public charging station\", but those are the state agency's words, so access stays unknown. Status stays announced: the page says Planned and no source shows construction, although WattEV twice said it would open in 2026. | Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is.",
     "federalIds": [],
     "federalReviewed": true
   },
@@ -1887,9 +2018,11 @@
           "supports": "site description",
           "quote": "Blythe (on Interstate 10) and Sacramento, Gustine and Taft Highway (on Interstate 5) all in California"
         }
-      ]
+      ],
+      "name": "WattEV Taft",
+      "operator": "WattEV"
     },
-    "note": "347228 \"WattEV - Taft\", Rosemarie St, Bakersfield, status P, HD, 48 CCS 240 kW, expected 2026-12. Found by operator name; filed under city Bakersfield, so a same-city search on \"Taft\" misses it. | May 2024 operator release: \"Taft Highway (on Interstate 5)\"; page: \"corridor connection west of Bakersfield\". Federal record 347228 \"WattEV - Taft\" is at Rosemarie St, Bakersfield 93311, near I-5 and Taft Highway, ~26 km from the record's pin in the town of Taft. The site name refers to Taft Highway, not the town; keep name \"Taft\" but do not pin it in Taft. Use the federal point only if federal-sourced pins are acceptable.",
+    "note": "347228 \"WattEV - Taft\", Rosemarie St, Bakersfield, status P, HD, 48 CCS 240 kW, expected 2026-12. Found by operator name; filed under city Bakersfield, so a same-city search on \"Taft\" misses it. | May 2024 operator release: \"Taft Highway (on Interstate 5)\"; page: \"corridor connection west of Bakersfield\". Federal record 347228 \"WattEV - Taft\" is at Rosemarie St, Bakersfield 93311, near I-5 and Taft Highway, ~26 km from the record's pin in the town of Taft. The site name refers to Taft Highway, not the town; keep name \"Taft\" but do not pin it in Taft. Use the federal point only if federal-sourced pins are acceptable. | Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is.",
     "federalIds": [
       347228
     ],
@@ -1900,12 +2033,14 @@
     "federalIds": [
       347229
     ],
-    "note": "Address match: 347229 \"WattEV - Vernon (Bandini Blvd)\", 4199 Bandini Blvd; HD, open, 4 CCS 240 kW + 1 MCS 1200 kW, hours \"10am-2pm daily\", opened 2024-06-01. Tesla Supercharger car sites in Vernon (302966, 322837) are not matches. No Tesla Megacharger record exists in the federal data.",
+    "note": "Address match: 347229 \"WattEV - Vernon (Bandini Blvd)\", 4199 Bandini Blvd; HD, open, 4 CCS 240 kW + 1 MCS 1200 kW, hours \"10am-2pm daily\", opened 2024-06-01. Tesla Supercharger car sites in Vernon (302966, 322837) are not matches. No Tesla Megacharger record exists in the federal data. | Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is.",
     "set": {
       "status": "open",
       "confidence": "confirmed",
       "access": "reservation",
-      "accessNote": "Reservation only … Access Reservation Only"
+      "accessNote": "Reservation only … Access Reservation Only",
+      "name": "WattEV Vernon",
+      "operator": "WattEV"
     }
   },
   "zeem-solutions-zeem-long-beach-terminal-island": {
@@ -1916,11 +2051,13 @@
       "accessNote": "One fixed monthly fee per truck … Quick in-and-out charging by Zeem staff, billed per kWh … Open to all [...] shared depots, open to every fleet under contract",
       "lat": null,
       "lng": null,
-      "coordsFrom": null
+      "coordsFrom": null,
+      "name": "Zeem Long Beach, Terminal Island",
+      "operator": "Zeem"
     },
     "federalIds": [],
     "federalReviewed": true,
-    "note": "No record within 700 m of the geocode; none names Zeem or Pier T. | Census geocoder matched 121 PIER T LN, LONG BEACH, CA, 90802."
+    "note": "No record within 700 m of the geocode; none names Zeem or Pier T. | Census geocoder matched 121 PIER T LN, LONG BEACH, CA, 90802. | Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
   },
   "zeem-solutions-zeem-los-angeles-lax-aviation-blvd-yard-inglewood": {
     "set": {
@@ -1937,11 +2074,13 @@
           "connector": null,
           "kw": null
         }
-      ]
+      ],
+      "name": "Zeem LAX, Aviation Blvd",
+      "operator": "Zeem"
     },
     "federalIds": [],
     "federalReviewed": true,
-    "note": "Decision, Nov 29 2026: the list counts fast chargers. Zeem's Level 2 ports stay in the record's notes and out of the charger count."
+    "note": "No record names Zeem or sits on Aviation Blvd at 8831. Nearest: bp pulse Gigahub LAX, 9150 Aviation Blvd (398301), 433 m, a different site. | Census geocoder matched 8831 AVIATION BLVD, INGLEWOOD, CA, 90301. | Decision, Nov 29 2026: the list counts fast chargers. Zeem's Level 2 ports stay in the record's notes and out of the charger count. Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
   },
   "zeem-solutions-zeem-los-angeles-lax-isis-ave-yard-inglewood": {
     "set": {
@@ -1955,11 +2094,13 @@
           "connector": null,
           "kw": null
         }
-      ]
+      ],
+      "name": "Zeem LAX, Isis Ave",
+      "operator": "Zeem"
     },
     "federalIds": [],
     "federalReviewed": true,
-    "note": "Decision, Nov 29 2026: the list counts fast chargers. Zeem's Level 2 ports stay in the record's notes and out of the charger count."
+    "note": "Census could not geocode 626 S Isis Ave. No record names Zeem or Isis Ave; Inglewood records are Tesla, eVgo, EA and bp pulse sites elsewhere. None match. | Decision, Nov 29 2026: the list counts fast chargers. Zeem's Level 2 ports stay in the record's notes and out of the charger count. Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
   },
   "zeem-solutions-zeem-seatac": {
     "set": {
@@ -1976,10 +2117,12 @@
           "connector": null,
           "kw": null
         }
-      ]
+      ],
+      "name": "Zeem SeaTac",
+      "operator": "Zeem"
     },
     "federalIds": [],
     "federalReviewed": true,
-    "note": "No record within 600 m. SeaTac/Kent records are light-duty public sites (WallyPark, Denny's, Kent IONNA etc.). None match. | Where-to-charge page: \"SeaTac [...] DC fast charging 42 ports Megawatt charging Yes Power 7.5 MW\" (MCS count not stated). Census matched 2612 S 208TH ST, SEATAC, WA, 98198."
+    "note": "No record within 600 m. SeaTac/Kent records are light-duty public sites (WallyPark, Denny's, Kent IONNA etc.). None match. | Where-to-charge page: \"SeaTac [...] DC fast charging 42 ports Megawatt charging Yes Power 7.5 MW\" (MCS count not stated). Census matched 2612 S 208TH ST, SEATAC, WA, 98198. | Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
   }
 }

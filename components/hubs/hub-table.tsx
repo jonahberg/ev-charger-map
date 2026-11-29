@@ -52,7 +52,7 @@ export function HubTable({ rows, label }: { rows: BoardRow[]; label: string }) {
                   href={`/hubs/${row.slug}`}
                   className="underline decoration-transparent underline-offset-[0.2em] hover:decoration-ink"
                 >
-                  {row.title}
+                  {row.name}
                 </Link>
                 {row.reported ? (
                   <span className="ml-2 inline-block border border-line-strong px-1.5 align-[0.1em] text-[0.75rem] leading-[1.4] font-normal text-ink-2">

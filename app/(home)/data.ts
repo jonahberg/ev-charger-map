@@ -10,7 +10,6 @@ import {
   federalTone,
   filterCounts,
   filtersOf,
-  hubTitle,
   openingSentence,
   type FilterId,
 } from "@/lib/hubs/filter";
@@ -39,7 +38,7 @@ export async function getBoard(): Promise<Board> {
     const point = hub.lat !== null && hub.lng !== null ? projectUsa(hub.lng, hub.lat) : null;
     return {
       slug: hub.slug,
-      title: hubTitle(hub),
+      name: hub.name,
       city: hub.city,
       state: hub.state,
       status: hub.status,
