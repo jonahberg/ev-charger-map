@@ -46,6 +46,9 @@ The site does three jobs for them:
 | `/download`               | The list as CSV, JSON and GeoJSON, and the API.                                                         |
 | `/method`                 | How a hub gets on the list and how it is checked. The only place method is explained.                   |
 
+The navigation (`NAV` in `lib/site.ts`) reads Hubs, Routes, Federal records, Download; keep each label short
+enough not to wrap in the sidebar.
+
 Every page that was removed redirects (see `next.config.ts`). Do not bring back the report, the state
 pages, the corridor phase pages or the 16,000-site finder.
 
@@ -58,8 +61,9 @@ pages, the corridor phase pages or the 16,000-site finder.
 - A hub that rests on press reports alone is **reported**, not confirmed. Wherever hubs are counted, the
   count says how many are confirmed by their operators and how many are reported.
 - The federal label for a hub is one of: **Matches**, **Differs** (say how, for example "Lists 24 ports"),
-  **Says planned**, **No truck mark**, **Missing**, **Possible match**. "Missing" and "Matches" are only for
-  hubs whose federal record ids a person has reviewed. An unreviewed record nearby is a possible match.
+  **Says planned**, **No truck mark**, **Missing**, **Possible match**, **Not yet checked**. "Missing" and
+  "Matches" are only for hubs whose federal record ids a person has reviewed. An unreviewed record nearby is
+  a possible match; with no review and no record nearby, the hub is not yet checked.
 - One word per thing: **hub**, **charger** (one plug a truck uses), **megawatt** (an MCS or Megacharger
   plug), **pull-through**, **open / being built / announced**, **any truck / by reservation / account
   needed / Tesla Semi only**.
@@ -118,7 +122,18 @@ Shared pieces: `components/ui/button.tsx` (`Button`, and `buttonClass` for links
   words that support the record. `tests/hubs-data.test.ts` fails the build on a record without them, on an
   unknown status or access value, and on duplicates.
 - `data/hubs/research/` holds the raw research files and the audit tables the list was built from. Keep
-  them; they are the evidence trail.
+  them; they are the evidence trail. `npm run hubs:checks` folds the checkers' reviews and a person's
+  decisions into `review.json`; `npm run hubs` then builds the list.
+- **Names are curated.** Every hub's `name` and `operator` are set by hand in
+  `data/hubs/research/checks/decisions.json` (a `set` entry keyed by slug, with the reason in `note`; the slug
+  never changes). A name reads well on its own, starts with a short operator name ("WattEV San Bernardino",
+  "Tesla Megacharger, Bloomington", "Kearny Point (EV Edison)"), stays within 40 characters and names no
+  state. Every page, the search index, the API and the downloads show `hub.name` exactly as it is: never
+  prepend the operator or strip a state in code. `tests/hubs-data.test.ts` checks the rules.
+- `accessNote` holds the source's own words on access, and the hub page sets them in quotation marks. Do not
+  put a researcher's words there.
+- `notes` are the researchers' working notes, for maintainers. They stay in `data/hubs/hubs.json` and never
+  reach a page or a payload (`toApiHub` leaves them out).
 - **Coordinates.** `coordsFrom` says where a hub's point came from: `operator` (its own page), `geocoder`
   (the U.S. Census Bureau geocoder, run by `scripts/geocode-hubs.ts` from the street address), `federal`
   (a reviewed federal record) or `city` (the city's center, approximate). Route distances use a `city`
