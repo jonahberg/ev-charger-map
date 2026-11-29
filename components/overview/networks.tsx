@@ -1,16 +1,19 @@
-import { Figure, Legend } from "@/components/charts/figure";
+import { Figure } from "@/components/charts/figure";
 import { RankTable, type RankRow } from "@/components/charts/rank-table";
 import { tip } from "@/components/charts/tip";
 import { TooltipLayer } from "@/components/charts/tooltip-layer";
 import { networksHeading, type NetworkTable, type Overview } from "@/lib/data/overview";
 import { formatNumber, formatPower, plural } from "@/lib/format";
-import { Block, Body, Heading, Lead, Panel } from "./layout";
+import { lampScaleNote, lampUnit } from "@/lib/lamp-scale";
+
+/** Lamps the network with the most ports may use; the tables run the full width. */
+const ROOM = 32;
 
 function rows(table: NetworkTable, kind: "hd" | "md"): RankRow[] {
   return table.rows.map((row) => ({
     key: row.key,
     label: (
-      <span>
+      <span className="whitespace-nowrap">
         {row.name}
         {row.independent ? <span className="text-ink-3">*</span> : null}
       </span>
@@ -29,103 +32,89 @@ function rows(table: NetworkTable, kind: "hd" | "md"): RankRow[] {
   }));
 }
 
-/** Section 4: the networks behind the truck sites, by fast ports. */
+const INDEPENDENT =
+  "* Independent groups the sites whose records list no network. Separate operators run them.";
+
+/** The networks behind the truck sites, ranked by fast ports. */
 export function Networks({ overview }: { overview: Overview }) {
   const { hd, md } = overview.networks;
   const topByPorts = hd.rows.find((row) => !row.independent);
   const topBySites = [...hd.rows]
     .filter((row) => !row.independent)
     .sort((a, b) => b.sites - a.sites || b.ports - a.ports)[0];
-  const independent = [...hd.rows, ...md.rows].some((row) => row.independent);
   const mdTop = md.rows.find((row) => !row.independent);
+  // One unit for both tables, so the same run of lamps means the same number of ports in each.
+  const unit = lampUnit(Math.max(1, ...[...hd.rows, ...md.rows].map((row) => row.ports)), ROOM);
+  const hdUnit = unit;
+  const mdUnit = unit;
+  const unitNote = (value: number) => lampScaleNote(value, "fast port");
 
   return (
-    <Block id="networks">
-      <div className="grid gap-4 xl:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
-        <Panel>
-          <Heading size="panel">{networksHeading(hd, md)}</Heading>
+    <TooltipLayer className="flex flex-col gap-4">
+      <Figure
+        id="networks"
+        title={networksHeading(hd, md)}
+        description="Networks at open heavy-duty sites, ranked by fast ports, because a count of sites weighs a small charger at a gas station the same as a large hub."
+        bodyClassName="flex flex-col px-0"
+        note={unitNote(hdUnit)}
+      >
+        <RankTable
+          kind="hd"
+          unit={hdUnit}
+          caption="Networks at open heavy-duty sites, by fast ports"
+          rows={rows(hd, "hd")}
+          nameHead="Network"
+          valueHead="Ports"
+          heads={["Sites", "States", "Top power"]}
+        />
+        <div className="mt-auto space-y-3 px-5 pt-6 text-ink-2">
           {topByPorts && topBySites && topBySites.key !== topByPorts.key ? (
-            <Lead>
+            <p>
               {topBySites.name} has more sites, {formatNumber(topBySites.sites)}, with{" "}
               {plural(topBySites.ports, "fast port")} between them at up to {formatPower(topBySites.maxKw)}.
-            </Lead>
+            </p>
           ) : null}
-          <Body>
-            Both tables rank networks by fast ports at their open sites, because a count of sites weighs a
-            small charger at a gas station the same as a large hub.
-          </Body>
-          {mdTop ? (
-            <Body>
-              Among the {formatNumber(md.sites)} medium-duty sites, {mdTop.name} has the most fast ports,{" "}
-              {formatNumber(mdTop.ports)}, across {plural(mdTop.sites, "site")} in{" "}
-              {plural(mdTop.states, "state")}.
-            </Body>
-          ) : null}
-          {independent ? (
-            <Body className="mt-auto pt-8 text-sm">
-              * Independent groups the sites whose records list no network. Separate operators run them.
-            </Body>
-          ) : null}
-        </Panel>
+          {hd.rows.some((row) => row.independent) ? <p className="note">{INDEPENDENT}</p> : null}
+        </div>
+      </Figure>
 
-        <TooltipLayer>
-          <Figure
-            n={5}
-            title="Networks at open sites marked for trucks"
-            asOf={overview.date}
-            bodyClassName="space-y-10"
-            legend={
-              <Legend
-                items={[
-                  { kind: "hd", label: "Fast ports, heavy-duty" },
-                  { kind: "md", label: "Fast ports, medium-duty" },
-                ]}
-              />
-            }
-          >
-            <div className="min-w-0">
-              <p className="note text-ink-2">
-                Heavy-duty, {plural(hd.sites, "site")}, {plural(hd.ports, "fast port")}
-              </p>
-              <RankTable
-                kind="hd"
-                caption="Networks at open heavy-duty sites, by fast ports"
-                rows={rows(hd, "hd")}
-                nameHead="Network"
-                valueHead="Ports"
-                heads={["Sites", "States", "Top power"]}
-              />
-            </div>
-            <div className="min-w-0">
-              <p className="note text-ink-2">
-                Medium-duty, {plural(md.sites, "site")}, {plural(md.ports, "fast port")}
-              </p>
-              <RankTable
-                kind="md"
-                caption="Networks at open medium-duty sites, by fast ports"
-                rows={rows(md, "md")}
-                nameHead="Network"
-                valueHead="Ports"
-                heads={["Sites", "States", "Top power"]}
-                footer={
-                  md.other ? (
-                    <tr className="text-ink-2">
-                      <th scope="row" className="py-2 pr-3 font-normal">
-                        {plural(md.other.networks, "other network")}
-                      </th>
-                      <td aria-hidden />
-                      <td className="num py-2 pr-3 text-right">{formatNumber(md.other.ports)}</td>
-                      <td className="num py-2 pr-3 text-right">{formatNumber(md.other.sites)}</td>
-                      <td />
-                      <td />
-                    </tr>
-                  ) : null
-                }
-              />
-            </div>
-          </Figure>
-        </TooltipLayer>
-      </div>
-    </Block>
+      <Figure
+        title={
+          mdTop
+            ? `Among the ${formatNumber(md.sites)} medium-duty sites, ${mdTop.name} has the most fast ports, ${formatNumber(mdTop.ports)}, across ${plural(mdTop.sites, "site")} in ${plural(mdTop.states, "state")}`
+            : "Networks at open medium-duty sites"
+        }
+        description={`Networks at open medium-duty sites, ranked the same way: ${plural(md.sites, "site")} with ${plural(md.ports, "fast port")} in all.`}
+        bodyClassName="flex flex-col px-0"
+        note={unitNote(mdUnit)}
+      >
+        <RankTable
+          kind="md"
+          unit={mdUnit}
+          caption="Networks at open medium-duty sites, by fast ports"
+          rows={rows(md, "md")}
+          nameHead="Network"
+          valueHead="Ports"
+          heads={["Sites", "States", "Top power"]}
+          footer={
+            md.other ? (
+              <tr className="border-t border-line text-ink-2">
+                <th scope="row" className="py-2.5 pr-3 pl-5 font-normal whitespace-nowrap">
+                  {plural(md.other.networks, "other network")}
+                </th>
+                <td className="num py-2.5 pr-3 text-right">{formatNumber(md.other.ports)}</td>
+                <td aria-hidden />
+                <td className="num py-2.5 pr-3 text-right">{formatNumber(md.other.sites)}</td>
+                <td />
+                <td className="pr-5" />
+              </tr>
+            ) : null
+          }
+        />
+        {md.rows.some((row) => row.independent) ? (
+          <p className="note mt-auto px-5 pt-6">{INDEPENDENT}</p>
+        ) : null}
+      </Figure>
+    </TooltipLayer>
   );
 }

@@ -14,8 +14,8 @@ export const FIELDS: Record<keyof Station, { type: string; meaning: string }> = 
   city: { type: "string", meaning: "The city, or an empty string when the record has none." },
   state: { type: "string", meaning: "The two-letter state code; PR is Puerto Rico." },
   zip: { type: "string or null", meaning: "The ZIP code, or null when the record has none." },
-  lat: { type: "number", meaning: "Latitude in decimal degrees, rounded to five places (about a metre)." },
-  lng: { type: "number", meaning: "Longitude in decimal degrees, rounded to five places (about a metre)." },
+  lat: { type: "number", meaning: "Latitude in decimal degrees, rounded to five places (about a meter)." },
+  lng: { type: "number", meaning: "Longitude in decimal degrees, rounded to five places (about a meter)." },
   network: {
     type: "string or null",
     meaning: "AFDC's code for the charging network, such as WATT_EV or Non-Networked, or null when not given.",

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Page, PageHeader, Prose, Section } from "@/components/page";
-import { Contents, Definition } from "@/components/site-page/contents";
+import { Contents, CopyBlock, Definition } from "@/components/site-page/contents";
 import { CopyButton } from "@/components/ui/copy-button";
 import { STATE_NAMES } from "@/lib/data/labels";
 import { formatDate, formatNumber, formatPower, plural } from "@/lib/format";
@@ -47,21 +47,32 @@ export default async function MethodologyPage() {
     <Page>
       <PageHeader
         title="How ChargeFleet counts truck charging"
-        lede="Where the numbers come from, what the federal records say and leave out, and what this site will not guess at. Every figure on this page is computed from the current snapshot."
+        lede={
+          <>
+            Every figure comes from the <Num>{facts.records}</Num> federal station records in the snapshot of{" "}
+            {formatDate(facts.date, "long")}. A site counts as truck charging only when its record says so,
+            and {percent(facts.blankShare)} of public records leave that field blank, so every truck count is
+            a floor.
+          </>
+        }
       />
 
-      <div className="grid gap-x-16 gap-y-10 lg:grid-cols-[16rem_minmax(0,1fr)]">
+      <div className="grid gap-x-14 gap-y-8 pt-3 lg:grid-cols-[13rem_minmax(0,1fr)]">
         <aside className="lg:sticky lg:top-6 lg:self-start">
-          <Contents items={[...SECTIONS]} />
-          <p className="note mt-4 text-ink-3">
-            Snapshot <span className="num">{facts.date}</span>
-          </p>
+          <Contents
+            items={[...SECTIONS]}
+            footer={
+              <>
+                Snapshot of <span className="num">{formatDate(facts.date, "long")}</span>
+              </>
+            }
+          />
         </aside>
 
-        <article className="min-w-0">
-          <Section id="source" title={title("source")} className="mt-0!">
-            <Prose className="[&>p:first-child]:mt-0">
-              <p className="text-xl leading-snug">
+        <article className="flex min-w-0 max-w-[46rem] flex-col gap-12">
+          <Section id="source" title={title("source")}>
+            <Prose>
+              <p className="text-xl leading-[1.45]">
                 Every figure on {SITE.name} comes from the station records of the {SITE.source.agency}&rsquo;s{" "}
                 {SITE.source.name} (AFDC). The National Laboratory of the Rockies gathers and checks the
                 records for AFDC and publishes them through the AFDC station API.
@@ -97,7 +108,7 @@ export default async function MethodologyPage() {
           </Section>
 
           <Section id="counted" title={title("counted")}>
-            <Prose className="[&>p:first-child]:mt-0">
+            <Prose>
               <p>
                 {SITE.name} counts sites, not ports. A site is one AFDC station record, drawn as one point on
                 the map however many ports it has, which is also how AFDC counts. Only sites with DC fast
@@ -121,7 +132,7 @@ export default async function MethodologyPage() {
           </Section>
 
           <Section id="classes" title={title("classes")}>
-            <Prose className="[&>p:first-child]:mt-0">
+            <Prose>
               <p>
                 A site&rsquo;s class is AFDC&rsquo;s{" "}
                 <code className="font-mono text-[0.9em]">maximum_vehicle_class</code> field, and nothing else.
@@ -129,7 +140,7 @@ export default async function MethodologyPage() {
               </p>
             </Prose>
             <Definition
-              label="AFDC field definition / maximum_vehicle_class"
+              label="AFDC’s definition of maximum_vehicle_class"
               source={{ href: AFDC_LINKS.fieldDocs, title: "AFDC station API, field reference" }}
             >
               <p>
@@ -140,13 +151,13 @@ export default async function MethodologyPage() {
               </p>
             </Definition>
 
-            <div className="mt-8 max-w-[68ch] overflow-x-auto">
-              <table className="w-full border-collapse text-left text-[0.9375rem]">
-                <caption className="note pb-3 text-left text-ink-3">
+            <div className="max-w-[44rem] overflow-x-auto">
+              <table className="w-full min-w-[30rem] border-collapse text-left">
+                <caption className="pb-2 text-left font-semibold">
                   Public fast-charging sites by class, any status
                 </caption>
                 <thead>
-                  <tr className="note border-y border-line-strong text-ink-3">
+                  <tr className="note border-y border-line-strong">
                     <th scope="col" className="py-2 pr-4 font-normal">
                       Code
                     </th>
@@ -174,8 +185,12 @@ export default async function MethodologyPage() {
                     { code: "Blank", afdc: "No value", here: "Not reported", count: classes.none },
                   ].map((row) => (
                     <tr key={row.code} className="border-b border-line">
-                      <th scope="row" className="py-2.5 pr-4 font-mono text-sm font-normal">
-                        {row.code}
+                      <th scope="row" className="py-2.5 pr-4 font-normal">
+                        {row.code === "Blank" ? (
+                          <span className="text-ink-2">Blank</span>
+                        ) : (
+                          <code className="font-mono text-sm">{row.code}</code>
+                        )}
                       </th>
                       <td className="py-2.5 pr-4 text-ink-2">{row.afdc}</td>
                       <td className="py-2.5 pr-4">{row.here}</td>
@@ -194,7 +209,7 @@ export default async function MethodologyPage() {
               </table>
             </div>
 
-            <Prose>
+            <Prose className="mt-6">
               <p>
                 A truck site on {SITE.name} is a public site whose record says HD or MD. &ldquo;Medium-duty or
                 larger&rdquo; adds the two together. The site writes &ldquo;federal records say a heavy-duty
@@ -215,10 +230,8 @@ export default async function MethodologyPage() {
           </Section>
 
           <Section id="gaps" title={title("gaps")}>
-            <Prose className="[&>p:first-child]:mt-0">
-              <h3 id="blank" className="mt-0!">
-                The class is usually blank
-              </h3>
+            <Prose>
+              <h3 id="blank">The class is usually blank</h3>
               <p>
                 <Num>{classes.none}</Num> of the <Num>{classes.total}</Num> public fast-charging records (
                 {percent(facts.blankShare)}) leave the class blank. Among open sites alone the share is{" "}
@@ -262,13 +275,13 @@ export default async function MethodologyPage() {
           </Section>
 
           <Section id="no-guessing" title={title("no-guessing")}>
-            <Prose className="[&>p:first-child]:mt-0">
-              <p className="text-xl leading-snug">
+            <Prose>
+              <p className="text-xl leading-[1.45]">
                 {SITE.name} does not guess. A site counts as truck charging only when its federal record says
                 a medium- or heavy-duty truck can reach it.
               </p>
               <p>
-                A site with a 350 kW port in a shopping-centre car park is not counted as truck charging
+                A site with a 350 kW port in a shopping-center parking lot is not counted as truck charging
                 because of its power. Power says how fast a vehicle can charge, not whether a truck can get to
                 the plug. <Num>{facts.untaggedHighPower}</Num> public sites have a port rated 350 kW or more
                 and no truck tag; none of them is in the truck counts.
@@ -283,7 +296,7 @@ export default async function MethodologyPage() {
           </Section>
 
           <Section id="megawatt" title={title("megawatt")}>
-            <Prose className="[&>p:first-child]:mt-0">
+            <Prose>
               <p>
                 A site counts as megawatt charging when its record lists an MCS (Megawatt Charging System)
                 connector, which AFDC codes as J3271, or a port rated at 1 MW or more. In this snapshot that
@@ -295,8 +308,8 @@ export default async function MethodologyPage() {
           </Section>
 
           <Section id="sources" title={title("sources")}>
-            <Prose className="[&>p:first-child]:mt-0">
-              <ul className="mt-0!">
+            <Prose>
+              <ul>
                 <li>
                   Station records: the {SITE.source.agency}&rsquo;s{" "}
                   <a href={SITE.source.url}>{SITE.source.name}</a>, published openly through its station API.{" "}
@@ -332,14 +345,15 @@ export default async function MethodologyPage() {
           </Section>
 
           <Section id="cite" title={title("cite")}>
-            <Prose className="[&>p:first-child]:mt-0">
+            <Prose>
               <p>To cite the figures as of this snapshot:</p>
             </Prose>
-            <div className="mt-4 flex max-w-[68ch] items-start gap-3 border border-line-strong bg-panel p-4">
-              <p className="min-w-0 flex-1 font-mono text-sm leading-relaxed break-words">{citation}</p>
-              <CopyButton text={citation} label="Copy the citation" />
+            <div className="mt-4">
+              <CopyBlock action={<CopyButton text={citation} label="Copy the citation" />}>
+                <p className="leading-relaxed break-words">{citation}</p>
+              </CopyBlock>
             </div>
-            <Prose>
+            <Prose className="mt-6">
               <p>
                 An error in a station record belongs to AFDC. Every site page links to AFDC&rsquo;s
                 &ldquo;Report a change&rdquo; form for that record, and AFDC confirms the details before it

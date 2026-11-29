@@ -4,13 +4,14 @@ import { fundingName } from "@/lib/data/site-page";
 import { hasMegawatt } from "@/lib/data/stats";
 import type { Station } from "@/lib/data/types";
 import { formatDate, formatNumber, formatPower, plural } from "@/lib/format";
+import { LampGrid } from "@/components/ui/lamps";
 import { ClassMark } from "./class-mark";
 
 function Row({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <div className="grid gap-x-6 gap-y-1 border-b border-line py-3 sm:grid-cols-[11rem_minmax(0,1fr)]">
-      <dt className="note pt-1 text-ink-3">{label}</dt>
-      <dd className="text-[0.9375rem] leading-relaxed">{children}</dd>
+    <div className="grid gap-x-6 gap-y-1 border-b border-line px-5 py-3 last:border-b-0 sm:grid-cols-[10rem_minmax(0,1fr)]">
+      <dt className="note pt-1">{label}</dt>
+      <dd className="leading-relaxed">{children}</dd>
     </div>
   );
 }
@@ -57,10 +58,14 @@ function access(site: Station): { text: string; detail?: string } {
   return { text: "Public" };
 }
 
-/** Everything the federal record says about one site, as a ruled parts list. */
+/** Everything the federal record says about one site, as a ruled list edge to edge in its card. */
 export function RecordSheet({ site }: { site: Station }) {
   const state = status(site);
   const entry = access(site);
+  const mcs = site.portGroups
+    .filter((group) => group.connector === "MCS")
+    .reduce((sum, group) => sum + group.count, 0);
+  const planned = site.status === "P";
   return (
     <dl className="border-t border-line-strong">
       <Row label="Vehicle class">
@@ -94,10 +99,24 @@ export function RecordSheet({ site }: { site: Station }) {
         {entry.detail ? <Detail>{entry.detail}</Detail> : null}
       </Row>
       <Row label="Fast charging">
+        {site.ports > 0 ? (
+          <div className="mb-3 pt-1">
+            <LampGrid
+              segments={[
+                { count: mcs, color: "var(--ink)", hollow: planned },
+                { count: Math.max(0, site.ports - mcs), color: "var(--ink-3)", hollow: planned },
+              ]}
+            />
+            <p className="note mt-2">
+              One lamp is one fast port{mcs > 0 ? "; the bright ones are megawatt (MCS) ports" : ""}
+              {planned ? ". Hollow because the site is planned" : ""}.
+            </p>
+          </div>
+        ) : null}
         {site.portGroups.length > 0 ? (
           <table className="w-full max-w-[28rem] border-collapse text-left">
             <thead>
-              <tr className="note border-b border-line text-ink-3">
+              <tr className="note border-b border-line">
                 <th scope="col" className="pr-4 pb-1.5 text-right font-normal">
                   Ports
                 </th>

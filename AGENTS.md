@@ -84,7 +84,7 @@ for figures and maps and the words stay plain.
   column heads and captions use the `note` utility (13px, quiet). No uppercase labels, no monospace labels.
 - **The dot-matrix face is for big figures only.** The `readout` utility (Doto) sets a headline number or
   the wordmark. Never a sentence, a label or a table cell.
-- **Lamps carry the data.** Use `LampBar`, `LampTrack` and `LampStack` from `components/home/lamps.tsx`.
+- **Lamps carry the data.** Use `LampBar`, `LampTrack` and `LampStack` from `components/ui/lamps.tsx`.
   Every lamp chart states its unit beside it ("One lamp is one site"), keeps the real number as text next to
   the lamps, and uses exact counts wherever the unit allows. Planned things are hollow lamps.
 - **Two data colors, one job each.** Amber `--hd` for heavy-duty, blue `--md` for medium-duty, on maps and
