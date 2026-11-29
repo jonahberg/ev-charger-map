@@ -1,0 +1,2339 @@
+{
+  "generated": "2026-11-29T06:47:45.730Z",
+  "hubs": [
+    {
+      "slug": "greenlane-greater-phoenix-az",
+      "name": "Greater Phoenix, AZ",
+      "operator": "Greenlane",
+      "host": null,
+      "street": null,
+      "city": "Phoenix",
+      "state": "AZ",
+      "lat": 33.57,
+      "lng": -112.09,
+      "coordsFrom": "city",
+      "status": "announced",
+      "opened": null,
+      "expected": null,
+      "access": "unknown",
+      "accessNote": null,
+      "chargers": [],
+      "pullThrough": null,
+      "trailerNote": null,
+      "sources": [
+        {
+          "url": "https://www.drivegreenlane.com/news/greenlane-announces-key-i10-charging-corridor-powering-long-haul-electric-pilots-with-windrose-and-nevoya/",
+          "publisher": "Greenlane Infrastructure",
+          "kind": "operator-release",
+          "published": "2025-08-12",
+          "read": "2026-11-28",
+          "supports": "announced as I-10 corridor site",
+          "quote": "The second corridor includes the recently opened flagship Greenlane Center™ in Colton, next to San Bernardino in the Inland Empire, as well as new sites to be developed in Blythe, California, and Greater Phoenix, Arizona."
+        },
+        {
+          "url": "https://www.drivegreenlane.com/news/windrose-to-offer-3-months-of-complementary-charging-on-the-greenlane-network-with-every-electric-truck-purchase/",
+          "publisher": "Greenlane Infrastructure",
+          "kind": "operator-release",
+          "published": "2026-01-20",
+          "read": "2026-11-28",
+          "supports": "still upcoming in Jan 2026",
+          "quote": "proving that with Greenlane’s upcoming charging sites in Phoenix and Las Vegas, both the I-10 and I-15 corridors can support fully operational electric freight."
+        }
+      ],
+      "confidence": "confirmed",
+      "federalIds": [],
+      "federalReviewed": false,
+      "checked": "2026-11-28",
+      "notes": "Named only in Greenlane releases (Aug 2025: 'Greater Phoenix, Arizona'; Jan 2026: 'upcoming charging sites in Phoenix'). It is NOT a card on Greenlane's current locations page (only a 'Phoenix' waypoint in the page's highway-overlay script), so it may have been dropped or not yet listed. Location is metro-level only; no address or charger plan."
+    },
+    {
+      "slug": "wattev-baker",
+      "name": "Baker",
+      "operator": "WattEV",
+      "host": null,
+      "street": null,
+      "city": "Baker",
+      "state": "CA",
+      "lat": 35.2755,
+      "lng": -116.0694,
+      "coordsFrom": "city",
+      "status": "announced",
+      "opened": null,
+      "expected": null,
+      "access": "unknown",
+      "accessNote": null,
+      "chargers": [],
+      "pullThrough": null,
+      "trailerNote": null,
+      "sources": [
+        {
+          "url": "https://wattev.wattsystems.com/locations",
+          "publisher": "WattEV (Watt Systems)",
+          "kind": "operator-page",
+          "published": null,
+          "read": "2026-11-28",
+          "supports": "status (Planned), corridor, no address",
+          "quote": "Baker San Bernardino County, CA Planned Corridor Address to be announced. I-15 corridor stop between Southern California and Nevada freight lanes."
+        }
+      ],
+      "confidence": "confirmed",
+      "federalIds": [],
+      "federalReviewed": false,
+      "checked": "2026-11-28",
+      "notes": "WattEV's page gives no street address ('Address to be announced.'); the map pin comes from the page's own location data, but with no address it is probably a city-level placeholder, so treat it as approximate. Operator label is 'Planned'. Separate from Greenlane's planned Baker site."
+    },
+    {
+      "slug": "greenlane-baker-ca",
+      "name": "Baker, CA",
+      "operator": "Greenlane",
+      "host": null,
+      "street": null,
+      "city": "Baker",
+      "state": "CA",
+      "lat": 35.28,
+      "lng": -116.07,
+      "coordsFrom": "city",
+      "status": "announced",
+      "opened": null,
+      "expected": null,
+      "access": "unknown",
+      "accessNote": null,
+      "chargers": [
+        {
+          "count": 6,
+          "connector": null,
+          "kw": null
+        }
+      ],
+      "pullThrough": 6,
+      "trailerNote": null,
+      "sources": [
+        {
+          "url": "https://www.drivegreenlane.com/locations/",
+          "publisher": "Greenlane Infrastructure",
+          "kind": "operator-page",
+          "published": null,
+          "read": "2026-11-28",
+          "supports": "status (Coming Soon), site type, corridor, charger count",
+          "quote": "Baker, CA Coming Soon Greenlane Plus™ I-15 Corridor Baker, CA Greenlane Plus™ I-15 Corridor Chargers 6 x Pull-through chargers"
+        },
+        {
+          "url": "https://www.drivegreenlane.com/news/greenlane-opens-flagship-charging-hub-in-socal-advancing-zero-emission-freight-on-i-15/",
+          "publisher": "Greenlane Infrastructure",
+          "kind": "operator-release",
+          "published": "2025-04-24",
+          "read": "2026-11-28",
+          "supports": "named in I-15 corridor plan",
+          "quote": "Greenlane plans to expand its network with future sites expected roughly every 60 to 90 miles in Long Beach, Barstow, and Baker, CA, pending site viability assessments and evolving needs."
+        }
+      ],
+      "confidence": "confirmed",
+      "federalIds": [],
+      "federalReviewed": false,
+      "checked": "2026-11-28",
+      "notes": "Page label 'Coming Soon' (legend: 'Under development'); no street address or construction start given. Connector and power not stated. Separate from WattEV's planned Baker site."
+    },
+    {
+      "slug": "wattev-bakersfield",
+      "name": "Bakersfield",
+      "operator": "WattEV",
+      "host": null,
+      "street": "18836 Highway 65",
+      "city": "Bakersfield",
+      "state": "CA",
+      "lat": 35.4691,
+      "lng": -119.0746,
+      "coordsFrom": "operator",
+      "status": "open",
+      "opened": "2024-05-06",
+      "expected": null,
+      "access": "unknown",
+      "accessNote": "Operator page: '24/7 access'; 'All vehicle classes'. Network-wide: 'Access for qualified third-party fleets'.",
+      "chargers": [
+        {
+          "count": 47,
+          "connector": "CCS",
+          "kw": 360
+        },
+        {
+          "count": 3,
+          "connector": "MCS",
+          "kw": 1200
+        }
+      ],
+      "pullThrough": 3,
+      "trailerNote": "Amenities include 'Truck/trailer parking'.",
+      "sources": [
+        {
+          "url": "https://wattev.wattsystems.com/locations",
+          "publisher": "WattEV (Watt Systems)",
+          "kind": "operator-page",
+          "published": null,
+          "read": "2026-11-28",
+          "supports": "status, address, CCS and MCS counts, MCS pull-through count, access hours, amenities",
+          "quote": "Kern County, CA Operating Corridor 24/7 access ADDRESS 18836 Highway 65, Bakersfield, CA 93308 ... CCS charging 47 cords · 240–360 kW MCS Charging 3 cords · up to 1.2 MW 3 pull through Access 24/7 Vehicle class All vehicle classes ... Truck/trailer parking"
+        },
+        {
+          "url": "https://www.wattsystems.com/news/wattev-opens-worlds-largest-solar-powered-truck-charging-depot-boasting-megawatt-charging-fourth-station-to-open-in-one-year",
+          "publisher": "WattEV (Watt Systems)",
+          "kind": "operator-release",
+          "published": "2024-05-06",
+          "read": "2026-11-28",
+          "supports": "opening date and charger mix",
+          "quote": "today opened its fourth electric truck charging depot, this one in Bakersfield, California. ... This state-of-the art station features 16 dual-cord 360kW chargers connected to the grid and 15 single-cord 240kW CCS chargers, plus three MCS 1,200kW rapid chargers"
+        }
+      ],
+      "confidence": "confirmed",
+      "federalIds": [
+        347218
+      ],
+      "federalReviewed": true,
+      "checked": "2026-11-28",
+      "notes": "CCS power is a range, 240–360 kW (kw = top); the 2024 release gives 16 dual-cord 360 kW + 15 single-cord 240 kW = 47 cords, matching the page. The page's '3 pull through' sits under the MCS row, so pullThrough=3 refers to the MCS positions. Release describes a solar microgrid with battery storage."
+    },
+    {
+      "slug": "greenlane-barstow-ca",
+      "name": "Barstow, CA",
+      "operator": "Greenlane",
+      "host": null,
+      "street": null,
+      "city": "Barstow",
+      "state": "CA",
+      "lat": 34.87,
+      "lng": -117.04,
+      "coordsFrom": "city",
+      "status": "announced",
+      "opened": null,
+      "expected": null,
+      "access": "unknown",
+      "accessNote": null,
+      "chargers": [
+        {
+          "count": 10,
+          "connector": null,
+          "kw": null
+        }
+      ],
+      "pullThrough": 10,
+      "trailerNote": null,
+      "sources": [
+        {
+          "url": "https://www.drivegreenlane.com/locations/",
+          "publisher": "Greenlane Infrastructure",
+          "kind": "operator-page",
+          "published": null,
+          "read": "2026-11-28",
+          "supports": "status (Coming Soon), site type, corridor, charger count",
+          "quote": "Barstow, CA Coming Soon Greenlane Plus™ I-15/I-40 Corridor Barstow, CA Greenlane Plus™ I-15/I-40 Corridor Chargers 10 x Pull-through chargers"
+        },
+        {
+          "url": "https://www.drivegreenlane.com/news/greenlane-opens-flagship-charging-hub-in-socal-advancing-zero-emission-freight-on-i-15/",
+          "publisher": "Greenlane Infrastructure",
+          "kind": "operator-release",
+          "published": "2025-04-24",
+          "read": "2026-11-28",
+          "supports": "named in I-15 corridor plan",
+          "quote": "Greenlane plans to expand its network with future sites expected roughly every 60 to 90 miles in Long Beach, Barstow, and Baker, CA, pending site viability assessments and evolving needs."
+        }
+      ],
+      "confidence": "confirmed",
+      "federalIds": [],
+      "federalReviewed": false,
+      "checked": "2026-11-28",
+      "notes": "Page label 'Coming Soon' (legend: 'Under development'); no street address or construction start given. Connector and power not stated. The April 2025 release made it 'pending site viability assessments'."
+    },
+    {
+      "slug": "tesla-bloomington-ca-megacharger",
+      "name": "Bloomington, CA Megacharger",
+      "operator": "Tesla",
+      "host": null,
+      "street": "18434 Valley Blvd",
+      "city": "Bloomington",
+      "state": "CA",
+      "lat": 34.070528,
+      "lng": -117.402104,
+      "coordsFrom": "geocoder",
+      "status": "open",
+      "opened": "2026-07",
+      "expected": null,
+      "access": "maker-network",
+      "accessNote": "Press: 'fully open to all Tesla Semi customers'.",
+      "chargers": [
+        {
+          "count": 6,
+          "connector": "Megacharger",
+          "kw": 1200
+        }
+      ],
+      "pullThrough": null,
+      "trailerNote": null,
+      "sources": [
+        {
+          "url": "https://www.notateslaapp.com/news/4454/tesla-opens-first-public-megacharger-site-in-the-world",
+          "publisher": "Not a Tesla App",
+          "kind": "press",
+          "published": "2026-07-17",
+          "read": "2026-11-28",
+          "supports": "open, address, stall count, power",
+          "quote": "Tesla has officially opened the world’s first public Megacharger in Bloomington, California ... The brand new station is located at 18434 Valley Blvd, Bloomington, CA. It features six individual charging stalls and is fully open to all Tesla Semi customers. ... Each stall is capable of delivering up to 1.2 MW (1,200 kW)"
+        },
+        {
+          "url": "https://electrek.co/2026/11/18/tesla-semi-megacharger-network-mesquite-texas/",
+          "publisher": "Electrek",
+          "kind": "press",
+          "published": "2026-11-18",
+          "read": "2026-11-28",
+          "supports": "still live Nov 2026",
+          "quote": "Bloomington, CA: 6 stalls"
+        }
+      ],
+      "confidence": "reported",
+      "federalIds": [],
+      "federalReviewed": true,
+      "checked": "2026-11-28",
+      "notes": "Opened by July 17, 2026 (article date). tesla.com (incl. the Find Us map and the Semi page) returned Access Denied to every automated reader tried, so this rests on press reading Tesla's map and Tesla's X posts."
+    },
+    {
+      "slug": "wattev-blythe",
+      "name": "Blythe",
+      "operator": "WattEV",
+      "host": null,
+      "street": null,
+      "city": "Blythe",
+      "state": "CA",
+      "lat": 33.6135,
+      "lng": -114.5938,
+      "coordsFrom": "city",
+      "status": "announced",
+      "opened": null,
+      "expected": null,
+      "access": "unknown",
+      "accessNote": null,
+      "chargers": [],
+      "pullThrough": null,
+      "trailerNote": null,
+      "sources": [
+        {
+          "url": "https://wattev.wattsystems.com/locations",
+          "publisher": "WattEV (Watt Systems)",
+          "kind": "operator-page",
+          "published": null,
+          "read": "2026-11-28",
+          "supports": "status (Under Development), corridor, no address",
+          "quote": "Blythe Riverside County, CA Under Development Corridor Address to be announced. Eastern gateway on I-10 connecting California to Arizona freight routes."
+        },
+        {
+          "url": "https://www.wattsystems.com/news/wattev-secures-record-breaking-75-6-million-in-federal-grants-to-expand-west-coast-electric-truck-charging-corridor",
+          "publisher": "WattEV (Watt Systems)",
+          "kind": "operator-release",
+          "published": "2024-01-26",
+          "read": "2026-11-28",
+          "supports": "planned site and charger plan",
+          "quote": "The second CFI grant of $19.6 million, awarded to the City of Blythe and WattEV as project partners ... At full capacity, the Blythe station will enable charging for more than 46,000 trucks annually with 30 CCS chargers, and more than 38,000 trucks annually with six MCS chargers."
+        }
+      ],
+      "confidence": "confirmed",
+      "federalIds": [
+        347219
+      ],
+      "federalReviewed": true,
+      "checked": "2026-11-28",
+      "notes": "WattEV's page gives no street address ('Address to be announced.'); the map pin comes from the page's own location data, but with no address it is probably a city-level placeholder, so treat it as approximate. Operator label is 'Under Development'; no source read says construction has begun, so recorded as announced. Planned at full capacity (Jan 2024 release): 30 CCS and 6 MCS chargers on a 127-acre parcel near the Arizona line. Separate from Greenlane's Blythe site."
+    },
+    {
+      "slug": "greenlane-blythe-ca",
+      "name": "Blythe, CA",
+      "operator": "Greenlane",
+      "host": null,
+      "street": "241 S Neighbours Blvd",
+      "city": "Blythe",
+      "state": "CA",
+      "lat": 33.6085617,
+      "lng": -114.6599633,
+      "coordsFrom": "operator",
+      "status": "open",
+      "opened": null,
+      "expected": null,
+      "access": "account",
+      "accessNote": "Site page: 'Charging now available for select customers, with more chargers coming soon'.",
+      "chargers": [
+        {
+          "count": 1,
+          "connector": null,
+          "kw": null
+        }
+      ],
+      "pullThrough": 1,
+      "trailerNote": null,
+      "sources": [
+        {
+          "url": "https://www.drivegreenlane.com/locations/blythe-ca/",
+          "publisher": "Greenlane Infrastructure",
+          "kind": "operator-page",
+          "published": null,
+          "read": "2026-11-28",
+          "supports": "status, address, limited access, charger count",
+          "quote": "Blythe, CA Open 241 S Neighbours Blvd Blythe, CA 92225 - I-10 Corridor - Mid point from Los Angeles to Phoenix - Charging now available for select customers, with more chargers coming soon ... Chargers 1 x Pull-through chargers"
+        },
+        {
+          "url": "https://www.drivegreenlane.com/news/greenlane-infrastructure-expands-electric-truck-charging-network-into-texas/",
+          "publisher": "Greenlane Infrastructure",
+          "kind": "operator-release",
+          "published": "2026-05-05",
+          "read": "2026-11-28",
+          "supports": "release still called it upcoming in May 2026",
+          "quote": "In Blythe, California, a new site is expected to open later this year, strategically positioned midway between Los Angeles and Phoenix along the I-10 corridor."
+        },
+        {
+          "url": "https://www.drivegreenlane.com/news/greenlane-announces-key-i10-charging-corridor-powering-long-haul-electric-pilots-with-windrose-and-nevoya/",
+          "publisher": "Greenlane Infrastructure",
+          "kind": "operator-release",
+          "published": "2025-08-12",
+          "read": "2026-11-28",
+          "supports": "announced as part of I-10 corridor",
+          "quote": "as well as new sites to be developed in Blythe, California, and Greater Phoenix, Arizona."
+        }
+      ],
+      "confidence": "confirmed",
+      "federalIds": [],
+      "federalReviewed": true,
+      "checked": "2026-11-28",
+      "notes": "Page labels it Open but only for 'select customers' with one pull-through charger; the May 2026 release said it was 'expected to open later this year', so it looks like a soft opening. Connector and power not stated. Address conflict: the page says '241 S Neighbours Blvd' but its 'Get directions' link points to '13241 N Neighbours Blvd'; the coordinates are that link's place pin, so treat them with care. Separate from WattEV's planned Blythe site."
+    },
+    {
+      "slug": "greenlane-colton-ca-greenlane-center",
+      "name": "Colton, CA (Greenlane Center)",
+      "operator": "Greenlane",
+      "host": null,
+      "street": "1650 Fairway Drive",
+      "city": "Colton",
+      "state": "CA",
+      "lat": 34.068274,
+      "lng": -117.298846,
+      "coordsFrom": "operator",
+      "status": "open",
+      "opened": "2025-04-24",
+      "expected": null,
+      "access": "account",
+      "accessNote": "Open 24/7. Greenlane calls it a 'public charging network'; site page: 'Start charging at Colton today! Contact us to learn how.' Fleet portal and Driver app offer charger reservations and in-app payment.",
+      "chargers": [
+        {
+          "count": 12,
+          "connector": "CCS",
+          "kw": 400
+        },
+        {
+          "count": 29,
+          "connector": "CCS",
+          "kw": 240
+        }
+      ],
+      "pullThrough": 12,
+      "trailerNote": "Site page lists 'Dedicated trailer parking' and 'Pull-through and bob-tail charging lanes'; the 29 lower-power chargers are 'Bobtail chargers'.",
+      "sources": [
+        {
+          "url": "https://www.drivegreenlane.com/locations/colton-ca/",
+          "publisher": "Greenlane Infrastructure",
+          "kind": "operator-page",
+          "published": null,
+          "read": "2026-11-28",
+          "supports": "status, address, hours, charger counts, trailer parking",
+          "quote": "Greenlane Center™ Colton, CA Open 1650 Fairway Drive Colton, CA 92324 I-10/I-215 Corridor Open 24/7 ... Chargers 12 x 400kW CCS Pull-through chargers 29 x 240kW CCS Bobtail chargers ... Dedicated trailer parking Pull-through and bob-tail charging lanes ... Start charging at Colton today! Contact us to learn how."
+        },
+        {
+          "url": "https://www.drivegreenlane.com/news/greenlane-opens-flagship-charging-hub-in-socal-advancing-zero-emission-freight-on-i-15/",
+          "publisher": "Greenlane Infrastructure",
+          "kind": "operator-release",
+          "published": "2025-04-24",
+          "read": "2026-11-28",
+          "supports": "opening date and release charger figures",
+          "quote": "COLTON, Calif. – April 24, 2025 — To support public commercial EV charging infrastructure and fleet electrification, Greenlane has opened its inaugural advanced charging site in Colton, California ... including 41 OEM-agnostic chargers with 12 pull-through lanes featuring CCS 400 kilowatt (kW) dual-port chargers with liquid-cooled cables designed to accommodate large Class 8 electric trucks. In addition, 29 bobtail lanes feature CCS 180 kW chargers"
+        }
+      ],
+      "confidence": "confirmed",
+      "federalIds": [
+        391821
+      ],
+      "federalReviewed": true,
+      "checked": "2026-11-28",
+      "notes": "Bobtail charger power conflicts: site page says 240 kW, the April 2025 opening release says 180 kW; recorded the page. Coordinates are the place pin (!3d/!4d) in the page's 'Get directions' Google Maps link, which spells the address '1650 Fairway Ave' (page: 'Fairway Drive'). Access recorded as account because the page routes new users to 'Contact us' and the app/portal handle reservations and billing; drop-in card payment is not stated."
+    },
+    {
+      "slug": "wattev-fresno",
+      "name": "Fresno",
+      "operator": "WattEV",
+      "host": null,
+      "street": "4131 S Chestnut Ave",
+      "city": "Fresno",
+      "state": "CA",
+      "lat": 36.6761,
+      "lng": -119.7368,
+      "coordsFrom": "operator",
+      "status": "open",
+      "opened": "2026-06-30",
+      "expected": null,
+      "access": "unknown",
+      "accessNote": "Operator page: '24/7 access'. Release calls it 'WattEV’s Fresno public charging depot'; network-wide the page offers 'Access for qualified third-party fleets'.",
+      "chargers": [
+        {
+          "count": 15,
+          "connector": "CCS",
+          "kw": 240
+        },
+        {
+          "count": 7,
+          "connector": "MCS",
+          "kw": 1200
+        }
+      ],
+      "pullThrough": 4,
+      "trailerNote": null,
+      "sources": [
+        {
+          "url": "https://wattev.wattsystems.com/locations",
+          "publisher": "WattEV (Watt Systems)",
+          "kind": "operator-page",
+          "published": null,
+          "read": "2026-11-28",
+          "supports": "status, address, CCS and MCS counts, MCS pull-through count, access hours",
+          "quote": "Fresno County, CA Operating Corridor 24/7 access ADDRESS 4131 S Chestnut Ave, Fresno, CA 93725 ... CCS charging 15 cords · 240 kW MCS Charging 7 cords · up to 1.2 MW 4 pull through Access 24/7 Vehicle class Heavy-duty Class 8"
+        },
+        {
+          "url": "https://www.wattsystems.com/news/wattev-opens-heavy-duty-electric-truck-charging-depot-in-fresno-ca",
+          "publisher": "WattEV (Watt Systems)",
+          "kind": "operator-release",
+          "published": "2026-06-30",
+          "read": "2026-11-28",
+          "supports": "opening date, public access, charger counts",
+          "quote": "celebrates the grand opening today of its seventh heavy-duty electric truck charging depot in California ... WattEV’s Fresno public charging depot features seven MCS megawatt chargers, enabling charging dwell times of 30 minutes or less, comparable to diesel refueling times. It also includes 15 single-cord 240 kW CCS chargers."
+        }
+      ],
+      "confidence": "confirmed",
+      "federalIds": [],
+      "federalReviewed": true,
+      "checked": "2026-11-28",
+      "notes": "Count conflict inside the same release: its Flex Connect section says the site includes '15 Charge America chargers and three Tesla Megawatt Charging System (MCS) chargers', while the page and the release body say 7 MCS. Recorded 7 (operator page). '4 pull through' sits under the MCS row. Release says PG&E Flex Connect supports up to 3.6 MW most hours, with a capacity upgrade scheduled for mid-2028."
+    },
+    {
+      "slug": "wattev-gardena",
+      "name": "Gardena",
+      "operator": "WattEV",
+      "host": null,
+      "street": "14611 S Broadway",
+      "city": "Gardena",
+      "state": "CA",
+      "lat": 33.8997,
+      "lng": -118.2785,
+      "coordsFrom": "operator",
+      "status": "open",
+      "opened": null,
+      "expected": null,
+      "access": "reservation",
+      "accessNote": "Operator page: 'Reservation only' / 'Access Reservation Only'; Heavy-duty Class 8; trailers not permitted.",
+      "chargers": [
+        {
+          "count": 12,
+          "connector": "CCS",
+          "kw": 360
+        }
+      ],
+      "pullThrough": null,
+      "trailerNote": "Trailers: Not permitted",
+      "sources": [
+        {
+          "url": "https://wattev.wattsystems.com/locations",
+          "publisher": "WattEV (Watt Systems)",
+          "kind": "operator-page",
+          "published": null,
+          "read": "2026-11-28",
+          "supports": "status, address, CCS count and power, access, trailers",
+          "quote": "Gardena Los Angeles County, CA Operating Drayage & regional Reservation only ADDRESS 14611 S Broadway, Gardena, CA 90248 ... CCS charging 12 cords · 360 kW Access Reservation Only Vehicle class Heavy-duty Class 8 Trailers Not permitted"
+        },
+        {
+          "url": "https://www.wattsystems.com/news/wattev-opens-worlds-largest-solar-powered-truck-charging-depot-boasting-megawatt-charging-fourth-station-to-open-in-one-year",
+          "publisher": "WattEV (Watt Systems)",
+          "kind": "operator-release",
+          "published": "2024-05-06",
+          "read": "2026-11-28",
+          "supports": "already open by May 2024",
+          "quote": "Other open locations include San Bernardino and Gardena."
+        }
+      ],
+      "confidence": "confirmed",
+      "federalIds": [
+        347220
+      ],
+      "federalReviewed": true,
+      "checked": "2026-11-28",
+      "notes": "No opening date found in WattEV's newsroom; the May 6, 2024 Bakersfield release already lists Gardena as open. No MCS listed."
+    },
+    {
+      "slug": "wattev-gustine",
+      "name": "Gustine",
+      "operator": "WattEV",
+      "host": null,
+      "street": null,
+      "city": "Gustine",
+      "state": "CA",
+      "lat": 37.2577,
+      "lng": -120.9988,
+      "coordsFrom": "city",
+      "status": "announced",
+      "opened": null,
+      "expected": null,
+      "access": "unknown",
+      "accessNote": null,
+      "chargers": [],
+      "pullThrough": null,
+      "trailerNote": null,
+      "sources": [
+        {
+          "url": "https://wattev.wattsystems.com/locations",
+          "publisher": "WattEV (Watt Systems)",
+          "kind": "operator-page",
+          "published": null,
+          "read": "2026-11-28",
+          "supports": "status (Planned), corridor, no address",
+          "quote": "Gustine Merced County, CA Planned Corridor Address to be announced. Central Valley I-5 corridor site between the Bay Area and Fresno."
+        },
+        {
+          "url": "https://www.wattsystems.com/news/wattev-secures-record-breaking-75-6-million-in-federal-grants-to-expand-west-coast-electric-truck-charging-corridor",
+          "publisher": "WattEV (Watt Systems)",
+          "kind": "operator-release",
+          "published": "2024-01-26",
+          "read": "2026-11-28",
+          "supports": "federal grant and combined charger plan",
+          "quote": "The funding will be used to develop two state-of-the art truck charging sites in Taft and Gustine, California ... At full capacity, both the Taft and Gustine sites will enable charging for more than 46,000 trucks annually with a total of 175 CCS chargers, and more than 38,000 trucks annually with a total of 17 MCS chargers."
+        }
+      ],
+      "confidence": "confirmed",
+      "federalIds": [],
+      "federalReviewed": false,
+      "checked": "2026-11-28",
+      "notes": "WattEV's page gives no street address ('Address to be announced.'); the map pin comes from the page's own location data, but with no address it is probably a city-level placeholder, so treat it as approximate. Operator label is 'Planned'. Jan 2024 release: $56M FHWA CFI grant (with San Joaquin Valley APCD) for Taft and Gustine; combined plan 175 CCS + 17 MCS across both sites, split not given."
+    },
+    {
+      "slug": "zeem-solutions-lax-yard-626-isis-ave-inglewood",
+      "name": "LAX yard, 626 Isis Ave",
+      "operator": "Zeem Solutions",
+      "host": null,
+      "street": "626 Isis Ave",
+      "city": "Inglewood",
+      "state": "CA",
+      "lat": 33.96,
+      "lng": -118.34,
+      "coordsFrom": "city",
+      "status": "open",
+      "opened": null,
+      "expected": null,
+      "access": "account",
+      "accessNote": "Shared capacity",
+      "chargers": [
+        {
+          "count": 26,
+          "connector": null,
+          "kw": null
+        }
+      ],
+      "pullThrough": null,
+      "trailerNote": null,
+      "sources": [
+        {
+          "url": "https://zeemsolutions.com/where-to-charge/",
+          "publisher": "Zeem Solutions",
+          "kind": "operator-page",
+          "published": null,
+          "read": "2026-11-28",
+          "supports": "status, access and chargers; the quote is the audit summary of this source, not its words",
+          "quote": "26 DC fast + 35 L2, Class 1-8"
+        }
+      ],
+      "confidence": "confirmed",
+      "federalIds": [],
+      "federalReviewed": true,
+      "checked": "2026-11-28",
+      "notes": "Also 35 Level 2 chargers. Serves Class 1 to 8."
+    },
+    {
+      "slug": "zeem-solutions-lax-yard-8831-aviation-blvd-inglewood",
+      "name": "LAX yard, 8831 Aviation Blvd",
+      "operator": "Zeem Solutions",
+      "host": null,
+      "street": "8831 Aviation Blvd",
+      "city": "Inglewood",
+      "state": "CA",
+      "lat": 33.956934,
+      "lng": -118.377102,
+      "coordsFrom": "geocoder",
+      "status": "open",
+      "opened": null,
+      "expected": null,
+      "access": "account",
+      "accessNote": "Shared capacity",
+      "chargers": [
+        {
+          "count": 52,
+          "connector": null,
+          "kw": null
+        }
+      ],
+      "pullThrough": null,
+      "trailerNote": null,
+      "sources": [
+        {
+          "url": "https://zeemsolutions.com/where-to-charge/",
+          "publisher": "Zeem Solutions",
+          "kind": "operator-page",
+          "published": null,
+          "read": "2026-11-28",
+          "supports": "status, access and chargers; the quote is the audit summary of this source, not its words",
+          "quote": "52 DC fast + 18 L2, Class 1-8"
+        }
+      ],
+      "confidence": "confirmed",
+      "federalIds": [],
+      "federalReviewed": true,
+      "checked": "2026-11-28",
+      "notes": "Also 18 Level 2 chargers. Serves Class 1 to 8."
+    },
+    {
+      "slug": "forum-mobility-fm-harbor-long-beach",
+      "name": "FM Harbor",
+      "operator": "Forum Mobility",
+      "host": null,
+      "street": "260 Pico Ave",
+      "city": "Long Beach",
+      "state": "CA",
+      "lat": 33.768177,
+      "lng": -118.209328,
+      "coordsFrom": "geocoder",
+      "status": "open",
+      "opened": null,
+      "expected": null,
+      "access": "reservation",
+      "accessNote": null,
+      "chargers": [
+        {
+          "count": 44,
+          "connector": "CCS",
+          "kw": 360
+        },
+        {
+          "count": 2,
+          "connector": "MCS",
+          "kw": null
+        }
+      ],
+      "pullThrough": null,
+      "trailerNote": null,
+      "sources": [
+        {
+          "url": "https://forummobility.com/network-map/",
+          "publisher": "Forum Mobility",
+          "kind": "operator-page",
+          "published": null,
+          "read": "2026-11-28",
+          "supports": "status, access and chargers; the quote is the audit summary of this source, not its words",
+          "quote": "44 CCS 360 kW + 2 MCS, 9 MW"
+        }
+      ],
+      "confidence": "confirmed",
+      "federalIds": [],
+      "federalReviewed": true,
+      "checked": "2026-11-28",
+      "notes": "A 9 MW site."
+    },
+    {
+      "slug": "greenlane-long-beach-ca",
+      "name": "Long Beach, CA",
+      "operator": "Greenlane",
+      "host": null,
+      "street": "1265 Harbor Ave",
+      "city": "Long Beach",
+      "state": "CA",
+      "lat": 33.7821746,
+      "lng": -118.2106147,
+      "coordsFrom": "operator",
+      "status": "announced",
+      "opened": null,
+      "expected": "2026",
+      "access": "unknown",
+      "accessNote": null,
+      "chargers": [],
+      "pullThrough": null,
+      "trailerNote": null,
+      "sources": [
+        {
+          "url": "https://www.drivegreenlane.com/locations/long-beach-ca/",
+          "publisher": "Greenlane Infrastructure",
+          "kind": "operator-page",
+          "published": null,
+          "read": "2026-11-28",
+          "supports": "status (Coming Soon), address",
+          "quote": "Long Beach, CA Coming Soon 1265 Harbor Ave Long Beach, CA 90813 - Located within Port of Long Beach"
+        },
+        {
+          "url": "https://www.drivegreenlane.com/news/greenlane-infrastructure-expands-electric-truck-charging-network-into-texas/",
+          "publisher": "Greenlane Infrastructure",
+          "kind": "operator-release",
+          "published": "2026-05-05",
+          "read": "2026-11-28",
+          "supports": "expected opening",
+          "quote": "At the Port of Long Beach, also expected later this year, Greenlane will support the high-volume drayage operations"
+        }
+      ],
+      "confidence": "confirmed",
+      "federalIds": [],
+      "federalReviewed": false,
+      "checked": "2026-11-28",
+      "notes": "Page label 'Coming Soon'; no source read says construction has started, so recorded as announced. Expected: the May 5, 2026 release says 'expected later this year'. No charger count on the page. Coordinates are the place pin in the page's 'Get directions' link (not the link's @ viewport centre)."
+    },
+    {
+      "slug": "wattev-port-of-long-beach",
+      "name": "Port of Long Beach",
+      "operator": "WattEV",
+      "host": null,
+      "street": "2410 Pier A Way",
+      "city": "Long Beach",
+      "state": "CA",
+      "lat": 33.7746,
+      "lng": -118.2289,
+      "coordsFrom": "operator",
+      "status": "open",
+      "opened": "2023-07",
+      "expected": null,
+      "access": "unknown",
+      "accessNote": "Operator page: '24/7 access'; trailers 'Not permitted'. Network-wide the page offers 'Access for qualified third-party fleets'.",
+      "chargers": [
+        {
+          "count": 26,
+          "connector": "CCS",
+          "kw": 360
+        }
+      ],
+      "pullThrough": null,
+      "trailerNote": "Trailers: Not permitted",
+      "sources": [
+        {
+          "url": "https://wattev.wattsystems.com/locations",
+          "publisher": "WattEV (Watt Systems)",
+          "kind": "operator-page",
+          "published": null,
+          "read": "2026-11-28",
+          "supports": "status, address, CCS count and power, MCS coming soon, access hours, trailers",
+          "quote": "Port of Long Beach Los Angeles County, CA Operating Port drayage 24/7 access ADDRESS 2410 Pier A Way, Long Beach, CA 90802 ... CCS charging 26 cords · 240–360 kW MCS Charging Coming soon Access 24/7 Vehicle class Heavy-duty Class 8 Trailers Not permitted"
+        },
+        {
+          "url": "https://www.wattsystems.com/news/wattev-opens-electric-commercial-truck-charging-depot-in-san-bernardino-second-in-socal-in-the-last-year",
+          "publisher": "WattEV (Watt Systems)",
+          "kind": "operator-release",
+          "published": "2024-04-15",
+          "read": "2026-11-28",
+          "supports": "opened July 2023",
+          "quote": "The first heavy-duty electric truck charging depot was opened by WattEV at the Port of Long Beach in July 2023."
+        },
+        {
+          "url": "https://www.wattsystems.com/news/port-of-long-beach-truck-charging-station-open",
+          "publisher": "WattEV (Watt Systems)",
+          "kind": "operator-release",
+          "published": "2023-07-24",
+          "read": "2026-11-28",
+          "supports": "charger count at opening",
+          "quote": "The station features 13 360 kW chargers, capable of charging 26 trucks at once."
+        }
+      ],
+      "confidence": "confirmed",
+      "federalIds": [
+        347225
+      ],
+      "federalReviewed": true,
+      "checked": "2026-11-28",
+      "notes": "Page gives power as a range, 240–360 kW; kw records the top of the range. Counts are cords (26), which match the 2023 post's 13 chargers able to charge 26 trucks at once. MCS listed as 'Coming soon'. A WattEV news post reposts press calling it 'the largest public access charger in the US', but the locations page does not say who may use it, so access is left unknown."
+    },
+    {
+      "slug": "wattev-port-of-oakland",
+      "name": "Port of Oakland",
+      "operator": "WattEV",
+      "host": null,
+      "street": "8407 Edgewater Dr",
+      "city": "Oakland",
+      "state": "CA",
+      "lat": 37.7367,
+      "lng": -122.1994,
+      "coordsFrom": "operator",
+      "status": "open",
+      "opened": null,
+      "expected": null,
+      "access": "unknown",
+      "accessNote": "Operator page: '24/7 access'; trailers 'Not permitted'. Network-wide: 'Access for qualified third-party fleets'.",
+      "chargers": [
+        {
+          "count": 25,
+          "connector": "CCS",
+          "kw": 240
+        },
+        {
+          "count": 7,
+          "connector": "MCS",
+          "kw": 1200
+        }
+      ],
+      "pullThrough": null,
+      "trailerNote": "Trailers: Not permitted",
+      "sources": [
+        {
+          "url": "https://wattev.wattsystems.com/locations",
+          "publisher": "WattEV (Watt Systems)",
+          "kind": "operator-page",
+          "published": null,
+          "read": "2026-11-28",
+          "supports": "status, address, CCS and MCS counts, access hours, trailers",
+          "quote": "Port of Oakland Alameda County, CA Operating Port drayage 24/7 access ADDRESS 8407 Edgewater Dr, Oakland, CA 94621 ... CCS charging 25 cords · 240 kW MCS Charging 7 cords · up to 1.2 MW Access 24/7 Vehicle class Heavy-duty Class 8 Trailers Not permitted"
+        },
+        {
+          "url": "https://www.wattsystems.com/news/wattev-breaks-ground-at-port-of-oakland",
+          "publisher": "WattEV (Watt Systems)",
+          "kind": "operator-release",
+          "published": "2025-06-25",
+          "read": "2026-11-28",
+          "supports": "groundbreaking June 2025",
+          "quote": "today broke ground on its sixth heavy-duty electric truck charging depot in California, located at the Port of Oakland."
+        },
+        {
+          "url": "https://www.wattsystems.com/news/wattev-opens-heavy-duty-electric-truck-charging-depot-in-fresno-ca",
+          "publisher": "WattEV (Watt Systems)",
+          "kind": "operator-release",
+          "published": "2026-06-30",
+          "read": "2026-11-28",
+          "supports": "not yet open as of June 30, 2026",
+          "quote": "the depot is soon to be connected to depots at the Ports of Oakland and Stockton coming online later this year."
+        }
+      ],
+      "confidence": "confirmed",
+      "federalIds": [
+        347222
+      ],
+      "federalReviewed": true,
+      "checked": "2026-11-28",
+      "notes": "Locations page says Operating, but WattEV's newsroom has no opening release: the newest item (June 30, 2026, Fresno) still says Oakland is 'coming online later this year', and a web search found no opening announcement. Opening date unknown; status rests on the locations page alone."
+    },
+    {
+      "slug": "tesla-ontario-ca-megacharger",
+      "name": "Ontario, CA Megacharger",
+      "operator": "Tesla",
+      "host": "TA truck stop (per The Drive)",
+      "street": "4265 E Guasti Road",
+      "city": "Ontario",
+      "state": "CA",
+      "lat": 34.06409,
+      "lng": -117.559497,
+      "coordsFrom": "geocoder",
+      "status": "open",
+      "opened": "2026-03",
+      "expected": null,
+      "access": "maker-network",
+      "accessNote": "Press: 'live and available to Semi fleet customers'; limited to 750 kW.",
+      "chargers": [
+        {
+          "count": null,
+          "connector": "Megacharger",
+          "kw": 750
+        }
+      ],
+      "pullThrough": null,
+      "trailerNote": null,
+      "sources": [
+        {
+          "url": "https://electrek.co/2026/03/08/tesla-opens-first-megacharger-ontario-california-semi-customers/",
+          "publisher": "Electrek",
+          "kind": "press",
+          "published": "2026-03-08",
+          "read": "2026-11-28",
+          "supports": "open, address, 750 kW limit",
+          "quote": "confirming that the Megacharger station at 4265 E Guasti Road in Ontario, California, is now live and available to Semi fleet customers. ... Interestingly, Tesla mentions that this first public Megacharger is limited to 750 kW."
+        },
+        {
+          "url": "https://thedrive.com/news/tesla-semis-are-now-charging-at-mainstream-truck-stops",
+          "publisher": "The Drive",
+          "kind": "press",
+          "published": "2026-10-28",
+          "read": "2026-11-28",
+          "supports": "still open late Oct 2026, host",
+          "quote": "One of those is at a TA truck stop in Ontario, California, which has been open since March but tops out at 750 kW."
+        }
+      ],
+      "confidence": "reported",
+      "federalIds": [],
+      "federalReviewed": false,
+      "checked": "2026-11-28",
+      "notes": "Conflict: Electrek's own later lists of public Megachargers on Tesla's map (Oct 9 and Nov 18, 2026) do not include Ontario, while The Drive (Oct 28, 2026) says it 'has been open since March'. Stall count not stated in sources read. Status uncertain; verify before publishing. tesla.com (incl. the Find Us map and the Semi page) returned Access Denied to every automated reader tried, so this rests on press reading Tesla's map and Tesla's X posts."
+    },
+    {
+      "slug": "travelcenters-of-america-ta-ontario-mhd-charging",
+      "name": "TA Ontario MHD charging",
+      "operator": "TravelCenters of America",
+      "host": null,
+      "street": null,
+      "city": "Ontario",
+      "state": "CA",
+      "lat": 34.04,
+      "lng": -117.61,
+      "coordsFrom": "city",
+      "status": "building",
+      "opened": null,
+      "expected": null,
+      "access": "any-truck",
+      "accessNote": "Publicly accessible, per the release",
+      "chargers": [
+        {
+          "count": 4,
+          "connector": null,
+          "kw": 400
+        }
+      ],
+      "pullThrough": null,
+      "trailerNote": null,
+      "sources": [
+        {
+          "url": "https://ta-petro.com/newsroom/travelcenters-of-america-to-build-one-of-nation-s-first-publicly-accessible-medium-and-heavy-duty-truck-charging-stations-at-ontario-california-travel-center",
+          "publisher": "TravelCenters of America newsroom",
+          "kind": "operator-release",
+          "published": "2024-07-24",
+          "read": "2026-11-28",
+          "supports": "status, access and chargers; the quote is the audit summary of this source, not its words",
+          "quote": "4 x 400 kW + 1 MW planned 2026"
+        }
+      ],
+      "confidence": "confirmed",
+      "federalIds": [],
+      "federalReviewed": true,
+      "checked": "2026-11-28",
+      "notes": "The July 2024 release aimed to open in early 2025 and add a 1 MW charger in 2026; its current status is not verified."
+    },
+    {
+      "slug": "wattev-otay-mesa",
+      "name": "Otay Mesa",
+      "operator": "WattEV",
+      "host": null,
+      "street": null,
+      "city": "Otay Mesa",
+      "state": "CA",
+      "lat": 32.5629,
+      "lng": -116.9878,
+      "coordsFrom": "city",
+      "status": "announced",
+      "opened": null,
+      "expected": null,
+      "access": "unknown",
+      "accessNote": null,
+      "chargers": [],
+      "pullThrough": null,
+      "trailerNote": null,
+      "sources": [
+        {
+          "url": "https://wattev.wattsystems.com/locations",
+          "publisher": "WattEV (Watt Systems)",
+          "kind": "operator-page",
+          "published": null,
+          "read": "2026-11-28",
+          "supports": "status (Planned), corridor, no address",
+          "quote": "Otay Mesa San Diego County, CA Planned Border / regional Address to be announced. South Bay border-adjacent depot serving cross-border and regional freight."
+        }
+      ],
+      "confidence": "confirmed",
+      "federalIds": [],
+      "federalReviewed": false,
+      "checked": "2026-11-28",
+      "notes": "WattEV's page gives no street address ('Address to be announced.'); the map pin comes from the page's own location data, but with no address it is probably a city-level placeholder, so treat it as approximate. Operator label is 'Planned'. Otay Mesa is a community within the City of San Diego; city field uses the page's site name."
+    },
+    {
+      "slug": "wattev-oxnard",
+      "name": "Oxnard",
+      "operator": "WattEV",
+      "host": null,
+      "street": "3898 Carnegie St",
+      "city": "Oxnard",
+      "state": "CA",
+      "lat": 34.2497,
+      "lng": -119.1615,
+      "coordsFrom": "operator",
+      "status": "open",
+      "opened": null,
+      "expected": null,
+      "access": "reservation",
+      "accessNote": "Operator page: 'Reservation only' / 'Access Reservation Only'; Heavy-duty Class 8.",
+      "chargers": [
+        {
+          "count": 10,
+          "connector": "CCS",
+          "kw": 240
+        },
+        {
+          "count": 2,
+          "connector": "MCS",
+          "kw": 1200
+        }
+      ],
+      "pullThrough": null,
+      "trailerNote": null,
+      "sources": [
+        {
+          "url": "https://wattev.wattsystems.com/locations",
+          "publisher": "WattEV (Watt Systems)",
+          "kind": "operator-page",
+          "published": null,
+          "read": "2026-11-28",
+          "supports": "status, address, CCS and MCS counts, access",
+          "quote": "Oxnard Ventura County, CA Operating Regional freight Reservation only ADDRESS 3898 Carnegie St, Oxnard, CA 93036 ... CCS charging 10 cords · 240 kW MCS Charging 2 cords · up to 1.2 MW Access Reservation Only Vehicle class Heavy-duty Class 8"
+        },
+        {
+          "url": "https://www.wattsystems.com/news/wattev-to-deploy-370-tesla-semis",
+          "publisher": "WattEV (Watt Systems)",
+          "kind": "operator-release",
+          "published": "2026-06-08",
+          "read": "2026-11-28",
+          "supports": "listed as operational by June 2026",
+          "quote": "extend WattEV’s existing network of six operational depots in Southern California located at the Port of Long Beach, San Bernardino, Gardena, Bakersfield (solar-powered), Vernon, and Oxnard."
+        }
+      ],
+      "confidence": "confirmed",
+      "federalIds": [
+        347223
+      ],
+      "federalReviewed": true,
+      "checked": "2026-11-28",
+      "notes": "No opening release found; Oxnard is absent from the June 2025 list of five depots and present in the June 2026 list of six, so it opened between those dates."
+    },
+    {
+      "slug": "greenlane-palm-springs-ca-greenlane-center",
+      "name": "Palm Springs, CA (Greenlane Center)",
+      "operator": "Greenlane",
+      "host": null,
+      "street": null,
+      "city": "Palm Springs",
+      "state": "CA",
+      "lat": 33.8,
+      "lng": -116.54,
+      "coordsFrom": "city",
+      "status": "announced",
+      "opened": null,
+      "expected": null,
+      "access": "unknown",
+      "accessNote": null,
+      "chargers": [
+        {
+          "count": 6,
+          "connector": null,
+          "kw": null
+        }
+      ],
+      "pullThrough": 6,
+      "trailerNote": null,
+      "sources": [
+        {
+          "url": "https://www.drivegreenlane.com/locations/",
+          "publisher": "Greenlane Infrastructure",
+          "kind": "operator-page",
+          "published": null,
+          "read": "2026-11-28",
+          "supports": "status (Coming Soon), site type, corridor, charger count",
+          "quote": "Palm Springs, CA Coming Soon Greenlane Center™ I-10 Corridor Palm Springs, CA Greenlane Center™ I-10 Corridor Chargers 6 x Pull-through chargers"
+        }
+      ],
+      "confidence": "confirmed",
+      "federalIds": [],
+      "federalReviewed": false,
+      "checked": "2026-11-28",
+      "notes": "Page label 'Coming Soon' (legend: 'Under development'); no street address or construction start given. Connector and power not stated. City is the page's label; no releases read name this site."
+    },
+    {
+      "slug": "wattev-perris",
+      "name": "Perris",
+      "operator": "WattEV",
+      "host": null,
+      "street": null,
+      "city": "Perris",
+      "state": "CA",
+      "lat": 33.7825,
+      "lng": -117.2257,
+      "coordsFrom": "city",
+      "status": "announced",
+      "opened": null,
+      "expected": null,
+      "access": "unknown",
+      "accessNote": null,
+      "chargers": [],
+      "pullThrough": null,
+      "trailerNote": null,
+      "sources": [
+        {
+          "url": "https://wattev.wattsystems.com/locations",
+          "publisher": "WattEV (Watt Systems)",
+          "kind": "operator-page",
+          "published": null,
+          "read": "2026-11-28",
+          "supports": "status (Planned), corridor, no address",
+          "quote": "Perris Riverside County, CA Planned Regional freight Address to be announced. Inland Empire corridor depot on I-215 serving regional distribution lanes."
+        }
+      ],
+      "confidence": "confirmed",
+      "federalIds": [],
+      "federalReviewed": false,
+      "checked": "2026-11-28",
+      "notes": "WattEV's page gives no street address ('Address to be announced.'); the map pin comes from the page's own location data, but with no address it is probably a city-level placeholder, so treat it as approximate. Operator label is 'Planned'."
+    },
+    {
+      "slug": "terawatt-infrastructure-rancho-dominguez-md-hd-hub",
+      "name": "Rancho Dominguez MD/HD hub",
+      "operator": "Terawatt Infrastructure",
+      "host": null,
+      "street": null,
+      "city": "Rancho Dominguez",
+      "state": "CA",
+      "lat": null,
+      "lng": null,
+      "coordsFrom": null,
+      "status": "open",
+      "opened": "2025-04-17",
+      "expected": null,
+      "access": "account",
+      "accessNote": "Private, shared among multiple fleets",
+      "chargers": [
+        {
+          "count": 20,
+          "connector": null,
+          "kw": null
+        }
+      ],
+      "pullThrough": true,
+      "trailerNote": "Pull-through and bobtail stalls.",
+      "sources": [
+        {
+          "url": "https://terawattinfrastructure.com/blog/terawatt-opens-its-first-medium--and-heavy-duty-ev-charging-site-in-california",
+          "publisher": "Terawatt Infrastructure",
+          "kind": "operator-release",
+          "published": null,
+          "read": "2026-11-28",
+          "supports": "status, access and chargers; the quote is the audit summary of this source, not its words",
+          "quote": "20 pull-through and bobtail DC stalls, 7 MW"
+        }
+      ],
+      "confidence": "confirmed",
+      "federalIds": [],
+      "federalReviewed": true,
+      "checked": "2026-11-28",
+      "notes": "A 7 MW site."
+    },
+    {
+      "slug": "terawatt-infrastructure-rialto-i-10-hub",
+      "name": "Rialto I-10 hub",
+      "operator": "Terawatt Infrastructure",
+      "host": null,
+      "street": null,
+      "city": "Rialto",
+      "state": "CA",
+      "lat": 34.12,
+      "lng": -117.39,
+      "coordsFrom": "city",
+      "status": "open",
+      "opened": "2025-11-14",
+      "expected": null,
+      "access": "unknown",
+      "accessNote": "Fleet-oriented and gated; public access not stated",
+      "chargers": [
+        {
+          "count": 18,
+          "connector": null,
+          "kw": 350
+        }
+      ],
+      "pullThrough": 18,
+      "trailerNote": null,
+      "sources": [
+        {
+          "url": "https://www.prnewswire.com/news-releases/terawatt-infrastructure-opens-heavy-duty-charging-site-on-i-10-in-rialto-302615041.html",
+          "publisher": "Terawatt Infrastructure via PR Newswire",
+          "kind": "operator-release",
+          "published": null,
+          "read": "2026-11-28",
+          "supports": "status, access and chargers; the quote is the audit summary of this source, not its words",
+          "quote": "18 pull-through DC stalls x 350 kW"
+        }
+      ],
+      "confidence": "confirmed",
+      "federalIds": [],
+      "federalReviewed": true,
+      "checked": "2026-11-28",
+      "notes": null
+    },
+    {
+      "slug": "wattev-sacramento",
+      "name": "Sacramento",
+      "operator": "WattEV",
+      "host": null,
+      "street": null,
+      "city": "Sacramento",
+      "state": "CA",
+      "lat": 38.5811,
+      "lng": -121.4939,
+      "coordsFrom": "city",
+      "status": "announced",
+      "opened": null,
+      "expected": null,
+      "access": "unknown",
+      "accessNote": null,
+      "chargers": [],
+      "pullThrough": null,
+      "trailerNote": null,
+      "sources": [
+        {
+          "url": "https://wattev.wattsystems.com/locations",
+          "publisher": "WattEV (Watt Systems)",
+          "kind": "operator-page",
+          "published": null,
+          "read": "2026-11-28",
+          "supports": "status (Planned), corridor, no address",
+          "quote": "Sacramento Sacramento County, CA Planned Regional freight Address to be announced. Northern corridor depot serving the capital region."
+        },
+        {
+          "url": "https://www.wattsystems.com/news/wattev-opens-heavy-duty-electric-truck-charging-depot-in-fresno-ca",
+          "publisher": "WattEV (Watt Systems)",
+          "kind": "operator-release",
+          "published": "2026-06-30",
+          "read": "2026-11-28",
+          "supports": "groundbreaking plan and site area",
+          "quote": "WattEV is scheduled to break ground this summer on an additional solar-powered charging depot directly across Interstate 5 from Sacramento International Airport."
+        },
+        {
+          "url": "https://www.wattsystems.com/news/wattev-announces-sacramento-electric-truck-stop",
+          "publisher": "WattEV (Watt Systems)",
+          "kind": "operator-release",
+          "published": "2023-08-04",
+          "read": "2026-11-28",
+          "supports": "first announced 2023",
+          "quote": "WattEV’s planned electric truck charging depot near Sacramento International Airport will be the nation’s largest charging station when it’s opened"
+        }
+      ],
+      "confidence": "confirmed",
+      "federalIds": [],
+      "federalReviewed": false,
+      "checked": "2026-11-28",
+      "notes": "WattEV's page gives no street address ('Address to be announced.'); the map pin comes from the page's own location data, but with no address it is probably a city-level placeholder, so treat it as approximate. Operator label is 'Planned'. Releases put the site 'directly across Interstate 5 from Sacramento International Airport', while the page's pin sits in central Sacramento, so the pin is not the site. Groundbreaking was scheduled for summer 2026; no opening date given."
+    },
+    {
+      "slug": "wattev-san-bernardino",
+      "name": "San Bernardino",
+      "operator": "WattEV",
+      "host": null,
+      "street": "1388 S. E Street",
+      "city": "San Bernardino",
+      "state": "CA",
+      "lat": 34.0757,
+      "lng": -117.2943,
+      "coordsFrom": "operator",
+      "status": "open",
+      "opened": "2024-04-15",
+      "expected": null,
+      "access": "unknown",
+      "accessNote": "Operator page: '24/7 access'; 'All vehicle classes'. Network-wide: 'Access for qualified third-party fleets'.",
+      "chargers": [
+        {
+          "count": 54,
+          "connector": "CCS",
+          "kw": 360
+        },
+        {
+          "count": 6,
+          "connector": "MCS",
+          "kw": 1200
+        }
+      ],
+      "pullThrough": null,
+      "trailerNote": null,
+      "sources": [
+        {
+          "url": "https://wattev.wattsystems.com/locations",
+          "publisher": "WattEV (Watt Systems)",
+          "kind": "operator-page",
+          "published": null,
+          "read": "2026-11-28",
+          "supports": "status, address, CCS and MCS counts, access hours",
+          "quote": "San Bernardino County, CA Operating Regional freight 24/7 access ADDRESS 1388 S. E Street, San Bernardino, CA 92408 ... CCS charging 54 cords · 240–360 kW MCS Charging 6 cords · up to 1.2 MW Access 24/7 Vehicle class All vehicle classes"
+        },
+        {
+          "url": "https://www.wattsystems.com/news/wattev-opens-electric-commercial-truck-charging-depot-in-san-bernardino-second-in-socal-in-the-last-year",
+          "publisher": "WattEV (Watt Systems)",
+          "kind": "operator-release",
+          "published": "2024-04-15",
+          "read": "2026-11-28",
+          "supports": "opening date",
+          "quote": "At a grand opening ceremony April 15 attended by key industry, government and environmental partners and stakeholders"
+        },
+        {
+          "url": "https://www.wattsystems.com/news/san-bernardino-electric-truck-charging-depot-expansion",
+          "publisher": "WattEV (Watt Systems)",
+          "kind": "operator-release",
+          "published": "2026-01-28",
+          "read": "2026-11-28",
+          "supports": "2026 expansion counts",
+          "quote": "The San Bernardino charging depot now has 11.5 MW of total charging capacity, 30 250kW CCS ports, and six 1.2MW MCS ports added to its existing 24 ports."
+        }
+      ],
+      "confidence": "confirmed",
+      "federalIds": [
+        347227
+      ],
+      "federalReviewed": true,
+      "checked": "2026-11-28",
+      "notes": "Page CCS power is a range, 240–360 kW (kw = top). Jan 2026 release: 30 new CCS ports at 250 kW plus the original 24 (12 dual-cord 360 kW chargers at the April 2024 opening) = 54, matching the page. The page lists no trailer row and no truck/trailer parking amenity."
+    },
+    {
+      "slug": "wattev-stockton",
+      "name": "Stockton",
+      "operator": "WattEV",
+      "host": null,
+      "street": null,
+      "city": "Stockton",
+      "state": "CA",
+      "lat": 37.9577,
+      "lng": -121.2908,
+      "coordsFrom": "city",
+      "status": "announced",
+      "opened": null,
+      "expected": "2026",
+      "access": "unknown",
+      "accessNote": null,
+      "chargers": [],
+      "pullThrough": null,
+      "trailerNote": null,
+      "sources": [
+        {
+          "url": "https://wattev.wattsystems.com/locations",
+          "publisher": "WattEV (Watt Systems)",
+          "kind": "operator-page",
+          "published": null,
+          "read": "2026-11-28",
+          "supports": "status (Planned), corridor, no address",
+          "quote": "Stockton San Joaquin County, CA Planned Inland port Address to be announced. Inland port and distribution corridor hub."
+        },
+        {
+          "url": "https://www.wattsystems.com/news/wattev-to-deploy-370-tesla-semis",
+          "publisher": "WattEV (Watt Systems)",
+          "kind": "operator-release",
+          "published": "2026-06-08",
+          "read": "2026-11-28",
+          "supports": "expected opening year",
+          "quote": "Additional depots are scheduled to open this year in Stockton along with Sacramento breaking ground in 2026."
+        }
+      ],
+      "confidence": "confirmed",
+      "federalIds": [],
+      "federalReviewed": false,
+      "checked": "2026-11-28",
+      "notes": "WattEV's page gives no street address ('Address to be announced.'); the map pin comes from the page's own location data, but with no address it is probably a city-level placeholder, so treat it as approximate. Operator label is 'Planned'. June 2026 releases said Stockton would open 'later this year' / 'this year' (2026); the page still says Planned. City is the page's site name; no street given."
+    },
+    {
+      "slug": "wattev-taft",
+      "name": "Taft",
+      "operator": "WattEV",
+      "host": null,
+      "street": null,
+      "city": "Taft",
+      "state": "CA",
+      "lat": 35.1425,
+      "lng": -119.4565,
+      "coordsFrom": "city",
+      "status": "announced",
+      "opened": null,
+      "expected": null,
+      "access": "unknown",
+      "accessNote": null,
+      "chargers": [],
+      "pullThrough": null,
+      "trailerNote": null,
+      "sources": [
+        {
+          "url": "https://wattev.wattsystems.com/locations",
+          "publisher": "WattEV (Watt Systems)",
+          "kind": "operator-page",
+          "published": null,
+          "read": "2026-11-28",
+          "supports": "status (Planned), corridor, no address",
+          "quote": "Taft Kern County, CA Planned Corridor Address to be announced. Southern San Joaquin Valley corridor connection west of Bakersfield."
+        },
+        {
+          "url": "https://www.wattsystems.com/news/wattev-secures-record-breaking-75-6-million-in-federal-grants-to-expand-west-coast-electric-truck-charging-corridor",
+          "publisher": "WattEV (Watt Systems)",
+          "kind": "operator-release",
+          "published": "2024-01-26",
+          "read": "2026-11-28",
+          "supports": "federal grant and combined charger plan",
+          "quote": "The funding will be used to develop two state-of-the art truck charging sites in Taft and Gustine, California"
+        }
+      ],
+      "confidence": "confirmed",
+      "federalIds": [],
+      "federalReviewed": false,
+      "checked": "2026-11-28",
+      "notes": "WattEV's page gives no street address ('Address to be announced.'); the map pin comes from the page's own location data, but with no address it is probably a city-level placeholder, so treat it as approximate. Operator label is 'Planned'. Same FHWA grant as Gustine (combined 175 CCS + 17 MCS, split not given). The May 2024 release calls it 'Taft Highway (on Interstate 5)'; the page describes it as west of Bakersfield."
+    },
+    {
+      "slug": "tesla-flying-j-1071-tulare",
+      "name": "Flying J #1071 Tulare",
+      "operator": "Tesla",
+      "host": "Pilot Company (Flying J #1071)",
+      "street": "979 E. Paige Ave.",
+      "city": "Tulare",
+      "state": "CA",
+      "lat": 36.18207,
+      "lng": -119.333005,
+      "coordsFrom": "geocoder",
+      "status": "open",
+      "opened": "2026-10-09",
+      "expected": null,
+      "access": "maker-network",
+      "accessNote": "Pilot: 'This network will initially focus on providing charging infrastructure for Tesla’s Semi trucks. In the future, it may be expanded to be compatible with heavy-duty electric vehicles from other manufacturers.'",
+      "chargers": [
+        {
+          "count": 4,
+          "connector": "Megacharger",
+          "kw": 1200
+        }
+      ],
+      "pullThrough": null,
+      "trailerNote": null,
+      "sources": [
+        {
+          "url": "https://newsroom.pilotcompany.com/pilot-and-tesla-open-first-megacharger-site-announce-three-additional-locations-opening-soon/",
+          "publisher": "Pilot Company",
+          "kind": "host-release",
+          "published": "2026-10-08",
+          "read": "2026-11-28",
+          "supports": "address and scheduled opening date",
+          "quote": "Flying J #1071, 979 E. Paige Ave., Tulare, California (opening October 9, 2026)"
+        },
+        {
+          "url": "https://newsroom.pilotcompany.com/pilot-partners-with-tesla-on-semi-charger-network-for-fleets/",
+          "publisher": "Pilot Company",
+          "kind": "host-release",
+          "published": "2026-01-27",
+          "read": "2026-11-28",
+          "supports": "Tesla-first access and stall range",
+          "quote": "Pilot travel centers equipped with Tesla Semi Chargers will host four to eight charging stalls and will leverage Tesla’s V4 cabinet charging technology, delivering up to 1.2 megawatts of power at each stall. ... This network will initially focus on providing charging infrastructure for Tesla’s Semi trucks."
+        },
+        {
+          "url": "https://thedrive.com/news/tesla-semis-are-now-charging-at-mainstream-truck-stops",
+          "publisher": "The Drive",
+          "kind": "press",
+          "published": "2026-10-28",
+          "read": "2026-11-28",
+          "supports": "came online",
+          "quote": "a Flying J in Tulare, California, came online the next day."
+        },
+        {
+          "url": "https://electrek.co/2026/11/18/tesla-semi-megacharger-network-mesquite-texas/",
+          "publisher": "Electrek",
+          "kind": "press",
+          "published": "2026-11-18",
+          "read": "2026-11-28",
+          "supports": "stall count",
+          "quote": "Tulare, CA (Pilot/Flying J): 4 stalls"
+        }
+      ],
+      "confidence": "reported",
+      "federalIds": [],
+      "federalReviewed": true,
+      "checked": "2026-11-28",
+      "notes": "Pilot's Oct 8 release (host) lists it as under construction and 'opening October 9, 2026'; that it actually opened, and its 4-stall count, come from press (The Drive, Electrek reading Tesla's map). Pilot's store page for this location returned a 404, so no host page confirms the opening. Power per stall is Pilot's network-wide 'up to 1.2 megawatts'."
+    },
+    {
+      "slug": "wattev-vernon",
+      "name": "Vernon",
+      "operator": "WattEV",
+      "host": null,
+      "street": "4199 Bandini Blvd",
+      "city": "Vernon",
+      "state": "CA",
+      "lat": 34.003,
+      "lng": -118.1887,
+      "coordsFrom": "operator",
+      "status": "open",
+      "opened": null,
+      "expected": null,
+      "access": "reservation",
+      "accessNote": "Operator page: 'Reservation only' / 'Access Reservation Only'; Heavy-duty Class 8; trailers not permitted.",
+      "chargers": [
+        {
+          "count": 4,
+          "connector": "CCS",
+          "kw": 240
+        },
+        {
+          "count": 1,
+          "connector": "MCS",
+          "kw": 1200
+        }
+      ],
+      "pullThrough": null,
+      "trailerNote": "Trailers: Not permitted",
+      "sources": [
+        {
+          "url": "https://wattev.wattsystems.com/locations",
+          "publisher": "WattEV (Watt Systems)",
+          "kind": "operator-page",
+          "published": null,
+          "read": "2026-11-28",
+          "supports": "status, address, CCS and MCS counts, access, trailers",
+          "quote": "Vernon Los Angeles County, CA Operating Industrial / middle mile Reservation only ADDRESS 4199 Bandini Blvd, Vernon, CA 90058 ... CCS charging 4 cords · 240 kW MCS Charging 1 cords · up to 1.2 MW Access Reservation Only Vehicle class Heavy-duty Class 8 Trailers Not permitted"
+        },
+        {
+          "url": "https://www.wattsystems.com/news/wattev-breaks-ground-at-port-of-oakland",
+          "publisher": "WattEV (Watt Systems)",
+          "kind": "operator-release",
+          "published": "2025-06-25",
+          "read": "2026-11-28",
+          "supports": "open by June 2025",
+          "quote": "The Port of Oakland depot expands WattEV’s existing network of five charging depots located at the Port of Long Beach, Bakersfield, San Bernardino, Gardena and Vernon."
+        }
+      ],
+      "confidence": "confirmed",
+      "federalIds": [
+        347229
+      ],
+      "federalReviewed": true,
+      "checked": "2026-11-28",
+      "notes": "No opening date in WattEV's newsroom; listed as an existing depot in the June 2025 Oakland release. Not to be confused with Tesla's separate six-stall Vernon Megacharger (see Tesla record); no source read here says whether the two share a site."
+    },
+    {
+      "slug": "tesla-vernon-ca-megacharger",
+      "name": "Vernon, CA Megacharger",
+      "operator": "Tesla",
+      "host": null,
+      "street": null,
+      "city": "Vernon",
+      "state": "CA",
+      "lat": 34,
+      "lng": -118.21,
+      "coordsFrom": "city",
+      "status": "open",
+      "opened": "2026-08",
+      "expected": null,
+      "access": "maker-network",
+      "accessNote": "Press: 'Megachargers currently support Tesla Semi trucks only.' (Tesla North, Nov 10, 2026)",
+      "chargers": [
+        {
+          "count": 6,
+          "connector": "Megacharger",
+          "kw": 1200
+        }
+      ],
+      "pullThrough": null,
+      "trailerNote": null,
+      "sources": [
+        {
+          "url": "https://teslanorth.com/2026/08/22/tesla-megacharger-vernon-ca/",
+          "publisher": "Tesla North",
+          "kind": "press",
+          "published": "2026-08-22",
+          "read": "2026-11-28",
+          "supports": "open, stall count, power",
+          "quote": "Tesla has opened a new public Megacharger site in Vernon, California, according to the official Tesla Charging account on X. ... The location has six Megacharger stalls. ... Megacharger hardware is rated for up to 1.2 MW per stall."
+        },
+        {
+          "url": "https://electrek.co/2026/11/18/tesla-semi-megacharger-network-mesquite-texas/",
+          "publisher": "Electrek",
+          "kind": "press",
+          "published": "2026-11-18",
+          "read": "2026-11-28",
+          "supports": "still live Nov 2026",
+          "quote": "Vernon, CA: 6 stalls"
+        },
+        {
+          "url": "https://teslanorth.com/2026/11/10/tesla-semi-megacharger-hodgkins-illinois/",
+          "publisher": "Tesla North",
+          "kind": "press",
+          "published": "2026-11-10",
+          "read": "2026-11-28",
+          "supports": "Tesla Semi only",
+          "quote": "Megachargers currently support Tesla Semi trucks only."
+        }
+      ],
+      "confidence": "reported",
+      "federalIds": [],
+      "federalReviewed": true,
+      "checked": "2026-11-28",
+      "notes": "No street address in any source read. WattEV also runs a Vernon depot (4199 Bandini Blvd, 1 MCS cord); no source says whether Tesla's six stalls are at that site, so keep the two records separate unless a merger source settles it. Announced around Aug 21-22, 2026. tesla.com (incl. the Find Us map and the Semi page) returned Access Denied to every automated reader tried, so this rests on press reading Tesla's map and Tesla's X posts."
+    },
+    {
+      "slug": "tesla-conley-ga-megacharger",
+      "name": "Conley, GA Megacharger",
+      "operator": "Tesla",
+      "host": null,
+      "street": "1820 Rock Cut Road",
+      "city": "Conley",
+      "state": "GA",
+      "lat": 33.64,
+      "lng": -84.33,
+      "coordsFrom": "city",
+      "status": "open",
+      "opened": "2026-10",
+      "expected": null,
+      "access": "maker-network",
+      "accessNote": "Press: 'Megachargers currently support Tesla Semi trucks only.' (Tesla North, Nov 10, 2026)",
+      "chargers": [
+        {
+          "count": 8,
+          "connector": "Megacharger",
+          "kw": 1200
+        }
+      ],
+      "pullThrough": null,
+      "trailerNote": null,
+      "sources": [
+        {
+          "url": "https://electrek.co/2026/10/09/tesla-semi-megacharger-atlanta-savannah-pilot-georgia/",
+          "publisher": "Electrek",
+          "kind": "press",
+          "published": "2026-10-09",
+          "read": "2026-11-28",
+          "supports": "open, address, stall count, power",
+          "quote": "The Atlanta end is in Conley, Georgia, about 10 miles south of downtown near I-285 and I-675. Tesla’s location page lists it at 1820 Rock Cut Road with 8 Megachargers at up to 1.2 MW."
+        },
+        {
+          "url": "https://electrek.co/2026/11/18/tesla-semi-megacharger-network-mesquite-texas/",
+          "publisher": "Electrek",
+          "kind": "press",
+          "published": "2026-11-18",
+          "read": "2026-11-28",
+          "supports": "still live Nov 2026",
+          "quote": "Conley, GA (south of Atlanta): 8 stalls"
+        },
+        {
+          "url": "https://teslanorth.com/2026/11/10/tesla-semi-megacharger-hodgkins-illinois/",
+          "publisher": "Tesla North",
+          "kind": "press",
+          "published": "2026-11-10",
+          "read": "2026-11-28",
+          "supports": "Tesla Semi only",
+          "quote": "Megachargers currently support Tesla Semi trucks only."
+        }
+      ],
+      "confidence": "reported",
+      "federalIds": [],
+      "federalReviewed": true,
+      "checked": "2026-11-28",
+      "notes": "Tesla Semi announced the opening on X on Oct 8, 2026 (per Electrek). tesla.com (incl. the Find Us map and the Semi page) returned Access Denied to every automated reader tried, so this rests on press reading Tesla's map and Tesla's X posts."
+    },
+    {
+      "slug": "tesla-pilot-1390-ellabell",
+      "name": "Pilot #1390 Ellabell",
+      "operator": "Tesla",
+      "host": "Pilot Company (Pilot #1390)",
+      "street": "130 Interstate Exchange Way",
+      "city": "Ellabell",
+      "state": "GA",
+      "lat": null,
+      "lng": null,
+      "coordsFrom": null,
+      "status": "open",
+      "opened": "2026-10",
+      "expected": null,
+      "access": "maker-network",
+      "accessNote": "Pilot: 'This network will initially focus on providing charging infrastructure for Tesla’s Semi trucks. In the future, it may be expanded to be compatible with heavy-duty electric vehicles from other manufacturers.'",
+      "chargers": [
+        {
+          "count": 6,
+          "connector": "Megacharger",
+          "kw": 1200
+        }
+      ],
+      "pullThrough": null,
+      "trailerNote": null,
+      "sources": [
+        {
+          "url": "https://newsroom.pilotcompany.com/pilot-and-tesla-open-first-megacharger-site-announce-three-additional-locations-opening-soon/",
+          "publisher": "Pilot Company",
+          "kind": "host-release",
+          "published": "2026-10-08",
+          "read": "2026-11-28",
+          "supports": "status, address, stall count, power",
+          "quote": "have opened their first Tesla Megacharger site at a Pilot travel center in Ellabell, Georgia. ... The six heavy-duty charging stalls are now open at Pilot #1390 in Ellabell located at 130 Interstate Exchange Way. ... According to Tesla, each stall can deliver up to 1.2 megawatts of power"
+        },
+        {
+          "url": "https://newsroom.pilotcompany.com/pilot-partners-with-tesla-on-semi-charger-network-for-fleets/",
+          "publisher": "Pilot Company",
+          "kind": "host-release",
+          "published": "2026-01-27",
+          "read": "2026-11-28",
+          "supports": "Tesla-first access and stall range",
+          "quote": "Pilot travel centers equipped with Tesla Semi Chargers will host four to eight charging stalls and will leverage Tesla’s V4 cabinet charging technology, delivering up to 1.2 megawatts of power at each stall. ... This network will initially focus on providing charging infrastructure for Tesla’s Semi trucks."
+        }
+      ],
+      "confidence": "confirmed",
+      "federalIds": [],
+      "federalReviewed": true,
+      "checked": "2026-11-28",
+      "notes": "Pilot release dated Oct 8, 2026 says the site is open; exact opening day not stated (press: Oct 8). Electrek (Oct 9, 2026) reports Tesla's aerial photo of one Georgia site shows pull-through stalls, but does not say which site, so pullThrough is null. Tesla's own map could not be read (tesla.com blocks automated readers)."
+    },
+    {
+      "slug": "tesla-urbandale-ia-megacharger",
+      "name": "Urbandale, IA Megacharger",
+      "operator": "Tesla",
+      "host": null,
+      "street": null,
+      "city": "Urbandale",
+      "state": "IA",
+      "lat": 41.64,
+      "lng": -93.78,
+      "coordsFrom": "city",
+      "status": "open",
+      "opened": null,
+      "expected": null,
+      "access": "maker-network",
+      "accessNote": "Press: 'Megachargers currently support Tesla Semi trucks only.' (Tesla North, Nov 10, 2026)",
+      "chargers": [
+        {
+          "count": 7,
+          "connector": "Megacharger",
+          "kw": null
+        }
+      ],
+      "pullThrough": null,
+      "trailerNote": null,
+      "sources": [
+        {
+          "url": "https://driveteslacanada.ca/?p=128709",
+          "publisher": "Drive Tesla Canada",
+          "kind": "press",
+          "published": "2026-11-12",
+          "read": "2026-11-28",
+          "supports": "on Tesla map, stall count",
+          "quote": "three other new locations have appeared on its Find Us map , including sites in Iowa, Nebraska, and Utah. ... The new station in Urbandale, Iowa, features seven Megachargers, making it the largest of the four new locations."
+        }
+      ],
+      "confidence": "reported",
+      "federalIds": [],
+      "federalReviewed": false,
+      "checked": "2026-11-28",
+      "notes": "Only one source: Drive Tesla Canada (Nov 12, 2026) says this site appeared on Tesla's Find Us map without a Tesla announcement. Electrek's Nov 18, 2026 list of 'every public Megacharger currently live on Tesla’s map' (7 sites) does not include it, so the two press counts conflict. No address. tesla.com (incl. the Find Us map and the Semi page) returned Access Denied to every automated reader tried, so this rests on press reading Tesla's map and Tesla's X posts."
+    },
+    {
+      "slug": "tesla-hodgkins-il-megacharger",
+      "name": "Hodgkins, IL Megacharger",
+      "operator": "Tesla",
+      "host": null,
+      "street": null,
+      "city": "Hodgkins",
+      "state": "IL",
+      "lat": 41.77,
+      "lng": -87.86,
+      "coordsFrom": "city",
+      "status": "open",
+      "opened": "2026-11",
+      "expected": null,
+      "access": "maker-network",
+      "accessNote": "Press: 'Megachargers currently support Tesla Semi trucks only.' (Tesla North, Nov 10, 2026)",
+      "chargers": [
+        {
+          "count": 6,
+          "connector": "Megacharger",
+          "kw": 1200
+        }
+      ],
+      "pullThrough": null,
+      "trailerNote": null,
+      "sources": [
+        {
+          "url": "https://teslanorth.com/2026/11/10/tesla-semi-megacharger-hodgkins-illinois/",
+          "publisher": "Tesla North",
+          "kind": "press",
+          "published": "2026-11-10",
+          "read": "2026-11-28",
+          "supports": "announced, stall count",
+          "quote": "Tesla has announced a new six-stall Megacharger site in Hodgkins, Illinois ... The Tesla Charging account shared the location on November 10"
+        },
+        {
+          "url": "https://teslanorth.com/2026/11/10/tesla-semi-megacharger-hodgkins-illinois/",
+          "publisher": "Tesla North",
+          "kind": "press",
+          "published": "2026-11-10",
+          "read": "2026-11-28",
+          "supports": "Tesla Semi only",
+          "quote": "Megachargers currently support Tesla Semi trucks only."
+        },
+        {
+          "url": "https://driveteslacanada.ca/?p=128709",
+          "publisher": "Drive Tesla Canada",
+          "kind": "press",
+          "published": "2026-11-12",
+          "read": "2026-11-28",
+          "supports": "power",
+          "quote": "the new Hodgkins station features six Megachargers, with charging speeds of up to 1.2 megawatts (MW)."
+        }
+      ],
+      "confidence": "reported",
+      "federalIds": [],
+      "federalReviewed": true,
+      "checked": "2026-11-28",
+      "notes": "No street address in any source read (a search snippet gave one, but no page opened here confirmed it). Announced Nov 10, 2026; Electrek says 'Hodgkins came on November 10'. tesla.com (incl. the Find Us map and the Semi page) returned Access Denied to every automated reader tried, so this rests on press reading Tesla's map and Tesla's X posts."
+    },
+    {
+      "slug": "tesla-ogallala-ne-megacharger",
+      "name": "Ogallala, NE Megacharger",
+      "operator": "Tesla",
+      "host": null,
+      "street": null,
+      "city": "Ogallala",
+      "state": "NE",
+      "lat": 41.13,
+      "lng": -101.72,
+      "coordsFrom": "city",
+      "status": "open",
+      "opened": null,
+      "expected": null,
+      "access": "maker-network",
+      "accessNote": "Press: 'Megachargers currently support Tesla Semi trucks only.' (Tesla North, Nov 10, 2026)",
+      "chargers": [
+        {
+          "count": 2,
+          "connector": "Megacharger",
+          "kw": 1200
+        }
+      ],
+      "pullThrough": null,
+      "trailerNote": null,
+      "sources": [
+        {
+          "url": "https://driveteslacanada.ca/?p=128709",
+          "publisher": "Drive Tesla Canada",
+          "kind": "press",
+          "published": "2026-11-12",
+          "read": "2026-11-28",
+          "supports": "on Tesla map, stall count, power",
+          "quote": "Meanwhile, Ogallala, Nebraska, has added two Megachargers rated at up to 1.2 MW."
+        }
+      ],
+      "confidence": "reported",
+      "federalIds": [],
+      "federalReviewed": false,
+      "checked": "2026-11-28",
+      "notes": "Only one source: Drive Tesla Canada (Nov 12, 2026) says this site appeared on Tesla's Find Us map without a Tesla announcement. Electrek's Nov 18, 2026 list of 'every public Megacharger currently live on Tesla’s map' (7 sites) does not include it, so the two press counts conflict. No address. tesla.com (incl. the Find Us map and the Semi page) returned Access Denied to every automated reader tried, so this rests on press reading Tesla's map and Tesla's X posts."
+    },
+    {
+      "slug": "greenlane-las-vegas-nv",
+      "name": "Las Vegas, NV",
+      "operator": "Greenlane",
+      "host": null,
+      "street": null,
+      "city": "Las Vegas",
+      "state": "NV",
+      "lat": 36.23,
+      "lng": -115.26,
+      "coordsFrom": "city",
+      "status": "announced",
+      "opened": null,
+      "expected": null,
+      "access": "unknown",
+      "accessNote": null,
+      "chargers": [],
+      "pullThrough": null,
+      "trailerNote": null,
+      "sources": [
+        {
+          "url": "https://www.drivegreenlane.com/locations/",
+          "publisher": "Greenlane Infrastructure",
+          "kind": "operator-page",
+          "published": null,
+          "read": "2026-11-28",
+          "supports": "status (Coming Soon), site type, corridor, charger count",
+          "quote": "Las Vegas, NV Coming Soon Greenlane Plus™"
+        },
+        {
+          "url": "https://www.drivegreenlane.com/news/windrose-to-offer-3-months-of-complementary-charging-on-the-greenlane-network-with-every-electric-truck-purchase/",
+          "publisher": "Greenlane Infrastructure",
+          "kind": "operator-release",
+          "published": "2026-01-20",
+          "read": "2026-11-28",
+          "supports": "named as upcoming",
+          "quote": "proving that with Greenlane’s upcoming charging sites in Phoenix and Las Vegas, both the I-10 and I-15 corridors can support fully operational electric freight."
+        }
+      ],
+      "confidence": "confirmed",
+      "federalIds": [],
+      "federalReviewed": false,
+      "checked": "2026-11-28",
+      "notes": "Page label 'Coming Soon' (legend: 'Under development'); no street address or construction start given. No charger count on the page."
+    },
+    {
+      "slug": "tesla-pilot-341-north-las-vegas",
+      "name": "Pilot #341 North Las Vegas",
+      "operator": "Tesla",
+      "host": "Pilot Company (Pilot #341)",
+      "street": "3812 E. Craig Road",
+      "city": "North Las Vegas",
+      "state": "NV",
+      "lat": 36.240396,
+      "lng": -115.097351,
+      "coordsFrom": "geocoder",
+      "status": "building",
+      "opened": null,
+      "expected": null,
+      "access": "maker-network",
+      "accessNote": "Pilot: 'This network will initially focus on providing charging infrastructure for Tesla’s Semi trucks. In the future, it may be expanded to be compatible with heavy-duty electric vehicles from other manufacturers.'",
+      "chargers": [
+        {
+          "count": null,
+          "connector": "Megacharger",
+          "kw": 1200
+        }
+      ],
+      "pullThrough": null,
+      "trailerNote": null,
+      "sources": [
+        {
+          "url": "https://newsroom.pilotcompany.com/pilot-and-tesla-open-first-megacharger-site-announce-three-additional-locations-opening-soon/",
+          "publisher": "Pilot Company",
+          "kind": "host-release",
+          "published": "2026-10-08",
+          "read": "2026-11-28",
+          "supports": "under construction, address",
+          "quote": "Twelve additional heavy-duty charging locations are actively under construction, with three near completion and expected to come online soon: ... Pilot #341, 3812 E. Craig Road, North Las Vegas, Nevada ... Each location will feature four to eight high-power charging stalls powered by Tesla’s V4 cabinet technology."
+        }
+      ],
+      "confidence": "confirmed",
+      "federalIds": [],
+      "federalReviewed": true,
+      "checked": "2026-11-28",
+      "notes": "Pilot (Oct 8, 2026): one of three sites 'near completion and expected to come online soon'; no date given. Stall count not given for this site (Pilot: 'four to eight'). Not in Electrek's Nov 18, 2026 list of live sites. Pilot says nine further sites are under construction but has not named them."
+    },
+    {
+      "slug": "daimler-truck-north-america-and-portland-general-electric-electric-island",
+      "name": "Electric Island",
+      "operator": "Daimler Truck North America and Portland General Electric",
+      "host": null,
+      "street": null,
+      "city": "Portland",
+      "state": "OR",
+      "lat": 45.55729,
+      "lng": -122.70322,
+      "coordsFrom": "federal",
+      "status": "open",
+      "opened": null,
+      "expected": null,
+      "access": "any-truck",
+      "accessNote": "Public",
+      "chargers": [],
+      "pullThrough": null,
+      "trailerNote": null,
+      "sources": [
+        {
+          "url": "https://portlandgeneral.com/news/2020-12-01-daimler-trucks-north-america-portland-general-electric-announce",
+          "publisher": "Portland General Electric",
+          "kind": "utility",
+          "published": "2020-12-01",
+          "read": "2026-11-28",
+          "supports": "status, access and chargers; the quote is the audit summary of this source, not its words",
+          "quote": "Up to 9 stations, >1 MW planned"
+        }
+      ],
+      "confidence": "confirmed",
+      "federalIds": [
+        302789
+      ],
+      "federalReviewed": true,
+      "checked": "2026-11-28",
+      "notes": "The source announced up to 9 stations. FreightWaves reported it open on April 21, 2021; its current status is not verified."
+    },
+    {
+      "slug": "wattev-salem",
+      "name": "Salem",
+      "operator": "WattEV",
+      "host": null,
+      "street": null,
+      "city": "Salem",
+      "state": "OR",
+      "lat": 44.9392,
+      "lng": -123.0331,
+      "coordsFrom": "city",
+      "status": "announced",
+      "opened": null,
+      "expected": null,
+      "access": "unknown",
+      "accessNote": null,
+      "chargers": [],
+      "pullThrough": null,
+      "trailerNote": null,
+      "sources": [
+        {
+          "url": "https://wattev.wattsystems.com/locations",
+          "publisher": "WattEV (Watt Systems)",
+          "kind": "operator-page",
+          "published": null,
+          "read": "2026-11-28",
+          "supports": "status (Planned), corridor, no address",
+          "quote": "Salem Marion County, OR Planned Corridor Address to be announced. Pacific Northwest I-5 extension serving northbound freight corridors."
+        },
+        {
+          "url": "https://www.wattsystems.com/news/wattev-opens-worlds-largest-solar-powered-truck-charging-depot-boasting-megawatt-charging-fourth-station-to-open-in-one-year",
+          "publisher": "WattEV (Watt Systems)",
+          "kind": "operator-release",
+          "published": "2024-05-06",
+          "read": "2026-11-28",
+          "supports": "earlier mention as permitting-stage site",
+          "quote": "large-scale solar-powered charging depots in the permitting stages in Blythe (on Interstate 10) and Sacramento, Gustine and Taft Highway (on Interstate 5) all in California, as well as Salem, Oregon, and Seattle-Tacoma, Washington (on Interstate 5)."
+        }
+      ],
+      "confidence": "confirmed",
+      "federalIds": [],
+      "federalReviewed": false,
+      "checked": "2026-11-28",
+      "notes": "WattEV's page gives no street address ('Address to be announced.'); the map pin comes from the page's own location data, but with no address it is probably a city-level placeholder, so treat it as approximate. Operator label is 'Planned'. Only WattEV site outside California on the page."
+    },
+    {
+      "slug": "greenlane-dallas-tx",
+      "name": "Dallas, TX",
+      "operator": "Greenlane",
+      "host": null,
+      "street": null,
+      "city": "Dallas",
+      "state": "TX",
+      "lat": 32.79,
+      "lng": -96.77,
+      "coordsFrom": "city",
+      "status": "announced",
+      "opened": null,
+      "expected": null,
+      "access": "unknown",
+      "accessNote": null,
+      "chargers": [
+        {
+          "count": 8,
+          "connector": null,
+          "kw": null
+        }
+      ],
+      "pullThrough": 8,
+      "trailerNote": null,
+      "sources": [
+        {
+          "url": "https://www.drivegreenlane.com/locations/",
+          "publisher": "Greenlane Infrastructure",
+          "kind": "operator-page",
+          "published": null,
+          "read": "2026-11-28",
+          "supports": "status (Coming Soon), site type, corridor, charger count",
+          "quote": "Dallas, TX Coming Soon Greenlane Plus™ I-45 Corridor Dallas, TX Greenlane Plus™ I-45 Corridor Chargers 8 x Pull-through chargers"
+        },
+        {
+          "url": "https://www.drivegreenlane.com/news/greenlane-infrastructure-expands-electric-truck-charging-network-into-texas/",
+          "publisher": "Greenlane Infrastructure",
+          "kind": "operator-release",
+          "published": "2026-05-05",
+          "read": "2026-11-28",
+          "supports": "Texas plan: lanes and connectors",
+          "quote": "The public charging infrastructure developer and operator is entering Texas with new high-power sites planned in Dallas and Houston along the I-45 corridor. ... New locations will feature 6-8 pull-through lanes, tractor parking and charging, with chargers designed to support both combined charging system (CCS) connectors for current-generation trucks and megawatt charging system (MCS) connectors for next-generation vehicles."
+        }
+      ],
+      "confidence": "confirmed",
+      "federalIds": [],
+      "federalReviewed": false,
+      "checked": "2026-11-28",
+      "notes": "Page label 'Coming Soon' (legend: 'Under development'); no street address or construction start given. Page: 8 pull-through chargers, connector not stated per site; the May 2026 release says Texas sites will support CCS and MCS with no split, so connector is null."
+    },
+    {
+      "slug": "tesla-flying-j-553-fort-stockton",
+      "name": "Flying J #553 Fort Stockton",
+      "operator": "Tesla",
+      "host": "Pilot Company (Flying J #553)",
+      "street": "2571 N Front St",
+      "city": "Fort Stockton",
+      "state": "TX",
+      "lat": 30.905897,
+      "lng": -102.884278,
+      "coordsFrom": "geocoder",
+      "status": "building",
+      "opened": null,
+      "expected": null,
+      "access": "maker-network",
+      "accessNote": "Pilot: 'This network will initially focus on providing charging infrastructure for Tesla’s Semi trucks. In the future, it may be expanded to be compatible with heavy-duty electric vehicles from other manufacturers.'",
+      "chargers": [
+        {
+          "count": null,
+          "connector": "Megacharger",
+          "kw": 1200
+        }
+      ],
+      "pullThrough": null,
+      "trailerNote": null,
+      "sources": [
+        {
+          "url": "https://newsroom.pilotcompany.com/pilot-and-tesla-open-first-megacharger-site-announce-three-additional-locations-opening-soon/",
+          "publisher": "Pilot Company",
+          "kind": "host-release",
+          "published": "2026-10-08",
+          "read": "2026-11-28",
+          "supports": "under construction, address",
+          "quote": "Twelve additional heavy-duty charging locations are actively under construction, with three near completion and expected to come online soon: ... Flying J #553, 2571 N Front St Fort Stockton, Texas ... Each location will feature four to eight high-power charging stalls powered by Tesla’s V4 cabinet technology."
+        },
+        {
+          "url": "https://electrek.co/2026/11/18/tesla-semi-megacharger-network-mesquite-texas/",
+          "publisher": "Electrek",
+          "kind": "press",
+          "published": "2026-11-18",
+          "read": "2026-11-28",
+          "supports": "not yet live as of Nov 18",
+          "quote": "It’s still not live on Tesla’s map."
+        }
+      ],
+      "confidence": "confirmed",
+      "federalIds": [],
+      "federalReviewed": true,
+      "checked": "2026-11-28",
+      "notes": "Pilot (Oct 8, 2026): one of three sites 'near completion and expected to come online soon'; no date given. Stall count not given for this site (Pilot: 'four to eight' per location), so count is null. Electrek (Nov 18, 2026) says it was still not live on Tesla's map."
+    },
+    {
+      "slug": "greenlane-houston-tx",
+      "name": "Houston, TX",
+      "operator": "Greenlane",
+      "host": null,
+      "street": null,
+      "city": "Houston",
+      "state": "TX",
+      "lat": 29.79,
+      "lng": -95.39,
+      "coordsFrom": "city",
+      "status": "announced",
+      "opened": null,
+      "expected": null,
+      "access": "unknown",
+      "accessNote": null,
+      "chargers": [
+        {
+          "count": 8,
+          "connector": null,
+          "kw": null
+        }
+      ],
+      "pullThrough": 8,
+      "trailerNote": null,
+      "sources": [
+        {
+          "url": "https://www.drivegreenlane.com/locations/",
+          "publisher": "Greenlane Infrastructure",
+          "kind": "operator-page",
+          "published": null,
+          "read": "2026-11-28",
+          "supports": "status (Coming Soon), site type, corridor, charger count",
+          "quote": "Houston, TX Coming Soon Greenlane Plus™ I-45 Corridor Houston, TX Greenlane Plus™ I-45 Corridor Chargers 8 x Pull-through chargers"
+        },
+        {
+          "url": "https://www.drivegreenlane.com/news/greenlane-infrastructure-expands-electric-truck-charging-network-into-texas/",
+          "publisher": "Greenlane Infrastructure",
+          "kind": "operator-release",
+          "published": "2026-05-05",
+          "read": "2026-11-28",
+          "supports": "Texas plan: lanes and connectors",
+          "quote": "The public charging infrastructure developer and operator is entering Texas with new high-power sites planned in Dallas and Houston along the I-45 corridor. ... New locations will feature 6-8 pull-through lanes, tractor parking and charging, with chargers designed to support both combined charging system (CCS) connectors for current-generation trucks and megawatt charging system (MCS) connectors for next-generation vehicles."
+        }
+      ],
+      "confidence": "confirmed",
+      "federalIds": [],
+      "federalReviewed": false,
+      "checked": "2026-11-28",
+      "notes": "Page label 'Coming Soon' (legend: 'Under development'); no street address or construction start given. Page: 8 pull-through chargers, connector not stated per site; the May 2026 release says Texas sites will support CCS and MCS with no split, so connector is null."
+    },
+    {
+      "slug": "tesla-mesquite-tx-megacharger",
+      "name": "Mesquite, TX Megacharger",
+      "operator": "Tesla",
+      "host": null,
+      "street": "2175 S Town East Blvd",
+      "city": "Mesquite",
+      "state": "TX",
+      "lat": 32.788664,
+      "lng": -96.654523,
+      "coordsFrom": "geocoder",
+      "status": "open",
+      "opened": "2026-11",
+      "expected": null,
+      "access": "maker-network",
+      "accessNote": "Press: 'Megachargers currently support Tesla Semi trucks only.' (Tesla North, Nov 10, 2026)",
+      "chargers": [
+        {
+          "count": 8,
+          "connector": "Megacharger",
+          "kw": 1200
+        }
+      ],
+      "pullThrough": null,
+      "trailerNote": null,
+      "sources": [
+        {
+          "url": "https://electrek.co/2026/11/18/tesla-semi-megacharger-network-mesquite-texas/",
+          "publisher": "Electrek",
+          "kind": "press",
+          "published": "2026-11-18",
+          "read": "2026-11-28",
+          "supports": "open, address, stall count, power",
+          "quote": "Tesla has opened its first Semi Megacharger in Texas, an 8-stall station in Mesquite on the east side of Dallas. ... Tesla’s map lists the site at 2175 S Town East Blvd in Mesquite, with eight Megachargers rated at up to 1.2 MW each."
+        },
+        {
+          "url": "https://teslanorth.com/2026/11/10/tesla-semi-megacharger-hodgkins-illinois/",
+          "publisher": "Tesla North",
+          "kind": "press",
+          "published": "2026-11-10",
+          "read": "2026-11-28",
+          "supports": "Tesla Semi only",
+          "quote": "Megachargers currently support Tesla Semi trucks only."
+        }
+      ],
+      "confidence": "reported",
+      "federalIds": [],
+      "federalReviewed": true,
+      "checked": "2026-11-28",
+      "notes": "Tesla Charging announced it on X on a Tuesday night just before the Nov 18, 2026 article (likely Nov 17). tesla.com (incl. the Find Us map and the Semi page) returned Access Denied to every automated reader tried, so this rests on press reading Tesla's map and Tesla's X posts."
+    },
+    {
+      "slug": "tesla-riverdale-ut-megacharger",
+      "name": "Riverdale, UT Megacharger",
+      "operator": "Tesla",
+      "host": null,
+      "street": null,
+      "city": "Riverdale",
+      "state": "UT",
+      "lat": 41.17,
+      "lng": -112,
+      "coordsFrom": "city",
+      "status": "open",
+      "opened": null,
+      "expected": null,
+      "access": "maker-network",
+      "accessNote": "Press: 'Megachargers currently support Tesla Semi trucks only.' (Tesla North, Nov 10, 2026)",
+      "chargers": [
+        {
+          "count": 2,
+          "connector": "Megacharger",
+          "kw": 414
+        }
+      ],
+      "pullThrough": null,
+      "trailerNote": null,
+      "sources": [
+        {
+          "url": "https://driveteslacanada.ca/?p=128709",
+          "publisher": "Drive Tesla Canada",
+          "kind": "press",
+          "published": "2026-11-12",
+          "read": "2026-11-28",
+          "supports": "on Tesla map, stall count, listed power",
+          "quote": "The Riverdale, Utah, location also features two charging stalls, although Tesla currently lists their maximum output at 414 kW."
+        }
+      ],
+      "confidence": "reported",
+      "federalIds": [],
+      "federalReviewed": false,
+      "checked": "2026-11-28",
+      "notes": "Only one source: Drive Tesla Canada (Nov 12, 2026) says this site appeared on Tesla's Find Us map without a Tesla announcement. Electrek's Nov 18, 2026 list of 'every public Megacharger currently live on Tesla’s map' (7 sites) does not include it, so the two press counts conflict. No address. Two stalls at a listed 414 kW is small for a truck hub. tesla.com (incl. the Find Us map and the Semi page) returned Access Denied to every automated reader tried, so this rests on press reading Tesla's map and Tesla's X posts."
+    }
+  ]
+}

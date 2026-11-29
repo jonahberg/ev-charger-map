@@ -1,89 +1,47 @@
 import { describe, expect, it } from "vitest";
-import type { Station } from "@/lib/data/types";
-import { buildSearchIndex, matchScore, siteHref, siteKeywords, stateHref, words } from "@/lib/search-index";
+import { buildSearchIndex, hubHref, hubKeywords, matchScore, words } from "@/lib/search-index";
 import { navCurrent } from "@/lib/site";
-
-function station(overrides: Partial<Station>): Station {
-  return {
-    id: 1,
-    name: "Site",
-    street: null,
-    city: "Town",
-    state: "CA",
-    zip: null,
-    lat: 34,
-    lng: -118,
-    network: null,
-    status: "E",
-    access: "public",
-    vehicleClass: "HD",
-    maxKw: 150,
-    ports: 4,
-    connectors: ["CCS"],
-    portGroups: [],
-    facility: null,
-    owner: null,
-    hours: null,
-    pricing: null,
-    phone: null,
-    opened: null,
-    expected: null,
-    confirmed: null,
-    updated: null,
-    funding: [],
-    restricted: null,
-    ...overrides,
-  };
-}
+import { hub } from "./hub-fixtures";
 
 describe("buildSearchIndex", () => {
   const index = buildSearchIndex(
     [
-      station({ id: 1, name: "Small MD", vehicleClass: "MD", ports: 2 }),
-      station({ id: 2, name: "Planned hub", status: "P", ports: 40, connectors: ["MCS"] }),
-      station({ id: 3, name: "Big hub", ports: 24, network: "WATT_EV", state: "TX", city: "Laredo" }),
-      station({ id: 4, name: "Car site", vehicleClass: null }),
+      hub({ slug: "b", name: "Zeta yard", status: "announced", chargers: [] }),
+      hub({
+        slug: "a",
+        name: "Beta yard",
+        city: "Laredo",
+        state: "TX",
+        chargers: [{ count: 2, connector: "MCS", kw: null }],
+      }),
+      hub({ slug: "c", name: "Alpha yard", status: "building", access: "unknown" }),
+      hub({ slug: "d", name: "Gamma yard" }),
     ],
-    "2026-11-27",
+    "2026-11-28",
   );
 
-  it("keeps only sites marked for trucks, heavy-duty and open first", () => {
-    expect(index.sites.map((site) => site.id)).toEqual([3, 2, 1]);
+  it("lists every hub, open first, then being built, then announced", () => {
+    expect(index.hubs.map((entry) => entry.slug)).toEqual(["a", "d", "c", "b"]);
+    expect(index.checked).toBe("2026-11-28");
   });
 
-  it("uses display names for networks", () => {
-    expect(index.sites[0].network).toBe("WattEV");
-  });
-
-  it("lists every state with its count of open truck sites", () => {
-    const california = index.states.find((state) => state.code === "CA");
-    const texas = index.states.find((state) => state.code === "TX");
-    expect(california?.openTruckSites).toBe(1);
-    expect(texas?.openTruckSites).toBe(1);
-    expect(index.states.find((state) => state.code === "WY")?.openTruckSites).toBe(0);
-    expect(index.states[0].name).toBe("Alabama");
-    expect(index.date).toBe("2026-11-27");
-  });
-
-  it("finds a site by its city, state, network, class, status and megawatt charging", () => {
-    expect(siteKeywords(index.sites[0])).toEqual(["Laredo", "TX", "Texas", "WattEV", "heavy-duty"]);
-    expect(siteKeywords(index.sites[1])).toEqual([
-      "Town",
-      "CA",
-      "California",
-      "heavy-duty",
-      "planned",
+  it("finds a hub by operator, place, status, access and megawatt charging", () => {
+    expect(hubKeywords(index.hubs[0])).toEqual([
+      "Example",
+      "Laredo",
+      "TX",
+      "Texas",
+      "open",
+      "any truck",
       "megawatt",
-      "MCS",
     ]);
-    expect(siteKeywords(index.sites[2])).toContain("medium-duty");
+    expect(hubKeywords(index.hubs[2])).toEqual(["Example", "Town", "CA", "California", "being built"]);
   });
 });
 
 describe("links", () => {
-  it("uses lower-case state codes and site ids", () => {
-    expect(stateHref("CA")).toBe("/states/ca");
-    expect(siteHref(123)).toBe("/sites/123");
+  it("point at the hub's page", () => {
+    expect(hubHref("wattev-san-bernardino")).toBe("/hubs/wattev-san-bernardino");
   });
 });
 
@@ -112,10 +70,10 @@ describe("matchScore", () => {
   });
 
   it("ranks labels over keywords and a leading match first", () => {
-    const state = matchScore("cal", "California", ["CA"]);
-    const site = matchScore("cal", "Big hub", ["Fresno", "CA", "California"]);
-    expect(state).toBeGreaterThan(site);
-    expect(matchScore("map", "Map")).toBeGreaterThan(matchScore("map", "Site map index"));
+    const own = matchScore("cal", "California yard", ["CA"]);
+    const other = matchScore("cal", "Big hub", ["Fresno", "CA", "California"]);
+    expect(own).toBeGreaterThan(other);
+    expect(matchScore("routes", "Routes")).toBeGreaterThan(matchScore("routes", "All routes index"));
   });
 
   it("ignores case and accents", () => {
@@ -130,11 +88,11 @@ describe("matchScore", () => {
 describe("navCurrent", () => {
   it("marks the page itself and the section a page sits in", () => {
     expect(navCurrent("/", "/")).toBe("page");
-    expect(navCurrent("/", "/map")).toBeUndefined();
-    expect(navCurrent("/states", "/states")).toBe("page");
-    expect(navCurrent("/states", "/states/ca")).toBe("true");
-    expect(navCurrent("/map", "/sites/123")).toBe("true");
-    expect(navCurrent("/map", "/mapping")).toBeUndefined();
-    expect(navCurrent("/data", null)).toBeUndefined();
+    expect(navCurrent("/", "/hubs/wattev-san-bernardino")).toBe("true");
+    expect(navCurrent("/", "/routes")).toBeUndefined();
+    expect(navCurrent("/routes", "/routes")).toBe("page");
+    expect(navCurrent("/routes", "/routes/i-10")).toBe("true");
+    expect(navCurrent("/routes", "/routes-old")).toBeUndefined();
+    expect(navCurrent("/download", null)).toBeUndefined();
   });
 });

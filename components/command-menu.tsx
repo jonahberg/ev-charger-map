@@ -28,26 +28,21 @@ import {
 } from "@/components/ui/dialog";
 import { usePreference } from "@/components/ui/preferences";
 import { cx } from "@/lib/cx";
-import { formatPower, plural } from "@/lib/format";
-import {
-  matchScore,
-  siteHref,
-  siteKeywords,
-  stateHref,
-  stateKeywords,
-  type SearchIndex,
-  type SearchSite,
-  type SearchState,
-} from "@/lib/search-index";
+import { plural } from "@/lib/format";
+import { ACCESS_LABEL, STATUS_LABEL } from "@/lib/hubs/labels";
+import { hubHref, hubKeywords, matchScore, type SearchHub, type SearchIndex } from "@/lib/search-index";
 import { NAV, SITE } from "@/lib/site";
+
+/** Pages besides the main navigation that search should find. */
+const EXTRA_PAGES = [{ href: "/method", label: "Method" }] as const;
 
 /** Words a page can be found by besides its name. */
 const PAGE_KEYWORDS: Record<string, string[]> = {
-  "/": ["home", "front page", "summary", "counts"],
-  "/map": ["interactive", "find", "nearby", "list of sites"],
-  "/states": ["by state", "ranking", "compare"],
-  "/methodology": ["method", "how", "definitions", "sources", "afdc", "vehicle class"],
-  "/data": ["download", "csv", "json", "api", "export", "snapshot"],
+  "/": ["home", "front page", "list", "map", "find a hub"],
+  "/routes": ["interstate", "corridor", "gaps", "range"],
+  "/federal-records": ["afdc", "federal", "station records", "compare"],
+  "/download": ["csv", "json", "geojson", "api", "export", "data"],
+  "/method": ["methodology", "how", "sources", "definitions"],
 };
 
 const COPY_LINK = "action:copy-link";
@@ -56,10 +51,7 @@ const THEME_PREFIX = "action:theme:";
 const THEMES_ENABLED = false;
 
 type Entry =
-  | { kind: "page"; label: string }
-  | { kind: "action"; label: string }
-  | { kind: "state"; state: SearchState }
-  | { kind: "site"; site: SearchSite };
+  { kind: "page"; label: string } | { kind: "action"; label: string } | { kind: "hub"; hub: SearchHub };
 
 let request: Promise<SearchIndex> | undefined;
 
@@ -82,9 +74,9 @@ function themeLabel(value: string): string {
 
 /**
  * The site's command palette: a Dialog holding a Command. Opens with
- * Cmd/Ctrl+K or the header's Search button, and jumps to any page, any
- * state or any site federal records mark for trucks, or runs an action.
- * States and sites load from /search-index.json the first time it opens.
+ * Cmd/Ctrl+K or the header's Search button, and jumps to any page or any
+ * hub, or runs an action. Hubs load from /search-index.json the first time
+ * it opens.
  */
 export function CommandMenu({ className }: { className?: string }) {
   // "mod" means Command on Apple devices and Control elsewhere. The server cannot
@@ -115,7 +107,7 @@ export function CommandMenu({ className }: { className?: string }) {
 
   const { items, emptyItems, entries } = useMemo(() => {
     const entries = new Map<string, Entry>();
-    const pages: CommandDataItem[] = NAV.map((item) => {
+    const pages: CommandDataItem[] = [...NAV, ...EXTRA_PAGES].map((item) => {
       entries.set(item.href, { kind: "page", label: item.label });
       return { value: item.href, label: item.label, keywords: PAGE_KEYWORDS[item.href] };
     });
@@ -130,15 +122,10 @@ export function CommandMenu({ className }: { className?: string }) {
     ];
     for (const action of actions) entries.set(action.value, { kind: "action", label: action.label });
 
-    const states: CommandDataItem[] = (index?.states ?? []).map((state) => {
-      const value = stateHref(state.code);
-      entries.set(value, { kind: "state", state });
-      return { value, label: state.name, keywords: stateKeywords(state) };
-    });
-    const sites: CommandDataItem[] = (index?.sites ?? []).map((site) => {
-      const value = siteHref(site.id);
-      entries.set(value, { kind: "site", site });
-      return { value, label: site.name, keywords: siteKeywords(site) };
+    const hubs: CommandDataItem[] = (index?.hubs ?? []).map((hub) => {
+      const value = hubHref(hub.slug);
+      entries.set(value, { kind: "hub", hub });
+      return { value, label: hub.name, keywords: hubKeywords(hub) };
     });
 
     const base: CommandData = [
@@ -147,8 +134,7 @@ export function CommandMenu({ className }: { className?: string }) {
     ];
     const all: CommandData = [
       ...base,
-      ...(states.length ? [{ type: "group" as const, label: "States", items: states }] : []),
-      ...(sites.length ? [{ type: "group" as const, label: "Sites marked for trucks", items: sites }] : []),
+      ...(hubs.length ? [{ type: "group" as const, label: "Hubs", items: hubs }] : []),
     ];
     return { items: all, emptyItems: base, entries };
   }, [index]);
@@ -171,7 +157,7 @@ export function CommandMenu({ className }: { className?: string }) {
       setOpen(false);
       return;
     }
-    // Pages, states and sites render as links, which navigate on their own.
+    // Pages and hubs render as links, which navigate on their own.
     setOpen(false);
   }
 
@@ -213,56 +199,32 @@ export function CommandMenu({ className }: { className?: string }) {
           </CommandItem>
         );
       }
-      if (meta.kind === "state") {
-        const { state } = meta;
-        return (
-          <CommandItem key={entry.value} {...common} render={link}>
-            <CommandItemIcon className="w-6">
-              <span className="note grid h-[1.125rem] w-6 place-items-center border border-line-strong font-medium text-ink-2">
-                {state.code}
-              </span>
-            </CommandItemIcon>
-            <span className="min-w-0 flex-1">{state.name}</span>
-            <span className="num shrink-0 text-right text-sm text-ink-3 max-sm:hidden">
-              {state.openTruckSites
-                ? `${plural(state.openTruckSites, "open site")} marked for trucks`
-                : "No open sites marked for trucks"}
-            </span>
-          </CommandItem>
-        );
-      }
-      const { site } = meta;
-      const heavy = site.vehicleClass === "HD";
-      const planned = site.status !== "E";
+      const { hub } = meta;
+      const open = hub.status === "open";
       return (
         <CommandItem key={entry.value} {...common} render={link}>
           <CommandItemIcon>
+            {/* Hubs being built or announced are hollow lamps. */}
             <span
               aria-hidden
               className={cx(
-                "block",
-                heavy ? "size-2.5" : "size-[5px]",
-                planned
-                  ? cx("border-[1.5px]", heavy ? "border-hd" : "border-md")
-                  : heavy
-                    ? "bg-hd shadow-[0_0_10px_1px_color-mix(in_oklab,var(--hd)_45%,transparent)]"
-                    : "bg-md",
+                "block size-2.5",
+                open
+                  ? "bg-hd shadow-[0_0_10px_1px_color-mix(in_oklab,var(--hd)_45%,transparent)]"
+                  : "border-[1.5px] border-hd",
               )}
             />
           </CommandItemIcon>
           <span className="min-w-0 flex-1">
-            <span className="block truncate font-medium">{site.name}</span>
-            <span className="num block truncate text-sm text-ink-2">
-              {site.city}, {site.state}.{" "}
-              {site.name.toLowerCase().includes(site.network.toLowerCase()) ? "" : `${site.network}. `}
-              {formatPower(site.maxKw)}, {plural(site.ports, "fast port")}.
+            <span className="block truncate font-medium">{hub.name}</span>
+            <span className="block truncate text-sm text-ink-2">
+              {hub.operator}. {hub.city}, {hub.state}.
             </span>
           </span>
           <span className="note shrink-0 text-right leading-relaxed text-ink-3 max-sm:hidden">
-            {heavy ? "Heavy-duty" : "Medium-duty"}
-            <span className="block">
-              {site.status === "E" ? "Open" : site.status === "P" ? "Planned" : "Temporarily unavailable"}
-            </span>
+            {STATUS_LABEL[hub.status]}
+            {hub.confidence === "reported" ? ", reported" : ""}
+            <span className="block">{ACCESS_LABEL[hub.access]}</span>
           </span>
         </CommandItem>
       );
@@ -289,16 +251,14 @@ export function CommandMenu({ className }: { className?: string }) {
       >
         <SearchIcon />
         <span className="text-left whitespace-nowrap max-sm:sr-only">
-          Search<span className="sr-only"> sites and states</span>
+          Search<span className="sr-only"> pages and hubs</span>
         </span>
         {hydrated ? <DialogShortcut className="ml-auto max-lg:hidden" /> : null}
       </DialogTrigger>
       <DialogBackdrop />
       <DialogContent className="mt-[min(12vh,7rem)] mb-auto [--dialog-height:38rem] [--dialog-width:42rem]">
         <DialogTitle className="sr-only">Search {SITE.name}</DialogTitle>
-        <DialogDescription className="sr-only">
-          Jump to a page, a state or a site that federal records mark for trucks, or run an action.
-        </DialogDescription>
+        <DialogDescription className="sr-only">Jump to a page or a hub, or run an action.</DialogDescription>
         <Command
           items={items}
           emptyItems={emptyItems}
@@ -313,17 +273,14 @@ export function CommandMenu({ className }: { className?: string }) {
             <>
               <div className="flex items-center gap-3 border-b border-line-strong px-4">
                 <SearchIcon className="text-ink-3" />
-                <CommandInput
-                  aria-label="Search pages, states and sites"
-                  placeholder="Search pages, states and sites"
-                />
+                <CommandInput aria-label="Search pages and hubs" placeholder="Search pages and hubs" />
               </div>
               <CommandStatus className={(state) => (state.status === "idle" ? "sr-only" : undefined)}>
                 {(state) =>
                   state.loading
-                    ? "Loading states and sites."
+                    ? "Loading hubs."
                     : state.status === "error"
-                      ? "Could not load states and sites. Pages and actions still work; close and reopen to try again."
+                      ? "Could not load the hubs. Pages and actions still work; close and reopen to try again."
                       : plural(state.count, "result")
                 }
               </CommandStatus>

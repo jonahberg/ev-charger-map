@@ -7,9 +7,22 @@ function body(): string {
 
 > ${SITE.description}
 
-${SITE.name} is built from the ${SITE.source.agency}'s ${SITE.source.name} (AFDC) station records (${SITE.source.url}). It covers sites with DC fast charging in the United States and refreshes once a day. ${SITE.name} is independent and not affiliated with the Department of Energy.
+${SITE.name} lists truck charging hubs: places where medium- and heavy-duty trucks from more than one fleet can charge. Each hub is read from its operator's own page or announcement and carries its sources and the date it was checked. The ${SITE.source.agency}'s ${SITE.source.name} (AFDC) station records (${SITE.source.url}) are a cross-check, not the source. ${SITE.name} is independent and not affiliated with the Department of Energy.
 
-## Reading the data
+## Pages
+
+- ${SITE.url}/: the hub list.
+- ${SITE.url}/hubs/{slug}: one hub, with its sources and its federal record.
+- ${SITE.url}/routes: hubs along an interstate.
+- ${SITE.url}/federal-records: how each hub appears in federal station records.
+- ${SITE.url}/download: the list as a file.
+- ${SITE.url}/method: how a hub gets on the list.
+
+## The federal station records API
+
+The API below serves the AFDC station records the site cross-checks against, not the hub list.
+
+## Reading the station records
 
 - A site is one location. A port is one plug a vehicle can use. Fast charging means DC fast charging.
 - vehicleClass is AFDC's maximum_vehicle_class: the largest vehicle that can physically reach the site. HD is heavy-duty (Class 7-8), MD is medium-duty (Class 3-6), LD is light-duty (Class 1-2). AFDC says the field does not take station capacity or other considerations into account, so HD means federal records say a heavy-duty truck can reach the site, not that the site was built for trucks.

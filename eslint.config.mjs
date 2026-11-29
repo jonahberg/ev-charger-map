@@ -14,6 +14,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     "public/vendor/**",
     ".claude/**",
+    // Research files and the audit's own script: evidence, kept as written.
+    "data/hubs/research/**",
   ]),
 ]);
 

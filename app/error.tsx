@@ -29,7 +29,7 @@ export default function ErrorPage({ error, retry }: { error: unknown; retry: () 
             Try again
           </Button>
           <Link href="/" className={buttonClass("outline")}>
-            Go to the overview
+            Go to the hub list
           </Link>
           <a href={SITE.issues} className={buttonClass("quiet")}>
             Report a problem

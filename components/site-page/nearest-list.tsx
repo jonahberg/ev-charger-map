@@ -1,10 +1,23 @@
 import Link from "next/link";
-import type { NearbySite } from "@/app/sites/[id]/data";
 import { STATUS_LABEL, VEHICLE_CLASS_LABEL } from "@/lib/data/labels";
+import type { Status, VehicleClass } from "@/lib/data/types";
 import { formatPower, plural } from "@/lib/format";
 import { formatMiles } from "@/lib/geo/distance";
 import { sitePlace } from "@/lib/seo";
 import { ClassMark } from "./class-mark";
+
+/** Was defined beside the removed site page (app/sites/[id]/data.ts). */
+export interface NearbySite {
+  id: number;
+  name: string;
+  city: string;
+  state: string;
+  vehicleClass: VehicleClass;
+  status: Status;
+  maxKw: number;
+  ports: number;
+  miles: number;
+}
 
 /** The closest public truck sites, by great-circle distance, as a ruled list edge to edge in its card. */
 export function NearestList({ sites }: { sites: NearbySite[] }) {

@@ -2,31 +2,24 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { CommandMenu } from "@/components/command-menu";
 import { NavLink } from "@/components/shell/nav-link";
-import { getSummary } from "@/lib/data/queries";
-import { formatDate, formatNumber } from "@/lib/format";
+import { formatDate } from "@/lib/format";
+import { getCheckedDate } from "@/lib/hubs/queries";
 import { NAV, SITE } from "@/lib/site";
 
 const ICONS: Record<string, string> = {
-  "/": "M2.5 7 8 2.5 13.5 7v6.5h-11z",
-  "/map": "M1.5 4 6 2.5l4 1.5 4.5-1.5V12L10 13.5 6 12l-4.5 1.5zM6 2.5V12M10 4v9.5",
-  "/report": "M3 13.500V8M6.500 13.500V4.500M10 13.500v-7M13.500 13.500V2.500",
-  "/states": "M2.5 2.5H7V7H2.5zM9 2.5h4.500V7H9zM2.5 9H7v4.500H2.500zM9 9h4.500v4.500H9z",
-  "/corridors": "M5.5 14 7 2M10.500 14 9 2M8 3.500V5M8 7v2M8 11v2",
-  "/methodology": "M4 2.500h6l2.500 2.500v8.500H4zM6.500 8H10M6.500 10.500H10",
-  "/data": "M8 2.500v8M4.800 7.500 8 10.500l3.200-3M2.500 13.500h11",
+  "/": "M8 14s4.5-4.300 4.500-8A4.500 4.500 0 0 0 3.500 6c0 3.700 4.500 8 4.500 8zM8 7.500a1.500 1.500 0 1 0 0-3 1.500 1.500 0 0 0 0 3z",
+  "/routes": "M5.5 14 7 2M10.500 14 9 2M8 3.500V5M8 7v2M8 11v2",
+  "/federal-records": "M4 2.500h6l2.500 2.500v8.500H4zM6.200 9.200 7.600 10.600 10.200 7.800",
+  "/download": "M8 2.500v8M4.800 7.500 8 10.500l3.200-3M2.500 13.500h11",
 };
 
-async function DataStatus() {
-  const summary = await getSummary();
-  const total = summary.open.total + summary.planned.total + summary.unavailable.total;
+async function ListStatus() {
+  const checked = await getCheckedDate();
   return (
     <div className="border border-line-strong p-3.5">
       <p className="flex items-center gap-2 text-sm font-medium">
         <span aria-hidden className="size-1.5 rounded-full bg-ok shadow-[0_0_8px_var(--ok)]" />
-        Up to date
-      </p>
-      <p className="note mt-1.5">
-        Federal records read {formatDate(summary.date, "long")}. {formatNumber(total)} public sites on file.
+        Checked {formatDate(checked, "long")}
       </p>
     </div>
   );
@@ -69,7 +62,7 @@ export function Sidebar() {
       </nav>
       <div className="mt-auto hidden p-4 lg:block">
         <Suspense fallback={null}>
-          <DataStatus />
+          <ListStatus />
         </Suspense>
       </div>
     </aside>

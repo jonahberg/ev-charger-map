@@ -1,13 +1,14 @@
 import Link from "next/link";
 import { getSummary } from "@/lib/data/queries";
 import { formatDate } from "@/lib/format";
+import { getCheckedDate } from "@/lib/hubs/queries";
 import { SITE } from "@/lib/site";
 
 const LINK = "underline decoration-line-strong hover:text-ink hover:decoration-ink";
 
-/** Who made it, where the numbers come from and how fresh they are, and where to go next. */
+/** Who made it, where the facts come from and how fresh they are, and where to go next. */
 export async function SiteFooter() {
-  const summary = await getSummary();
+  const [summary, checked] = await Promise.all([getSummary(), getCheckedDate()]);
 
   return (
     <footer className="mt-16 w-full max-w-[86rem] px-5 sm:px-8 print:mt-10">
@@ -29,11 +30,15 @@ export async function SiteFooter() {
             Source
           </h2>
           <p className="mt-3 max-w-[44ch]">
-            Station records from the {SITE.source.agency}&rsquo;s{" "}
+            Hubs read from their operators, checked{" "}
+            <time dateTime={checked} className="num text-ink">
+              {formatDate(checked, "long")}
+            </time>
+            . Federal station records from the {SITE.source.agency}&rsquo;s{" "}
             <a href={SITE.source.url} className={LINK}>
               {SITE.source.name}
             </a>
-            . Data as of{" "}
+            , as of{" "}
             <time dateTime={summary.date} className="num text-ink">
               {formatDate(summary.date, "long")}
             </time>
@@ -46,13 +51,13 @@ export async function SiteFooter() {
           </h2>
           <ul className="mt-3 space-y-1.5">
             <li>
-              <Link href="/methodology" className={LINK}>
-                Methodology
+              <Link href="/method" className={LINK}>
+                Method
               </Link>
             </li>
             <li>
-              <Link href="/data" className={LINK}>
-                Data
+              <Link href="/download" className={LINK}>
+                Download
               </Link>
             </li>
             <li>
