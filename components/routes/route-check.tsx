@@ -14,15 +14,16 @@ import {
 } from "@/components/ui/select";
 import { formatNumber, plural } from "@/lib/format";
 import {
+  allowanceNote,
+  answerLabel,
   checkStretch,
   defaultQuery,
   DRIVER_LABEL,
-  DRIVER_OPEN_TO,
   DRIVERS,
-  ON_ROUTE_MILES,
   parseQuery,
   queryString,
   RANGES,
+  stretchMiles,
   usableCounts,
   type Driver,
   type Leg,
@@ -32,9 +33,13 @@ import {
 } from "@/lib/hubs/routes";
 import type { RouteCheckData, RouteHub } from "@/app/routes/_lib/queries";
 import { StopsTable } from "./stops-table";
+import { StretchesTable } from "./stretches-table";
 import { StretchStrip, type StripLabel } from "./stretch-strip";
 
 type Change = (next: StretchQuery) => void;
+
+/** A segmented control that fills its row on a phone, with its choices in equal columns. */
+const WHOLE_ROW = "max-sm:grid max-sm:w-full max-sm:grid-cols-3";
 
 /** The name a leg end goes by in a sentence: the town of its hub, or the place the stretch starts or ends. */
 function endName(leg: Leg<RouteHub>, side: "start" | "end", from: RoutePlace, to: RoutePlace): string {
@@ -88,15 +93,17 @@ function Controls({
     </Field>
   );
 
+  // On a phone each control takes a whole row, and its choices share the row in equal parts.
   return (
     <div className="flex flex-wrap items-end gap-x-4 gap-y-4">
       <div className="grid w-full grid-cols-2 gap-3 sm:flex sm:w-auto sm:gap-4">
         {place("from")}
         {place("to")}
       </div>
-      <Field className="flex flex-col gap-1.5">
+      <Field className="flex w-full flex-col gap-1.5 sm:w-auto">
         <FieldLabel>Truck range</FieldLabel>
         <SegmentedControl
+          className={WHOLE_ROW}
           value={String(query.range)}
           onValueChange={(next) => {
             if (next) onChange({ ...query, range: Number(next) as Range });
@@ -109,9 +116,10 @@ function Controls({
           ))}
         </SegmentedControl>
       </Field>
-      <Field className="flex flex-col gap-1.5">
+      <Field className="flex w-full flex-col gap-1.5 sm:w-auto">
         <FieldLabel>Who is driving</FieldLabel>
         <SegmentedControl
+          className={WHOLE_ROW}
           value={query.driver}
           onValueChange={(next) => {
             if (next) onChange({ ...query, driver: next as Driver });
@@ -122,10 +130,10 @@ function Controls({
               key={driver}
               value={driver}
               aria-label={`${DRIVER_LABEL[driver]}, ${plural(counts[driver], "hub")} on this stretch`}
-              className="min-h-10"
+              className="min-h-10 max-sm:px-2 max-sm:leading-tight max-sm:whitespace-normal"
             >
               {DRIVER_LABEL[driver]}
-              <span aria-hidden className="num ml-2 opacity-60">
+              <span aria-hidden className="num ml-1.5 opacity-60">
                 {formatNumber(counts[driver])}
               </span>
             </SegmentedItem>
@@ -148,20 +156,20 @@ function RouteCheckView({
 }) {
   const from = data.places.find((place) => place.id === query.from) ?? data.places[0];
   const to = data.places.find((place) => place.id === query.to) ?? data.places[data.places.length - 1];
+  const { fromMile, toMile } = stretchMiles(from, to);
   const check = useMemo(
-    () => checkStretch(data.hubs, from.mile, to.mile, query.range, query.driver),
-    [data.hubs, from.mile, to.mile, query.range, query.driver],
+    () => checkStretch(data.hubs, fromMile, toMile, query.range, query.driver),
+    [data.hubs, fromMile, toMile, query.range, query.driver],
   );
-  const counts = useMemo(() => usableCounts(data.hubs, from.mile, to.mile), [data.hubs, from.mile, to.mile]);
+  const counts = useMemo(() => usableCounts(data.hubs, fromMile, toMile), [data.hubs, fromMile, toMile]);
   const { longest, longestMiles } = check;
-  const openTo = DRIVER_OPEN_TO[query.driver];
   const startName = endName(longest, "start", from, to);
   const finishName = endName(longest, "end", from, to);
 
   const labels = useMemo<StripLabel[]>(() => {
-    const low = Math.min(from.mile, to.mile);
-    const high = Math.max(from.mile, to.mile);
-    const along = (mile: number) => Math.abs(mile - from.mile);
+    const low = Math.min(fromMile, toMile);
+    const high = Math.max(fromMile, toMile);
+    const along = (mile: number) => Math.abs(mile - fromMile);
     const named = new Set<string>([from.name, to.name]);
     const out: StripLabel[] = [
       { key: "from", name: from.name, at: 0, priority: Infinity },
@@ -178,7 +186,7 @@ function RouteCheckView({
       out.push({ key: place.id, name: place.name, at: along(place.mile), priority: place.population ?? 0 });
     }
     return out;
-  }, [data.places, from, to, check.length, longest]);
+  }, [data.places, from, to, fromMile, toMile, check.length, longest]);
 
   return (
     <>
@@ -190,7 +198,7 @@ function RouteCheckView({
         className="flex flex-wrap items-center gap-x-10 gap-y-4 border border-line-strong bg-panel p-5 sm:px-7 sm:py-6"
       >
         <div>
-          <h2 className="note">Longest stretch with no hub open to {openTo}</h2>
+          <h2 className="note">{answerLabel(query.driver)}</h2>
           <p className="mt-2 flex items-baseline gap-2">
             {check.approximate ? <span className="text-lg font-medium text-ink-2">About</span> : null}
             <span className="readout text-[3.5rem] sm:text-[4rem]">{formatNumber(longestMiles)}</span>
@@ -218,8 +226,10 @@ function RouteCheckView({
         longestMiles={longestMiles}
         usable={check.usable}
         driver={query.driver}
-        note={`A hub within ${ON_ROUTE_MILES} miles of ${data.name} counts as on it.`}
+        note={allowanceNote()}
       />
+
+      <StretchesTable legs={check.legs} longest={longest} from={from} to={to} />
 
       <StopsTable from={from} to={to} length={check.length} stops={check.stops} />
     </>

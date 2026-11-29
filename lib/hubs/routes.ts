@@ -11,13 +11,24 @@
  * centerline, in a straight line, counts as on the interstate; its mile is the
  * nearest point on the centerline. A hub placed at its city's center is
  * flagged approximate, since its mile can be off by the distance from the
- * city's center to the hub.
+ * city's center to the hub, and gets the wider CITY_ROUTE_MILES allowance:
+ * a city's center can sit miles from the interstate that runs through it.
  */
+import { formatNumber } from "@/lib/format";
 import { gapsAlong, longestGap } from "@/lib/corridors/analysis";
 import { locateOnRoute, ON_ROUTE_MILES, type RouteShape } from "@/lib/corridors/place";
 import type { Hub, HubAccess, HubChargers } from "./types";
 
 export { ON_ROUTE_MILES };
+
+/** How far from the centerline a hub placed at its city's center may be and still count as on the interstate. */
+export const CITY_ROUTE_MILES = 15;
+
+/**
+ * Places' miles are stored to a tenth of a mile, so a hub at a place's own
+ * point can land a few hundredths past it. Within this much, it is inside.
+ */
+const MILE_TOLERANCE = 0.05;
 
 /** Who is driving: decides which hubs count as usable. */
 export type Driver = "any" | "fleet" | "tesla";
@@ -72,33 +83,62 @@ export interface PlacedHub<H> {
 type Placeable = Pick<Hub, "lat" | "lng" | "coordsFrom">;
 
 /**
- * Every hub within `maxMiles` of the interstate, in route order (then nearest
- * first). Hubs without a point are skipped.
+ * Every hub within `maxMiles` of the interstate, or `cityMiles` for a hub
+ * placed at its city's center, in route order (then nearest first). Hubs
+ * without a point are skipped.
  */
 export function placeHubs<H extends Placeable>(
   shape: RouteShape,
   hubs: readonly H[],
   maxMiles = ON_ROUTE_MILES,
+  cityMiles = CITY_ROUTE_MILES,
 ): PlacedHub<H>[] {
   const placed: PlacedHub<H>[] = [];
   for (const hub of hubs) {
     if (hub.lat === null || hub.lng === null) continue;
-    const hit = locateOnRoute(shape, [hub.lng, hub.lat], maxMiles);
+    const approximate = hub.coordsFrom === "city";
+    const hit = locateOnRoute(
+      shape,
+      [hub.lng, hub.lat],
+      approximate ? Math.max(maxMiles, cityMiles) : maxMiles,
+    );
     if (!hit) continue;
-    placed.push({ hub, mile: hit.mile, offMiles: hit.offMiles, approximate: hub.coordsFrom === "city" });
+    placed.push({ hub, mile: hit.mile, offMiles: hit.offMiles, approximate });
   }
   return placed.sort((a, b) => a.mile - b.mile || a.offMiles - b.offMiles);
 }
 
-/** A place a stretch can start or end at: one of the interstate's two ends, or a city along it. */
+/** The one line of small print that states both allowances. */
+export function allowanceNote(): string {
+  return `Hubs count within ${ON_ROUTE_MILES} miles of the interstate, ${CITY_ROUTE_MILES} if placed at a city center.`;
+}
+
+/**
+ * A place a stretch can start or end at: one of the interstate's two ends, a
+ * city along it, or a town where hubs on it sit.
+ */
 export interface RoutePlace {
   /** URL key, from the name and state, e.g. "los-angeles-ca". */
   id: string;
   name: string;
   state: string;
+  /** Where the place sits along the interstate: its first mile, for a town of hubs. */
   mile: number;
-  /** For choosing which labels to draw; null for an end too small to be in the city list. */
+  /**
+   * The miles the place covers: from its first hub to its last where hubs in
+   * that town sit on the interstate, so a stretch that starts or ends there
+   * takes them all in. Just its mile for the two ends of the interstate.
+   */
+  span: [number, number];
+  /** For choosing which labels to draw; null for an end too small to be in the city list, or a town of hubs. */
   population: number | null;
+}
+
+/** A town with hubs on the interstate, at the mile of each of them. */
+export interface HubTown {
+  name: string;
+  state: string;
+  mile: number;
 }
 
 export function placeId(name: string, state: string): string {
@@ -118,15 +158,26 @@ interface RouteEnds {
 }
 
 /**
- * The interstate's start (mile 0), the cities along it and its far end, in
- * route order. An end that is also in the city list appears once, at the end's
- * mile. A name that repeats gets a numbered key.
+ * The interstate's start (mile 0), the cities along it, the towns where its
+ * hubs sit, and its far end, in route order. An end that is also in the city
+ * list appears once, at the end's mile. A name that repeats in the city list
+ * gets a numbered key. A town of hubs that is already a city stretches that
+ * city's span over its hubs; any other town is added, from its first hub to
+ * its last. The two ends keep their own mile.
  */
-export function routePlaces(route: RouteEnds): RoutePlace[] {
+export function routePlaces(route: RouteEnds, towns: readonly HubTown[] = []): RoutePlace[] {
+  const clamp = (mile: number) => Math.min(Math.max(mile, 0), route.miles);
   const end = (place: { name: string; state: string }, mile: number): RoutePlace => {
     const id = placeId(place.name, place.state);
     const city = route.cities.find((entry) => placeId(entry.name, entry.state) === id);
-    return { id, name: place.name, state: place.state, mile, population: city?.population ?? null };
+    return {
+      id,
+      name: place.name,
+      state: place.state,
+      mile,
+      span: [mile, mile],
+      population: city?.population ?? null,
+    };
   };
   const start = end(route.from, 0);
   const finish = end(route.to, route.miles);
@@ -137,15 +188,45 @@ export function routePlaces(route: RouteEnds): RoutePlace[] {
     if (id === start.id || id === finish.id) continue;
     for (let n = 2; seen.has(id); n += 1) id = `${placeId(city.name, city.state)}-${n}`;
     seen.add(id);
+    const mile = clamp(city.mile);
     middle.push({
       id,
       name: city.name,
       state: city.state,
-      mile: Math.min(Math.max(city.mile, 0), route.miles),
+      mile,
+      span: [mile, mile],
       population: city.population ?? null,
     });
   }
+  const added = new Set<string>();
+  for (const town of towns) {
+    const id = placeId(town.name, town.state);
+    if (id === start.id || id === finish.id) continue;
+    const mile = clamp(town.mile);
+    const known = middle.find((place) => place.id === id);
+    if (known) {
+      known.span = [Math.min(known.span[0], mile), Math.max(known.span[1], mile)];
+      // A town known only from its hubs sits at its first hub; a city keeps its own mile.
+      if (added.has(id)) known.mile = known.span[0];
+      continue;
+    }
+    added.add(id);
+    middle.push({ id, name: town.name, state: town.state, mile, span: [mile, mile], population: null });
+  }
+  middle.sort((a, b) => a.mile - b.mile);
   return [start, ...middle, finish];
+}
+
+/**
+ * The miles a stretch runs between, in the direction of travel. A place that
+ * spans several hubs is taken whole: the stretch leaves from its near side
+ * and arrives at its far side, so every hub in the two towns is inside.
+ */
+export function stretchMiles(from: RoutePlace, to: RoutePlace): { fromMile: number; toMile: number } {
+  const forward = to.mile >= from.mile;
+  return forward
+    ? { fromMile: from.span[0], toMile: to.span[1] }
+    : { fromMile: from.span[1], toMile: to.span[0] };
 }
 
 /** The stretch a reader asked about, as the URL holds it. */
@@ -235,8 +316,6 @@ export interface StretchCheck<H> {
   approximate: boolean;
 }
 
-const EPSILON = 1e-6;
-
 /**
  * The hubs between two miles of an interstate, the legs between those the
  * driver may use, and the longest leg against the range. Hubs being built or
@@ -254,7 +333,7 @@ export function checkStretch<H extends Pick<Hub, "status" | "access">>(
   const low = Math.min(fromMile, toMile);
   const high = Math.max(fromMile, toMile);
   const stops: StretchStop<H>[] = placed
-    .filter((entry) => entry.mile >= low - EPSILON && entry.mile <= high + EPSILON)
+    .filter((entry) => entry.mile >= low - MILE_TOLERANCE && entry.mile <= high + MILE_TOLERANCE)
     .map((entry) => ({
       ...entry,
       at: Math.min(Math.max(reversed ? fromMile - entry.mile : entry.mile - fromMile, 0), length),
@@ -288,12 +367,74 @@ export function usableCounts(
   fromMile: number,
   toMile: number,
 ): Record<Driver, number> {
-  const low = Math.min(fromMile, toMile) - EPSILON;
-  const high = Math.max(fromMile, toMile) + EPSILON;
+  const low = Math.min(fromMile, toMile) - MILE_TOLERANCE;
+  const high = Math.max(fromMile, toMile) + MILE_TOLERANCE;
   const inside = placed.filter((entry) => entry.mile >= low && entry.mile <= high);
   return Object.fromEntries(
     DRIVERS.map((driver) => [driver, inside.filter((entry) => usableBy(entry.hub, driver)).length]),
   ) as Record<Driver, number>;
+}
+
+/** The answer's label: at most eight words, whoever is driving. */
+export function answerLabel(driver: Driver): string {
+  return `${DRIVER_LABEL[driver]}: longest stretch without a hub`;
+}
+
+/** A leg's miles as the stretches table shows them: whole miles, or "Under 1" for hubs a few hundred yards apart. */
+export function legMiles(miles: number): string {
+  return miles < 0.5 ? "Under 1" : formatNumber(Math.round(miles));
+}
+
+/**
+ * The opening of /routes: how many interstates pass an open hub, and how
+ * many pass one open to any truck. 30 words or fewer.
+ */
+export function routesSentence(total: number, withOpen: number, withAnyTruck: number): string {
+  const all = (count: number) =>
+    count === total ? `All ${formatNumber(total)}` : `${formatNumber(count)} of the ${formatNumber(total)}`;
+  if (total === 0) return "No interstate is loaded.";
+  if (withOpen === 0) return `None of the ${formatNumber(total)} interstates passes an open hub yet.`;
+  const first = `${all(withOpen)} interstates pass an open hub`;
+  if (withAnyTruck === 0) return `${first}, and none passes one open to any truck.`;
+  if (withAnyTruck === withOpen) return `${first}, and each passes one open to any truck.`;
+  return `${first}, and ${formatNumber(withAnyTruck)} pass one open to any truck.`;
+}
+
+/** A dot on the strip: where it sits, in pixels from the start, and whether it is drawn large. */
+export interface StripMarker {
+  x: number;
+  usable: boolean;
+}
+
+/**
+ * Stacks the strip's dots so none covers another or an end tick. A dot sits
+ * on the line (lane 0) unless that spot is taken, then in the first free lane
+ * under it; its x never moves, so the bracket over the longest stretch still
+ * meets the dots at its ends. Usable dots are placed first, so they keep the
+ * line. `pitch` is the space one dot needs; `width` is the strip's, with an end
+ * tick at 0 and at `width`. Past `maxLanes` a dot shares the last lane.
+ * Returns each marker's lane, in the order given.
+ */
+export function stackMarkers(
+  markers: readonly StripMarker[],
+  { width, pitch, maxLanes = 8 }: { width: number; pitch: number; maxLanes?: number },
+): number[] {
+  const lanes: number[][] = [];
+  const result = new Array<number>(markers.length).fill(0);
+  const order = markers
+    .map((marker, index) => ({ marker, index }))
+    .sort((a, b) => Number(b.marker.usable) - Number(a.marker.usable) || a.marker.x - b.marker.x);
+  for (const { marker, index } of order) {
+    let lane = 0;
+    for (; lane < maxLanes - 1; lane += 1) {
+      const taken = lanes[lane] ?? [];
+      const nearTick = lane === 0 && (marker.x < pitch / 2 || marker.x > width - pitch / 2);
+      if (!nearTick && taken.every((x) => Math.abs(x - marker.x) >= pitch)) break;
+    }
+    (lanes[lane] ??= []).push(marker.x);
+    result[index] = lane;
+  }
+  return result;
 }
 
 /**

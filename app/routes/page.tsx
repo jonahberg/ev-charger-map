@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Page, PageHeader } from "@/components/page";
 import { LampBar } from "@/components/ui/lamps";
 import { formatNumber } from "@/lib/format";
-import { getRouteRows, type RouteRow } from "./_lib/queries";
+import { getRoutesPage, type RouteRow } from "./_lib/queries";
 
 export const metadata: Metadata = {
   title: "Check a route",
@@ -20,13 +20,10 @@ function place(ref: RouteRow["from"]) {
 }
 
 export default async function RoutesPage() {
-  const rows = await getRouteRows();
+  const { sentence, rows } = await getRoutesPage();
   return (
     <Page>
-      <PageHeader
-        title="Check a route"
-        lede="Pick an interstate to see its truck charging hubs in order and the longest stretch without one, measured against a truck's range."
-      />
+      <PageHeader title="Check a route" lede={sentence} />
       <section aria-label="Interstates" className="min-w-0 border border-line-strong bg-panel">
         <div className="overflow-x-auto">
           <table className="w-full border-collapse text-left md:min-w-[46rem]">
@@ -44,8 +41,8 @@ export default async function RoutesPage() {
                 <th scope="col" className={HEAD}>
                   Open hubs
                 </th>
-                <th scope="col" className={`${HEAD} pr-5 text-right`}>
-                  Longest stretch with no hub open to any truck
+                <th scope="col" className={`${HEAD} w-[8.5rem] pr-5 text-right`}>
+                  Longest gap for any truck
                 </th>
               </tr>
             </thead>

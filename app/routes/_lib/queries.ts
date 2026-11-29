@@ -2,15 +2,18 @@ import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import { findRoute, INTERSTATES } from "@/lib/corridors/data";
 import type { PlaceRef, RouteData } from "@/lib/corridors/types";
+import { formatPower } from "@/lib/format";
 import { getHubs, HUBS_TAG } from "@/lib/hubs/queries";
 import {
   chargerLine,
   checkStretch,
   placeHubs,
   routePlaces,
+  routesSentence,
   type PlacedHub,
   type RoutePlace,
 } from "@/lib/hubs/routes";
+import { topKw } from "@/lib/hubs/stats";
 import type { Hub } from "@/lib/hubs/types";
 
 /** What the route page's client needs about one hub: no geometry, no sources. */
@@ -24,6 +27,8 @@ export interface RouteHub {
   access: Hub["access"];
   confidence: Hub["confidence"];
   chargers: string;
+  /** The highest power any of its chargers is rated at, e.g. "1.2 MW"; null when no source states one. */
+  power: string | null;
 }
 
 export interface RouteCheckData {
@@ -48,7 +53,13 @@ function toRouteHub(hub: Hub): RouteHub {
     access: hub.access,
     confidence: hub.confidence,
     chargers: chargerLine(hub.chargers),
+    power: topPower(hub),
   };
+}
+
+function topPower(hub: Hub): string | null {
+  const kw = topKw(hub);
+  return kw ? formatPower(kw) : null;
 }
 
 /** One interstate's stops and the hubs within reach of it, placed by mile. */
@@ -59,10 +70,11 @@ export async function getRouteCheckData(id: string): Promise<RouteCheckData | nu
   const route = findRoute(id);
   if (!route) return null;
   const placed = placeHubs(route, await getHubs());
+  const towns = placed.map((entry) => ({ name: entry.hub.city, state: entry.hub.state, mile: entry.mile }));
   return {
     id: route.id,
     name: routeName(route),
-    places: routePlaces(route),
+    places: routePlaces(route, towns),
     hubs: placed.map((entry) => ({ ...entry, hub: toRouteHub(entry.hub) })),
   };
 }
@@ -82,8 +94,28 @@ export interface RouteRow {
   longestAnyTruck: number | null;
 }
 
+export interface RoutesPage {
+  /** The opening: how many interstates pass an open hub, and one open to any truck. */
+  sentence: string;
+  rows: RouteRow[];
+}
+
+/** Every interstate in the freight network file, those with open hubs first, and the sentence that opens the page. */
+export async function getRoutesPage(): Promise<RoutesPage> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag(HUBS_TAG);
+  const rows = await getRouteRows();
+  const sentence = routesSentence(
+    rows.length,
+    rows.filter((row) => row.open.total > 0).length,
+    rows.filter((row) => row.longestAnyTruck !== null).length,
+  );
+  return { sentence, rows };
+}
+
 /** Every interstate in the freight network file, those with open hubs first. */
-export async function getRouteRows(): Promise<RouteRow[]> {
+async function getRouteRows(): Promise<RouteRow[]> {
   "use cache";
   cacheLife("hours");
   cacheTag(HUBS_TAG);

@@ -41,13 +41,13 @@ export function StopsTable({
       <th scope="row" className={`${CELL} text-left font-medium`}>
         {placeName(place)}
       </th>
-      <td className={`${CELL} hidden text-ink-3 sm:table-cell`} colSpan={2} />
+      <td className={`${CELL} hidden text-ink-3 sm:table-cell`} colSpan={3} />
     </tr>
   );
   return (
     <section aria-label="Stops in order" className="min-w-0 border border-line-strong bg-panel">
       <div className="overflow-x-auto">
-        <table className="w-full border-collapse text-left sm:min-w-[40rem]">
+        <table className="w-full border-collapse text-left sm:min-w-[44rem]">
           <thead>
             <tr className="note border-b border-line-strong">
               <th scope="col" className={`${HEAD} w-24 pl-5 text-right sm:w-32`}>
@@ -59,8 +59,11 @@ export function StopsTable({
               <th scope="col" className={`${HEAD} hidden sm:table-cell`}>
                 Who can use it
               </th>
-              <th scope="col" className={`${HEAD} hidden pr-5 sm:table-cell`}>
+              <th scope="col" className={`${HEAD} hidden sm:table-cell`}>
                 Chargers
+              </th>
+              <th scope="col" className={`${HEAD} hidden pr-5 text-right sm:table-cell`}>
+                Top power
               </th>
             </tr>
           </thead>
@@ -86,6 +89,7 @@ export function StopsTable({
                         {/* On a phone the last two columns fold in under the name. */}
                         <span className="block text-sm text-ink-2 sm:hidden">
                           {ACCESS_LABEL[stop.hub.access]}. {stop.hub.chargers}
+                          {stop.hub.power ? `, up to ${stop.hub.power}` : null}
                         </span>
                         {notes.length ? (
                           <span className="note block text-ink-3">{notes.join(". ")}</span>
@@ -96,7 +100,12 @@ export function StopsTable({
                   <td className={cx(CELL, "hidden sm:table-cell", stop.usable ? "text-ink" : "text-ink-2")}>
                     {ACCESS_LABEL[stop.hub.access]}
                   </td>
-                  <td className={`${CELL} hidden pr-5 text-ink-2 sm:table-cell`}>{stop.hub.chargers}</td>
+                  <td className={`${CELL} hidden text-ink-2 sm:table-cell`}>{stop.hub.chargers}</td>
+                  <td
+                    className={`${CELL} num hidden pr-5 text-right whitespace-nowrap text-ink-2 sm:table-cell`}
+                  >
+                    {stop.hub.power ?? "Not stated"}
+                  </td>
                 </tr>
               );
             })}

@@ -1,14 +1,23 @@
 import { describe, expect, it } from "vitest";
 import type { RouteShape } from "@/lib/corridors/place";
 import {
+  allowanceNote,
+  answerLabel,
   chargerLine,
   checkStretch,
+  CITY_ROUTE_MILES,
   defaultQuery,
+  DRIVERS,
+  legMiles,
+  ON_ROUTE_MILES,
   parseQuery,
   placeHubs,
   placeId,
   queryString,
   routePlaces,
+  routesSentence,
+  stackMarkers,
+  stretchMiles,
   usableBy,
   usableCounts,
   type PlacedHub,
@@ -71,6 +80,28 @@ describe("placeHubs", () => {
     expect(placed[0].approximate).toBe(true);
     expect(placed[1].approximate).toBe(false);
   });
+
+  it("gives a hub placed at its city's center 15 miles, and every other hub 5", () => {
+    // About 9 miles north of the line: 0.13 degrees of latitude.
+    const north = { lng: -99.5, lat: 40.13 };
+    const placed = placeHubs(shape, [
+      hub({ slug: "city", ...north, coordsFrom: "city" }),
+      hub({ slug: "street", ...north, coordsFrom: "geocoder" }),
+      hub({ slug: "operator", ...north, coordsFrom: "operator" }),
+      hub({ slug: "too-far", lng: -99.5, lat: 40.25, coordsFrom: "city" }),
+    ]);
+    expect(placed.map((entry) => entry.hub.slug)).toEqual(["city"]);
+    expect(placed[0].offMiles).toBeGreaterThan(ON_ROUTE_MILES);
+    expect(placed[0].offMiles).toBeLessThan(CITY_ROUTE_MILES);
+    expect(placed[0].approximate).toBe(true);
+  });
+
+  it("states both allowances in one line of 16 words or fewer", () => {
+    const note = allowanceNote();
+    expect(note).toContain(`${ON_ROUTE_MILES} miles`);
+    expect(note).toContain(`${CITY_ROUTE_MILES} if placed at a city center`);
+    expect(note.split(/\s+/).length).toBeLessThanOrEqual(16);
+  });
 });
 
 describe("routePlaces", () => {
@@ -106,9 +137,78 @@ describe("routePlaces", () => {
     expect(places.map((place) => place.name)).toEqual(["Santa Monica", "Far End"]);
   });
 
+  it("adds the towns where hubs sit, in route order, from their first hub to their last", () => {
+    const places = routePlaces(route, [
+      { name: "Blythe", state: "CA", mile: 240 },
+      { name: "Blythe", state: "CA", mile: 235 },
+      { name: "Vernon", state: "CA", mile: 16 },
+    ]);
+    expect(places.map((place) => place.id)).toEqual([
+      "santa-monica-ca",
+      "los-angeles-ca",
+      "vernon-ca",
+      "blythe-ca",
+      "phoenix-az",
+      "springfield-az",
+      "springfield-az-2",
+      "far-end-fl",
+    ]);
+    const blythe = places.find((place) => place.id === "blythe-ca")!;
+    expect(blythe).toMatchObject({ mile: 235, span: [235, 240], population: null });
+  });
+
+  it("stretches a city over its own hubs, and leaves the ends where they are", () => {
+    const places = routePlaces(route, [
+      { name: "Phoenix", state: "AZ", mile: 378.3 },
+      { name: "Phoenix", state: "AZ", mile: 385.89 },
+      { name: "Santa Monica", state: "CA", mile: 3 },
+    ]);
+    expect(places.map((place) => place.id)).toEqual(routePlaces(route).map((place) => place.id));
+    expect(places.find((place) => place.id === "phoenix-az")).toMatchObject({
+      mile: 386,
+      span: [378.3, 386],
+    });
+    expect(places[0]).toMatchObject({ mile: 0, span: [0, 0] });
+  });
+
   it("makes URL keys from the name and state", () => {
     expect(placeId("St. Louis", "MO")).toBe("st-louis-mo");
     expect(placeId("Cañon City", "CO")).toBe("canon-city-co");
+  });
+});
+
+describe("stretchMiles", () => {
+  const places = routePlaces(
+    {
+      from: { name: "Start", state: "CA" },
+      to: { name: "End", state: "AZ" },
+      miles: 400,
+      cities: [{ name: "Middle", state: "CA", mile: 100 }],
+    },
+    [
+      { name: "Twin", state: "CA", mile: 235 },
+      { name: "Twin", state: "CA", mile: 240 },
+    ],
+  );
+  const place = (id: string) => places.find((entry) => entry.id === id)!;
+
+  it("takes a town of hubs whole, whichever way the stretch runs", () => {
+    expect(stretchMiles(place("start-ca"), place("twin-ca"))).toEqual({ fromMile: 0, toMile: 240 });
+    expect(stretchMiles(place("twin-ca"), place("end-az"))).toEqual({ fromMile: 235, toMile: 400 });
+    expect(stretchMiles(place("end-az"), place("twin-ca"))).toEqual({ fromMile: 400, toMile: 235 });
+    expect(stretchMiles(place("twin-ca"), place("middle-ca"))).toEqual({ fromMile: 240, toMile: 100 });
+  });
+
+  it("puts both hubs of a town inside a stretch that starts or ends there", () => {
+    const hubs = [at(235, { access: "account" }), at(240, { status: "announced" })];
+    for (const [from, to] of [
+      ["start-ca", "twin-ca"],
+      ["twin-ca", "end-az"],
+      ["end-az", "twin-ca"],
+    ]) {
+      const { fromMile, toMile } = stretchMiles(place(from), place(to));
+      expect(checkStretch(hubs, fromMile, toMile, 250, "fleet").stops).toHaveLength(2);
+    }
   });
 });
 
@@ -225,6 +325,14 @@ describe("checkStretch", () => {
     expect(check.legs).toHaveLength(1);
   });
 
+  it("keeps a hub placed at a city's center inside a stretch that ends at that city", () => {
+    // The city's mile is stored to a tenth; the hub's own mile lands a few hundredths past it.
+    const phoenix = at(385.89, { access: "unknown", status: "announced", coordsFrom: "city" });
+    expect(checkStretch([phoenix], 4.7, 385.9, 250, "any").stops).toHaveLength(1);
+    expect(checkStretch([phoenix], 385.9, 509, 250, "any").stops).toHaveLength(1);
+    expect(checkStretch([at(385.7)], 385.9, 509, 250, "any").stops).toHaveLength(0);
+  });
+
   it("counts a hub at From or To, which makes no leg of its own", () => {
     const check = checkStretch([at(5), at(300)], 5, 300, 400, "any");
     expect(check.usable).toBe(2);
@@ -242,6 +350,93 @@ describe("usableCounts", () => {
       at(500, { access: "any-truck" }),
     ];
     expect(usableCounts(placed, 0, 100)).toEqual({ any: 1, fleet: 2, tesla: 2 });
+  });
+});
+
+describe("answerLabel", () => {
+  it("is a label of at most 8 words for every driver", () => {
+    for (const driver of DRIVERS) {
+      expect(answerLabel(driver).split(/\s+/).length).toBeLessThanOrEqual(8);
+    }
+    expect(answerLabel("any")).toBe("Any truck: longest stretch without a hub");
+  });
+});
+
+describe("legMiles", () => {
+  it("gives whole miles, and says when hubs are under a mile apart", () => {
+    expect(legMiles(313.6)).toBe("314");
+    expect(legMiles(1234.4)).toBe("1,234");
+    expect(legMiles(0.2)).toBe("Under 1");
+  });
+});
+
+describe("routesSentence", () => {
+  it("states how many interstates pass an open hub, and one open to any truck, in 30 words or fewer", () => {
+    expect(routesSentence(25, 14, 9)).toBe(
+      "14 of the 25 interstates pass an open hub, and 9 pass one open to any truck.",
+    );
+    expect(routesSentence(25, 25, 25)).toBe(
+      "All 25 interstates pass an open hub, and each passes one open to any truck.",
+    );
+    expect(routesSentence(25, 3, 0)).toBe(
+      "3 of the 25 interstates pass an open hub, and none passes one open to any truck.",
+    );
+    expect(routesSentence(25, 0, 0)).toBe("None of the 25 interstates passes an open hub yet.");
+    for (const text of [routesSentence(25, 14, 9), routesSentence(25, 25, 25)]) {
+      expect(text.split(/\s+/).length).toBeLessThanOrEqual(30);
+    }
+  });
+});
+
+describe("stackMarkers", () => {
+  const options = { width: 300, pitch: 14 };
+
+  it("keeps apart dots on the line, and off the end ticks", () => {
+    expect(
+      stackMarkers(
+        [
+          { x: 50, usable: true },
+          { x: 150, usable: false },
+        ],
+        options,
+      ),
+    ).toEqual([0, 0]);
+    // A dot at the very start or end would sit on a tick, so it drops a lane.
+    expect(
+      stackMarkers(
+        [
+          { x: 0, usable: true },
+          { x: 300, usable: false },
+        ],
+        options,
+      ),
+    ).toEqual([1, 1]);
+  });
+
+  it("stacks crowded dots under the line, usable ones first", () => {
+    const xs = [10, 11, 12, 30];
+    const lanes = stackMarkers(
+      [
+        { x: 10, usable: false },
+        { x: 11, usable: true },
+        { x: 12, usable: true },
+        { x: 30, usable: false },
+      ],
+      options,
+    );
+    expect(lanes).toEqual([2, 0, 1, 0]);
+    // No two dots in one lane are closer than a dot's width.
+    for (let a = 0; a < xs.length; a += 1)
+      for (let b = a + 1; b < xs.length; b += 1)
+        if (lanes[a] === lanes[b]) expect(Math.abs(xs[a] - xs[b])).toBeGreaterThanOrEqual(14);
+  });
+
+  it("stops at the last lane", () => {
+    const lanes = stackMarkers(
+      Array.from({ length: 12 }, () => ({ x: 100, usable: false })),
+      { ...options, maxLanes: 4 },
+    );
+    expect(Math.max(...lanes)).toBe(3);
   });
 });
 

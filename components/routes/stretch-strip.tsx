@@ -2,7 +2,7 @@ import { Lamp } from "@/components/ui/lamps";
 import { cx } from "@/lib/cx";
 import { formatNumber, plural } from "@/lib/format";
 import { placeLabels } from "@/lib/corridors/strip";
-import { DRIVER_OPEN_TO, type Driver, type Leg, type StretchStop } from "@/lib/hubs/routes";
+import { DRIVER_OPEN_TO, stackMarkers, type Driver, type Leg, type StretchStop } from "@/lib/hubs/routes";
 
 /** A label on the strip: a place, at its miles from the start of the stretch. */
 export interface StripLabel {
@@ -35,24 +35,28 @@ export interface StretchStripProps<H extends StripHub> {
   note: string;
 }
 
-/** Widths the labels are laid out for: a wide card, and a phone. */
-const WIDE = 1000;
-const NARROW = 300;
+/**
+ * Widths the drawing is laid out for, each shown at its own screen size: a
+ * phone, a tablet and a wide card. Each is about the narrowest card that
+ * size of screen gives, so dots laid out for it never touch on a wider one.
+ */
+const LAYOUTS = [
+  { width: 300, className: "sm:hidden" },
+  { width: 520, className: "hidden sm:block lg:hidden" },
+  { width: 1000, className: "hidden lg:block" },
+] as const;
+
+/** The line's center, from the top of the drawing. */
+const LINE = 48;
+/** The space one dot takes, across and down. */
+const PITCH = 14;
 /** Approximate width of a label in the 13px `note` face. */
 const labelWidth = (text: string) => text.length * 7 + 2;
+const BRACKET_TEXT = "Longest stretch";
+const BRACKET_TEXT_WIDTH = BRACKET_TEXT.length * 8;
 const pct = (at: number, length: number) => `${length > 0 ? (at / length) * 100 : 0}%`;
 
-function Labels({
-  labels,
-  length,
-  width,
-  className,
-}: {
-  labels: StripLabel[];
-  length: number;
-  width: number;
-  className: string;
-}) {
+function Labels({ labels, length, width }: { labels: StripLabel[]; length: number; width: number }) {
   const placed = placeLabels(
     labels.map((label) => ({
       at: length > 0 ? (label.at / length) * width : 0,
@@ -63,7 +67,7 @@ function Labels({
     { lanes: 1, gap: 14, min: 0, max: width },
   );
   return (
-    <div aria-hidden className={className}>
+    <>
       {placed.map(({ item, at }) => (
         <div key={item.key}>
           <span
@@ -78,6 +82,77 @@ function Labels({
           />
         </div>
       ))}
+    </>
+  );
+}
+
+function Drawing<H extends StripHub>({
+  width,
+  className,
+  labels,
+  stops,
+  length,
+  longest,
+}: {
+  width: number;
+  className: string;
+  labels: StripLabel[];
+  stops: StretchStop<H>[];
+  length: number;
+  longest: Leg<H>;
+}) {
+  const lanes = stackMarkers(
+    stops.map((stop) => ({ x: length > 0 ? (stop.at / length) * width : 0, usable: stop.usable })),
+    { width, pitch: PITCH },
+  );
+  const deepest = Math.max(0, ...lanes);
+  const bracketTop = LINE + 24 + deepest * PITCH;
+  // The words under the bracket stay inside the strip, even when the stretch they name is at an end.
+  const middle = length > 0 ? ((longest.from + longest.miles / 2) / length) * width : width / 2;
+  const half = BRACKET_TEXT_WIDTH / 2;
+  const textAt = Math.min(Math.max(middle, half), width - half);
+  // Other hubs under usable ones, so a usable hub at the same mile stays visible.
+  const drawn = stops
+    .map((stop, index) => ({ stop, lane: lanes[index] }))
+    .sort((a, b) => Number(a.stop.usable) - Number(b.stop.usable));
+
+  return (
+    <div aria-hidden className={cx("relative", className)} style={{ height: bracketTop + 44 }}>
+      <Labels labels={labels} length={length} width={width} />
+
+      {/* The stretch, end to end. */}
+      <span className="absolute top-[47px] right-0 left-0 h-0.5 bg-ink-3" />
+      <span className="absolute top-[41px] left-0 h-3.5 w-0.5 -translate-x-1/2 bg-ink" />
+      <span className="absolute top-[41px] right-0 h-3.5 w-0.5 translate-x-1/2 bg-ink" />
+
+      {drawn.map(({ stop, lane }) => (
+        <span
+          key={stop.hub.slug}
+          className={cx(
+            "absolute -translate-x-1/2 -translate-y-1/2 rounded-full",
+            stop.usable
+              ? "z-20 size-3 bg-hd shadow-[0_0_0_2px_var(--panel),0_0_16px_2px_color-mix(in_oklab,var(--hd)_45%,transparent)]"
+              : "z-10 size-2.5 border-[1.5px] border-hd bg-panel",
+          )}
+          style={{ left: pct(stop.at, length), top: LINE + lane * PITCH }}
+        />
+      ))}
+
+      {/* The longest stretch with no usable hub, named in words: the figure above gives its miles. */}
+      <div
+        className="absolute h-4"
+        style={{ top: bracketTop, left: pct(longest.from, length), width: pct(longest.miles, length) }}
+      >
+        <span className="absolute top-0 left-0 h-4 w-px bg-ink" />
+        <span className="absolute top-0 right-0 h-4 w-px bg-ink" />
+        <span className="absolute inset-x-0 top-2 h-px bg-ink" />
+      </div>
+      <span
+        className="absolute -translate-x-1/2 text-sm font-medium whitespace-nowrap"
+        style={{ top: bracketTop + 22, left: `${(textAt / width) * 100}%` }}
+      >
+        {BRACKET_TEXT}
+      </span>
     </div>
   );
 }
@@ -85,57 +160,29 @@ function Labels({
 /**
  * The stretch drawn as one straight line from From to To, scaled by miles:
  * places along it, each hub at its mile (filled where the driver may use it,
- * hollow otherwise), and a dimension line over the longest stretch with no
- * usable hub.
+ * hollow otherwise, stacked under the line where hubs crowd), and a bracket
+ * under the longest stretch with no usable hub.
  */
 export function StretchStrip<H extends StripHub>(props: StretchStripProps<H>) {
   const { routeName, fromName, toName, length, labels, stops, longest, longestMiles, usable, driver, note } =
     props;
-  // Other hubs under usable ones, so a usable hub at the same mile stays visible.
-  const drawn = [...stops].sort((a, b) => Number(a.usable) - Number(b.usable));
   const openTo = DRIVER_OPEN_TO[driver];
   const summary = `${routeName} from ${fromName} to ${toName}, ${formatNumber(Math.round(length))} miles, with ${plural(usable, "hub")} open to ${openTo} and ${plural(stops.length - usable, "other hub")}. The longest stretch with none is ${formatNumber(longestMiles)} miles.`;
 
   return (
     <figure className="flex min-w-0 flex-col border border-line-strong bg-panel">
-      <div className="px-6 pt-5 pb-3 sm:px-8">
-        <div role="img" aria-label={summary} className="relative h-[124px]">
-          <Labels labels={labels} length={length} width={WIDE} className="hidden sm:block" />
-          <Labels labels={labels} length={length} width={NARROW} className="sm:hidden" />
-
-          {/* The stretch, end to end. */}
-          <span aria-hidden className="absolute top-[47px] right-0 left-0 h-0.5 bg-ink-3" />
-          <span aria-hidden className="absolute top-[40px] left-0 h-4 w-0.5 -translate-x-1/2 bg-ink" />
-          <span aria-hidden className="absolute top-[40px] right-0 h-4 w-0.5 translate-x-1/2 bg-ink" />
-
-          {drawn.map((stop) => (
-            <span
-              key={stop.hub.slug}
-              aria-hidden
-              className={cx(
-                "absolute top-12 -translate-x-1/2 -translate-y-1/2 rounded-full",
-                stop.usable
-                  ? "z-20 size-3 bg-hd shadow-[0_0_0_2px_var(--panel),0_0_16px_2px_color-mix(in_oklab,var(--hd)_45%,transparent)]"
-                  : "z-10 size-2.5 border-[1.5px] border-hd bg-panel",
-              )}
-              style={{ left: pct(stop.at, length) }}
-            />
-          ))}
-
-          {/* The longest stretch with no usable hub. */}
-          <div
-            aria-hidden
-            className="absolute top-[72px] h-4"
-            style={{ left: pct(longest.from, length), width: pct(longest.miles, length) }}
-          >
-            <span className="absolute top-0 left-0 h-4 w-px bg-ink" />
-            <span className="absolute top-0 right-0 h-4 w-px bg-ink" />
-            <span className="absolute inset-x-0 top-2 h-px bg-ink" />
-            <span className="num absolute top-6 left-1/2 -translate-x-1/2 text-sm font-medium whitespace-nowrap">
-              {formatNumber(longestMiles)} mi
-            </span>
-          </div>
-        </div>
+      <div role="img" aria-label={summary} className="px-6 pt-5 pb-1 sm:px-8">
+        {LAYOUTS.map((layout) => (
+          <Drawing
+            key={layout.width}
+            width={layout.width}
+            className={layout.className}
+            labels={labels}
+            stops={stops}
+            length={length}
+            longest={longest}
+          />
+        ))}
       </div>
       <figcaption className="note mt-auto flex flex-wrap items-center gap-x-5 gap-y-1.5 border-t border-line-strong px-5 py-3 sm:px-8">
         <span className="flex items-center gap-2">
