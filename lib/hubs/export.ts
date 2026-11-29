@@ -102,8 +102,12 @@ export interface ApiFederal {
   records: ApiFederalRecord[];
 }
 
-/** A hub as the API publishes it: the record in data/hubs/hubs.json, its page and its federal label. */
-export type ApiHub = Hub & { url: string; federal: ApiFederal };
+/**
+ * A hub as the API publishes it: the record in data/hubs/hubs.json, its page
+ * and its federal label. `notes` are the researchers' working notes, for
+ * maintainers; they stay in the file and out of every payload and page.
+ */
+export type ApiHub = Omit<Hub, "notes"> & { url: string; federal: ApiFederal };
 
 /** What every hub payload says about itself. */
 export interface HubPayloadMeta {
@@ -137,8 +141,15 @@ export function toApiFederal(label: FederalLabel): ApiFederal {
   };
 }
 
+/** The record as it may be published: everything but the working notes. */
+function published(hub: Hub): Omit<Hub, "notes"> {
+  const copy: Partial<Hub> = { ...hub };
+  delete copy.notes;
+  return copy as Omit<Hub, "notes">;
+}
+
 export function toApiHub(hub: Hub, label: FederalLabel, base: string): ApiHub {
-  return { ...hub, url: hubPageUrl(base, hub.slug), federal: toApiFederal(label) };
+  return { ...published(hub), url: hubPageUrl(base, hub.slug), federal: toApiFederal(label) };
 }
 
 /** The label a hub gets when none was computed for it. */

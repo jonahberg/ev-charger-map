@@ -116,6 +116,17 @@ describe("lists", () => {
     expect(geo.features[1].geometry).toBeNull();
   });
 
+  it("leaves the researchers' working notes out of every payload", () => {
+    const noted = [hub({ slug: "a", notes: "LEAST SURE. No page I opened says so." })];
+    const noteLabels = federalLabels(noted, []);
+    expect(toApiHub(noted[0], noteLabels.a, meta.base)).not.toHaveProperty("notes");
+    expect(JSON.parse(hubsJson(noted, noteLabels, meta, q)).hubs[0]).not.toHaveProperty("notes");
+    expect(JSON.parse(hubsGeoJson(noted, noteLabels, meta, q)).features[0].properties).not.toHaveProperty(
+      "notes",
+    );
+    expect(hubsCsv(noted, noteLabels, meta)).not.toContain("LEAST SURE");
+  });
+
   it("gives an unlabeled hub the not yet checked label", () => {
     const json = JSON.parse(hubsJson(hubs, {}, meta, q));
     expect(json.hubs[0].federal).toMatchObject({ kind: "not-checked", label: "Not yet checked" });

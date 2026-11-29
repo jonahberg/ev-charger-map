@@ -63,7 +63,11 @@ export default async function HubPage({ params }: Props) {
         <Card className="p-5">
           <CardTitle title="Who can use it" />
           <p className="mt-3 text-lg font-medium">{ACCESS_LABEL[hub.access]}</p>
-          {hub.accessNote ? <p className="mt-1.5 max-w-[60ch] text-ink-2">{hub.accessNote}</p> : null}
+          {hub.accessNote ? (
+            <p className="mt-1.5 max-w-[60ch] text-ink-2">
+              <q>{hub.accessNote}</q>
+            </p>
+          ) : null}
         </Card>
 
         <Card className="p-5">
