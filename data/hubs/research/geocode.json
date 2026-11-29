@@ -1,0 +1,79 @@
+{
+  "130 interstate exchange way, ellabell, ga": {
+    "query": "130 Interstate Exchange Way, Ellabell, GA",
+    "lat": null,
+    "lng": null,
+    "matched": null,
+    "asked": "2026-11-28"
+  },
+  "1820 rock cut rd, conley, ga": {
+    "query": "1820 Rock Cut Road, Conley, GA",
+    "lat": 33.63996579781,
+    "lng": -84.329682749384,
+    "matched": "1820 ROCK CUT PL, CONLEY, GA, 30288",
+    "asked": "2026-11-28"
+  },
+  "18434 valley blvd, bloomington, ca": {
+    "query": "18434 Valley Blvd, Bloomington, CA",
+    "lat": 34.070528204044,
+    "lng": -117.40210435675,
+    "matched": "18434 VALLEY BLVD, BLOOMINGTON, CA, 92316",
+    "asked": "2026-11-28"
+  },
+  "2175 s town e blvd, mesquite, tx": {
+    "query": "2175 S Town East Blvd, Mesquite, TX",
+    "lat": 32.788663564711,
+    "lng": -96.654523193901,
+    "matched": "2175 TOWNEAST BLVD, MESQUITE, TX, 75149",
+    "asked": "2026-11-28"
+  },
+  "2571 n front st, fort stockton, tx": {
+    "query": "2571 N Front St, Fort Stockton, TX",
+    "lat": 30.905896720551,
+    "lng": -102.884277523969,
+    "matched": "2571 N FRONT ST, FORT STOCKTON, TX, 79735",
+    "asked": "2026-11-28"
+  },
+  "260 pico ave, long beach, ca": {
+    "query": "260 Pico Ave, Long Beach, CA",
+    "lat": 33.768177387077,
+    "lng": -118.209327674864,
+    "matched": "260 PICO AVE, LONG BEACH, CA, 90802",
+    "asked": "2026-11-28"
+  },
+  "3812 e craig rd, north las vegas, nv": {
+    "query": "3812 E. Craig Road, North Las Vegas, NV",
+    "lat": 36.240395629528,
+    "lng": -115.097351200911,
+    "matched": "3812 E CRAIG RD, NORTH LAS VEGAS, NV, 89030",
+    "asked": "2026-11-28"
+  },
+  "4265 e guasti rd, ontario, ca": {
+    "query": "4265 E Guasti Road, Ontario, CA",
+    "lat": 34.064089675087,
+    "lng": -117.55949723341,
+    "matched": "4265 E GUASTI RD, ONTARIO, CA, 91761",
+    "asked": "2026-11-28"
+  },
+  "626 isis ave, inglewood, ca": {
+    "query": "626 Isis Ave, Inglewood, CA",
+    "lat": null,
+    "lng": null,
+    "matched": null,
+    "asked": "2026-11-28"
+  },
+  "8831 aviation blvd, inglewood, ca": {
+    "query": "8831 Aviation Blvd, Inglewood, CA",
+    "lat": 33.956934102535,
+    "lng": -118.377102260825,
+    "matched": "8831 AVIATION BLVD, INGLEWOOD, CA, 90301",
+    "asked": "2026-11-28"
+  },
+  "979 e paige ave, tulare, ca": {
+    "query": "979 E. Paige Ave., Tulare, CA",
+    "lat": 36.182070442458,
+    "lng": -119.33300530513,
+    "matched": "979 E PAIGE AVE, TULARE, CA, 93274",
+    "asked": "2026-11-28"
+  }
+}

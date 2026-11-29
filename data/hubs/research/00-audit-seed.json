@@ -1,0 +1,1059 @@
+{
+  "note": "Seeded from audit/q3_known_hubs_lookup.csv on 2026-11-28. Each quote is the audit's summary of its source, not the source's own words; replace these records with researched ones.",
+  "records": [
+    {
+      "name": "Port of Long Beach",
+      "operator": "WattEV",
+      "host": null,
+      "street": "2410 Pier A Way",
+      "city": "Long Beach",
+      "state": "CA",
+      "lat": null,
+      "lng": null,
+      "coordsFrom": null,
+      "status": "open",
+      "opened": null,
+      "expected": null,
+      "access": "any-truck",
+      "accessNote": "24/7",
+      "chargers": [
+        {
+          "count": 26,
+          "connector": "CCS",
+          "kw": 360
+        }
+      ],
+      "pullThrough": null,
+      "trailerNote": null,
+      "sources": [
+        {
+          "url": "https://wattev.wattsystems.com/locations",
+          "publisher": "Watt Systems, Inc. (WattEV)",
+          "kind": "operator-page",
+          "published": null,
+          "read": "2026-11-28",
+          "supports": "status, access and chargers",
+          "quote": "26 CCS 240-360 kW; MCS coming soon"
+        }
+      ],
+      "confidence": "confirmed",
+      "notes": "The operator says MCS is coming soon."
+    },
+    {
+      "name": "San Bernardino",
+      "operator": "WattEV",
+      "host": null,
+      "street": "1388 S. E Street",
+      "city": "San Bernardino",
+      "state": "CA",
+      "lat": null,
+      "lng": null,
+      "coordsFrom": null,
+      "status": "open",
+      "opened": null,
+      "expected": null,
+      "access": "any-truck",
+      "accessNote": "24/7",
+      "chargers": [
+        {
+          "count": 54,
+          "connector": "CCS",
+          "kw": 360
+        },
+        {
+          "count": 6,
+          "connector": "MCS",
+          "kw": 1200
+        }
+      ],
+      "pullThrough": null,
+      "trailerNote": null,
+      "sources": [
+        {
+          "url": "https://wattev.wattsystems.com/locations",
+          "publisher": "Watt Systems, Inc. (WattEV)",
+          "kind": "operator-page",
+          "published": null,
+          "read": "2026-11-28",
+          "supports": "status, access and chargers",
+          "quote": "54 CCS 240-360 kW + 6 MCS 1.2 MW"
+        }
+      ],
+      "confidence": "confirmed",
+      "notes": null
+    },
+    {
+      "name": "Gardena",
+      "operator": "WattEV",
+      "host": null,
+      "street": "14611 S Broadway",
+      "city": "Gardena",
+      "state": "CA",
+      "lat": null,
+      "lng": null,
+      "coordsFrom": null,
+      "status": "open",
+      "opened": null,
+      "expected": null,
+      "access": "reservation",
+      "accessNote": null,
+      "chargers": [
+        {
+          "count": 12,
+          "connector": "CCS",
+          "kw": 360
+        }
+      ],
+      "pullThrough": null,
+      "trailerNote": null,
+      "sources": [
+        {
+          "url": "https://wattev.wattsystems.com/locations",
+          "publisher": "Watt Systems, Inc. (WattEV)",
+          "kind": "operator-page",
+          "published": null,
+          "read": "2026-11-28",
+          "supports": "status, access and chargers",
+          "quote": "12 CCS 360 kW"
+        }
+      ],
+      "confidence": "confirmed",
+      "notes": null
+    },
+    {
+      "name": "Bakersfield",
+      "operator": "WattEV",
+      "host": null,
+      "street": "18836 Highway 65",
+      "city": "Bakersfield",
+      "state": "CA",
+      "lat": null,
+      "lng": null,
+      "coordsFrom": null,
+      "status": "open",
+      "opened": null,
+      "expected": null,
+      "access": "any-truck",
+      "accessNote": "24/7",
+      "chargers": [
+        {
+          "count": 47,
+          "connector": "CCS",
+          "kw": 360
+        },
+        {
+          "count": 3,
+          "connector": "MCS",
+          "kw": 1200
+        }
+      ],
+      "pullThrough": null,
+      "trailerNote": null,
+      "sources": [
+        {
+          "url": "https://wattev.wattsystems.com/locations",
+          "publisher": "Watt Systems, Inc. (WattEV)",
+          "kind": "operator-page",
+          "published": null,
+          "read": "2026-11-28",
+          "supports": "status, access and chargers",
+          "quote": "47 CCS 240-360 kW + 3 MCS 1.2 MW"
+        }
+      ],
+      "confidence": "confirmed",
+      "notes": null
+    },
+    {
+      "name": "Vernon",
+      "operator": "WattEV",
+      "host": null,
+      "street": "4199 Bandini Blvd",
+      "city": "Vernon",
+      "state": "CA",
+      "lat": null,
+      "lng": null,
+      "coordsFrom": null,
+      "status": "open",
+      "opened": null,
+      "expected": null,
+      "access": "reservation",
+      "accessNote": null,
+      "chargers": [
+        {
+          "count": 4,
+          "connector": "CCS",
+          "kw": 240
+        },
+        {
+          "count": 1,
+          "connector": "MCS",
+          "kw": null
+        }
+      ],
+      "pullThrough": null,
+      "trailerNote": null,
+      "sources": [
+        {
+          "url": "https://wattev.wattsystems.com/locations",
+          "publisher": "Watt Systems, Inc. (WattEV)",
+          "kind": "operator-page",
+          "published": null,
+          "read": "2026-11-28",
+          "supports": "status, access and chargers",
+          "quote": "4 CCS 240 kW + 1 MCS"
+        }
+      ],
+      "confidence": "confirmed",
+      "notes": null
+    },
+    {
+      "name": "Oxnard",
+      "operator": "WattEV",
+      "host": null,
+      "street": "3898 Carnegie St",
+      "city": "Oxnard",
+      "state": "CA",
+      "lat": null,
+      "lng": null,
+      "coordsFrom": null,
+      "status": "open",
+      "opened": null,
+      "expected": null,
+      "access": "reservation",
+      "accessNote": null,
+      "chargers": [
+        {
+          "count": 10,
+          "connector": "CCS",
+          "kw": 240
+        },
+        {
+          "count": 2,
+          "connector": "MCS",
+          "kw": null
+        }
+      ],
+      "pullThrough": null,
+      "trailerNote": null,
+      "sources": [
+        {
+          "url": "https://wattev.wattsystems.com/locations",
+          "publisher": "Watt Systems, Inc. (WattEV)",
+          "kind": "operator-page",
+          "published": null,
+          "read": "2026-11-28",
+          "supports": "status, access and chargers",
+          "quote": "10 CCS 240 kW + 2 MCS"
+        }
+      ],
+      "confidence": "confirmed",
+      "notes": null
+    },
+    {
+      "name": "Fresno",
+      "operator": "WattEV",
+      "host": null,
+      "street": "4131 S Chestnut Ave",
+      "city": "Fresno",
+      "state": "CA",
+      "lat": null,
+      "lng": null,
+      "coordsFrom": null,
+      "status": "open",
+      "opened": null,
+      "expected": null,
+      "access": "any-truck",
+      "accessNote": "24/7",
+      "chargers": [
+        {
+          "count": 15,
+          "connector": "CCS",
+          "kw": 240
+        },
+        {
+          "count": 7,
+          "connector": "MCS",
+          "kw": null
+        }
+      ],
+      "pullThrough": null,
+      "trailerNote": null,
+      "sources": [
+        {
+          "url": "https://wattev.wattsystems.com/locations",
+          "publisher": "Watt Systems, Inc. (WattEV)",
+          "kind": "operator-page",
+          "published": null,
+          "read": "2026-11-28",
+          "supports": "status, access and chargers",
+          "quote": "15 CCS 240 kW + 7 MCS"
+        }
+      ],
+      "confidence": "confirmed",
+      "notes": null
+    },
+    {
+      "name": "Port of Oakland",
+      "operator": "WattEV",
+      "host": null,
+      "street": "8407 Edgewater Dr",
+      "city": "Oakland",
+      "state": "CA",
+      "lat": null,
+      "lng": null,
+      "coordsFrom": null,
+      "status": "open",
+      "opened": null,
+      "expected": null,
+      "access": "any-truck",
+      "accessNote": "24/7",
+      "chargers": [
+        {
+          "count": 25,
+          "connector": "CCS",
+          "kw": 240
+        },
+        {
+          "count": 7,
+          "connector": "MCS",
+          "kw": null
+        }
+      ],
+      "pullThrough": null,
+      "trailerNote": null,
+      "sources": [
+        {
+          "url": "https://wattev.wattsystems.com/locations",
+          "publisher": "Watt Systems, Inc. (WattEV)",
+          "kind": "operator-page",
+          "published": null,
+          "read": "2026-11-28",
+          "supports": "status, access and chargers",
+          "quote": "25 CCS 240 kW + 7 MCS"
+        }
+      ],
+      "confidence": "confirmed",
+      "notes": null
+    },
+    {
+      "name": "Blythe",
+      "operator": "WattEV",
+      "host": null,
+      "street": null,
+      "city": "Blythe",
+      "state": "CA",
+      "lat": null,
+      "lng": null,
+      "coordsFrom": null,
+      "status": "building",
+      "opened": null,
+      "expected": null,
+      "access": "unknown",
+      "accessNote": null,
+      "chargers": [],
+      "pullThrough": null,
+      "trailerNote": null,
+      "sources": [
+        {
+          "url": "https://wattev.wattsystems.com/locations",
+          "publisher": "Watt Systems, Inc. (WattEV)",
+          "kind": "operator-page",
+          "published": null,
+          "read": "2026-11-28",
+          "supports": "status, access and chargers",
+          "quote": "I-10 corridor"
+        }
+      ],
+      "confidence": "confirmed",
+      "notes": "The operator lists it as under development on the I-10 corridor."
+    },
+    {
+      "name": "Greenlane Center Colton",
+      "operator": "Greenlane",
+      "host": null,
+      "street": "1650 Fairway Drive",
+      "city": "Colton",
+      "state": "CA",
+      "lat": null,
+      "lng": null,
+      "coordsFrom": null,
+      "status": "open",
+      "opened": null,
+      "expected": null,
+      "access": "any-truck",
+      "accessNote": "Open 24/7 on the public network",
+      "chargers": [
+        {
+          "count": 12,
+          "connector": "CCS",
+          "kw": 400
+        },
+        {
+          "count": 29,
+          "connector": "CCS",
+          "kw": 240
+        }
+      ],
+      "pullThrough": 12,
+      "trailerNote": "The 29 chargers at 240 kW are bobtail spaces.",
+      "sources": [
+        {
+          "url": "https://www.drivegreenlane.com/locations/",
+          "publisher": "Greenlane",
+          "kind": "operator-page",
+          "published": null,
+          "read": "2026-11-28",
+          "supports": "status, access and chargers",
+          "quote": "12 x 400 kW CCS pull-through + 29 x 240 kW CCS bobtail"
+        }
+      ],
+      "confidence": "confirmed",
+      "notes": null
+    },
+    {
+      "name": "Blythe",
+      "operator": "Greenlane",
+      "host": null,
+      "street": "241 S Neighbours Blvd",
+      "city": "Blythe",
+      "state": "CA",
+      "lat": null,
+      "lng": null,
+      "coordsFrom": null,
+      "status": "open",
+      "opened": null,
+      "expected": null,
+      "access": "account",
+      "accessNote": "Open to select customers",
+      "chargers": [
+        {
+          "count": 1,
+          "connector": null,
+          "kw": null
+        }
+      ],
+      "pullThrough": 1,
+      "trailerNote": null,
+      "sources": [
+        {
+          "url": "https://www.drivegreenlane.com/locations/",
+          "publisher": "Greenlane",
+          "kind": "operator-page",
+          "published": null,
+          "read": "2026-11-28",
+          "supports": "status, access and chargers",
+          "quote": "1 pull-through charger; more coming"
+        }
+      ],
+      "confidence": "confirmed",
+      "notes": "The operator says more chargers are coming."
+    },
+    {
+      "name": "Rancho Dominguez MD/HD hub",
+      "operator": "Terawatt Infrastructure",
+      "host": null,
+      "street": null,
+      "city": "Rancho Dominguez",
+      "state": "CA",
+      "lat": null,
+      "lng": null,
+      "coordsFrom": null,
+      "status": "open",
+      "opened": "2025-04-17",
+      "expected": null,
+      "access": "account",
+      "accessNote": "Private, shared among multiple fleets",
+      "chargers": [
+        {
+          "count": 20,
+          "connector": null,
+          "kw": null
+        }
+      ],
+      "pullThrough": true,
+      "trailerNote": "Pull-through and bobtail stalls.",
+      "sources": [
+        {
+          "url": "https://terawattinfrastructure.com/blog/terawatt-opens-its-first-medium--and-heavy-duty-ev-charging-site-in-california",
+          "publisher": "Terawatt Infrastructure",
+          "kind": "operator-release",
+          "published": null,
+          "read": "2026-11-28",
+          "supports": "status, access and chargers",
+          "quote": "20 pull-through and bobtail DC stalls, 7 MW"
+        }
+      ],
+      "confidence": "confirmed",
+      "notes": "A 7 MW site."
+    },
+    {
+      "name": "Rialto I-10 hub",
+      "operator": "Terawatt Infrastructure",
+      "host": null,
+      "street": null,
+      "city": "Rialto",
+      "state": "CA",
+      "lat": null,
+      "lng": null,
+      "coordsFrom": null,
+      "status": "open",
+      "opened": "2025-11-14",
+      "expected": null,
+      "access": "unknown",
+      "accessNote": "Fleet-oriented and gated; public access not stated",
+      "chargers": [
+        {
+          "count": 18,
+          "connector": null,
+          "kw": 350
+        }
+      ],
+      "pullThrough": 18,
+      "trailerNote": null,
+      "sources": [
+        {
+          "url": "https://www.prnewswire.com/news-releases/terawatt-infrastructure-opens-heavy-duty-charging-site-on-i-10-in-rialto-302615041.html",
+          "publisher": "Terawatt Infrastructure via PR Newswire",
+          "kind": "operator-release",
+          "published": null,
+          "read": "2026-11-28",
+          "supports": "status, access and chargers",
+          "quote": "18 pull-through DC stalls x 350 kW"
+        }
+      ],
+      "confidence": "confirmed",
+      "notes": null
+    },
+    {
+      "name": "FM Harbor",
+      "operator": "Forum Mobility",
+      "host": null,
+      "street": "260 Pico Ave",
+      "city": "Long Beach",
+      "state": "CA",
+      "lat": null,
+      "lng": null,
+      "coordsFrom": null,
+      "status": "open",
+      "opened": null,
+      "expected": null,
+      "access": "reservation",
+      "accessNote": null,
+      "chargers": [
+        {
+          "count": 44,
+          "connector": "CCS",
+          "kw": 360
+        },
+        {
+          "count": 2,
+          "connector": "MCS",
+          "kw": null
+        }
+      ],
+      "pullThrough": null,
+      "trailerNote": null,
+      "sources": [
+        {
+          "url": "https://forummobility.com/network-map/",
+          "publisher": "Forum Mobility",
+          "kind": "operator-page",
+          "published": null,
+          "read": "2026-11-28",
+          "supports": "status, access and chargers",
+          "quote": "44 CCS 360 kW + 2 MCS, 9 MW"
+        }
+      ],
+      "confidence": "confirmed",
+      "notes": "A 9 MW site."
+    },
+    {
+      "name": "Pilot #1390",
+      "operator": "Tesla",
+      "host": "Pilot Company",
+      "street": "130 Interstate Exchange Way",
+      "city": "Ellabell",
+      "state": "GA",
+      "lat": null,
+      "lng": null,
+      "coordsFrom": null,
+      "status": "open",
+      "opened": "2026-10-08",
+      "expected": null,
+      "access": "maker-network",
+      "accessNote": "Tesla Semi network",
+      "chargers": [
+        {
+          "count": 6,
+          "connector": "Megacharger",
+          "kw": 1200
+        }
+      ],
+      "pullThrough": null,
+      "trailerNote": null,
+      "sources": [
+        {
+          "url": "https://newsroom.pilotcompany.com/pilot-and-tesla-open-first-megacharger-site-announce-three-additional-locations-opening-soon/",
+          "publisher": "Pilot Company newsroom",
+          "kind": "host-release",
+          "published": null,
+          "read": "2026-11-28",
+          "supports": "status, access and chargers",
+          "quote": "6 stalls up to 1.2 MW"
+        }
+      ],
+      "confidence": "confirmed",
+      "notes": null
+    },
+    {
+      "name": "Flying J #1071",
+      "operator": "Tesla",
+      "host": "Pilot Company",
+      "street": "979 E. Paige Ave",
+      "city": "Tulare",
+      "state": "CA",
+      "lat": null,
+      "lng": null,
+      "coordsFrom": null,
+      "status": "building",
+      "opened": null,
+      "expected": "2026-10-09",
+      "access": "maker-network",
+      "accessNote": "Tesla Semi network",
+      "chargers": [
+        {
+          "count": null,
+          "connector": "Megacharger",
+          "kw": null
+        }
+      ],
+      "pullThrough": null,
+      "trailerNote": null,
+      "sources": [
+        {
+          "url": "https://newsroom.pilotcompany.com/pilot-and-tesla-open-first-megacharger-site-announce-three-additional-locations-opening-soon/",
+          "publisher": "Pilot Company newsroom",
+          "kind": "host-release",
+          "published": null,
+          "read": "2026-11-28",
+          "supports": "status, access and chargers",
+          "quote": "Megacharger stalls"
+        }
+      ],
+      "confidence": "confirmed",
+      "notes": "Pilot's release gave October 9, 2026 as the opening day; no source read since says it opened."
+    },
+    {
+      "name": "Flying J #553",
+      "operator": "Tesla",
+      "host": "Pilot Company",
+      "street": "2571 N Front St",
+      "city": "Fort Stockton",
+      "state": "TX",
+      "lat": null,
+      "lng": null,
+      "coordsFrom": null,
+      "status": "building",
+      "opened": null,
+      "expected": null,
+      "access": "maker-network",
+      "accessNote": "Access not stated",
+      "chargers": [
+        {
+          "count": null,
+          "connector": "Megacharger",
+          "kw": null
+        }
+      ],
+      "pullThrough": null,
+      "trailerNote": null,
+      "sources": [
+        {
+          "url": "https://newsroom.pilotcompany.com/pilot-and-tesla-open-first-megacharger-site-announce-three-additional-locations-opening-soon/",
+          "publisher": "Pilot Company newsroom",
+          "kind": "host-release",
+          "published": null,
+          "read": "2026-11-28",
+          "supports": "status, access and chargers",
+          "quote": "Megacharger"
+        }
+      ],
+      "confidence": "confirmed",
+      "notes": "Pilot's release says it is near completion."
+    },
+    {
+      "name": "Pilot #341",
+      "operator": "Tesla",
+      "host": "Pilot Company",
+      "street": "3812 E. Craig Road",
+      "city": "North Las Vegas",
+      "state": "NV",
+      "lat": null,
+      "lng": null,
+      "coordsFrom": null,
+      "status": "building",
+      "opened": null,
+      "expected": null,
+      "access": "maker-network",
+      "accessNote": "Access not stated",
+      "chargers": [
+        {
+          "count": null,
+          "connector": "Megacharger",
+          "kw": null
+        }
+      ],
+      "pullThrough": null,
+      "trailerNote": null,
+      "sources": [
+        {
+          "url": "https://newsroom.pilotcompany.com/pilot-and-tesla-open-first-megacharger-site-announce-three-additional-locations-opening-soon/",
+          "publisher": "Pilot Company newsroom",
+          "kind": "host-release",
+          "published": null,
+          "read": "2026-11-28",
+          "supports": "status, access and chargers",
+          "quote": "Megacharger"
+        }
+      ],
+      "confidence": "confirmed",
+      "notes": "Pilot's release says it is near completion."
+    },
+    {
+      "name": "LAX yard, 626 Isis Ave",
+      "operator": "Zeem Solutions",
+      "host": null,
+      "street": "626 Isis Ave",
+      "city": "Inglewood",
+      "state": "CA",
+      "lat": null,
+      "lng": null,
+      "coordsFrom": null,
+      "status": "open",
+      "opened": null,
+      "expected": null,
+      "access": "account",
+      "accessNote": "Shared capacity",
+      "chargers": [
+        {
+          "count": 26,
+          "connector": null,
+          "kw": null
+        }
+      ],
+      "pullThrough": null,
+      "trailerNote": null,
+      "sources": [
+        {
+          "url": "https://zeemsolutions.com/where-to-charge/",
+          "publisher": "Zeem Solutions",
+          "kind": "operator-page",
+          "published": null,
+          "read": "2026-11-28",
+          "supports": "status, access and chargers",
+          "quote": "26 DC fast + 35 L2, Class 1-8"
+        }
+      ],
+      "confidence": "confirmed",
+      "notes": "Also 35 Level 2 chargers. Serves Class 1 to 8."
+    },
+    {
+      "name": "LAX yard, 8831 Aviation Blvd",
+      "operator": "Zeem Solutions",
+      "host": null,
+      "street": "8831 Aviation Blvd",
+      "city": "Inglewood",
+      "state": "CA",
+      "lat": null,
+      "lng": null,
+      "coordsFrom": null,
+      "status": "open",
+      "opened": null,
+      "expected": null,
+      "access": "account",
+      "accessNote": "Shared capacity",
+      "chargers": [
+        {
+          "count": 52,
+          "connector": null,
+          "kw": null
+        }
+      ],
+      "pullThrough": null,
+      "trailerNote": null,
+      "sources": [
+        {
+          "url": "https://zeemsolutions.com/where-to-charge/",
+          "publisher": "Zeem Solutions",
+          "kind": "operator-page",
+          "published": null,
+          "read": "2026-11-28",
+          "supports": "status, access and chargers",
+          "quote": "52 DC fast + 18 L2, Class 1-8"
+        }
+      ],
+      "confidence": "confirmed",
+      "notes": "Also 18 Level 2 chargers. Serves Class 1 to 8."
+    },
+    {
+      "name": "Electric Island",
+      "operator": "Daimler Truck North America and Portland General Electric",
+      "host": null,
+      "street": null,
+      "city": "Portland",
+      "state": "OR",
+      "lat": null,
+      "lng": null,
+      "coordsFrom": null,
+      "status": "open",
+      "opened": null,
+      "expected": null,
+      "access": "any-truck",
+      "accessNote": "Public",
+      "chargers": [],
+      "pullThrough": null,
+      "trailerNote": null,
+      "sources": [
+        {
+          "url": "https://portlandgeneral.com/news/2020-12-01-daimler-trucks-north-america-portland-general-electric-announce",
+          "publisher": "Portland General Electric",
+          "kind": "utility",
+          "published": "2020-12-01",
+          "read": "2026-11-28",
+          "supports": "status, access and chargers",
+          "quote": "Up to 9 stations, >1 MW planned"
+        }
+      ],
+      "confidence": "confirmed",
+      "notes": "The source announced up to 9 stations. FreightWaves reported it open on April 21, 2021; its current status is not verified."
+    },
+    {
+      "name": "TA Ontario MHD charging",
+      "operator": "TravelCenters of America",
+      "host": null,
+      "street": null,
+      "city": "Ontario",
+      "state": "CA",
+      "lat": null,
+      "lng": null,
+      "coordsFrom": null,
+      "status": "building",
+      "opened": null,
+      "expected": null,
+      "access": "any-truck",
+      "accessNote": "Publicly accessible, per the release",
+      "chargers": [
+        {
+          "count": 4,
+          "connector": null,
+          "kw": 400
+        }
+      ],
+      "pullThrough": null,
+      "trailerNote": null,
+      "sources": [
+        {
+          "url": "https://ta-petro.com/newsroom/travelcenters-of-america-to-build-one-of-nation-s-first-publicly-accessible-medium-and-heavy-duty-truck-charging-stations-at-ontario-california-travel-center",
+          "publisher": "TravelCenters of America newsroom",
+          "kind": "operator-release",
+          "published": "2024-07-24",
+          "read": "2026-11-28",
+          "supports": "status, access and chargers",
+          "quote": "4 x 400 kW + 1 MW planned 2026"
+        }
+      ],
+      "confidence": "confirmed",
+      "notes": "The July 2024 release aimed to open in early 2025 and add a 1 MW charger in 2026; its current status is not verified."
+    },
+    {
+      "name": "Semi Megacharger Bloomington",
+      "operator": "Tesla",
+      "host": null,
+      "street": null,
+      "city": "Bloomington",
+      "state": "CA",
+      "lat": null,
+      "lng": null,
+      "coordsFrom": null,
+      "status": "open",
+      "opened": null,
+      "expected": null,
+      "access": "maker-network",
+      "accessNote": "Tesla Semi",
+      "chargers": [
+        {
+          "count": 6,
+          "connector": "Megacharger",
+          "kw": null
+        }
+      ],
+      "pullThrough": null,
+      "trailerNote": null,
+      "sources": [
+        {
+          "url": "https://electrek.co/2026/11/18/tesla-semi-megacharger-network-mesquite-texas/",
+          "publisher": "Electrek (secondary; cites Tesla's map)",
+          "kind": "press",
+          "published": "2026-11-18",
+          "read": "2026-11-28",
+          "supports": "status, access and chargers",
+          "quote": "6 stalls"
+        }
+      ],
+      "confidence": "reported",
+      "notes": "Electrek reports it live on Tesla's map."
+    },
+    {
+      "name": "Semi Megacharger Vernon",
+      "operator": "Tesla",
+      "host": null,
+      "street": null,
+      "city": "Vernon",
+      "state": "CA",
+      "lat": null,
+      "lng": null,
+      "coordsFrom": null,
+      "status": "open",
+      "opened": null,
+      "expected": null,
+      "access": "maker-network",
+      "accessNote": "Tesla Semi",
+      "chargers": [
+        {
+          "count": 6,
+          "connector": "Megacharger",
+          "kw": null
+        }
+      ],
+      "pullThrough": null,
+      "trailerNote": null,
+      "sources": [
+        {
+          "url": "https://electrek.co/2026/11/18/tesla-semi-megacharger-network-mesquite-texas/",
+          "publisher": "Electrek (secondary; cites Tesla's map)",
+          "kind": "press",
+          "published": "2026-11-18",
+          "read": "2026-11-28",
+          "supports": "status, access and chargers",
+          "quote": "6 stalls"
+        }
+      ],
+      "confidence": "reported",
+      "notes": "Electrek reports it live on Tesla's map."
+    },
+    {
+      "name": "Semi Megacharger Conley",
+      "operator": "Tesla",
+      "host": null,
+      "street": null,
+      "city": "Conley",
+      "state": "GA",
+      "lat": null,
+      "lng": null,
+      "coordsFrom": null,
+      "status": "open",
+      "opened": null,
+      "expected": null,
+      "access": "maker-network",
+      "accessNote": "Tesla Semi",
+      "chargers": [
+        {
+          "count": 8,
+          "connector": "Megacharger",
+          "kw": null
+        }
+      ],
+      "pullThrough": null,
+      "trailerNote": null,
+      "sources": [
+        {
+          "url": "https://electrek.co/2026/11/18/tesla-semi-megacharger-network-mesquite-texas/",
+          "publisher": "Electrek (secondary; cites Tesla's map)",
+          "kind": "press",
+          "published": "2026-11-18",
+          "read": "2026-11-28",
+          "supports": "status, access and chargers",
+          "quote": "8 stalls"
+        }
+      ],
+      "confidence": "reported",
+      "notes": "Electrek reports it live on Tesla's map."
+    },
+    {
+      "name": "Semi Megacharger Hodgkins",
+      "operator": "Tesla",
+      "host": null,
+      "street": null,
+      "city": "Hodgkins",
+      "state": "IL",
+      "lat": null,
+      "lng": null,
+      "coordsFrom": null,
+      "status": "open",
+      "opened": null,
+      "expected": null,
+      "access": "maker-network",
+      "accessNote": "Tesla Semi",
+      "chargers": [
+        {
+          "count": 6,
+          "connector": "Megacharger",
+          "kw": null
+        }
+      ],
+      "pullThrough": null,
+      "trailerNote": null,
+      "sources": [
+        {
+          "url": "https://electrek.co/2026/11/18/tesla-semi-megacharger-network-mesquite-texas/",
+          "publisher": "Electrek (secondary; cites Tesla's map)",
+          "kind": "press",
+          "published": "2026-11-18",
+          "read": "2026-11-28",
+          "supports": "status, access and chargers",
+          "quote": "6 stalls"
+        }
+      ],
+      "confidence": "reported",
+      "notes": "Electrek reports it live on Tesla's map."
+    },
+    {
+      "name": "Semi Megacharger Mesquite",
+      "operator": "Tesla",
+      "host": null,
+      "street": "2175 S Town East Blvd",
+      "city": "Mesquite",
+      "state": "TX",
+      "lat": null,
+      "lng": null,
+      "coordsFrom": null,
+      "status": "open",
+      "opened": null,
+      "expected": null,
+      "access": "maker-network",
+      "accessNote": "Tesla Semi",
+      "chargers": [
+        {
+          "count": 8,
+          "connector": "Megacharger",
+          "kw": null
+        }
+      ],
+      "pullThrough": null,
+      "trailerNote": null,
+      "sources": [
+        {
+          "url": "https://electrek.co/2026/11/18/tesla-semi-megacharger-network-mesquite-texas/",
+          "publisher": "Electrek (secondary; cites Tesla's map)",
+          "kind": "press",
+          "published": "2026-11-18",
+          "read": "2026-11-28",
+          "supports": "status, access and chargers",
+          "quote": "8 stalls"
+        }
+      ],
+      "confidence": "reported",
+      "notes": "Electrek reports it live on Tesla's map."
+    }
+  ]
+}
