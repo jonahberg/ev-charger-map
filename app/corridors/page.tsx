@@ -24,6 +24,9 @@ export default async function CorridorsPage() {
   const overview = await getCorridorOverview();
   const [first] = overview.phases;
   const firstHubs = first.hubAreas.filter((area) => area.reached).length;
+  // Phases 1 and 2 share one federal hub file, so the areas belong to both.
+  const hubPhases =
+    first.sharedHubFile.length > 1 ? `Phases ${first.sharedHubFile.join(" and ")}` : `Phase ${first.phase}`;
   const routesWithNone = overview.routes.filter((route) => route.heavyOpen === 0).length;
   const last = overview.phases[overview.phases.length - 1];
   const span = `${first.years.split("–")[0]} to ${last.years.split("–").pop()}`;
@@ -57,10 +60,10 @@ export default async function CorridorsPage() {
           tone={first.heavyOpen > 0 ? "hd" : undefined}
         />
         <Stat
-          label="Phase 1 hub areas with one"
+          label="Hub areas with an open heavy-duty site"
           value={formatNumber(firstHubs)}
           unit={`of ${formatNumber(first.hubAreas.length)}`}
-          caption="Hold an open heavy-duty site"
+          caption={`Areas drawn for ${hubPhases}`}
         />
         <Stat
           label="Medium-duty or larger, Phase 1"
