@@ -65,8 +65,9 @@ export function HubBoard({ rows, counts, filter }: BoardProps & { filter: Filter
         ))}
       </ToggleGroup>
 
-      <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,5fr)_minmax(0,8fr)]">
-        <HubMap rows={shown} className="xl:sticky xl:top-6" />
+      {/* From lg up the map keeps its place while the list scrolls past it. */}
+      <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,5fr)_minmax(0,8fr)]">
+        <HubMap rows={shown} className="lg:sticky lg:top-6" />
         <HubTable rows={shown} label={active.label} />
       </div>
     </>
