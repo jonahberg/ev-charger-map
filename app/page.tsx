@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { LampBar, LampStack, LampTrack } from "@/components/home/lamps";
+import { LampBar, LampStack, LampTrack } from "@/components/ui/lamps";
 import { LampMap } from "@/components/home/lamp-map";
 import { buttonClass } from "@/components/ui/button";
 import { getHomeData } from "@/lib/data/home";

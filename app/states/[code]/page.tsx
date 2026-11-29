@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { Swatch } from "@/components/charts/figure";
-import { Body, Heading, Lead, Panel, TableFrame } from "@/components/overview/layout";
 import { SiteName, SiteTable } from "@/components/overview/site-table";
-import { Page } from "@/components/page";
+import { Card, CardTitle, Page, PageHeader, Stat } from "@/components/page";
+import { buttonClass } from "@/components/ui/button";
+import { Lamp, LampGrid } from "@/components/ui/lamps";
 import { cx } from "@/lib/cx";
 import {
   aboutMiles,
@@ -35,27 +35,18 @@ export async function generateMetadata({ params }: { params: Promise<{ code: str
   };
 }
 
-function Fact({
-  label,
-  value,
-  rank,
-  className,
-}: {
-  label: string;
-  value: number;
-  rank?: Rank | null;
-  className?: string;
-}) {
-  return (
-    <div className={cx("border-line-strong p-5 sm:p-6", className)}>
-      <dt className="note text-ink-3">{label}</dt>
-      <dd className="mt-3 text-4xl leading-none font-medium tracking-[-0.03em]">{formatNumber(value)}</dd>
-      <dd className="mt-2 text-sm text-ink-2">
-        {rank ? rankText(rank) : value === 0 ? "None on record" : ""}
-      </dd>
-    </div>
-  );
+function caption(value: number, rank: Rank | null | undefined): string | undefined {
+  if (rank) return rankText(rank);
+  return value === 0 ? "None on record" : undefined;
 }
+
+const TEXT_LINK = "text-ink underline decoration-ink-3 underline-offset-4 hover:decoration-ink";
+
+const trail = (
+  <Link href="/states" className="hover:text-ink">
+    States
+  </Link>
+);
 
 /**
  * The page reads its URL inside Suspense, so the route's shared shell stays
@@ -73,13 +64,9 @@ export default function StatePage({ params }: { params: Promise<{ code: string }
 function StateFallback() {
   return (
     <Page>
-      <header className="pt-10 sm:pt-14">
-        <nav aria-label="Breadcrumb" className="note text-ink-3">
-          <Link href="/states" className="hover:text-ink">
-            States
-          </Link>
-        </nav>
-        <div className="mt-5 h-[7.5rem] max-w-[56ch]" aria-busy="true" />
+      <header>
+        <div className="note mb-3">{trail}</div>
+        <div className="h-[7.5rem] max-w-[56ch]" aria-busy="true" />
       </header>
     </Page>
   );
@@ -97,54 +84,100 @@ async function StateContent({ params }: { params: Promise<{ code: string }> }) {
     .filter((site) => badges.has(site.id))
     .sort((a, b) => badges.get(a.id)! - badges.get(b.id)!);
   const nearestFar = nearest.length > 0 && nearest[0].miles > 500;
+  const hasTrucks = row.md + row.hd > 0;
+  const count = (status: string, vehicleClass?: string) =>
+    sites.filter((site) => site.status === status && (!vehicleClass || site.vehicleClass === vehicleClass))
+      .length;
+  const sitesBy = {
+    hd: count("E", "HD"),
+    md: count("E", "MD"),
+    hdPlanned: count("P", "HD"),
+    mdPlanned: count("P", "MD"),
+    planned: count("P"),
+    unavailable: count("T"),
+  };
 
   return (
     <Page>
-      <header className="pt-10 sm:pt-14">
-        <nav aria-label="Breadcrumb" className="note text-ink-3">
-          <Link href="/states" className="hover:text-ink">
-            States
-          </Link>{" "}
-          / {row.name}
-        </nav>
-        <h1 className="mt-5 max-w-[16ch] text-5xl leading-[1.02] font-medium tracking-[-0.045em] text-balance sm:text-7xl">
-          {row.name}
-        </h1>
-        <p className="mt-6 max-w-[56ch] text-xl leading-snug">{stateLede(row)}</p>
-      </header>
+      <PageHeader
+        trail={trail}
+        title={row.name}
+        lede={stateLede(row)}
+        actions={
+          <>
+            <Link href="/states" className={buttonClass("outline")}>
+              Every state
+            </Link>
+            <Link href="/map" className={buttonClass("solid")}>
+              Open the map
+            </Link>
+          </>
+        }
+      />
 
-      <dl className="mt-10 grid grid-cols-2 border-t border-l border-line-strong sm:mt-14 lg:grid-cols-5 [&>div]:border-r [&>div]:border-b">
-        <Fact label="Open fast-charging sites" value={row.open} rank={ranks.open} />
-        <Fact label="Medium-duty, open" value={row.md} rank={ranks.md} />
-        <Fact label="Heavy-duty, open" value={row.hd} rank={ranks.hd} />
-        <Fact label="Planned for trucks" value={planned} />
-        <Fact
-          label="Fast ports, truck sites"
-          value={row.truckPorts}
-          rank={ranks.truckPorts}
-          className="max-lg:col-span-2"
-        />
-      </dl>
-      <p className="mt-3 text-sm text-ink-3">
-        Ranks are among the 50 states, DC and Puerto Rico. Counts are open public sites unless marked planned.
-      </p>
+      <div>
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
+          <Stat
+            compact
+            label="Heavy-duty sites open"
+            value={formatNumber(row.hd)}
+            caption={caption(row.hd, ranks.hd)}
+            tone={row.hd > 0 ? "hd" : undefined}
+          />
+          <Stat
+            compact
+            label="Medium-duty sites open"
+            value={formatNumber(row.md)}
+            caption={caption(row.md, ranks.md)}
+            tone={row.md > 0 ? "md" : undefined}
+          />
+          <Stat
+            compact
+            label="Fast ports at truck sites"
+            value={formatNumber(row.truckPorts)}
+            caption={caption(row.truckPorts, ranks.truckPorts)}
+          />
+          <Stat
+            compact
+            label="Planned for trucks"
+            value={formatNumber(planned)}
+            caption={planned === 0 ? "None on record" : "Permitted or under construction"}
+          />
+          <Stat
+            compact
+            label="All fast-charging sites"
+            value={formatNumber(row.open)}
+            caption={caption(row.open, ranks.open)}
+            className="sm:max-xl:col-span-2"
+          />
+        </div>
+        <p className="note mt-3">
+          Ranks are among the 50 states, DC and Puerto Rico. Counts are open public sites unless marked
+          planned.
+        </p>
+      </div>
 
-      <div className="mt-10 grid gap-4 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)]">
+      <div className={cx("grid gap-4", detail.map && "xl:grid-cols-[minmax(0,1fr)_22rem]")}>
         <StateMap detail={detail} />
 
-        <Panel>
-          {row.md + row.hd > 0 ? (
+        <Card className="flex flex-col p-5">
+          {hasTrucks ? (
             <>
-              <h2 className="text-[1.75rem] leading-[1.1] font-medium tracking-[-0.035em] sm:text-[2rem]">
-                Largest open sites
-              </h2>
-              <ol className="mt-6 border-t border-line-strong">
+              <CardTitle
+                title="Largest open sites"
+                description={
+                  detail.map
+                    ? "Ranked by fast ports. The numbers match the marks on the map."
+                    : "Ranked by fast ports."
+                }
+              />
+              <ol className="mt-4 border-t border-line">
                 {badged.map((site) => (
                   <li
                     key={site.id}
-                    className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 border-b border-line-strong py-3"
+                    className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 border-b border-line py-3"
                   >
-                    <SiteName site={site} badge={badges.get(site.id)} />
+                    <SiteName site={site} badge={detail.map ? badges.get(site.id) : undefined} />
                     <span className="num text-right text-sm text-ink-2">
                       {formatPower(site.maxKw)}
                       <span className="block">{plural(site.ports, "port")}</span>
@@ -152,53 +185,73 @@ async function StateContent({ params }: { params: Promise<{ code: string }> }) {
                   </li>
                 ))}
               </ol>
+              <div className="mt-auto pt-6">
+                <h3 className="font-semibold">
+                  {sites.length === 1 ? "The one site" : `All ${formatNumber(sites.length)} sites`} marked for
+                  trucks
+                </h3>
+                <div
+                  className="mt-3"
+                  role="img"
+                  aria-label={`${plural(sitesBy.hd, "open heavy-duty site")}, ${plural(sitesBy.md, "open medium-duty site")} and ${plural(sitesBy.planned, "planned site")}, one lamp each.`}
+                >
+                  <LampGrid
+                    segments={[
+                      { count: sitesBy.hd, color: "var(--hd)", glow: true },
+                      { count: sitesBy.hdPlanned, color: "var(--hd)", hollow: true },
+                      { count: sitesBy.md, color: "var(--md)" },
+                      { count: sitesBy.mdPlanned, color: "var(--md)", hollow: true },
+                    ]}
+                  />
+                </div>
+                <p className="note mt-3">
+                  One lamp is one site; hollow lamps are planned.
+                  {sitesBy.unavailable > 0
+                    ? ` ${plural(sitesBy.unavailable, "temporarily unavailable site is", "temporarily unavailable sites are")} not drawn.`
+                    : ""}
+                </p>
+              </div>
               {nearestHeavy ? (
-                <Body className="mt-6">
+                <p className="pt-6 text-ink-2">
                   No open site here is marked for heavy-duty trucks. The nearest one on record is{" "}
-                  <Link
-                    href={`/sites/${nearestHeavy.site.id}`}
-                    className="text-ink underline decoration-ink-3 underline-offset-4 hover:decoration-ink"
-                  >
+                  <Link href={`/sites/${nearestHeavy.site.id}`} className={TEXT_LINK}>
                     {nearestHeavy.site.name}
                   </Link>{" "}
                   in {nearestHeavy.site.city}, {nearestHeavy.site.state}, {aboutMiles(nearestHeavy.miles)}{" "}
                   from the {shortName(row.code)} line.
-                </Body>
+                </p>
               ) : null}
             </>
           ) : (
             <>
-              <h2 className="text-[1.75rem] leading-[1.1] font-medium tracking-[-0.035em] text-balance sm:text-[2rem]">
-                No open site here is marked for trucks
-              </h2>
-              <Lead className="text-lg">
-                {row.open > 0
-                  ? `None of ${shortName(row.code)}'s ${plural(row.open, "open fast-charging site")} has a federal record that says a medium- or heavy-duty truck can reach it.`
-                  : `${shortName(row.code)} has no open fast-charging site on record.`}
-              </Lead>
+              <CardTitle
+                title="No open site here is marked for trucks"
+                description={
+                  row.open > 0
+                    ? `None of ${shortName(row.code)}'s ${plural(row.open, "open fast-charging site")} has a federal record that says a medium- or heavy-duty truck can reach it.`
+                    : `${shortName(row.code)} has no open fast-charging site on record.`
+                }
+              />
               {nearest.length > 0 ? (
                 nearestFar ? (
-                  <Body>
+                  <p className="mt-4 text-ink-2">
                     The nearest site marked for trucks is{" "}
-                    <Link
-                      href={`/sites/${nearest[0].site.id}`}
-                      className="text-ink underline decoration-ink-3 underline-offset-4 hover:decoration-ink"
-                    >
+                    <Link href={`/sites/${nearest[0].site.id}`} className={TEXT_LINK}>
                       {nearest[0].site.name}
                     </Link>{" "}
                     in {nearest[0].site.city}, {nearest[0].site.state}, {aboutMiles(nearest[0].miles)} away.
-                  </Body>
+                  </p>
                 ) : (
                   <>
-                    <p className="note mt-8 text-ink-3">Nearest sites marked for trucks</p>
-                    <ol className="mt-3 border-t border-line-strong">
+                    <h3 className="mt-6 font-semibold">Nearest sites marked for trucks</h3>
+                    <ol className="mt-3 border-t border-line">
                       {nearest.map(({ site, miles }) => (
                         <li
                           key={site.id}
-                          className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 border-b border-line-strong py-3"
+                          className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 border-b border-line py-3"
                         >
                           <span className="flex items-start gap-3">
-                            <Swatch kind={site.vehicleClass === "HD" ? "hd" : "md"} className="mt-1.5" />
+                            <Lamp kind={site.vehicleClass === "HD" ? "hd" : "md"} className="mt-1.5" />
                             <SiteName site={site} />
                           </span>
                           <span className="num text-right text-sm text-ink-2">
@@ -207,7 +260,7 @@ async function StateContent({ params }: { params: Promise<{ code: string }> }) {
                         </li>
                       ))}
                     </ol>
-                    <p className="mt-3 text-sm text-ink-3">
+                    <p className="note mt-auto pt-4">
                       Straight-line distance to the nearest point of the {shortName(row.code)} border or
                       coast.
                     </p>
@@ -216,41 +269,24 @@ async function StateContent({ params }: { params: Promise<{ code: string }> }) {
               ) : null}
             </>
           )}
-        </Panel>
+        </Card>
       </div>
 
       {sites.length > 0 ? (
-        <section className="mt-24">
-          <Heading>{`Every site marked for trucks in ${row.name}`}</Heading>
-          <Lead className="text-ink-2">
-            {plural(sites.length, "site")}, open first. Power and ports are as each record gives them, so you
-            can judge each tag for yourself.
-          </Lead>
-          <TableFrame className="mt-10" title={`Sites marked for trucks, ${row.name}`}>
-            <SiteTable
-              sites={sites}
-              caption={`Public sites in ${row.name} marked for trucks`}
-              showClass
-              badges={badges}
-            />
-          </TableFrame>
-        </section>
+        <Card id="sites">
+          <CardTitle
+            className="p-5 pb-4"
+            title={`Every site marked for trucks in ${row.name}`}
+            description={`${plural(sites.length, "site")}, open first. Power and ports are as each record gives them, so you can judge each tag for yourself.`}
+          />
+          <SiteTable
+            sites={sites}
+            caption={`Public sites in ${row.name} marked for trucks`}
+            showClass
+            badges={detail.map ? badges : undefined}
+          />
+        </Card>
       ) : null}
-
-      <nav aria-label="Other states" className="mt-24 flex flex-wrap gap-4">
-        <Link
-          href="/states"
-          className="flex h-16 items-center border border-line-strong px-6 text-xl font-medium tracking-tight transition-colors hover:bg-panel"
-        >
-          Every state, ranked
-        </Link>
-        <Link
-          href="/map"
-          className="flex h-16 items-center bg-sign px-6 text-xl font-medium tracking-tight text-on-sign transition-colors hover:bg-sign-hover"
-        >
-          Open the map
-        </Link>
-      </nav>
     </Page>
   );
 }

@@ -20,8 +20,8 @@ export default function ErrorPage({ error, retry }: { error: unknown; retry: () 
         lede="Something went wrong while building it. Trying again usually works; if it keeps happening, please report it."
       >
         {digest ? (
-          <p className="num mt-4 text-sm text-ink-3">
-            Reference <code>{digest}</code>
+          <p className="note mt-4">
+            Reference <span className="num">{digest}</span>
           </p>
         ) : null}
         <div className="mt-8 flex flex-wrap gap-3">

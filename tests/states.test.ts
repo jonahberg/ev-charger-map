@@ -17,6 +17,7 @@ import {
 } from "@/lib/data/states";
 import type { Dataset, Station } from "@/lib/data/types";
 import { dotPath, stateFrame, stateOutline } from "@/lib/geo/state-map";
+import { TILE_COLUMNS, TILE_ROWS, TILES } from "@/lib/geo/tile-grid";
 
 function station(overrides: Partial<Station>): Station {
   return {
@@ -193,5 +194,17 @@ describe("state frames", () => {
         [3, 3],
       ]),
     ).toBe("M1 1h0M3 3h0");
+  });
+});
+
+describe("state tile grid", () => {
+  it("places every state, DC and Puerto Rico exactly once, inside the grid", () => {
+    const codes = TILES.map((tile) => tile.code);
+    expect(new Set(codes).size).toBe(codes.length);
+    expect([...codes].sort()).toEqual([...STATE_CODES].sort());
+    for (const tile of TILES) {
+      expect(tile.column).toBeLessThan(TILE_COLUMNS);
+      expect(tile.row).toBeLessThan(TILE_ROWS);
+    }
   });
 });

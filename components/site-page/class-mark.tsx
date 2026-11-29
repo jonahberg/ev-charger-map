@@ -2,9 +2,9 @@ import { cx } from "@/lib/cx";
 import type { VehicleClass } from "@/lib/data/types";
 
 /**
- * The square mark for a site's vehicle class, as on the figures: amber for
- * heavy-duty (larger at megawatt sites), blue for medium-duty, hollow when
- * planned, a small gray dot for any other fast charger.
+ * The lamp for a site's vehicle class, as on the maps: amber for heavy-duty
+ * (larger at megawatt sites), blue for medium-duty, hollow when planned, a
+ * small gray dot for any other fast charger.
  */
 export function ClassMark({
   vehicleClass,
@@ -21,12 +21,12 @@ export function ClassMark({
     <span
       aria-hidden
       className={cx(
-        "inline-block shrink-0",
+        "inline-block shrink-0 rounded-full",
         vehicleClass === "HD"
           ? cx(megawatt ? "size-3.5" : "size-2.5", planned ? "border-[1.5px] border-hd" : "bg-hd")
           : vehicleClass === "MD"
-            ? cx("size-[5px]", planned ? "border border-md" : "bg-md")
-            : "size-[5px] rounded-full bg-dust",
+            ? cx("size-2", planned ? "border-[1.5px] border-md" : "bg-md")
+            : "size-1.5 bg-dust",
         className,
       )}
     />

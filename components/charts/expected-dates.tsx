@@ -1,10 +1,10 @@
+import type { CSSProperties } from "react";
 import { quarterKey, quarterRange, type SiteRow } from "@/lib/data/overview";
-import { cx } from "@/lib/cx";
 import { formatDate, formatNumber } from "@/lib/format";
-import { Dimension } from "./figure";
 import { tip } from "./tip";
 
-const PITCH = 14;
+/** One lamp's pitch in a column, in pixels. */
+const PITCH = 12;
 
 /** How far through its quarter a date falls, 0 to 1. */
 function quarterFraction(iso: string): number {
@@ -16,9 +16,9 @@ function quarterFraction(iso: string): number {
 }
 
 /**
- * Figure: each planned truck site as a hollow square in the quarter its
- * record expects it to open, with the snapshot date drawn across, so the
- * dates that have already passed sit to its left.
+ * Each planned truck site as a hollow lamp in the quarter its record expects
+ * it to open, heavy-duty at the foot of each column, with the snapshot date
+ * drawn across, so the dates that have already passed sit to its left.
  */
 export function ExpectedDates({ sites, date, passed }: { sites: SiteRow[]; date: string; passed: number }) {
   const dated = sites.filter((site) => site.expected);
@@ -41,40 +41,43 @@ export function ExpectedDates({ sites, date, passed }: { sites: SiteRow[]; date:
   const nowLeft = ((nowIndex + quarterFraction(date)) / quarters.length) * 100;
 
   return (
-    <div aria-hidden>
-      <div className="relative" style={{ height: tallest * PITCH + 40 }}>
-        <span className="absolute inset-y-0 left-0 bg-ink/[0.035]" style={{ width: `${nowLeft}%` }} />
-        <span className="absolute inset-y-0 w-px bg-ink" style={{ left: `${nowLeft}%` }} />
+    <div aria-hidden className="flex flex-1 flex-col">
+      <div className="relative flex-1" style={{ minHeight: tallest * PITCH + 48 }}>
+        <span className="absolute inset-y-0 left-0 bg-ink/[0.04]" style={{ width: `${nowLeft}%` }} />
+        <span className="absolute inset-y-0 w-px bg-ink-2" style={{ left: `${nowLeft}%` }} />
         <span
-          className="note absolute top-0 pr-2 text-right whitespace-nowrap text-ink-2"
+          className="note absolute top-0 pr-2.5 text-right whitespace-nowrap"
           style={{ right: `${100 - nowLeft}%` }}
         >
-          Date passed
-          <span className="mt-1 block text-ink-3">Snapshot {formatDate(date)}</span>
+          <span className="text-ink">
+            {formatNumber(passed)} {passed === 1 ? "date" : "dates"} passed
+          </span>
+          <span className="block">as of {formatDate(date)}</span>
         </span>
         <div className="absolute inset-x-0 bottom-0 flex border-b border-line-strong">
           {columns.map((column, index) => (
-            <div key={quarters[index]} className="flex flex-1 flex-col-reverse items-center gap-1 pb-1">
-              {column.map((site) => (
-                <span
-                  key={site.id}
-                  className={cx(
-                    "block size-2.5 transition-[scale] duration-150 hover:scale-150 motion-reduce:transition-none",
-                    site.vehicleClass === "HD" ? "border-[1.5px] border-hd" : "border-[1.5px] border-md",
-                  )}
-                  data-tip={tip({
-                    title: site.name,
-                    lines: [
-                      {
-                        value: site.vehicleClass === "HD" ? "Heavy-duty" : "Medium-duty",
-                        label: "planned",
-                        kind: site.vehicleClass === "HD" ? "hd-planned" : "md-planned",
-                      },
-                    ],
-                    note: `${site.city}, ${site.state}. Expected ${formatDate(site.expected!)}.`,
-                  })}
-                />
-              ))}
+            <div key={quarters[index]} className="flex flex-1 flex-col-reverse items-center gap-0.5 pb-1">
+              {column.map((site) => {
+                const heavy = site.vehicleClass === "HD";
+                return (
+                  <span
+                    key={site.id}
+                    className="lamps-hollow block size-2.5 transition-[scale] duration-150 hover:scale-150 motion-reduce:transition-none"
+                    style={{ "--lamp": heavy ? "var(--hd)" : "var(--md)" } as CSSProperties}
+                    data-tip={tip({
+                      title: site.name,
+                      lines: [
+                        {
+                          value: heavy ? "Heavy-duty" : "Medium-duty",
+                          label: "planned",
+                          kind: heavy ? "hd-planned" : "md-planned",
+                        },
+                      ],
+                      note: `${site.city}, ${site.state}. Expected ${formatDate(site.expected!)}.`,
+                    })}
+                  />
+                );
+              })}
             </div>
           ))}
         </div>
@@ -84,22 +87,14 @@ export function ExpectedDates({ sites, date, passed }: { sites: SiteRow[]; date:
           const [year, quarter] = key.split("-");
           const showYear = quarter === "Q1" || index === 0;
           return (
-            <div key={key} className="note num flex-1 pt-2 text-center text-ink-3">
+            <div key={key} className="note num flex-1 pt-2 text-center">
               <span className="max-sm:hidden">{quarter}</span>
-              <span className="block">{showYear ? year : "\u00a0"}</span>
+              <span className="block max-sm:hidden">{showYear ? year : "\u00a0"}</span>
+              <span className="block sm:hidden">{showYear ? `’${year.slice(2)}` : "\u00a0"}</span>
             </div>
           );
         })}
       </div>
-      {passed > 0 ? (
-        <div className="relative mt-4 h-8">
-          <Dimension
-            className="absolute top-0 left-0"
-            style={{ width: `${nowLeft}%` }}
-            label={`${formatNumber(passed)} ${passed === 1 ? "date" : "dates"} passed`}
-          />
-        </div>
-      ) : null}
     </div>
   );
 }
