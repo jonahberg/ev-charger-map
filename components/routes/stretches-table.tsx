@@ -53,7 +53,7 @@ export function StretchesTable({
             </tr>
           </thead>
           <tbody>
-            {legs.map((leg) => {
+            {legs.map((leg, index) => {
               const isLongest = leg === longest;
               return (
                 <tr
@@ -61,7 +61,7 @@ export function StretchesTable({
                   className={cx("border-b border-line align-top last:border-b-0", isLongest && "bg-paper")}
                 >
                   <td className={`${CELL} pl-5`}>
-                    <End stop={leg.start} place={from} />
+                    <End stop={index > 0 ? (legs[index - 1].end ?? leg.start) : leg.start} place={from} />
                   </td>
                   <td className={CELL}>
                     <End stop={leg.end} place={to} />

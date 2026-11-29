@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { withTerms } from "@/components/shell/term";
 import { Lamp } from "@/components/ui/lamps";
 import { cx } from "@/lib/cx";
 import { formatNumber } from "@/lib/format";
@@ -35,6 +36,8 @@ export function StopsTable({
   length: number;
   stops: StretchStop<RouteHub>[];
 }) {
+  // Terms /method explains link there the first time they appear in the table.
+  const seen = new Set<string>();
   const end = (place: RoutePlace, at: number) => (
     <tr className="border-b border-line align-top last:border-b-0">
       <td className={`${CELL} num pl-5 text-right`}>{formatNumber(Math.round(at))}</td>
@@ -70,7 +73,10 @@ export function StopsTable({
           <tbody>
             {end(from, 0)}
             {stops.map((stop) => {
-              const notes = hubNotes(stop);
+              const notes = withTerms(hubNotes(stop).join(". "), seen);
+              // The folded line on a phone and the column on a wider screen are never both shown: link both.
+              const folded = withTerms(stop.hub.chargers, new Set(seen));
+              const chargers = withTerms(stop.hub.chargers, seen);
               return (
                 <tr key={stop.hub.slug} className="border-b border-line align-top last:border-b-0">
                   <td className={`${CELL} pl-5 text-right`}>
@@ -88,19 +94,17 @@ export function StopsTable({
                         </Link>
                         {/* On a phone the last two columns fold in under the name. */}
                         <span className="block text-sm text-ink-2 sm:hidden">
-                          {ACCESS_LABEL[stop.hub.access]}. {stop.hub.chargers}
+                          {ACCESS_LABEL[stop.hub.access]}. {folded}
                           {stop.hub.power ? `, up to ${stop.hub.power}` : null}
                         </span>
-                        {notes.length ? (
-                          <span className="note block text-ink-3">{notes.join(". ")}</span>
-                        ) : null}
+                        {notes ? <span className="note block text-ink-3">{notes}</span> : null}
                       </span>
                     </span>
                   </th>
                   <td className={cx(CELL, "hidden sm:table-cell", stop.usable ? "text-ink" : "text-ink-2")}>
                     {ACCESS_LABEL[stop.hub.access]}
                   </td>
-                  <td className={`${CELL} hidden text-ink-2 sm:table-cell`}>{stop.hub.chargers}</td>
+                  <td className={`${CELL} hidden text-ink-2 sm:table-cell`}>{chargers}</td>
                   <td
                     className={`${CELL} num hidden pr-5 text-right whitespace-nowrap text-ink-2 sm:table-cell`}
                   >

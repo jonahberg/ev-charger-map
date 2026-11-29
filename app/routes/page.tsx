@@ -41,8 +41,10 @@ export default async function RoutesPage() {
                 <th scope="col" className={HEAD}>
                   Open hubs
                 </th>
-                <th scope="col" className={`${HEAD} w-[8.5rem] pr-5 text-right`}>
-                  Longest gap for any truck
+                <th scope="col" className={`${HEAD} pr-5 text-right`}>
+                  {/* Two lines at most, at any width. */}
+                  <span className="block whitespace-nowrap">Longest gap</span>
+                  <span className="block whitespace-nowrap">for any truck</span>
                 </th>
               </tr>
             </thead>
@@ -68,7 +70,7 @@ export default async function RoutesPage() {
                   <td className={CELL}>
                     {row.open.total ? (
                       <span className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-                        <LampBar count={row.open.total} color="var(--hd)" />
+                        <LampBar count={row.open.total} color="var(--hd)" className="max-sm:hidden" />
                         <span className="num">{formatNumber(row.open.total)}</span>
                         {row.open.reported ? (
                           <span className="note text-ink-3">{formatNumber(row.open.reported)} reported</span>
@@ -78,7 +80,7 @@ export default async function RoutesPage() {
                       <span className="num text-ink-3">0</span>
                     )}
                   </td>
-                  <td className={`${CELL} pr-5 text-right`}>
+                  <td className={`${CELL} pr-5 text-right whitespace-nowrap`}>
                     {row.longestAnyTruck === null ? (
                       <span className="text-ink-3">Whole route</span>
                     ) : (
