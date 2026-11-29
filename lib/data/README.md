@@ -73,7 +73,6 @@ agents.
 
 | Endpoint | Returns |
 | --- | --- |
-| `/api/v1/summary.json` | `summarize()` from `stats.ts`, with source and method links |
 | `/api/v1/sites.json` | `{ asOf, source, query, count, sites: [...] }` |
 | `/api/v1/sites.csv` | one row per site, with `as_of` and `source` columns |
 | `/api/v1/sites.geojson` | a GeoJSON `FeatureCollection`; `asOf`, `source`, `query`, `count` at the top |

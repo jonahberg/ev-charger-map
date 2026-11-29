@@ -28,8 +28,6 @@ export interface HubQuery {
   access: HubAccess[] | "all";
 }
 
-export const DEFAULT_HUB_QUERY: HubQuery = { status: "all", access: "all" };
-
 export const HUB_QUERY_VALUES = {
   status: [...HUB_STATUSES, "all"],
   access: [...HUB_ACCESS, "all"],

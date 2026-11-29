@@ -1,5 +1,5 @@
 /** The words the site shows for each hub value. One word per thing; see AGENTS.md. */
-import type { Hub, HubAccess, HubConnector, HubCoordsFrom, HubStatus } from "./types";
+import type { Hub, HubAccess, HubConnector, HubStatus } from "./types";
 
 export const STATUS_LABEL: Record<HubStatus, string> = {
   open: "Open",
@@ -23,17 +23,6 @@ export const CONNECTOR_LABEL: Record<HubConnector, string> = {
   NACS: "NACS",
   CHAdeMO: "CHAdeMO",
   other: "Other plug",
-};
-
-export function connectorLabel(connector: HubConnector | null): string {
-  return connector ? CONNECTOR_LABEL[connector] : "Plug not stated";
-}
-
-export const COORDS_LABEL: Record<HubCoordsFrom, string> = {
-  operator: "From the operator's page",
-  geocoder: "From the street address",
-  federal: "From its federal record",
-  city: "City center, approximate",
 };
 
 export const CONFIDENCE_LABEL: Record<Hub["confidence"], string> = {

@@ -3,7 +3,6 @@ import { cacheLife, cacheTag } from "next/cache";
 import { networkName } from "@/lib/data/labels";
 import { loadDataset } from "@/lib/data/load";
 import { DATASET_TAG } from "@/lib/data/queries";
-import { markedEvidence } from "./evidence";
 import { federalLabels, type FederalLabel } from "./federal";
 import { mediumDutyMarks } from "./federal-summary";
 import { loadHubList } from "./load";
@@ -70,15 +69,6 @@ export async function getHubFederal(slug: string): Promise<FederalLabel | null> 
   cacheTag(HUBS_TAG, DATASET_TAG);
   const { labels } = await getFederalCheck();
   return labels[slug] ?? null;
-}
-
-/** How many open public sites federal records mark for trucks, and how many of those show any sign of serving them. */
-export async function getMarkedEvidence(): Promise<{ date: string; marked: number; withSign: number }> {
-  "use cache";
-  cacheLife("hours");
-  cacheTag(DATASET_TAG);
-  const dataset = await loadDataset();
-  return { date: dataset.date, ...markedEvidence(dataset.stations) };
 }
 
 /** The networks that mark nearly all their open public sites medium-duty, by name, most marks first. */

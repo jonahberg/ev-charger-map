@@ -27,12 +27,6 @@ export function formatDate(iso: string, style: "short" | "long" = "short"): stri
   return `${names[month - 1]} ${day}, ${year}`;
 }
 
-/** "2026-06-17" -> "Jun 2026". */
-export function formatMonth(iso: string): string {
-  const [year, month] = iso.split("-").map(Number);
-  return `${MONTHS[month - 1]} ${year}`;
-}
-
 /** 1200 -> "1.2 MW", 360 -> "360 kW", 0 -> "Not reported". */
 export function formatPower(kw: number): string {
   if (!kw) return "Not reported";

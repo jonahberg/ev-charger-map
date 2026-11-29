@@ -107,25 +107,3 @@ export function simplifyIndices(
   for (let i = 0; i < n; i += 1) if (marked[i]) kept.push(i);
   return kept;
 }
-
-/** Even-odd point-in-polygon over a set of rings (outer rings and holes alike). */
-export function insideRings(p: LngLat, rings: LngLat[][]): boolean {
-  let inside = false;
-  for (const ring of rings) {
-    for (let i = 0, j = ring.length - 1; i < ring.length; j = i, i += 1) {
-      const [xi, yi] = ring[i];
-      const [xj, yj] = ring[j];
-      if (yi > p[1] !== yj > p[1] && p[0] < ((xj - xi) * (p[1] - yi)) / (yj - yi) + xi) inside = !inside;
-    }
-  }
-  return inside;
-}
-
-/** Signed area of a ring in square degrees; negative when the ring runs clockwise. */
-export function ringArea(ring: LngLat[]): number {
-  let sum = 0;
-  for (let i = 0, j = ring.length - 1; i < ring.length; j = i, i += 1) {
-    sum += ring[j][0] * ring[i][1] - ring[i][0] * ring[j][1];
-  }
-  return sum / 2;
-}

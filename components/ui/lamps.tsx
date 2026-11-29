@@ -35,30 +35,7 @@ export function LampBar({
   );
 }
 
-/** A track of unlit lamps with the first `lit` of them on: a share of a whole. */
-export function LampTrack({
-  total,
-  lit,
-  color,
-  glow,
-}: {
-  total: number;
-  lit: number;
-  color: string;
-  glow?: boolean;
-}) {
-  return (
-    <span
-      aria-hidden
-      className="lamps block max-w-full"
-      style={{ "--lamp": "var(--lamp-off)", width: total * SIZE, height: SIZE } as CSSProperties}
-    >
-      <LampBar count={Math.min(lit, total)} color={color} glow={glow} />
-    </span>
-  );
-}
-
-/** One run of lamps in a stack or a grid. */
+/** One run of lamps in a grid. */
 export interface LampSegment {
   count: number;
   color: string;
@@ -82,31 +59,6 @@ function lamps(segments: LampSegment[]) {
         }
       />
     )),
-  );
-}
-
-/**
- * A column of lamps filled from the bottom, `across` lamps wide, one lamp per
- * unit. Segments stack in order, so the first one sits at the bottom. Leave
- * `across` out and set the width with `className` to change it by breakpoint.
- */
-export function LampStack({
-  segments,
-  across,
-  className,
-}: {
-  segments: LampSegment[];
-  across?: number;
-  className?: string;
-}) {
-  return (
-    <span
-      aria-hidden
-      className={cx("flex flex-wrap-reverse content-start", className)}
-      style={across ? { width: across * SIZE } : undefined}
-    >
-      {lamps(segments)}
-    </span>
   );
 }
 
@@ -140,33 +92,4 @@ const KIND: Record<LampKind, string> = {
 /** One lamp, for a legend, a tooltip line or beside a word in a table. */
 export function Lamp({ kind, className }: { kind: LampKind; className?: string }) {
   return <span aria-hidden className={cx("inline-block shrink-0 rounded-full", KIND[kind], className)} />;
-}
-
-/**
- * The classes of a site's lamp on a map or a strip: amber for heavy-duty
- * (larger where a site offers megawatt charging), blue and smaller for
- * medium-duty, hollow when planned. Position it with left and top.
- */
-export function siteLampClass({
-  heavy,
-  planned,
-  megawatt = false,
-}: {
-  heavy: boolean;
-  planned: boolean;
-  megawatt?: boolean;
-}): string {
-  if (heavy) {
-    return cx(
-      "z-20 rounded-full",
-      megawatt ? "size-3.5" : "size-2.5",
-      planned
-        ? "border-[1.5px] border-hd bg-panel"
-        : "bg-hd shadow-[0_0_0_2px_var(--panel),0_0_18px_2px_color-mix(in_oklab,var(--hd)_45%,transparent)]",
-    );
-  }
-  return cx(
-    "z-10 rounded-full",
-    planned ? "size-[7px] border border-md bg-panel" : "size-1.5 bg-md shadow-[0_0_0_1px_var(--panel)]",
-  );
 }

@@ -13,6 +13,7 @@ words that support it. Two scripts turn them into `data/hubs/hubs.json`, the lis
 
 ```bash
 npm run hubs:geocode   # once, when records gain street addresses: U.S. Census Bureau geocoder
+npm run hubs:checks    # fold the checkers' reviews and the hand decisions (names too) into review.json
 npm run hubs           # normalize, dedupe, place and validate, then write data/hubs/hubs.json
 ```
 

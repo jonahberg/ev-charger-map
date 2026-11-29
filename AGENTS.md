@@ -88,7 +88,8 @@ are not style advice; a page that breaks them is not done.
 
 ## Stack
 
-Next.js 16 (App Router, Cache Components), React 19, TypeScript, Tailwind CSS 4, UI SDK, MapLibre GL JS 6.
+Next.js 16 (App Router, Cache Components), React 19, TypeScript, Tailwind CSS 4, UI SDK. No street map
+library: the maps are lamp boards drawn from `us-atlas` with `d3-geo`.
 Hosted on Vercel. npm is the package manager.
 
 - On the author's Mac `node` resolves to a Bun shim. Prefix commands with `PATH=/opt/homebrew/bin:$PATH`.
@@ -184,8 +185,8 @@ amount of explanation on each page, so the word budget above outranks everything
 - **Actions.** `Button` / `buttonClass` from `components/ui/button.tsx`. One solid amber action per screen;
   the rest are outlines.
 - **The map.** The US map is a board of lamps, one per 26-mile cell (`lib/geo/lamps.ts`), lit where hubs
-  are and served as SVG layers painted through CSS masks. MapLibre with the dark style in
-  `public/map-style/` is available where a reader needs to zoom to street level.
+  are; the unlit board is an SVG layer (`app/layers/[layer]/route.ts`) painted through a CSS mask. A hub's
+  street-level view is a link to a maps app.
 - **Shell.** A left sidebar from `lg` up (`components/shell/sidebar.tsx`); below that, a bar across the top.
 - **Motion** answers a press and nothing else, and `prefers-reduced-motion` turns it off.
 
@@ -197,9 +198,8 @@ which cannot know whether "mod" is Command or Control. Add them once the page is
 
 ## Outside services
 
-- Basemap: OpenFreeMap vector tiles (no key; attribution "OpenFreeMap © OpenMapTiles Data from
-  OpenStreetMap"), with a style JSON this site hosts. Configured in `lib/map/basemap.ts` only.
-- Place search uses bundled U.S. Census gazetteer data. Do not call Nominatim, the OSRM demo server or any
+- City centers come from bundled U.S. Census gazetteer data (`public/places.json`, built by
+  `scripts/build-places.ts` and read by the hub build). Do not call Nominatim, the OSRM demo server or any
   other free public API from the browser; their terms forbid it.
 - Hub street addresses are geocoded once, at build time on a developer machine, with the U.S. Census
   Bureau geocoder (`scripts/geocode-hubs.ts`). The result is committed; nothing geocodes at runtime.

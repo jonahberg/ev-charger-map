@@ -1,4 +1,4 @@
-import type { Connector, Status, VehicleClass } from "./types";
+import type { Connector, Status } from "./types";
 
 /** Display names for AFDC network codes. Codes not listed are shown as published. */
 const NETWORKS: Record<string, string> = {
@@ -62,24 +62,6 @@ export function networkName(code: string | null): string {
     .join(" ");
 }
 
-export const VEHICLE_CLASS_LABEL: Record<"HD" | "MD" | "LD" | "none", string> = {
-  HD: "Heavy-duty",
-  MD: "Medium-duty",
-  LD: "Light-duty only",
-  none: "Not reported",
-};
-
-export const VEHICLE_CLASS_DETAIL: Record<"HD" | "MD" | "LD" | "none", string> = {
-  HD: "Class 7–8 trucks",
-  MD: "Class 3–6 trucks",
-  LD: "Class 1–2 cars and pickups",
-  none: "The record does not say",
-};
-
-export function vehicleClassKey(value: VehicleClass): "HD" | "MD" | "LD" | "none" {
-  return value ?? "none";
-}
-
 export const STATUS_LABEL: Record<Status, string> = {
   E: "Open",
   P: "Planned",
@@ -93,29 +75,6 @@ export const CONNECTOR_LABEL: Record<Connector, string> = {
   CHAdeMO: "CHAdeMO",
   J1772: "J1772",
 };
-
-const FACILITY_OVERRIDES: Record<string, string> = {
-  MUNI_GOV: "Municipal government",
-  FED_GOV: "Federal government",
-  STATE_GOV: "State government",
-  B_AND_B: "Bed and breakfast",
-  RV_PARK: "RV park",
-  STANDALONE_STATION: "Standalone charging site",
-  FUEL_RESELLER: "Fuel reseller",
-  MULTI_UNIT_DWELLING: "Apartment building",
-  OFFICE_BLDG: "Office building",
-  BREWERY_DISTILLERY_WINERY: "Brewery, distillery or winery",
-  PUBLIC: "Public site",
-};
-
-/** A readable name for an AFDC facility type code. */
-export function facilityName(code: string | null): string | null {
-  if (!code) return null;
-  const known = FACILITY_OVERRIDES[code];
-  if (known) return known;
-  const words = code.toLowerCase().split("_").join(" ");
-  return words[0].toUpperCase() + words.slice(1);
-}
 
 export const STATE_NAMES: Record<string, string> = {
   AL: "Alabama", AK: "Alaska", AZ: "Arizona", AR: "Arkansas", CA: "California", CO: "Colorado",

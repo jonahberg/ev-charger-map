@@ -2,10 +2,8 @@ import { describe, expect, it } from "vitest";
 import {
   degreesAround,
   haversineMiles,
-  insideRings,
   lineMiles,
   nearestOnSegment,
-  ringArea,
   simplifyIndices,
   type LngLat,
 } from "@/lib/corridors/geo";
@@ -62,34 +60,6 @@ describe("simplifyIndices", () => {
     ];
     expect(simplifyIndices(coords, 0.01)).toEqual([0, 3, 5]);
     expect(simplifyIndices(coords, 0.01, [1])).toEqual([0, 1, 3, 5]);
-  });
-});
-
-describe("rings", () => {
-  const outer: LngLat[] = [
-    [0, 0],
-    [0, 10],
-    [10, 10],
-    [10, 0],
-    [0, 0],
-  ];
-  const hole: LngLat[] = [
-    [4, 4],
-    [6, 4],
-    [6, 6],
-    [4, 6],
-    [4, 4],
-  ];
-
-  it("gives clockwise rings a negative area, as shapefile outer rings are", () => {
-    expect(ringArea(outer)).toBeLessThan(0);
-    expect(ringArea(hole)).toBeGreaterThan(0);
-  });
-
-  it("treats a hole as outside", () => {
-    expect(insideRings([2, 2], [outer, hole])).toBe(true);
-    expect(insideRings([5, 5], [outer, hole])).toBe(false);
-    expect(insideRings([12, 5], [outer, hole])).toBe(false);
   });
 });
 

@@ -26,7 +26,6 @@
   --md: #5aa2ff;
   --ok: #3ecf8e;
   --lamp-off: #2a2a2a;
-  --land: #111111;
   --dust: #8f8f8f;
 }
 
@@ -57,9 +56,7 @@
     --on-sign: #ffffff;
     --hd: #c77700;
     --md: #2f5fd0;
-    --land: #f1f1f1;
     --dust: #8f8f8f;
-    --grid: rgb(0 0 0 / 0.045);
     --ok: #15803d;
     --lamp-off: #d6d6d6;
   }
@@ -80,7 +77,6 @@
   --color-md: var(--md);
   --color-ok: var(--ok);
   --color-lamp-off: var(--lamp-off);
-  --color-land: var(--land);
   --color-dust: var(--dust);
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", monospace;
@@ -145,10 +141,6 @@
     font-size: 10.5pt;
   }
 
-  .sheet {
-    background-image: none;
-  }
-
   main a[href^="http"]:not([class*="inline-flex"])::after {
     content: " (" attr(href) ")";
     font-size: 0.85em;
@@ -188,11 +180,6 @@
   font-size: 0.8125rem;
   line-height: 1.35;
   color: var(--ink-2);
-}
-
-/* Kept so older markup still builds: figure plates no longer carry a grid. */
-@utility sheet {
-  background-image: none;
 }
 
 /*
