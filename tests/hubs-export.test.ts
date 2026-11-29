@@ -45,6 +45,31 @@ describe("parseHubQuery", () => {
   });
 });
 
+describe("parseHubQuery, the narrowing filters", () => {
+  it("reads state and operator in any case, the two features and a place", () => {
+    expect(query("state=tx&operator=wattev&megawatt=TRUE&pull_through=false&near=Los-Angeles-CA")).toEqual({
+      ok: true,
+      query: {
+        status: "all",
+        access: "all",
+        state: "TX",
+        operator: "wattev",
+        megawatt: true,
+        pullThrough: false,
+        near: "los-angeles-ca",
+      },
+    });
+  });
+
+  it("refuses a state that is not a state, a feature that is not true or false, and a bad place", () => {
+    const state = query("state=Texas");
+    expect(state.ok).toBe(false);
+    if (!state.ok) expect(state.error).toContain("two-letter");
+    expect(query("megawatt=yes").ok).toBe(false);
+    expect(query("near=los%20angeles").ok).toBe(false);
+  });
+});
+
 describe("filterHubs", () => {
   const hubs = [
     hub({ slug: "a", status: "open", access: "any-truck" }),
@@ -57,6 +82,34 @@ describe("filterHubs", () => {
     expect(slugs({ status: "all", access: "all" })).toEqual(["a", "b", "c"]);
     expect(slugs({ status: ["open"], access: "all" })).toEqual(["a", "c"]);
     expect(slugs({ status: ["open"], access: ["maker-network", "account"] })).toEqual(["c"]);
+  });
+
+  it("narrows by state, operator, megawatt and pull-through", () => {
+    const list = [
+      hub({ slug: "w", operator: "WattEV", chargers: [{ count: 2, connector: "MCS", kw: 1200 }], pullThrough: 4 }),
+      hub({ slug: "t", operator: "Tesla", state: "TX" }),
+      hub({ slug: "g", operator: "Greenlane", pullThrough: false }),
+    ];
+    const kept = (q: Partial<HubQuery>) =>
+      filterHubs(list, { status: "all", access: "all", ...q }).map((entry) => entry.slug);
+    expect(kept({ state: "TX" })).toEqual(["t"]);
+    expect(kept({ operator: "WATTEV" })).toEqual(["w"]);
+    expect(kept({ megawatt: true })).toEqual(["w"]);
+    expect(kept({ megawatt: false })).toEqual(["t", "g"]);
+    expect(kept({ pullThrough: true })).toEqual(["w"]);
+  });
+
+  it("keeps the hubs within 50 miles of a place, nearest first, a city-center point counting by that point", () => {
+    const list = [
+      hub({ slug: "far", lat: 36.74, lng: -119.79 }),
+      hub({ slug: "city", lat: 34.1, lng: -118.2, coordsFrom: "city" }),
+      hub({ slug: "near", lat: 34.03, lng: -118.4 }),
+      hub({ slug: "pointless", lat: null, lng: null, coordsFrom: null }),
+    ];
+    const place = { slug: "los-angeles-ca", name: "Los Angeles", state: "CA", lat: 34.02, lng: -118.41 };
+    expect(
+      filterHubs(list, { status: "all", access: "all", near: place.slug }, place).map((entry) => entry.slug),
+    ).toEqual(["near", "city"]);
   });
 });
 

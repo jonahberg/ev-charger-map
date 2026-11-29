@@ -11,7 +11,7 @@ const nextConfig: NextConfig = {
       { source: "/report", destination: "/", permanent: true },
       { source: "/map", destination: "/", permanent: true },
       { source: "/states", destination: "/", permanent: true },
-      { source: "/states/:code", destination: "/", permanent: true },
+      { source: "/states/:code", destination: "/?state=:code", permanent: true },
       { source: "/sites/:id", destination: "/", permanent: true },
       { source: "/corridors", destination: "/routes", permanent: true },
       { source: "/corridors/:route", destination: "/routes/:route", permanent: true },

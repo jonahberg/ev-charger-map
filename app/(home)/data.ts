@@ -6,12 +6,9 @@ import {
   chargerSummary,
   compareBySize,
   federalListed,
-  federalText,
   federalTone,
-  filterCounts,
   filtersOf,
   openingSentence,
-  type FilterId,
 } from "@/lib/hubs/filter";
 import { ACCESS_LABEL } from "@/lib/hubs/labels";
 import { cellCenter } from "@/lib/hubs/map";
@@ -22,7 +19,6 @@ import type { BoardRow } from "@/components/hubs/board-types";
 export interface Board {
   /** Every hub, largest first. The browser filters them. */
   rows: BoardRow[];
-  counts: Record<FilterId, number>;
   sentence: string;
 }
 
@@ -39,6 +35,7 @@ export async function getBoard(): Promise<Board> {
     return {
       slug: hub.slug,
       name: hub.name,
+      operator: hub.operator,
       city: hub.city,
       state: hub.state,
       status: hub.status,
@@ -46,9 +43,13 @@ export async function getBoard(): Promise<Board> {
       access: ACCESS_LABEL[hub.access],
       chargers: chargerSummary(hub),
       federal: label
-        ? { text: federalText(label), tone: federalTone(label.kind) }
-        : { text: "Not yet checked", tone: "unsure" },
+        ? { label: label.label, detail: label.detail, tone: federalTone(label.kind) }
+        : { label: "Not yet checked", detail: null, tone: "unsure" },
+      expected: hub.expected,
+      openedYear: hub.opened ? Number(hub.opened.slice(0, 4)) : null,
       filters: filtersOf(hub),
+      point: hub.lat !== null && hub.lng !== null ? { lat: hub.lat, lng: hub.lng } : null,
+      cityPoint: hub.coordsFrom === "city",
       cell: point ? cellCenter({ x: point[0], y: point[1] }) : null,
     };
   });
@@ -59,9 +60,5 @@ export async function getBoard(): Promise<Board> {
     return label ? federalListed(label) : false;
   }).length;
 
-  return {
-    rows,
-    counts: filterCounts(hubs),
-    sentence: openingSentence(countHubs(open), listed),
-  };
+  return { rows, sentence: openingSentence(countHubs(open), listed) };
 }

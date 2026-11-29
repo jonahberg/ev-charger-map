@@ -1,7 +1,9 @@
 import Link from "next/link";
-import { Fragment } from "react";
+import { Fragment, type ReactNode } from "react";
 import { cx } from "@/lib/cx";
 import type { FederalTone } from "@/lib/hubs/filter";
+import { distanceText } from "@/lib/hubs/nearby";
+import type { Placed } from "@/lib/hubs/view";
 import type { BoardRow } from "./board-types";
 
 /** The color of a federal label says what it means; see federalTone. */
@@ -42,8 +44,32 @@ function Phrases({ text }: { text: string }) {
   ));
 }
 
-/** The hubs one filter keeps, largest first. The whole list is on the page. */
-export function HubTable({ rows, label }: { rows: BoardRow[]; label: string }) {
+/** What the last column holds: the federal label for open hubs, the operator's expected date for the rest. */
+export type LastColumn = "federal" | "expected";
+
+/**
+ * The hubs a view keeps, largest first, or nearest first with a distance when
+ * the view names a place. The whole list is on the page.
+ */
+export function HubTable({
+  rows,
+  label,
+  last,
+  near,
+  empty,
+}: {
+  rows: Placed<BoardRow>[];
+  label: string;
+  last: LastColumn;
+  /** The place the distances are from, when the view names one. */
+  near: string | null;
+  /** What to say when no hub fits. */
+  empty: ReactNode;
+}) {
+  const lastHead = last === "federal" ? "Federal record" : "Expected";
+  // The column is short; a stacked row names the place, since it has no column head above it.
+  const distanceHead = "Distance";
+  const distanceLabel = near ? `From ${near}` : "";
   return (
     <section aria-label={label} className="@container min-w-0 border border-line-strong bg-panel">
       <table className="w-full border-collapse text-[0.9375rem] @max-2xl:block">
@@ -52,19 +78,24 @@ export function HubTable({ rows, label }: { rows: BoardRow[]; label: string }) {
             <th scope="col" className={cx(BOARD_HEAD, "pl-5")}>
               Hub
             </th>
+            {near ? (
+              <th scope="col" className={cx(BOARD_HEAD, "text-right")}>
+                {distanceHead}
+              </th>
+            ) : null}
             <th scope="col" className={BOARD_HEAD}>
               Who can use it
             </th>
-            <th scope="col" aria-sort="descending" className={BOARD_HEAD}>
+            <th scope="col" aria-sort={near ? undefined : "descending"} className={BOARD_HEAD}>
               Chargers
             </th>
             <th scope="col" className={cx(BOARD_HEAD, "pr-5")}>
-              Federal record
+              {lastHead}
             </th>
           </tr>
         </thead>
         <tbody className="@max-2xl:block">
-          {rows.map((row) => (
+          {rows.map(({ item: row, miles }) => (
             <tr key={row.slug} className={BOARD_ROW}>
               <th
                 scope="row"
@@ -85,11 +116,20 @@ export function HubTable({ rows, label }: { rows: BoardRow[]; label: string }) {
                   {row.city}, {row.state}
                 </span>
               </th>
+              {near ? (
+                <td
+                  data-label={distanceLabel}
+                  className={cx(BOARD_CELL, "num whitespace-nowrap @2xl:text-right @max-2xl:col-span-2")}
+                >
+                  {miles === null ? null : distanceText({ miles, approximate: row.cityPoint })}
+                </td>
+              ) : null}
               <td
                 data-label="Who can use it"
                 className={cx(
                   BOARD_CELL,
-                  "whitespace-nowrap",
+                  // With a distance column there is room for one fewer unbroken phrase.
+                  !near && "whitespace-nowrap",
                   row.access === "Access not stated" && "text-ink-3",
                 )}
               >
@@ -101,23 +141,29 @@ export function HubTable({ rows, label }: { rows: BoardRow[]; label: string }) {
               >
                 <Phrases text={row.chargers} />
               </td>
-              <td
-                data-label="Federal record"
-                className={cx(
-                  BOARD_CELL,
-                  "whitespace-nowrap @2xl:pr-5 @max-2xl:col-span-2",
-                  FEDERAL_TONE_CLASS[row.federal.tone],
-                )}
-              >
-                {row.federal.text}
-              </td>
+              {last === "federal" ? (
+                <td
+                  data-label={lastHead}
+                  className={cx(BOARD_CELL, "@2xl:pr-5 @max-2xl:col-span-2")}
+                >
+                  <span className={cx("whitespace-nowrap", FEDERAL_TONE_CLASS[row.federal.tone])}>
+                    {row.federal.label}
+                  </span>
+                  {row.federal.detail ? <span className="note block">{row.federal.detail}</span> : null}
+                </td>
+              ) : (
+                <td
+                  data-label={lastHead}
+                  className={cx(BOARD_CELL, "@2xl:pr-5 @max-2xl:col-span-2", !row.expected && "text-ink-3")}
+                >
+                  {row.expected ?? "Not stated"}
+                </td>
+              )}
             </tr>
           ))}
         </tbody>
       </table>
-      {rows.length === 0 ? (
-        <p className="px-5 py-4 text-ink-2">No hub on the list fits this filter.</p>
-      ) : null}
+      {rows.length === 0 ? <p className="px-5 py-4 text-ink-2">{empty}</p> : null}
     </section>
   );
 }

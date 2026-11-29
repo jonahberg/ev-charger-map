@@ -1,74 +1,267 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { useMemo } from "react";
-import { Toggle, ToggleGroup } from "@/components/ui/toggle";
-import { formatNumber } from "@/lib/format";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Button } from "@/components/ui/button";
 import {
-  FILTER_PARAM,
-  filterHref,
-  HUB_FILTERS,
-  isFilterId,
-  parseFilter,
-  type FilterId,
-} from "@/lib/hubs/filter";
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectItemIndicator,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Toggle, ToggleGroup } from "@/components/ui/toggle";
+import { cx } from "@/lib/cx";
+import { formatNumber } from "@/lib/format";
+import { HUB_FILTERS, isFilterId, type FilterId } from "@/lib/hubs/filter";
+import { findPlace, NEAR_MILES, type NearPlace } from "@/lib/hubs/places";
+import {
+  activeShow,
+  apiParams,
+  EMPTY_VIEW,
+  narrow,
+  operatorName,
+  operatorOptions,
+  parseView,
+  showCounts,
+  stateOptions,
+  viewHref,
+  type HubView,
+  type Scope,
+  type ViewOption,
+} from "@/lib/hubs/view";
+import { loadSearchIndex } from "@/lib/search-index";
 import type { BoardRow } from "./board-types";
 import { HubMap } from "./hub-map";
 import { HubTable } from "./hub-table";
-
-interface BoardProps {
-  rows: BoardRow[];
-  counts: Record<FilterId, number>;
-}
+import { OperatorTally, YearTally } from "./hub-tallies";
 
 /**
- * The board with the filter the URL asks for. It reads the URL, so the page
- * prerenders the default filter as this component's Suspense fallback and the
+ * The board with the view the URL asks for. It reads the URL, so the page
+ * prerenders the plain view as this component's Suspense fallback and the
  * browser swaps in the linked one.
  */
-export function HubBoardFromUrl(props: BoardProps) {
-  const filter = parseFilter(useSearchParams().get(FILTER_PARAM));
-  return <HubBoard {...props} filter={filter} />;
+export function HubBoardFromUrl({ rows }: { rows: BoardRow[] }) {
+  const view = parseView(useSearchParams());
+  return <HubBoard rows={rows} view={view} />;
 }
 
-/** The filters, the map and the list, all showing the hubs one filter keeps. */
-export function HubBoard({ rows, counts, filter }: BoardProps & { filter: FilterId }) {
-  const shown = useMemo(() => rows.filter((row) => row.filters.includes(filter)), [rows, filter]);
-  const active = HUB_FILTERS.find((item) => item.id === filter) ?? HUB_FILTERS[0];
+type PlaceState = { status: "none" | "loading" | "unknown" | "failed"; place: null } | { status: "found"; place: NearPlace };
+
+/** The place `near` names, from the search index's places near a hub, fetched only when asked for. */
+function useNearPlace(slug: string | null): PlaceState {
+  const [found, setFound] = useState<{ slug: string; place: NearPlace | null; failed: boolean } | null>(null);
+  useEffect(() => {
+    if (!slug) return;
+    let live = true;
+    loadSearchIndex().then(
+      (index) => live && setFound({ slug, place: findPlace(index.places, slug), failed: false }),
+      () => live && setFound({ slug, place: null, failed: true }),
+    );
+    return () => {
+      live = false;
+    };
+  }, [slug]);
+  if (!slug) return { status: "none", place: null };
+  if (!found || found.slug !== slug) return { status: "loading", place: null };
+  if (found.place) return { status: "found", place: found.place };
+  return { status: found.failed ? "failed" : "unknown", place: null };
+}
+
+/** Native history updates sync with useSearchParams, so the board follows the URL. */
+function go(view: HubView) {
+  const href = viewHref(view);
+  if (href !== `${window.location.pathname}${window.location.search}`) window.history.pushState(null, "", href);
+}
+
+const ALL = "all";
+
+/** A compact picker for one dimension of the view: every value with hubs, with counts, most first. */
+function Picker({
+  label,
+  all,
+  options,
+  value,
+  onChange,
+}: {
+  label: string;
+  all: string;
+  options: ViewOption[];
+  value: string | null;
+  onChange: (value: string | null) => void;
+}) {
+  const items = useMemo(
+    () => [{ value: ALL, label: all }, ...options.map(({ value, label }) => ({ value, label }))],
+    [all, options],
+  );
+  return (
+    <Select
+      items={items}
+      value={value ?? ALL}
+      onValueChange={(next) => onChange(!next || next === ALL ? null : (next as string))}
+    >
+      <SelectTrigger aria-label={label} className="h-11 bg-panel text-[0.9375rem] sm:w-48">
+        <SelectValue />
+      </SelectTrigger>
+      <SelectContent>
+        <SelectItem value={ALL}>
+          <span className="flex-1">{all}</span>
+          <SelectItemIndicator />
+        </SelectItem>
+        {options.map((option) => (
+          <SelectItem key={option.value} value={option.value}>
+            <span className={cx("min-w-0 flex-1 truncate", option.count === 0 && "text-ink-3")}>
+              {option.label}
+            </span>
+            <span className="num text-ink-3">{formatNumber(option.count)}</span>
+            <SelectItemIndicator className="ml-0" />
+          </SelectItem>
+        ))}
+      </SelectContent>
+    </Select>
+  );
+}
+
+/** The filters, the list, the map and the two tallies, all showing the hubs the view keeps. */
+export function HubBoard({ rows, view = EMPTY_VIEW }: { rows: BoardRow[]; view?: HubView }) {
+  const near = useNearPlace(view.near);
+  const place = near.status === "found" ? near.place : null;
+  const operator = operatorName(rows, view.operator);
+  const scope = useMemo<Scope>(() => ({ state: view.state, operator, place }), [view.state, operator, place]);
+  // While the place loads, or when no place near a hub has that slug, the view keeps nothing.
+  const placeMissing = view.near !== null && !place;
+
+  const counts = useMemo(() => {
+    const all = showCounts(rows, scope);
+    if (!placeMissing) return all;
+    return Object.fromEntries(Object.keys(all).map((id) => [id, 0])) as Record<FilterId, number>;
+  }, [rows, scope, placeMissing]);
+  const show = activeShow(view, counts);
+  const active = HUB_FILTERS.find((item) => item.id === show) ?? HUB_FILTERS[0];
+
+  // On a phone the chips scroll sideways; keep the pressed one in sight, without scrolling the page.
+  const chips = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const pressed = chips.current?.querySelector<HTMLElement>("[data-pressed]");
+    const row = pressed?.parentElement;
+    if (!pressed || !row || row.scrollWidth <= row.clientWidth) return;
+    const box = row.getBoundingClientRect();
+    const chip = pressed.getBoundingClientRect();
+    if (chip.left < box.left || chip.right > box.right) row.scrollLeft += chip.left - box.left - 20;
+  }, [show]);
+
+  const shown = useMemo(() => (placeMissing ? [] : narrow(rows, scope, show)), [rows, scope, placeMissing, show]);
+  const states = useMemo(() => stateOptions(rows, scope), [rows, scope]);
+  const operators = useMemo(() => operatorOptions(rows, scope), [rows, scope]);
+  // The tallies count open hubs in the view's state and place; the years also follow its operator.
+  const openHere = placeMissing ? [] : narrow(rows, { ...scope, operator: null }, "open").map((entry) => entry.item);
+  const openShown = operator ? openHere.filter((row) => row.operator === operator) : openHere;
+
+  const placeName = place ? `${place.name}, ${place.state}` : null;
+  const csv = `/api/v1/hubs.csv?${apiParams(show, { state: view.state, operator, near: view.near }).toString()}`;
+  const empty =
+    near.status === "loading"
+      ? "Finding the place."
+      : near.status === "failed"
+        ? "Could not load the places. Reload the page to try again."
+        : near.status === "unknown"
+          ? `No place within ${NEAR_MILES} miles of a hub goes by “${view.near}”.`
+          : "No hub on the list fits these filters.";
 
   return (
     <>
-      <ToggleGroup
-        variant="chips"
-        aria-label="Show"
-        value={[filter]}
-        deselectable={false}
-        onValueChange={(value) => {
-          const next = value[0];
-          // Native history updates sync with useSearchParams, so the board follows the URL.
-          if (isFilterId(next) && next !== filter) window.history.pushState(null, "", filterHref(next));
-        }}
-      >
-        {HUB_FILTERS.map((item) => (
-          <Toggle
-            key={item.id}
-            variant="chips"
-            value={item.id}
-            disabled={counts[item.id] === 0}
-            className="group"
-          >
-            {item.label}
-            <span className="num text-ink-2 group-data-pressed:text-paper">
-              {formatNumber(counts[item.id])}
-            </span>
-          </Toggle>
-        ))}
-      </ToggleGroup>
+      <div ref={chips} className="flex flex-col gap-3">
+        <ToggleGroup
+          variant="chips"
+          aria-label="Show"
+          value={[show]}
+          deselectable={false}
+          // On a phone the chips scroll sideways, so the list starts on the first screen.
+          className="max-sm:-mx-5 max-sm:flex-nowrap max-sm:overflow-x-auto max-sm:px-5 max-sm:[scrollbar-width:none]"
+          onValueChange={(value) => {
+            const next = value[0];
+            if (isFilterId(next) && next !== show) go({ ...view, show: next });
+          }}
+        >
+          {HUB_FILTERS.map((item) => (
+            <Toggle
+              key={item.id}
+              variant="chips"
+              value={item.id}
+              disabled={counts[item.id] === 0}
+              className="group shrink-0"
+            >
+              {item.label}
+              <span className="num text-ink-2 group-data-pressed:text-paper">
+                {formatNumber(counts[item.id])}
+              </span>
+            </Toggle>
+          ))}
+        </ToggleGroup>
 
-      {/* From lg up the map keeps its place while the list scrolls past it. */}
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
+          <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto">
+            <Picker
+              label="State"
+              all="All states"
+              options={states}
+              value={view.state}
+              onChange={(state) => go({ ...view, state })}
+            />
+            <Picker
+              label="Operator"
+              all="All operators"
+              options={operators}
+              value={operator}
+              onChange={(next) => go({ ...view, operator: next })}
+            />
+          </div>
+          {view.near ? (
+            <div className="flex items-center gap-2.5">
+              <span className="text-ink-2">
+                Within {NEAR_MILES} miles of{" "}
+                <span className="text-ink">{placeName ?? view.near}</span>
+              </span>
+              <Button
+                variant="outline"
+                size="sm"
+                aria-label={`Remove ${placeName ?? "the place"}`}
+                onClick={() => go({ ...view, near: null })}
+              >
+                Remove
+              </Button>
+            </div>
+          ) : null}
+          {shown.length ? (
+            <a href={csv} download className="note ml-auto underline decoration-line-strong underline-offset-[0.2em] hover:decoration-ink">
+              Download {shown.length === 1 ? "this one" : `these ${formatNumber(shown.length)}`} as CSV
+            </a>
+          ) : null}
+        </div>
+      </div>
+
+      {/* The list comes first, so a phone reaches it before the map; from lg up the map sits to its left. */}
       <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,5fr)_minmax(0,8fr)]">
-        <HubMap rows={shown} className="lg:sticky lg:top-6" />
-        <HubTable rows={shown} label={active.label} />
+        <div className="min-w-0 lg:col-start-2 lg:row-start-1">
+          <HubTable
+            rows={shown}
+            label={active.label}
+            last={show === "building" || show === "announced" ? "expected" : "federal"}
+            near={placeName}
+            empty={empty}
+          />
+        </div>
+        <div className="flex min-w-0 flex-col gap-4 lg:col-start-1 lg:row-start-1">
+          <HubMap rows={shown.map((entry) => entry.item)} />
+          <OperatorTally
+            rows={openHere}
+            current={operator}
+            hrefFor={(name) => viewHref({ ...view, operator: name })}
+            onPick={(name) => go({ ...view, operator: name })}
+          />
+          <YearTally rows={openShown} />
+        </div>
       </div>
     </>
   );

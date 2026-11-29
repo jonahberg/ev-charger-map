@@ -3,12 +3,11 @@ import { Suspense } from "react";
 import { HubBoard, HubBoardFromUrl } from "@/components/hubs/hub-board";
 import { Page, PageHeader } from "@/components/page";
 import { buttonClass } from "@/components/ui/button";
-import { DEFAULT_FILTER } from "@/lib/hubs/filter";
 import { getBoard } from "./data";
 
-/** Hubs: the sentence that counts them, the filters, the map and the list. */
+/** Hubs: the sentence that counts them, the filters, the list, the map and two tallies. */
 export default async function HubsPage() {
-  const { rows, counts, sentence } = await getBoard();
+  const { rows, sentence } = await getBoard();
   return (
     <Page>
       <PageHeader
@@ -25,9 +24,9 @@ export default async function HubsPage() {
           </>
         }
       />
-      {/* The prerendered page shows the default filter; a linked filter takes over in the browser. */}
-      <Suspense fallback={<HubBoard rows={rows} counts={counts} filter={DEFAULT_FILTER} />}>
-        <HubBoardFromUrl rows={rows} counts={counts} />
+      {/* The prerendered page shows the plain view; a linked view takes over in the browser. */}
+      <Suspense fallback={<HubBoard rows={rows} />}>
+        <HubBoardFromUrl rows={rows} />
       </Suspense>
     </Page>
   );

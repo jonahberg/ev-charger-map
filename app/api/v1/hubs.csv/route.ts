@@ -1,7 +1,7 @@
 import { preflight } from "../_lib/respond";
 import { hubList } from "../hubs/_lib/list";
 
-/** GET /api/v1/hubs.csv?status=&access= */
+/** GET /api/v1/hubs.csv?status=&access=&state=&operator=&megawatt=&pull_through=&near= */
 export function GET(request: Request) {
   return hubList(request, "csv");
 }
