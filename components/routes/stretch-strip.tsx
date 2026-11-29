@@ -37,13 +37,15 @@ export interface StretchStripProps<H extends StripHub> {
 
 /**
  * Widths the drawing is laid out for, each shown at its own screen size: a
- * phone, a tablet and a wide card. Each is about the narrowest card that
- * size of screen gives, so dots laid out for it never touch on a wider one.
+ * phone, a tablet, a laptop beside the sidebar and a wide screen. Each is
+ * about the narrowest card that size of screen gives, so dots laid out for it
+ * do not touch on a wider one.
  */
 const LAYOUTS = [
-  { width: 300, className: "sm:hidden" },
-  { width: 520, className: "hidden sm:block lg:hidden" },
-  { width: 1000, className: "hidden lg:block" },
+  { width: 280, className: "sm:hidden" },
+  { width: 500, className: "hidden sm:block lg:hidden" },
+  { width: 650, className: "hidden lg:block xl:hidden" },
+  { width: 900, className: "hidden xl:block" },
 ] as const;
 
 /** The line's center, from the top of the drawing. */

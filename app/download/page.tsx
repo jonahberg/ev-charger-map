@@ -57,9 +57,15 @@ export default async function DownloadPage() {
   const example = hubs[0]?.slug ?? "{slug}";
   const statuses = HUB_QUERY_VALUES.status.filter((value) => value !== "all");
   const access = HUB_QUERY_VALUES.access.filter((value) => value !== "all");
-  const state = mostCommon(hubs, (hub) => hub.state) ?? "CA";
-  const operator = mostCommon(hubs, (hub) => hub.operator) ?? "WattEV";
-  const near = mostCommon(hubs, (hub) => placeId(hub.city, hub.state)) ?? "los-angeles-ca";
+  const state = mostCommon(hubs, (hub) => hub.state);
+  const operator = mostCommon(hubs, (hub) => hub.operator);
+  const near = mostCommon(hubs, (hub) => placeId(hub.city, hub.state));
+  const such = (value: string | null) =>
+    value ? (
+      <>
+        , such as <code className={CODE}>{value}</code>
+      </>
+    ) : null;
   // Terms /method explains link there the first time they appear.
   const seen = new Set<string>();
   const filters: { name: string; takes: ReactNode }[] = [
@@ -67,19 +73,11 @@ export default async function DownloadPage() {
     { name: "access", takes: <Values values={access} /> },
     {
       name: "state",
-      takes: (
-        <>
-          A two-letter code, such as <code className={CODE}>{state}</code>
-        </>
-      ),
+      takes: <>A two-letter code{such(state)}</>,
     },
     {
       name: "operator",
-      takes: (
-        <>
-          The operator&rsquo;s name, such as <code className={CODE}>{operator}</code>
-        </>
-      ),
+      takes: <>The operator&rsquo;s name{such(operator)}</>,
     },
     {
       name: "megawatt",
@@ -101,7 +99,7 @@ export default async function DownloadPage() {
       name: "near",
       takes: (
         <>
-          A census place, such as <code className={CODE}>{near}</code>: hubs within {NEAR_MILES} miles
+          A census place{such(near)}: hubs within {NEAR_MILES} miles
         </>
       ),
     },
@@ -170,7 +168,7 @@ export default async function DownloadPage() {
               </Endpoint>
               <Endpoint
                 path="/api/v1/hubs.csv"
-                example={`curl -o hubs.csv "${base}/api/v1/hubs.csv?state=${state}&access=any-truck,reservation"`}
+                example={`curl -o hubs.csv "${base}/api/v1/hubs.csv?${state ? `state=${state}&` : ""}access=any-truck,reservation"`}
               >
                 The same list as a spreadsheet, with the same filters.
               </Endpoint>

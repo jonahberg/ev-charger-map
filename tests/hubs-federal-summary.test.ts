@@ -120,7 +120,7 @@ describe("signedSites", () => {
 
   it("names the four signs in one line of 16 words or fewer", () => {
     expect(SIGNS_NOTE).toBe(
-      "Signs: a megawatt charger, a truck stop, a truck charging operator, truck words in the name.",
+      "Signs: megawatt charger, truck stop, truck charging operator, truck words in name.",
     );
     expect(SIGNS_NOTE.split(/\s+/).length).toBeLessThanOrEqual(16);
   });
@@ -168,12 +168,10 @@ describe("mediumDutyMarks", () => {
     const stations = [...network("A", 10, 9, 1), ...network("B", 20, 20, 100)];
     const marks = mediumDutyMarks(stations);
     expect(marks.networks.map((entry) => entry.code)).toEqual(["B", "A"]);
-    expect(blanketRule()).toBe(
-      "A network counts with 10 or more open public sites, at least 80% of them medium-duty.",
-    );
+    expect(blanketRule()).toBe("A network counts at 10 or more open public sites, 80% of them medium-duty.");
     expect(blanketRule().split(/\s+/).length).toBeLessThanOrEqual(16);
     expect(blanketRule({ minSites: 25, minShare: 0.9 })).toBe(
-      "A network counts with 25 or more open public sites, at least 90% of them medium-duty.",
+      "A network counts at 25 or more open public sites, 90% of them medium-duty.",
     );
   });
 });

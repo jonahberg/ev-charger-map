@@ -145,7 +145,7 @@ export function mediumDutyMarks(
 
 /** The rule behind "nearly all", as the figure's one line of small print: 16 words or fewer. */
 export function blanketRule(rule: BlanketRule = BLANKET_RULE): string {
-  return `A network counts with ${formatNumber(rule.minSites)} or more open public sites, at least ${Math.round(rule.minShare * 100)}% of them medium-duty.`;
+  return `A network counts at ${formatNumber(rule.minSites)} or more open public sites, ${Math.round(rule.minShare * 100)}% of them medium-duty.`;
 }
 
 // Sites listed for trucks that show a sign of it ----------------------------------
@@ -159,7 +159,15 @@ export const SIGN_WORDS: Record<Exclude<keyof TruckEvidence, "any">, string> = {
 };
 
 /** The figure's small print: the four signs, 16 words or fewer. */
-export const SIGNS_NOTE = `Signs: ${Object.values(SIGN_WORDS).slice(0, -1).join(", ")}, ${Object.values(SIGN_WORDS).at(-1)}.`;
+/** The same four, short enough for one line of small print under the figure. */
+const SIGN_SHORT: Record<keyof typeof SIGN_WORDS, string> = {
+  megawatt: "megawatt charger",
+  truckStop: "truck stop",
+  truckOperator: "truck charging operator",
+  truckName: "truck words in name",
+};
+
+export const SIGNS_NOTE = `Signs: ${Object.values(SIGN_SHORT).join(", ")}.`;
 
 export interface SignedSite {
   id: number;
