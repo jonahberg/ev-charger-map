@@ -1,14 +1,19 @@
 import { getLampLayer, LAMP_LAYERS, type LampLayer } from "@/lib/data/lamps";
 import { getDustPath } from "@/lib/data/queries";
-import { USA_HEIGHT, USA_WIDTH, usaOutline } from "@/lib/geo/usa";
+import { insideUsa, USA_HEIGHT, USA_WIDTH, usaOutline } from "@/lib/geo/usa";
+import { boardCells } from "@/lib/hubs/map";
 
 /**
  * Static SVG layers of the US map. Pages paint them with CSS masks, so each
  * layer takes its color from the page's theme and is fetched once, off the
  * critical path, instead of riding in every page's HTML.
+ *
+ * `hub-board` is every land cell as an unlit lamp: the board the hub map
+ * lights its lamps on.
  */
 const OUTLINE_LAYERS = ["land", "borders", "dust"] as const;
-const LAYERS = [...OUTLINE_LAYERS, ...LAMP_LAYERS];
+const HUB_LAYERS = ["hub-board"] as const;
+const LAYERS = [...OUTLINE_LAYERS, ...HUB_LAYERS, ...LAMP_LAYERS];
 type Layer = (typeof LAYERS)[number];
 
 export function generateStaticParams() {
@@ -16,6 +21,11 @@ export function generateStaticParams() {
 }
 
 async function body(layer: Layer): Promise<string> {
+  if (layer === "hub-board") {
+    return boardCells(insideUsa, USA_WIDTH, USA_HEIGHT)
+      .map((cell) => `<circle cx="${cell.x}" cy="${cell.y}" r="1.05"/>`)
+      .join("");
+  }
   if ((LAMP_LAYERS as readonly string[]).includes(layer)) return getLampLayer(layer as LampLayer);
   if (layer === "dust") {
     return `<path d="${await getDustPath()}" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round"/>`;

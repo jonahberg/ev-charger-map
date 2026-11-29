@@ -1,0 +1,68 @@
+import "server-only";
+import { cacheLife, cacheTag } from "next/cache";
+import { DATASET_TAG } from "@/lib/data/queries";
+import { projectUsa } from "@/lib/geo/usa";
+import {
+  chargerSummary,
+  compareBySize,
+  federalListed,
+  federalText,
+  federalTone,
+  filterCounts,
+  filtersOf,
+  hubTitle,
+  openingSentence,
+  type FilterId,
+} from "@/lib/hubs/filter";
+import { ACCESS_LABEL } from "@/lib/hubs/labels";
+import { cellCenter } from "@/lib/hubs/map";
+import { getFederalCheck, getHubs, HUBS_TAG } from "@/lib/hubs/queries";
+import { countHubs, isOpen } from "@/lib/hubs/stats";
+import type { BoardRow } from "@/components/hubs/board-types";
+
+export interface Board {
+  /** Every hub, largest first. The browser filters them. */
+  rows: BoardRow[];
+  counts: Record<FilterId, number>;
+  sentence: string;
+}
+
+/** What the front page needs, small enough to hand to the browser: no sources, no quotes. */
+export async function getBoard(): Promise<Board> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag(HUBS_TAG, DATASET_TAG);
+  const [hubs, federal] = await Promise.all([getHubs(), getFederalCheck()]);
+
+  const rows = [...hubs].sort(compareBySize).map((hub): BoardRow => {
+    const label = federal.labels[hub.slug];
+    const point = hub.lat !== null && hub.lng !== null ? projectUsa(hub.lng, hub.lat) : null;
+    return {
+      slug: hub.slug,
+      title: hubTitle(hub),
+      city: hub.city,
+      state: hub.state,
+      status: hub.status,
+      reported: hub.confidence === "reported",
+      access: ACCESS_LABEL[hub.access],
+      chargers: chargerSummary(hub),
+      federal: label
+        ? { text: federalText(label), tone: federalTone(label.kind) }
+        : { text: "Not yet checked", tone: "unsure" },
+      filters: filtersOf(hub),
+      cell: point ? cellCenter({ x: point[0], y: point[1] }) : null,
+    };
+  });
+
+  const open = hubs.filter(isOpen);
+  const listed = open.filter((hub) => {
+    const label = federal.labels[hub.slug];
+    return label ? federalListed(label) : false;
+  }).length;
+
+  return {
+    rows,
+    counts: filterCounts(hubs),
+    sentence: openingSentence(countHubs(open), listed),
+  };
+}
