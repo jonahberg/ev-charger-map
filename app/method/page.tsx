@@ -200,6 +200,11 @@ export default async function MethodPage() {
               <a href={SITE.source.fieldDocs}>field reference</a>) and is blank on {blank}% of open public
               records, so a mark for trucks does not show a site was built for them.
             </p>
+            <p id="federal-figures">
+              Where a hub not open yet has no chargers or expected date from its own sources, the list shows
+              its reviewed federal record&rsquo;s, and the route check its date, each marked &ldquo;Federal
+              record&rdquo;. The downloads keep them in their own federal columns.
+            </p>
             <p id="signs">
               A site shows a sign of serving trucks when it has {signs[0]}, sits at {signs[1]}, belongs to{" "}
               {signs[2]} or has {signs[3]}.
