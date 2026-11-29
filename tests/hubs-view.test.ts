@@ -118,7 +118,9 @@ describe("narrowing", () => {
 });
 
 describe("the download holds exactly the rows the page shows", () => {
-  const list = JSON.parse(readFileSync(path.join(process.cwd(), "data", "hubs", "hubs.json"), "utf8")) as HubList;
+  const list = JSON.parse(
+    readFileSync(path.join(process.cwd(), "data", "hubs", "hubs.json"), "utf8"),
+  ) as HubList;
   const places = JSON.parse(
     readFileSync(path.join(process.cwd(), "public", "places.json"), "utf8"),
   ) as PlacesPayload;

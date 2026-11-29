@@ -44,10 +44,13 @@ describe("data/hubs/hubs.json", () => {
 
   // Pages show hub.name as it is, so a name has to read well on its own (see decisions.json).
   describe("names", () => {
-    it.each(list.hubs.map((hub) => [hub.slug, hub] as const))("%s has a short name and operator", (_, hub) => {
-      expect(hub.name.length).toBeLessThanOrEqual(40);
-      expect(hub.operator.length).toBeLessThanOrEqual(30);
-    });
+    it.each(list.hubs.map((hub) => [hub.slug, hub] as const))(
+      "%s has a short name and operator",
+      (_, hub) => {
+        expect(hub.name.length).toBeLessThanOrEqual(40);
+        expect(hub.operator.length).toBeLessThanOrEqual(30);
+      },
+    );
 
     it.each(list.hubs.map((hub) => [hub.slug, hub] as const))("%s names no state", (_, hub) => {
       expect(hub.name).not.toMatch(new RegExp(`(,|\\s)${hub.state}\\b`));

@@ -47,7 +47,8 @@ export function HubBoardFromUrl({ rows }: { rows: BoardRow[] }) {
   return <HubBoard rows={rows} view={view} />;
 }
 
-type PlaceState = { status: "none" | "loading" | "unknown" | "failed"; place: null } | { status: "found"; place: NearPlace };
+type PlaceState =
+  { status: "none" | "loading" | "unknown" | "failed"; place: null } | { status: "found"; place: NearPlace };
 
 /** The place `near` names, from the search index's places near a hub, fetched only when asked for. */
 function useNearPlace(slug: string | null): PlaceState {
@@ -72,7 +73,8 @@ function useNearPlace(slug: string | null): PlaceState {
 /** Native history updates sync with useSearchParams, so the board follows the URL. */
 function go(view: HubView) {
   const href = viewHref(view);
-  if (href !== `${window.location.pathname}${window.location.search}`) window.history.pushState(null, "", href);
+  if (href !== `${window.location.pathname}${window.location.search}`)
+    window.history.pushState(null, "", href);
 }
 
 const ALL = "all";
@@ -151,11 +153,16 @@ export function HubBoard({ rows, view = EMPTY_VIEW }: { rows: BoardRow[]; view?:
     if (chip.left < box.left || chip.right > box.right) row.scrollLeft += chip.left - box.left - 20;
   }, [show]);
 
-  const shown = useMemo(() => (placeMissing ? [] : narrow(rows, scope, show)), [rows, scope, placeMissing, show]);
+  const shown = useMemo(
+    () => (placeMissing ? [] : narrow(rows, scope, show)),
+    [rows, scope, placeMissing, show],
+  );
   const states = useMemo(() => stateOptions(rows, scope), [rows, scope]);
   const operators = useMemo(() => operatorOptions(rows, scope), [rows, scope]);
   // The tallies count open hubs in the view's state and place; the years also follow its operator.
-  const openHere = placeMissing ? [] : narrow(rows, { ...scope, operator: null }, "open").map((entry) => entry.item);
+  const openHere = placeMissing
+    ? []
+    : narrow(rows, { ...scope, operator: null }, "open").map((entry) => entry.item);
   const openShown = operator ? openHere.filter((row) => row.operator === operator) : openHere;
 
   const placeName = place ? `${place.name}, ${place.state}` : null;
@@ -220,8 +227,7 @@ export function HubBoard({ rows, view = EMPTY_VIEW }: { rows: BoardRow[]; view?:
           {view.near ? (
             <div className="flex items-center gap-2.5">
               <span className="text-ink-2">
-                Within {NEAR_MILES} miles of{" "}
-                <span className="text-ink">{placeName ?? view.near}</span>
+                Within {NEAR_MILES} miles of <span className="text-ink">{placeName ?? view.near}</span>
               </span>
               <Button
                 variant="outline"
@@ -234,7 +240,11 @@ export function HubBoard({ rows, view = EMPTY_VIEW }: { rows: BoardRow[]; view?:
             </div>
           ) : null}
           {shown.length ? (
-            <a href={csv} download className="note ml-auto underline decoration-line-strong underline-offset-[0.2em] hover:decoration-ink">
+            <a
+              href={csv}
+              download
+              className="note ml-auto underline decoration-line-strong underline-offset-[0.2em] hover:decoration-ink"
+            >
               Download {shown.length === 1 ? "this one" : `these ${formatNumber(shown.length)}`} as CSV
             </a>
           ) : null}

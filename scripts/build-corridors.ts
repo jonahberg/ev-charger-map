@@ -70,7 +70,12 @@ const ROUTES: RouteConfig[] = [
   { id: "i-80", sign: "I80" },
   { id: "i-81", sign: "I81" },
   { id: "i-84-west", sign: "I84", states: ["OR", "ID", "UT"], qualifier: "Oregon to Utah" },
-  { id: "i-84-east", sign: "I84", states: ["PA", "NY", "CT", "MA"], qualifier: "Pennsylvania to Massachusetts" },
+  {
+    id: "i-84-east",
+    sign: "I84",
+    states: ["PA", "NY", "CT", "MA"],
+    qualifier: "Pennsylvania to Massachusetts",
+  },
   { id: "i-85", sign: "I85" },
   { id: "i-90", sign: "I90" },
   { id: "i-94", sign: "I94" },
@@ -82,7 +87,9 @@ const ROUTES: RouteConfig[] = [
 
 const args = process.argv.slice(2);
 const cacheDir = path.resolve(
-  args.includes("--cache") ? args[args.indexOf("--cache") + 1] : path.join(os.tmpdir(), "chargefleet-corridors"),
+  args.includes("--cache")
+    ? args[args.indexOf("--cache") + 1]
+    : path.join(os.tmpdir(), "chargefleet-corridors"),
 );
 const refresh = args.includes("--refresh");
 const outDir = path.join(process.cwd(), "data", "corridors");
@@ -158,7 +165,10 @@ interface NhfnFeature {
 
 async function loadNhfn() {
   const meta = JSON.parse((await download(`${NHFN_LAYER}?f=json`, "nhfn/meta.json")).toString("utf8"));
-  const countBody = await download(`${NHFN_LAYER}/query?where=1%3D1&returnCountOnly=true&f=json`, "nhfn/count.json");
+  const countBody = await download(
+    `${NHFN_LAYER}/query?where=1%3D1&returnCountOnly=true&f=json`,
+    "nhfn/count.json",
+  );
   const count: number = JSON.parse(countBody.toString("utf8")).count;
   const pageSize = 2000;
   const features: NhfnFeature[] = [];
@@ -179,7 +189,8 @@ async function loadNhfn() {
       try {
         const page = JSON.parse(buffer.toString("utf8"));
         if (!Array.isArray(page.features)) return "no features array";
-        if (page.features.length !== expected) return `expected ${expected} features, got ${page.features.length}`;
+        if (page.features.length !== expected)
+          return `expected ${expected} features, got ${page.features.length}`;
         return null;
       } catch {
         return "not JSON";
@@ -189,7 +200,9 @@ async function loadNhfn() {
   }
   const ids = new Set(features.map((feature) => feature.properties.OBJECTID));
   if (ids.size !== count || features.length !== count) {
-    throw new Error(`Freight network: ${features.length} features, ${ids.size} unique ids, expected ${count}`);
+    throw new Error(
+      `Freight network: ${features.length} features, ${ids.size} unique ids, expected ${count}`,
+    );
   }
   const versions = [...new Set(features.map((feature) => feature.properties.VERSION))];
   const edited = new Date(meta.editingInfo?.dataLastEditDate ?? 0).toISOString().slice(0, 10);
@@ -208,11 +221,57 @@ const stateCode = (name: string) => {
 };
 /** State FIPS codes. The freight network's ST_NAME has typos ("Hwaii"), so states are read from STATE_CODE. */
 const FIPS: Record<number, string> = {
-  1: "AL", 2: "AK", 4: "AZ", 5: "AR", 6: "CA", 8: "CO", 9: "CT", 10: "DE", 11: "DC", 12: "FL", 13: "GA",
-  15: "HI", 16: "ID", 17: "IL", 18: "IN", 19: "IA", 20: "KS", 21: "KY", 22: "LA", 23: "ME", 24: "MD",
-  25: "MA", 26: "MI", 27: "MN", 28: "MS", 29: "MO", 30: "MT", 31: "NE", 32: "NV", 33: "NH", 34: "NJ",
-  35: "NM", 36: "NY", 37: "NC", 38: "ND", 39: "OH", 40: "OK", 41: "OR", 42: "PA", 44: "RI", 45: "SC",
-  46: "SD", 47: "TN", 48: "TX", 49: "UT", 50: "VT", 51: "VA", 53: "WA", 54: "WV", 55: "WI", 56: "WY",
+  1: "AL",
+  2: "AK",
+  4: "AZ",
+  5: "AR",
+  6: "CA",
+  8: "CO",
+  9: "CT",
+  10: "DE",
+  11: "DC",
+  12: "FL",
+  13: "GA",
+  15: "HI",
+  16: "ID",
+  17: "IL",
+  18: "IN",
+  19: "IA",
+  20: "KS",
+  21: "KY",
+  22: "LA",
+  23: "ME",
+  24: "MD",
+  25: "MA",
+  26: "MI",
+  27: "MN",
+  28: "MS",
+  29: "MO",
+  30: "MT",
+  31: "NE",
+  32: "NV",
+  33: "NH",
+  34: "NJ",
+  35: "NM",
+  36: "NY",
+  37: "NC",
+  38: "ND",
+  39: "OH",
+  40: "OK",
+  41: "OR",
+  42: "PA",
+  44: "RI",
+  45: "SC",
+  46: "SD",
+  47: "TN",
+  48: "TX",
+  49: "UT",
+  50: "VT",
+  51: "VA",
+  53: "WA",
+  54: "WV",
+  55: "WI",
+  56: "WY",
   72: "PR",
 };
 function editDistance(a: string, b: string): number {
@@ -283,7 +342,10 @@ async function loadPlaces(): Promise<Place[]> {
   for (const row of rows.slice(1)) {
     const cells = row.split(",");
     if (cells[head.indexOf("SUMLEV")] !== "162") continue;
-    people.set(cells[head.indexOf("STATE")] + cells[head.indexOf("PLACE")], Number(cells[head.indexOf("POPESTIMATE2024")]));
+    people.set(
+      cells[head.indexOf("STATE")] + cells[head.indexOf("PLACE")],
+      Number(cells[head.indexOf("POPESTIMATE2024")]),
+    );
   }
   const [gazetteerFile] = findFiles(dir, /\.txt$/);
   const lines = readFileSync(gazetteerFile, "utf8").split(/\r?\n/);
@@ -303,7 +365,9 @@ async function loadPlaces(): Promise<Place[]> {
       radiusMiles: Math.sqrt(Number(cells[col("ALAND_SQMI")]) / Math.PI),
     });
   }
-  log(`Census places: ${places.length}, ${places.filter((place) => place.population > 0).length} with a population estimate`);
+  log(
+    `Census places: ${places.length}, ${places.filter((place) => place.population > 0).length} with a population estimate`,
+  );
   return places;
 }
 
@@ -321,7 +385,11 @@ interface FhwaRoute {
  */
 function parseFhwa(html: string): { asOf: string | null; routes: FhwaRoute[] } {
   const asOf = html.match(/Main Routes[^<]*as of ([A-Za-z]+ \d{4})/)?.[1] ?? null;
-  const strip = (s: string) => s.replace(/<[^>]+>/g, "").replace(/&nbsp;/g, " ").trim();
+  const strip = (s: string) =>
+    s
+      .replace(/<[^>]+>/g, "")
+      .replace(/&nbsp;/g, " ")
+      .trim();
   const routes: FhwaRoute[] = [];
   let current: FhwaRoute | null = null;
   for (const [, row] of html.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/gi)) {
@@ -338,7 +406,10 @@ function parseFhwa(html: string): { asOf: string | null; routes: FhwaRoute[] } {
     if (/^TOTAL$/i.test(label ?? "")) current.total = miles;
     else if (label && STATE_CODES.has(label)) {
       const overlap = cells[offset + 5] ?? "";
-      const shared = [...overlap.matchAll(/([\d.]+)\s*Mi/gi)].reduce((sum, match) => sum + Number(match[1]), 0);
+      const shared = [...overlap.matchAll(/([\d.]+)\s*Mi/gi)].reduce(
+        (sum, match) => sum + Number(match[1]),
+        0,
+      );
       const sharedWith = [...overlap.matchAll(/on I-(\d+[A-Z]?)/g)].map((match) => `I${match[1]}`);
       current.states.push({ state: stateCode(label), miles, sharedMiles: shared, sharedWith });
     }
@@ -347,7 +418,8 @@ function parseFhwa(html: string): { asOf: string | null; routes: FhwaRoute[] } {
 }
 
 async function loadFhwa() {
-  const isTable = (body: Buffer) => (/Table 1/.test(body.toString("utf8")) ? null : "not the route log table");
+  const isTable = (body: Buffer) =>
+    /Table 1/.test(body.toString("utf8")) ? null : "not the route log table";
   let source = FHWA_TABLE;
   let body: Buffer;
   try {
@@ -423,7 +495,9 @@ function buildRoute(
   // FHWA's route log says which routes' roads this one runs on; bridge along those first.
   const name = signLabel(config.sign);
   const ownStates = new Set(own.map((segment) => segment.state));
-  const group = fhwa.find((entry) => entry.route === name && entry.states.some((row) => ownStates.has(row.state)));
+  const group = fhwa.find(
+    (entry) => entry.route === name && entry.states.some((row) => ownStates.has(row.state)),
+  );
   const rows = group?.states.filter((row) => !config.states || config.states.includes(row.state)) ?? [];
   const prefer = [...new Set([...(config.prefer ?? []), ...rows.flatMap((row) => row.sharedWith)])];
   const assembled = assembleRoute(own, segments, {
@@ -448,7 +522,8 @@ function buildRoute(
     boundaries.add(coords.length - 1);
   });
   const miles = [0];
-  for (let i = 1; i < coords.length; i += 1) miles.push(miles[i - 1] + haversineMiles(coords[i - 1], coords[i]));
+  for (let i = 1; i < coords.length; i += 1)
+    miles.push(miles[i - 1] + haversineMiles(coords[i - 1], coords[i]));
   const total = miles[miles.length - 1];
 
   // Stretches that are not the route's own road, by mile.
@@ -527,8 +602,14 @@ function buildRoute(
     .reduce((sum, piece) => sum + lineMiles(piece.coords), 0);
   const published = group
     ? {
-        miles: round(rows.reduce((sum, row) => sum + row.miles, 0), 2),
-        sharedMiles: round(rows.reduce((sum, row) => sum + row.sharedMiles, 0), 2),
+        miles: round(
+          rows.reduce((sum, row) => sum + row.miles, 0),
+          2,
+        ),
+        sharedMiles: round(
+          rows.reduce((sum, row) => sum + row.sharedMiles, 0),
+          2,
+        ),
       }
     : null;
   const pct = (value: number, base: number) => `${(((value - base) / base) * 100).toFixed(1)}%`;
@@ -584,7 +665,8 @@ async function main() {
 
   // Interstates.
   const segments = toSegments(nhfn.features);
-  if (misspelt.size) log(`State names read as the nearest spelling: ${[...misspelt].map(([k, v]) => `${k}=${v}`).join(", ")}`);
+  if (misspelt.size)
+    log(`State names read as the nearest spelling: ${[...misspelt].map(([k, v]) => `${k}=${v}`).join(", ")}`);
   const routes: RouteData[] = [];
   log("\nInterstates (miles)");
   for (const config of ROUTES) {
@@ -593,9 +675,7 @@ async function main() {
     for (const line of report) log(line);
   }
 
-  const files: [string, unknown][] = [
-    ["interstates.json", { built, routes } satisfies InterstatesFile],
-  ];
+  const files: [string, unknown][] = [["interstates.json", { built, routes } satisfies InterstatesFile]];
   log("\nFiles");
   let gzipTotal = 0;
   for (const [name, value] of files) {
@@ -603,10 +683,14 @@ async function main() {
     writeFileSync(path.join(outDir, name), text);
     const gz = gzipSync(text).length;
     gzipTotal += gz;
-    log(`  ${name.padEnd(20)} ${(text.length / 1024).toFixed(0).padStart(5)} KB, ${(gz / 1024).toFixed(0).padStart(4)} KB gzipped`);
+    log(
+      `  ${name.padEnd(20)} ${(text.length / 1024).toFixed(0).padStart(5)} KB, ${(gz / 1024).toFixed(0).padStart(4)} KB gzipped`,
+    );
   }
   log(`  total ${(gzipTotal / 1024).toFixed(0)} KB gzipped`);
-  log(`\nSources: NHFN VERSION ${nhfn.versions.join(", ")}, edited ${nhfn.edited}; FHWA as of ${fhwa.asOf} from ${fhwa.source}`);
+  log(
+    `\nSources: NHFN VERSION ${nhfn.versions.join(", ")}, edited ${nhfn.edited}; FHWA as of ${fhwa.asOf} from ${fhwa.source}`,
+  );
 }
 
 main().catch((error) => {

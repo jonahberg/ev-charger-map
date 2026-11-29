@@ -85,9 +85,7 @@ function sizeRank(hub: Hub): number {
  */
 export function compareBySize(a: Hub, b: Hub): number {
   return (
-    sizeRank(a) - sizeRank(b) ||
-    chargerTotal(b).total - chargerTotal(a).total ||
-    a.name.localeCompare(b.name)
+    sizeRank(a) - sizeRank(b) || chargerTotal(b).total - chargerTotal(a).total || a.name.localeCompare(b.name)
   );
 }
 

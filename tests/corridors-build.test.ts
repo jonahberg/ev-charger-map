@@ -40,19 +40,38 @@ describe("assembleRoute", () => {
     expect(result.holes).toHaveLength(1);
     expect(result.holes[0].kind).toBe("via");
     const total = result.pieces.reduce((sum, piece) => sum + lineMiles(piece.coords), 0);
-    expect(total).toBeCloseTo(lineMiles([[-100, 40], [-97, 40]]), 0);
+    expect(total).toBeCloseTo(
+      lineMiles([
+        [-100, 40],
+        [-97, 40],
+      ]),
+      0,
+    );
   });
 
   it("follows a preferred branch where the route splits", () => {
     // Two roads span the hole: a short one and a longer one the route officially follows.
     const own = [along(1, "I35", -100, -99), along(2, "I35", -98, -97)];
-    const west: Segment = { id: 3, sign: "I35W", interstate: true, state: "TX", coords: [[-99, 40], [-98, 40]] };
+    const west: Segment = {
+      id: 3,
+      sign: "I35W",
+      interstate: true,
+      state: "TX",
+      coords: [
+        [-99, 40],
+        [-98, 40],
+      ],
+    };
     const east: Segment = {
       id: 4,
       sign: "I35E",
       interstate: true,
       state: "TX",
-      coords: [[-99, 40], [-98.5, 40.15], [-98, 40]],
+      coords: [
+        [-99, 40],
+        [-98.5, 40.15],
+        [-98, 40],
+      ],
     };
     const shortest = assembleRoute(own, [...own, west, east], { direction: "west-east" });
     expect(shortest.pieces[1].via).toBe("I-35W");
@@ -80,8 +99,26 @@ describe("assembleRoute", () => {
 
   it("starts at the south end for odd-numbered routes", () => {
     const own: Segment[] = [
-      { id: 1, sign: "I35", interstate: true, state: "TX", coords: [[-97, 31], [-97, 30]] },
-      { id: 2, sign: "I35", interstate: true, state: "TX", coords: [[-97, 32], [-97, 31]] },
+      {
+        id: 1,
+        sign: "I35",
+        interstate: true,
+        state: "TX",
+        coords: [
+          [-97, 31],
+          [-97, 30],
+        ],
+      },
+      {
+        id: 2,
+        sign: "I35",
+        interstate: true,
+        state: "TX",
+        coords: [
+          [-97, 32],
+          [-97, 31],
+        ],
+      },
     ];
     const result = assembleRoute(own, own, { direction: "south-north" });
     expect(result.pieces[0].coords[0]).toEqual([-97, 30]);

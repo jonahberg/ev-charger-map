@@ -75,7 +75,11 @@ export function HubFederal({
   // A count of identical records is said only when there is more than one.
   const lines = groups.map((group) => ({
     group,
-    chargers: chargerWords(group.detail, groups.length === 1 && group.ids.length === 1 ? said : new Set(), linked),
+    chargers: chargerWords(
+      group.detail,
+      groups.length === 1 && group.ids.length === 1 ? said : new Set(),
+      linked,
+    ),
   }));
 
   return (

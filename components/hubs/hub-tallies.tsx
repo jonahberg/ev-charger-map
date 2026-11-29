@@ -131,7 +131,9 @@ export function YearTally({ rows }: { rows: readonly BoardRow[] }) {
           ))}
         </ul>
       ) : (
-        <p className="text-ink-2">{rows.length ? "No source gives an opening date." : "No hub here is open yet."}</p>
+        <p className="text-ink-2">
+          {rows.length ? "No source gives an opening date." : "No hub here is open yet."}
+        </p>
       )}
     </Block>
   );

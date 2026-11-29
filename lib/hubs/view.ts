@@ -184,7 +184,10 @@ export function operatorName(items: readonly ViewItem[], operator: string | null
  * The list API's query for a view, so a download holds exactly the hubs the
  * page shows. Three filters are open hubs with one feature.
  */
-export function apiParams(show: FilterId, view: Pick<HubView, "state" | "operator" | "near">): URLSearchParams {
+export function apiParams(
+  show: FilterId,
+  view: Pick<HubView, "state" | "operator" | "near">,
+): URLSearchParams {
   const params = new URLSearchParams();
   switch (show) {
     case "open":

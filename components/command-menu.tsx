@@ -172,7 +172,10 @@ export function CommandMenu({ className }: { className?: string }) {
       ? searchNearPlaces(index.places, query, STATE_NAMES, PLACE_RESULTS).map((place: NearPlace) => {
           const value = viewHref({ ...EMPTY_VIEW, near: place.slug });
           const near = index.hubs.filter(
-            (hub) => hub.lat !== null && hub.lng !== null && nearMiles(place, { lat: hub.lat, lng: hub.lng }) !== null,
+            (hub) =>
+              hub.lat !== null &&
+              hub.lng !== null &&
+              nearMiles(place, { lat: hub.lat, lng: hub.lng }) !== null,
           ).length;
           const label = `${place.name}, ${place.state}`;
           entries.set(value, {

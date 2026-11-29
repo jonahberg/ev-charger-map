@@ -86,7 +86,12 @@ describe("filterHubs", () => {
 
   it("narrows by state, operator, megawatt and pull-through", () => {
     const list = [
-      hub({ slug: "w", operator: "WattEV", chargers: [{ count: 2, connector: "MCS", kw: 1200 }], pullThrough: 4 }),
+      hub({
+        slug: "w",
+        operator: "WattEV",
+        chargers: [{ count: 2, connector: "MCS", kw: 1200 }],
+        pullThrough: 4,
+      }),
       hub({ slug: "t", operator: "Tesla", state: "TX" }),
       hub({ slug: "g", operator: "Greenlane", pullThrough: false }),
     ];

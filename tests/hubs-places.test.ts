@@ -3,7 +3,14 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { STATE_NAMES } from "@/lib/data/labels";
 import type { PlacesPayload } from "@/lib/finder/places";
-import { findPlace, isPlaceSlug, placeSlug, placesNear, searchNearPlaces, slugIndex } from "@/lib/hubs/places";
+import {
+  findPlace,
+  isPlaceSlug,
+  placeSlug,
+  placesNear,
+  searchNearPlaces,
+  slugIndex,
+} from "@/lib/hubs/places";
 
 /** Largest first, as the gazetteer file is. */
 const payload: PlacesPayload = {
@@ -49,7 +56,10 @@ describe("places near hubs", () => {
   });
 
   it("finds a city by its name, with or without its state", () => {
-    const near = placesNear(payload, [{ lat: 34.05, lng: -118.25 }, { lat: 36.74, lng: -119.78 }]);
+    const near = placesNear(payload, [
+      { lat: 34.05, lng: -118.25 },
+      { lat: 36.74, lng: -119.78 },
+    ]);
     expect(searchNearPlaces(near, "Los Angeles", STATE_NAMES).map((place) => place.slug)).toEqual([
       "los-angeles-ca",
       "east-los-angeles-ca",
@@ -64,7 +74,9 @@ describe("places near hubs", () => {
   });
 
   it("covers Los Angeles and Fresno in the real file, and stays small", () => {
-    const all = JSON.parse(readFileSync(path.join(process.cwd(), "public", "places.json"), "utf8")) as PlacesPayload;
+    const all = JSON.parse(
+      readFileSync(path.join(process.cwd(), "public", "places.json"), "utf8"),
+    ) as PlacesPayload;
     const near = placesNear(all, [
       { lat: 33.99, lng: -118.25 },
       { lat: 36.7, lng: -119.75 },

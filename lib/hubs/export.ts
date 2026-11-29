@@ -99,7 +99,10 @@ export function parseHubQuery(params: URLSearchParams): ParsedHubQuery {
   const state = present(params, "state").toUpperCase();
   if (state) {
     if (!STATE_NAMES[state]) {
-      return { ok: false, error: `state must be a two-letter state code, such as TX; got "${state.slice(0, 40)}".` };
+      return {
+        ok: false,
+        error: `state must be a two-letter state code, such as TX; got "${state.slice(0, 40)}".`,
+      };
     }
     query.state = state;
   }

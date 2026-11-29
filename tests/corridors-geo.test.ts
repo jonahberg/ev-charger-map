@@ -21,7 +21,13 @@ describe("haversineMiles", () => {
   });
 
   it("sums a polyline", () => {
-    expect(lineMiles([[-100, 40], [-100, 40.5], [-100, 41]])).toBeCloseTo(69.09, 1);
+    expect(
+      lineMiles([
+        [-100, 40],
+        [-100, 40.5],
+        [-100, 41],
+      ]),
+    ).toBeCloseTo(69.09, 1);
   });
 });
 

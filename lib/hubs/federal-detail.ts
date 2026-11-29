@@ -21,7 +21,9 @@ export interface FederalDetail {
 /** The reviewed records in the snapshot, in the order the reviewer listed them. */
 export function federalDetails(ids: readonly number[], stations: readonly Station[]): FederalDetail[] {
   const wanted = new Set(ids);
-  const byId = new Map(stations.filter((station) => wanted.has(station.id)).map((station) => [station.id, station]));
+  const byId = new Map(
+    stations.filter((station) => wanted.has(station.id)).map((station) => [station.id, station]),
+  );
   return ids.flatMap((id) => {
     const station = byId.get(id);
     if (!station) return [];
@@ -80,12 +82,17 @@ export function recordChargers(detail: FederalDetail, said: ReadonlySet<number> 
   const plugs = detail.groups.length;
   const sum = detail.groups.reduce((total, group) => total + group.count, 0);
   const kw = (group: PortGroup) => (group.kw > 0 ? group.kw : null);
-  if (plugs === 0) return { ports: detail.ports > 0 && !said.has(detail.ports) ? detail.ports : null, plugs: [] };
+  if (plugs === 0)
+    return { ports: detail.ports > 0 && !said.has(detail.ports) ? detail.ports : null, plugs: [] };
   if (sum === detail.ports || detail.ports === 0) {
     const lone = plugs === 1 && said.has(detail.groups[0].count);
     return {
       ports: null,
-      plugs: detail.groups.map((group) => ({ count: lone ? null : group.count, connector: group.connector, kw: kw(group) })),
+      plugs: detail.groups.map((group) => ({
+        count: lone ? null : group.count,
+        connector: group.connector,
+        kw: kw(group),
+      })),
     };
   }
   return {
