@@ -76,14 +76,18 @@ pages, the corridor phase pages or the 16,000-site finder.
 The first version carried 5,083 words, 52% of them caveats, and repeated one number 15 times. These limits
 are not style advice; a page that breaks them is not done.
 
-- A page opens with a title and at most one sentence of 30 words.
+- A page opens with a title and at most 30 words under it, in one or two sentences, and those words state
+  a finding. A page with nothing to state opens with its title alone.
 - A block's heading is a label of at most 8 words, not a finding written as a sentence. A block has no
   description unless it cannot be read without one.
 - At most one line of small print per block, 16 words or fewer. If a block needs a paragraph to explain how
   to read it, redraw the block.
-- A number appears once on a page. Do not repeat the opening sentence in stat cards. Put a count on the
-  control that filters by it.
-- Method and caveats live on `/method`. Pages link to it once, in the footer.
+- A number appears once in a page's sentences and figures. Do not repeat the opening sentence in stat
+  cards. Put a count on the control that filters by it; a count on a filter does not count as a repeat.
+- Method and caveats live on `/method`. Pages link to it once, in the footer. A term a general reader may
+  not know (CCS, MCS, megawatt, pull-through, reported) links to its line on `/method` where it first
+  appears on a page.
+- Say "dot" to readers, not "lamp"; lamp is this project's word for its own parts.
 - The first screen of any page holds 120 words or fewer outside table rows.
 
 ## Stack
