@@ -1,0 +1,243 @@
+"use client";
+
+import { useSearchParams } from "next/navigation";
+import { useMemo, useState } from "react";
+import { Field, FieldLabel } from "@/components/ui/field";
+import { SegmentedControl, SegmentedItem } from "@/components/ui/segmented-control";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectItemIndicator,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { formatNumber, plural } from "@/lib/format";
+import {
+  checkStretch,
+  defaultQuery,
+  DRIVER_LABEL,
+  DRIVER_OPEN_TO,
+  DRIVERS,
+  ON_ROUTE_MILES,
+  parseQuery,
+  queryString,
+  RANGES,
+  usableCounts,
+  type Driver,
+  type Leg,
+  type Range,
+  type RoutePlace,
+  type StretchQuery,
+} from "@/lib/hubs/routes";
+import type { RouteCheckData, RouteHub } from "@/app/routes/_lib/queries";
+import { StopsTable } from "./stops-table";
+import { StretchStrip, type StripLabel } from "./stretch-strip";
+
+type Change = (next: StretchQuery) => void;
+
+/** The name a leg end goes by in a sentence: the town of its hub, or the place the stretch starts or ends. */
+function endName(leg: Leg<RouteHub>, side: "start" | "end", from: RoutePlace, to: RoutePlace): string {
+  const stop = leg[side];
+  if (!stop) return side === "start" ? from.name : to.name;
+  const other = leg[side === "start" ? "end" : "start"];
+  // Two hubs in one town would read "from Long Beach to Long Beach"; name the hubs instead.
+  return other && other.hub.city === stop.hub.city ? stop.hub.label : stop.hub.city;
+}
+
+function Controls({
+  data,
+  query,
+  counts,
+  onChange,
+}: {
+  data: RouteCheckData;
+  query: StretchQuery;
+  counts: Record<Driver, number>;
+  onChange: Change;
+}) {
+  const items = useMemo(
+    () => data.places.map((place) => ({ value: place.id, label: `${place.name}, ${place.state}` })),
+    [data.places],
+  );
+  // Picking the other end's place swaps the two, so From and To never match.
+  const setPlace = (side: "from" | "to", id: string) => {
+    const other = side === "from" ? "to" : "from";
+    onChange({ ...query, [side]: id, [other]: query[other] === id ? query[side] : query[other] });
+  };
+  const place = (side: "from" | "to") => (
+    <Field className="flex w-full min-w-0 flex-col gap-1.5 sm:w-52">
+      <FieldLabel>{side === "from" ? "From" : "To"}</FieldLabel>
+      <Select
+        items={items}
+        value={query[side]}
+        onValueChange={(next) => next && setPlace(side, next as string)}
+      >
+        <SelectTrigger className="h-10 text-[0.9375rem]">
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent>
+          {items.map((item) => (
+            <SelectItem key={item.value} value={item.value}>
+              <span className="flex-1">{item.label}</span>
+              <SelectItemIndicator />
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+    </Field>
+  );
+
+  return (
+    <div className="flex flex-wrap items-end gap-x-4 gap-y-4">
+      <div className="grid w-full grid-cols-2 gap-3 sm:flex sm:w-auto sm:gap-4">
+        {place("from")}
+        {place("to")}
+      </div>
+      <Field className="flex flex-col gap-1.5">
+        <FieldLabel>Truck range</FieldLabel>
+        <SegmentedControl
+          value={String(query.range)}
+          onValueChange={(next) => {
+            if (next) onChange({ ...query, range: Number(next) as Range });
+          }}
+        >
+          {RANGES.map((range) => (
+            <SegmentedItem key={range} value={String(range)} className="min-h-10 num">
+              {range} mi
+            </SegmentedItem>
+          ))}
+        </SegmentedControl>
+      </Field>
+      <Field className="flex flex-col gap-1.5">
+        <FieldLabel>Who is driving</FieldLabel>
+        <SegmentedControl
+          value={query.driver}
+          onValueChange={(next) => {
+            if (next) onChange({ ...query, driver: next as Driver });
+          }}
+        >
+          {DRIVERS.map((driver) => (
+            <SegmentedItem
+              key={driver}
+              value={driver}
+              aria-label={`${DRIVER_LABEL[driver]}, ${plural(counts[driver], "hub")} on this stretch`}
+              className="min-h-10"
+            >
+              {DRIVER_LABEL[driver]}
+              <span aria-hidden className="num ml-2 opacity-60">
+                {formatNumber(counts[driver])}
+              </span>
+            </SegmentedItem>
+          ))}
+        </SegmentedControl>
+      </Field>
+    </div>
+  );
+}
+
+/** The controls, the answer, the strip and the stops, for one stretch. */
+function RouteCheckView({
+  data,
+  query,
+  onChange,
+}: {
+  data: RouteCheckData;
+  query: StretchQuery;
+  onChange: Change;
+}) {
+  const from = data.places.find((place) => place.id === query.from) ?? data.places[0];
+  const to = data.places.find((place) => place.id === query.to) ?? data.places[data.places.length - 1];
+  const check = useMemo(
+    () => checkStretch(data.hubs, from.mile, to.mile, query.range, query.driver),
+    [data.hubs, from.mile, to.mile, query.range, query.driver],
+  );
+  const counts = useMemo(() => usableCounts(data.hubs, from.mile, to.mile), [data.hubs, from.mile, to.mile]);
+  const { longest, longestMiles } = check;
+  const openTo = DRIVER_OPEN_TO[query.driver];
+  const startName = endName(longest, "start", from, to);
+  const finishName = endName(longest, "end", from, to);
+
+  const labels = useMemo<StripLabel[]>(() => {
+    const low = Math.min(from.mile, to.mile);
+    const high = Math.max(from.mile, to.mile);
+    const along = (mile: number) => Math.abs(mile - from.mile);
+    const named = new Set<string>([from.name, to.name]);
+    const out: StripLabel[] = [
+      { key: "from", name: from.name, at: 0, priority: Infinity },
+      { key: "to", name: to.name, at: check.length, priority: Infinity },
+    ];
+    // The towns at each end of the longest stretch, so the drawing matches the sentence.
+    for (const stop of [longest.start, longest.end]) {
+      if (!stop || named.has(stop.hub.city)) continue;
+      named.add(stop.hub.city);
+      out.push({ key: `hub-${stop.hub.slug}`, name: stop.hub.city, at: stop.at, priority: 1e12 });
+    }
+    for (const place of data.places) {
+      if (place.mile <= low || place.mile >= high || named.has(place.name)) continue;
+      out.push({ key: place.id, name: place.name, at: along(place.mile), priority: place.population ?? 0 });
+    }
+    return out;
+  }, [data.places, from, to, check.length, longest]);
+
+  return (
+    <>
+      <Controls data={data} query={query} counts={counts} onChange={onChange} />
+
+      <section
+        aria-label="Answer"
+        aria-live="polite"
+        className="flex flex-wrap items-center gap-x-10 gap-y-4 border border-line-strong bg-panel p-5 sm:px-7 sm:py-6"
+      >
+        <div>
+          <h2 className="note">Longest stretch with no hub open to {openTo}</h2>
+          <p className="mt-2 flex items-baseline gap-2">
+            {check.approximate ? <span className="text-lg font-medium text-ink-2">About</span> : null}
+            <span className="readout text-[3.5rem] sm:text-[4rem]">{formatNumber(longestMiles)}</span>
+            <span className="text-lg font-medium text-ink-2">mi</span>
+          </p>
+        </div>
+        <p className="max-w-[36ch] min-w-0 flex-1 basis-72 text-xl leading-snug font-semibold text-balance">
+          {check.usable
+            ? `It runs from ${startName} to ${finishName}.`
+            : `It runs the whole way from ${from.name} to ${to.name}.`}{" "}
+          <span className="text-ink-2">
+            That is {check.withinRange ? "within" : "beyond"} a {query.range}-mile range.
+          </span>
+        </p>
+      </section>
+
+      <StretchStrip
+        routeName={data.name}
+        fromName={from.name}
+        toName={to.name}
+        length={check.length}
+        labels={labels}
+        stops={check.stops}
+        longest={longest}
+        longestMiles={longestMiles}
+        usable={check.usable}
+        driver={query.driver}
+        note={`A hub within ${ON_ROUTE_MILES} miles of ${data.name} counts as on it.`}
+      />
+
+      <StopsTable from={from} to={to} length={check.length} stops={check.stops} />
+    </>
+  );
+}
+
+/** The page as the prerendered HTML holds it: the default stretch, before the URL is read. */
+export function RouteCheckFallback({ data }: { data: RouteCheckData }) {
+  return <RouteCheckView data={data} query={defaultQuery(data.places)} onChange={() => {}} />;
+}
+
+/** The route check, with its controls kept in the URL so an answer can be linked. */
+export function RouteCheck({ data }: { data: RouteCheckData }) {
+  const params = useSearchParams();
+  const [query, setQuery] = useState(() => parseQuery(params, data.places));
+  const change: Change = (next) => {
+    setQuery(next);
+    window.history.replaceState(null, "", `${window.location.pathname}${queryString(next, data.places)}`);
+  };
+  return <RouteCheckView data={data} query={query} onChange={change} />;
+}

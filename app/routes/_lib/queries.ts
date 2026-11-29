@@ -1,0 +1,120 @@
+import "server-only";
+import { cacheLife, cacheTag } from "next/cache";
+import { findRoute, INTERSTATES } from "@/lib/corridors/data";
+import type { PlaceRef, RouteData } from "@/lib/corridors/types";
+import { getHubs, HUBS_TAG } from "@/lib/hubs/queries";
+import {
+  chargerLine,
+  checkStretch,
+  placeHubs,
+  routePlaces,
+  type PlacedHub,
+  type RoutePlace,
+} from "@/lib/hubs/routes";
+import type { Hub } from "@/lib/hubs/types";
+
+/** What the route page's client needs about one hub: no geometry, no sources. */
+export interface RouteHub {
+  slug: string;
+  /** The operator and the hub's name, e.g. "WattEV Vernon". */
+  label: string;
+  city: string;
+  state: string;
+  status: Hub["status"];
+  access: Hub["access"];
+  confidence: Hub["confidence"];
+  chargers: string;
+}
+
+export interface RouteCheckData {
+  id: string;
+  /** "I-10", or "I-84 (Oregon to Utah)" where two interstates share a number. */
+  name: string;
+  places: RoutePlace[];
+  hubs: PlacedHub<RouteHub>[];
+}
+
+export function routeName(route: Pick<RouteData, "name" | "qualifier">): string {
+  return route.qualifier ? `${route.name} (${route.qualifier})` : route.name;
+}
+
+function hubLabel(hub: Hub): string {
+  return hub.name.toLowerCase().startsWith(hub.operator.toLowerCase())
+    ? hub.name
+    : `${hub.operator} ${hub.name}`;
+}
+
+function toRouteHub(hub: Hub): RouteHub {
+  return {
+    slug: hub.slug,
+    label: hubLabel(hub),
+    city: hub.city,
+    state: hub.state,
+    status: hub.status,
+    access: hub.access,
+    confidence: hub.confidence,
+    chargers: chargerLine(hub.chargers),
+  };
+}
+
+/** One interstate's stops and the hubs within reach of it, placed by mile. */
+export async function getRouteCheckData(id: string): Promise<RouteCheckData | null> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag(HUBS_TAG);
+  const route = findRoute(id);
+  if (!route) return null;
+  const placed = placeHubs(route, await getHubs());
+  return {
+    id: route.id,
+    name: routeName(route),
+    places: routePlaces(route),
+    hubs: placed.map((entry) => ({ ...entry, hub: toRouteHub(entry.hub) })),
+  };
+}
+
+export interface RouteRow {
+  id: string;
+  name: string;
+  qualifier: string | null;
+  from: PlaceRef;
+  to: PlaceRef;
+  miles: number;
+  /** Open hubs within reach of the interstate, of any access. */
+  open: { total: number; reported: number };
+  /** Every hub within reach, open, being built or announced. */
+  all: number;
+  /** End to end, the longest stretch with no hub open to any truck; null when there is none at all. */
+  longestAnyTruck: number | null;
+}
+
+/** Every interstate in the freight network file, those with open hubs first. */
+export async function getRouteRows(): Promise<RouteRow[]> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag(HUBS_TAG);
+  const hubs = await getHubs();
+  const rows = INTERSTATES.routes.map((route, index) => {
+    const placed = placeHubs(route, hubs);
+    const open = placed.filter((entry) => entry.hub.status === "open");
+    const check = checkStretch(placed, 0, route.miles, Infinity, "any");
+    const row: RouteRow = {
+      id: route.id,
+      name: route.name,
+      qualifier: route.qualifier,
+      from: route.from,
+      to: route.to,
+      miles: route.miles,
+      open: {
+        total: open.length,
+        reported: open.filter((entry) => entry.hub.confidence === "reported").length,
+      },
+      all: placed.length,
+      longestAnyTruck: check.usable ? check.longest.miles : null,
+    };
+    return { row, index };
+  });
+  return rows
+    .sort((a, b) => b.row.open.total - a.row.open.total || b.row.all - a.row.all || a.index - b.index)
+    .map(({ row }) => row);
+}
