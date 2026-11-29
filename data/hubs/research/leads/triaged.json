@@ -1,0 +1,118 @@
+{
+  "note": "Leads already settled, so npm run hubs:leads marks them and nobody researches them twice. Add one entry per lead you settle: federal leads by AFDC id, CALSTART leads by their key. The first entries come from the Nov 28, 2026 audit table and the checkers' notes.",
+  "federal": {
+    "73406": {
+      "date": "2026-11-28",
+      "note": "Reviewed by the audit and left off the list (audit/q2_strong_untagged_reviewed.csv): truck-stop location; charger access unknown; own record 2 ports 175 kW; within 150 m of a Tesla car Supercharger (397006)."
+    },
+    "116815": {
+      "date": "2026-11-28",
+      "note": "Seen by the checker for tesla-flying-j-553-fort-stockton (its review.json note): \"8 NACS car stalls at 150 kW, 28 m from the Pilot point; a car Supercharger at the same truck stop, not a match\"."
+    },
+    "165552": {
+      "date": "2026-11-28",
+      "note": "Reviewed by the audit and left off the list (audit/q2_strong_untagged_reviewed.csv): truck-stop location; charger access unknown; 31 kW single port: car charger at a truck stop."
+    },
+    "187862": {
+      "date": "2026-11-28",
+      "note": "Reviewed by the audit and left off the list (audit/q2_strong_untagged_reviewed.csv): truck-stop location; charger access unknown; one record per post; same cluster holds a Tesla Supercharger and an EVgo Pilot car site (212749 404851)."
+    },
+    "187871": {
+      "date": "2026-11-28",
+      "note": "Reviewed by the audit and left off the list (audit/q2_strong_untagged_reviewed.csv): truck-stop location; charger access unknown; one record per post; same cluster holds a Tesla Supercharger and an EVgo Pilot car site (212749 404851)."
+    },
+    "227519": {
+      "date": "2026-11-28",
+      "note": "Reviewed by the audit and left off the list (audit/q2_strong_untagged_reviewed.csv): truck-stop location; charger access unknown; one record per post."
+    },
+    "227520": {
+      "date": "2026-11-28",
+      "note": "Reviewed by the audit and left off the list (audit/q2_strong_untagged_reviewed.csv): truck-stop location; charger access unknown; one record per post."
+    },
+    "227529": {
+      "date": "2026-11-28",
+      "note": "Reviewed by the audit and left off the list (audit/q2_strong_untagged_reviewed.csv): truck-stop location; charger access unknown; one record per post."
+    },
+    "227542": {
+      "date": "2026-11-28",
+      "note": "Reviewed by the audit and left off the list (audit/q2_strong_untagged_reviewed.csv): truck-stop location; charger access unknown; one record per post."
+    },
+    "235541": {
+      "date": "2026-11-28",
+      "note": "Reviewed by the audit and left off the list (audit/q2_strong_untagged_reviewed.csv): heavy-truck dealer; likely truck-capable, public access unknown; Peterbilt dealer."
+    },
+    "298639": {
+      "date": "2026-11-28",
+      "note": "Reviewed by the audit and left off the list (audit/q2_strong_untagged_reviewed.csv): truck-stop location; charger access unknown."
+    },
+    "298640": {
+      "date": "2026-11-28",
+      "note": "Reviewed by the audit and left off the list (audit/q2_strong_untagged_reviewed.csv): truck-stop location; charger access unknown."
+    },
+    "298643": {
+      "date": "2026-11-28",
+      "note": "Reviewed by the audit and left off the list (audit/q2_strong_untagged_reviewed.csv): truck-stop location; charger access unknown."
+    },
+    "320688": {
+      "date": "2026-11-28",
+      "note": "Reviewed by the audit and left off the list (audit/q2_strong_untagged_reviewed.csv): truck-stop location; record says LD; facility says truck stop, class says light-duty."
+    },
+    "323547": {
+      "date": "2026-11-28",
+      "note": "Seen by the checker for greenlane-long-beach-ca (its review.json note): \"(EV Connect, 1108 Caspian Ave, 200 kW, temporarily unavailable), a port fleet/car site, not a match\"."
+    },
+    "333464": {
+      "date": "2026-11-28",
+      "note": "Reviewed by the audit and left off the list (audit/q2_strong_untagged_reviewed.csv): truck-stop location; record says LD."
+    },
+    "374877": {
+      "date": "2026-11-28",
+      "note": "Reviewed by the audit and left off the list (audit/q2_strong_untagged_reviewed.csv): FALSE POSITIVE (car dealer); car and pickup dealer."
+    },
+    "391550": {
+      "date": "2026-11-28",
+      "note": "Reviewed by the audit and left off the list (audit/q2_strong_untagged_reviewed.csv): truck-stop location; charger access unknown; one record per post."
+    },
+    "395281": {
+      "date": "2026-11-28",
+      "note": "Reviewed by the audit and left off the list (audit/q2_strong_untagged_reviewed.csv): truck-stop location; charger access unknown; one record per post."
+    },
+    "395283": {
+      "date": "2026-11-28",
+      "note": "Reviewed by the audit and left off the list (audit/q2_strong_untagged_reviewed.csv): truck-stop location; charger access unknown; one record per post."
+    },
+    "396057": {
+      "date": "2026-11-28",
+      "note": "Reviewed by the audit and left off the list (audit/q2_strong_untagged_reviewed.csv): truck-stop location; charger access unknown."
+    },
+    "396058": {
+      "date": "2026-11-28",
+      "note": "Reviewed by the audit and left off the list (audit/q2_strong_untagged_reviewed.csv): truck-stop location; charger access unknown."
+    },
+    "429748": {
+      "date": "2026-11-28",
+      "note": "Reviewed by the audit and left off the list (audit/q2_strong_untagged_reviewed.csv): heavy-truck dealer; likely truck-capable, public access unknown; Kenworth dealer."
+    },
+    "451781": {
+      "date": "2026-11-28",
+      "note": "Reviewed by the audit and left off the list (audit/q2_strong_untagged_reviewed.csv): truck-stop location; charger access unknown."
+    },
+    "455876": {
+      "date": "2026-11-28",
+      "note": "Seen by the checker for tesla-pilot-1390-ellabell (its review.json note): \"EVgo, 4 CCS at 350 kW, car chargers at the same truck stop, 69 m away; not a match\"."
+    },
+    "459031": {
+      "date": "2026-11-28",
+      "note": "Seen by the checker for tesla-flying-j-1071-tulare (its review.json note): \"ChargePoint car chargers at 2700 South Blackstone Street (~290 m), a different truck stop; not a match\"."
+    },
+    "459032": {
+      "date": "2026-11-28",
+      "note": "Seen by the checker for tesla-flying-j-1071-tulare (its review.json note): \"ChargePoint car chargers at 2700 South Blackstone Street (~290 m), a different truck stop; not a match\"."
+    },
+    "472103": {
+      "date": "2026-11-28",
+      "note": "Reviewed by the audit and left off the list (audit/q2_strong_untagged_reviewed.csv): truck-stop location; record says LD."
+    }
+  },
+  "calstart": {}
+}
