@@ -1,9 +1,11 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
+import { networkName } from "@/lib/data/labels";
 import { loadDataset } from "@/lib/data/load";
 import { DATASET_TAG } from "@/lib/data/queries";
 import { markedEvidence } from "./evidence";
 import { federalLabels, type FederalLabel } from "./federal";
+import { mediumDutyMarks } from "./federal-summary";
 import { loadHubList } from "./load";
 import type { Hub } from "./types";
 
@@ -77,4 +79,13 @@ export async function getMarkedEvidence(): Promise<{ date: string; marked: numbe
   cacheTag(DATASET_TAG);
   const dataset = await loadDataset();
   return { date: dataset.date, ...markedEvidence(dataset.stations) };
+}
+
+/** The networks that mark nearly all their open public sites medium-duty, by name, most marks first. */
+export async function getBlanketNetworks(): Promise<string[]> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag(DATASET_TAG);
+  const dataset = await loadDataset();
+  return mediumDutyMarks(dataset.stations).networks.map((network) => networkName(network.code));
 }

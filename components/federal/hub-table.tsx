@@ -95,7 +95,7 @@ export function HubTableView({
           </caption>
           <thead>
             <tr className="note border-y border-line-strong">
-              <th scope="col" className={cx(CELL, "py-2.5 font-normal")}>
+              <th scope="col" className={cx(CELL, "py-2.5 font-normal md:w-[19rem]")}>
                 Hub
               </th>
               <th scope="col" className={cx(CELL, "py-2.5 font-normal")}>

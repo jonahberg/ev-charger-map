@@ -4,9 +4,9 @@ import { Page, PageHeader, Prose, Section } from "@/components/page";
 import { getSummary } from "@/lib/data/queries";
 import { formatNumber } from "@/lib/format";
 import { FEDERAL_LABEL, POSSIBLE_MATCH_METERS, type FederalLabelKind } from "@/lib/hubs/federal";
-import { KIND_ORDER } from "@/lib/hubs/federal-summary";
+import { BLANKET_RULE, KIND_ORDER } from "@/lib/hubs/federal-summary";
 import { ACCESS_LABEL, STATUS_LABEL } from "@/lib/hubs/labels";
-import { getHubs } from "@/lib/hubs/queries";
+import { getBlanketNetworks, getHubs } from "@/lib/hubs/queries";
 import { countHubs } from "@/lib/hubs/stats";
 import type { HubAccess, HubStatus } from "@/lib/hubs/types";
 import { AFDC_LINKS } from "@/lib/seo";
@@ -73,7 +73,7 @@ function Block({ id, title, children }: { id: string; title: string; children: R
 
 /** The only page that explains how the list is made. Every number is computed. */
 export default async function MethodPage() {
-  const [hubs, summary] = await Promise.all([getHubs(), getSummary()]);
+  const [hubs, summary, networks] = await Promise.all([getHubs(), getSummary(), getBlanketNetworks()]);
   const all = countHubs(hubs);
   const atCity = hubs.filter((hub) => hub.coordsFrom === "city").length;
   const noPoint = hubs.filter((hub) => hub.lat === null || hub.lng === null).length;
@@ -154,6 +154,15 @@ export default async function MethodPage() {
               <a href={AFDC_LINKS.fieldDocs}>field reference</a>). It is blank on {blank}% of open public
               records, so a mark does not show that a site was built for trucks.
             </p>
+            {networks.length ? (
+              <p>
+                A network marks nearly all its sites when it has {formatNumber(BLANKET_RULE.minSites)} or more
+                open public sites and at least {Math.round(BLANKET_RULE.minShare * 100)}% of them carry the
+                medium-duty mark. In the current records{" "}
+                {networks.length === 1 ? "that network is" : "those networks are"}{" "}
+                {new Intl.ListFormat("en-US").format(networks)}.
+              </p>
+            ) : null}
           </Prose>
           <div className="mt-5">
             <Terms

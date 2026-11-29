@@ -1,6 +1,5 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
-import { networkName } from "@/lib/data/labels";
 import { loadDataset } from "@/lib/data/load";
 import { DATASET_TAG } from "@/lib/data/queries";
 import { markedEvidence } from "@/lib/hubs/evidence";
@@ -8,7 +7,7 @@ import { FEDERAL_LABEL, type FederalLabelKind } from "@/lib/hubs/federal";
 import {
   KIND_ORDER,
   blanketLine,
-  federalLede,
+  blanketRule,
   federalRows,
   mediumDutyMarks,
   openHubCheck,
@@ -25,11 +24,11 @@ export interface FederalFilter {
 export interface FederalPage {
   /** The federal snapshot's date. */
   date: string;
-  lede: string;
   open: number;
   listed: number;
   marked: { marked: number; withSign: number };
-  mediumDuty: { marked: number; fromBlanket: number; line: string; networks: string[] };
+  /** The third figure: its line, and the rule behind it as small print. The network names are on /method. */
+  mediumDuty: { marked: number; fromBlanket: number; line: string; rule: string };
   /** One filter per label that has hubs, in KIND_ORDER. */
   filters: FederalFilter[];
   rows: FederalRow[];
@@ -45,7 +44,6 @@ export async function getFederalPage(): Promise<FederalPage> {
   const marks = mediumDutyMarks(dataset.stations);
   return {
     date: check.date,
-    lede: federalLede(open),
     open: open.open,
     listed: open.listed,
     marked: markedEvidence(dataset.stations),
@@ -53,7 +51,7 @@ export async function getFederalPage(): Promise<FederalPage> {
       marked: marks.marked,
       fromBlanket: marks.fromBlanket,
       line: blanketLine(marks),
-      networks: marks.networks.map((network) => networkName(network.code)),
+      rule: blanketRule(),
     },
     filters: KIND_ORDER.filter((kind) => open.byKind[kind] > 0).map((kind) => ({
       kind,

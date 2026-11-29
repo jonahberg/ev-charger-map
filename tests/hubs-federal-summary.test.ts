@@ -4,13 +4,12 @@ import {
   BLANKET_RULE,
   NEW_STATION_URL,
   blanketLine,
+  blanketRule,
   chargerWords,
-  federalLede,
   federalRows,
   mediumDutyMarks,
   openHubCheck,
   stationUrl,
-  type OpenHubCheck,
 } from "@/lib/hubs/federal-summary";
 import type { Station } from "@/lib/data/types";
 import { station } from "./fixtures";
@@ -63,39 +62,6 @@ describe("openHubCheck", () => {
   });
 });
 
-describe("federalLede", () => {
-  const check = (open: number, listed: number, saysPlanned: number) =>
-    ({ open, listed, saysPlanned }) as OpenHubCheck;
-
-  it("reads as the page's opening sentence", () => {
-    expect(federalLede(check(23, 9, 2))).toBe(
-      "23 truck charging hubs are reported open. The federal station locator lists 9 of them, and shows 2 of those as still planned.",
-    );
-  });
-
-  it("stays grammatical at none and one", () => {
-    expect(federalLede(check(0, 0, 0))).toBe("0 truck charging hubs are reported open.");
-    expect(federalLede(check(1, 0, 0))).toBe(
-      "1 truck charging hub is reported open. The federal station locator does not list it.",
-    );
-    expect(federalLede(check(1, 1, 1))).toBe(
-      "1 truck charging hub is reported open. The federal station locator lists it, and shows it as still planned.",
-    );
-    expect(federalLede(check(5, 0, 0))).toBe(
-      "5 truck charging hubs are reported open. The federal station locator lists none of them.",
-    );
-    expect(federalLede(check(5, 3, 0))).toBe(
-      "5 truck charging hubs are reported open. The federal station locator lists 3 of them.",
-    );
-    expect(federalLede(check(5, 1, 1))).toBe(
-      "5 truck charging hubs are reported open. The federal station locator lists 1 of them, and shows it as still planned.",
-    );
-    expect(federalLede(check(5, 2, 2))).toBe(
-      "5 truck charging hubs are reported open. The federal station locator lists 2 of them, and shows all of those as still planned.",
-    );
-  });
-});
-
 describe("mediumDutyMarks", () => {
   /** `count` open public records on one network, `marked` of them medium-duty. */
   const network = (code: string | null, count: number, marked: number, from: number) =>
@@ -139,13 +105,16 @@ describe("mediumDutyMarks", () => {
     const marks = mediumDutyMarks(stations);
     expect(marks.networks.map((entry) => entry.code)).toEqual(["B", "A"]);
     expect(blanketLine(marks)).toBe(
-      "medium-duty marks come from 2 networks with 10 or more sites that mark at least 80% of them",
+      "medium-duty marks come from 2 networks that mark nearly all their sites",
     );
     expect(blanketLine({ ...marks, networks: marks.networks.slice(0, 1) })).toBe(
-      "medium-duty marks come from 1 network with 10 or more sites that marks at least 80% of them",
+      "medium-duty marks come from 1 network that marks nearly all its sites",
     );
-    expect(blanketLine(marks, { minSites: 25, minShare: 0.9 })).toBe(
-      "medium-duty marks come from 2 networks with 25 or more sites that mark at least 90% of them",
+    expect(blanketRule()).toBe(
+      "A network counts with 10 or more open public sites, at least 80% of them marked.",
+    );
+    expect(blanketRule({ minSites: 25, minShare: 0.9 })).toBe(
+      "A network counts with 25 or more open public sites, at least 90% of them marked.",
     );
   });
 });

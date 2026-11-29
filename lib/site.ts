@@ -20,7 +20,7 @@ export const SITE = {
 export const NAV = [
   { href: "/", label: "Hubs" },
   { href: "/routes", label: "Routes" },
-  { href: "/federal-records", label: "Federal record check" },
+  { href: "/federal-records", label: "Federal records" },
   { href: "/download", label: "Download" },
 ] as const;
 

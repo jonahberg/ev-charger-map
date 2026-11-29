@@ -7,14 +7,15 @@ import { getFederalPage } from "./data";
 
 const TITLE = "What federal records miss about truck charging";
 
-export async function generateMetadata(): Promise<Metadata> {
-  const page = await getFederalPage();
-  return {
-    title: TITLE,
-    description: page.lede,
-    alternates: { canonical: "/federal-records" },
-  };
-}
+/* One sentence, and no number a figure already shows. */
+const LEDE =
+  "What the federal station locator lists, marks wrongly or misses for each open hub, and where its marks for trucks come from.";
+
+export const metadata: Metadata = {
+  title: TITLE,
+  description: LEDE,
+  alternates: { canonical: "/federal-records" },
+};
 
 /** For a reader who relies on the federal station locator: what it lists, marks wrongly or misses, hub by hub. */
 export default async function FederalRecordsPage() {
@@ -23,7 +24,7 @@ export default async function FederalRecordsPage() {
 
   return (
     <Page>
-      <PageHeader title={TITLE} lede={page.lede} />
+      <PageHeader title={TITLE} lede={LEDE} />
 
       <div className="grid gap-4 md:grid-cols-3">
         <Figure value={page.listed} of={page.open} tone="hd">
@@ -32,11 +33,7 @@ export default async function FederalRecordsPage() {
         <Figure value={page.marked.withSign} of={page.marked.marked}>
           sites marked for trucks show any sign of serving them
         </Figure>
-        <Figure
-          value={page.mediumDuty.fromBlanket}
-          of={page.mediumDuty.marked}
-          note={page.mediumDuty.networks.length ? page.mediumDuty.networks.join(", ") : undefined}
-        >
+        <Figure value={page.mediumDuty.fromBlanket} of={page.mediumDuty.marked} note={page.mediumDuty.rule}>
           {page.mediumDuty.line}
         </Figure>
       </div>

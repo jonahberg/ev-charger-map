@@ -61,30 +61,6 @@ export function openHubCheck(hubs: readonly Hub[], labels: Record<string, Federa
   return { open, listed, saysPlanned: byKind["says-planned"], byKind };
 }
 
-/**
- * "23 truck charging hubs are reported open. The federal station locator
- * lists 9 of them, and shows 2 of those as still planned."
- */
-export function federalLede(check: OpenHubCheck): string {
-  const hubs =
-    check.open === 1
-      ? "1 truck charging hub is reported open."
-      : `${formatNumber(check.open)} truck charging hubs are reported open.`;
-  if (check.open === 0) return hubs;
-  if (check.listed === 0) {
-    return `${hubs} The federal station locator ${check.open === 1 ? "does not list it" : "lists none of them"}.`;
-  }
-  const lists = check.open === 1 ? "lists it" : `lists ${formatNumber(check.listed)} of them`;
-  if (check.saysPlanned === 0) return `${hubs} The federal station locator ${lists}.`;
-  const planned =
-    check.listed === 1
-      ? "shows it as still planned"
-      : check.saysPlanned === check.listed
-        ? "shows all of those as still planned"
-        : `shows ${formatNumber(check.saysPlanned)} of those as still planned`;
-  return `${hubs} The federal station locator ${lists}, and ${planned}.`;
-}
-
 // Medium-duty marks ------------------------------------------------------------
 
 /**
@@ -146,16 +122,16 @@ export function mediumDutyMarks(
   return { marked, fromBlanket: networks.reduce((sum, network) => sum + network.marked, 0), networks };
 }
 
-/** "medium-duty marks come from 5 networks with 10 or more sites that mark at least 80% of them": the whole rule. */
-export function blanketLine(marks: MediumDutyMarks, rule: BlanketRule = BLANKET_RULE): string {
-  const share = `${Math.round(rule.minShare * 100)}%`;
-  const sites = `${formatNumber(rule.minSites)} or more sites`;
+/** "medium-duty marks come from 5 networks that mark nearly all their sites": the third figure's line. */
+export function blanketLine(marks: MediumDutyMarks): string {
   const count = marks.networks.length;
-  const networks =
-    count === 1
-      ? `1 network with ${sites} that marks`
-      : `${formatNumber(count)} networks with ${sites} that mark`;
-  return `medium-duty marks come from ${networks} at least ${share} of them`;
+  if (count === 1) return "medium-duty marks come from 1 network that marks nearly all its sites";
+  return `medium-duty marks come from ${formatNumber(count)} networks that mark nearly all their sites`;
+}
+
+/** The rule behind "nearly all", as the figure's one line of small print. */
+export function blanketRule(rule: BlanketRule = BLANKET_RULE): string {
+  return `A network counts with ${formatNumber(rule.minSites)} or more open public sites, at least ${Math.round(rule.minShare * 100)}% of them marked.`;
 }
 
 // Hub by hub -----------------------------------------------------------------------
