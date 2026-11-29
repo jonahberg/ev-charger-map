@@ -72,7 +72,7 @@ export default async function MethodologyPage() {
         <article className="flex min-w-0 max-w-[46rem] flex-col gap-12">
           <Section id="source" title={title("source")}>
             <Prose>
-              <p className="text-lg leading-snug">
+              <p className="text-xl leading-[1.45]">
                 Every figure on {SITE.name} comes from the station records of the {SITE.source.agency}&rsquo;s{" "}
                 {SITE.source.name} (AFDC). The National Laboratory of the Rockies gathers and checks the
                 records for AFDC and publishes them through the AFDC station API.
@@ -276,12 +276,12 @@ export default async function MethodologyPage() {
 
           <Section id="no-guessing" title={title("no-guessing")}>
             <Prose>
-              <p className="text-lg leading-snug">
+              <p className="text-xl leading-[1.45]">
                 {SITE.name} does not guess. A site counts as truck charging only when its federal record says
                 a medium- or heavy-duty truck can reach it.
               </p>
               <p>
-                A site with a 350 kW port in a shopping-centre car park is not counted as truck charging
+                A site with a 350 kW port in a shopping-center parking lot is not counted as truck charging
                 because of its power. Power says how fast a vehicle can charge, not whether a truck can get to
                 the plug. <Num>{facts.untaggedHighPower}</Num> public sites have a port rated 350 kW or more
                 and no truck tag; none of them is in the truck counts.

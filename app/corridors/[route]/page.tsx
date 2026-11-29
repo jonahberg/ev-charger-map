@@ -382,7 +382,7 @@ async function RouteContent({ params }: Params) {
             </p>
           ) : null}
           <p>
-            Ends are labelled with the nearest Census place. Counts as of {formatDate(detail.date, "long")}.
+            Ends are labeled with the nearest Census place. Counts as of {formatDate(detail.date, "long")}.
           </p>
         </div>
       </Card>

@@ -267,7 +267,7 @@ export default async function DataPage() {
 
           <Section id="terms" title="Terms">
             <Prose>
-              <p className="text-lg leading-snug">
+              <p className="text-xl leading-[1.45]">
                 The data is free to use. Please credit the Department of Energy&rsquo;s Alternative Fuels Data
                 Center as the source, and say the figures come via {SITE.name}.
               </p>
