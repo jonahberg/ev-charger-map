@@ -68,6 +68,7 @@ export interface Hub {
   status: HubStatus;
   /** YYYY-MM-DD, YYYY-MM or YYYY, as precise as the source. */
   opened: string | null;
+  /** When the operator expects it to open, in its own words: a date, "Q1 2027", "early 2027". */
   expected: string | null;
   access: HubAccess;
   /** The source's own words on access when the category needs them. */

@@ -53,8 +53,9 @@ export function validateHub(input: unknown): string[] {
     fail(`access ${JSON.stringify(hub.access)} is not one of ${HUB_ACCESS.join(", ")}`);
   if (!isPartialOrNull(hub.opened))
     fail(`opened ${JSON.stringify(hub.opened)} is not YYYY, YYYY-MM or YYYY-MM-DD`);
-  if (!isPartialOrNull(hub.expected))
-    fail(`expected ${JSON.stringify(hub.expected)} is not YYYY, YYYY-MM or YYYY-MM-DD`);
+  // Operators state openings loosely ("Q1 2027", "early 2027"), so `expected` keeps their words.
+  if (hub.expected !== null && (hub.expected.trim() === "" || hub.expected.length > 40))
+    fail(`expected ${JSON.stringify(hub.expected)} must be the operator’s words in 40 characters or fewer`);
 
   const hasPoint = hub.lat !== null || hub.lng !== null || hub.coordsFrom !== null;
   if (hasPoint) {

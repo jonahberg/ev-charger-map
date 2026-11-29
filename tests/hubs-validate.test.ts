@@ -9,6 +9,8 @@ describe("validateHub", () => {
     expect(validateHub(hub({ chargers: [{ count: null, connector: null, kw: null }] }))).toEqual([]);
     expect(validateHub(hub({ lat: null, lng: null, coordsFrom: null }))).toEqual([]);
     expect(validateHub(hub({ opened: "2026", expected: "2026-10" }))).toEqual([]);
+    expect(validateHub(hub({ expected: "Q1 2027" }))).toEqual([]);
+    expect(validateHub(hub({ expected: "x".repeat(41) }))).toHaveLength(1);
     expect(validateHub(hub({ access: "unknown", pullThrough: 0 }))).toEqual([]);
   });
 
