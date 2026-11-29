@@ -7,10 +7,13 @@
  * For a reviewed hub, in this order:
  *   Missing        no reviewed id, or none of its ids is in the snapshot
  *   Says planned   the hub is open and every record is planned
- *   Differs        open and temporarily unavailable records, or records open for a hub not yet open
+ *   Differs        no record agrees with the hub's status: none open for an open hub, one open for a
+ *                  hub not yet open, or only temporarily unavailable records for a hub not yet open
  *   No truck mark  no record marks a medium- or heavy-duty vehicle class
- *   Differs        the records' fast ports differ from the hub's charger total ("Lists 24 ports")
- *   Matches        otherwise; counts are compared only when every charger entry has a count
+ *   Differs        the agreeing records' fast ports differ from the hub's charger total ("Lists 24 ports")
+ *   Matches        otherwise: a reviewed record agrees with the hub's status (open for an open hub,
+ *                  planned for one being built or announced) and, where the hub gives one, its
+ *                  charger count. Counts are compared only when every charger entry has a count.
  *
  * For an unreviewed hub: Possible match when a federal record lies within
  * 300 m of a point not taken from its city's center, otherwise Not yet checked.
@@ -145,7 +148,8 @@ const label = (
   federalPorts,
 });
 
-const portWord = (count: number) => `${count} ${count === 1 ? "port" : "ports"}`;
+/** "24 ports", "1 port", "12 open ports". */
+const portWord = (count: number, kind = "") => `${count}${kind} ${count === 1 ? "port" : "ports"}`;
 
 export function federalLabel(hub: Hub, index: FederalIndex): FederalLabel {
   const point = usablePoint(hub);
@@ -171,6 +175,8 @@ export function federalLabel(hub: Hub, index: FederalIndex): FederalLabel {
   const records = stations.map((station) => record(station, point));
   const ports = stations.reduce((sum, station) => sum + station.ports, 0);
   const anyOpen = stations.some((station) => station.status === "E");
+  // The records whose status agrees with the hub's: open for an open hub, planned for one being built or announced.
+  const agreeing = stations.filter((station) => station.status === (hub.status === "open" ? "E" : "P"));
 
   if (hub.status === "open" && !anyOpen) {
     if (stations.every((station) => station.status === "P"))
@@ -178,12 +184,16 @@ export function federalLabel(hub: Hub, index: FederalIndex): FederalLabel {
     return label("differs", "Says temporarily unavailable", records, ports);
   }
   if (hub.status !== "open" && anyOpen) return label("differs", "Says open", records, ports);
+  if (agreeing.length === 0) return label("differs", "Says temporarily unavailable", records, ports);
   if (!stations.some((station) => station.vehicleClass === "HD" || station.vehicleClass === "MD")) {
     return label("no-truck-mark", null, records, ports);
   }
+  // Counts are compared on the agreeing records alone: planned ports beside open ones are not built yet.
+  const agreeingPorts = agreeing.reduce((sum, station) => sum + station.ports, 0);
   const chargers = chargerTotal(hub);
-  if (chargers.stated && !chargers.partial && chargers.total !== ports) {
-    return label("differs", `Lists ${portWord(ports)}`, records, ports);
+  if (chargers.stated && !chargers.partial && chargers.total !== agreeingPorts) {
+    const which = agreeing.length < stations.length ? (hub.status === "open" ? " open" : " planned") : "";
+    return label("differs", `Lists ${portWord(agreeingPorts, which)}`, records, ports);
   }
   return label("matches", null, records, ports);
 }

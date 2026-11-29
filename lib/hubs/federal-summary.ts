@@ -6,6 +6,7 @@
 import { STATUS_LABEL } from "../data/labels";
 import type { Station, VehicleClass } from "../data/types";
 import { formatNumber, plural } from "../format";
+import { isMarkedForTrucks, truckEvidence, type TruckEvidence } from "./evidence";
 import type { FederalLabel, FederalLabelKind, FederalRecord } from "./federal";
 import { chargerTotal, isOpen } from "./stats";
 import type { Hub } from "./types";
@@ -46,6 +47,26 @@ export interface OpenHubCheck {
   saysPlanned: number;
   /** Open hubs by label. The counts add up to `open`. */
   byKind: Record<FederalLabelKind, number>;
+}
+
+/**
+ * The opening of /federal-records: how many open hubs the federal station
+ * locator lists, and how many of those it still shows as planned. 30 words or fewer.
+ */
+export function federalOpening(check: Pick<OpenHubCheck, "open" | "listed" | "saysPlanned">): string {
+  const { open, listed, saysPlanned } = check;
+  if (open === 0)
+    return "No hub on the list is open yet, so there is nothing to check against federal records.";
+  const of = `${formatNumber(listed)} of the ${formatNumber(open)} open hubs`;
+  if (listed === 0) return `The federal station locator lists none of the ${formatNumber(open)} open hubs.`;
+  const lists = listed === open ? `all ${formatNumber(open)} open hubs` : of;
+  const planned =
+    saysPlanned === 0
+      ? "shows none of them as still planned"
+      : saysPlanned === listed
+        ? `shows ${listed === 1 ? "it" : "all of them"} as still planned`
+        : `shows ${formatNumber(saysPlanned)} of those as still planned`;
+  return `The federal station locator lists ${lists} and ${planned}.`;
 }
 
 /** How the open hubs appear in federal records. A hub without a label counts as not yet checked. */
@@ -122,16 +143,52 @@ export function mediumDutyMarks(
   return { marked, fromBlanket: networks.reduce((sum, network) => sum + network.marked, 0), networks };
 }
 
-/** "medium-duty marks come from 5 networks that mark nearly all their sites": the third figure's line. */
-export function blanketLine(marks: MediumDutyMarks): string {
-  const count = marks.networks.length;
-  if (count === 1) return "medium-duty marks come from 1 network that marks nearly all its sites";
-  return `medium-duty marks come from ${formatNumber(count)} networks that mark nearly all their sites`;
+/** The rule behind "nearly all", as the figure's one line of small print: 16 words or fewer. */
+export function blanketRule(rule: BlanketRule = BLANKET_RULE): string {
+  return `A network counts with ${formatNumber(rule.minSites)} or more open public sites, at least ${Math.round(rule.minShare * 100)}% of them medium-duty.`;
 }
 
-/** The rule behind "nearly all", as the figure's one line of small print. */
-export function blanketRule(rule: BlanketRule = BLANKET_RULE): string {
-  return `A network counts with ${formatNumber(rule.minSites)} or more open public sites, at least ${Math.round(rule.minShare * 100)}% of them marked.`;
+// Sites listed for trucks that show a sign of it ----------------------------------
+
+/** The four signs, in the words the page and /method use. */
+export const SIGN_WORDS: Record<Exclude<keyof TruckEvidence, "any">, string> = {
+  megawatt: "a megawatt charger",
+  truckStop: "a truck stop",
+  truckOperator: "a truck charging operator",
+  truckName: "truck words in the name",
+};
+
+/** The figure's small print: the four signs, 16 words or fewer. */
+export const SIGNS_NOTE = `Signs: ${Object.values(SIGN_WORDS).slice(0, -1).join(", ")}, ${Object.values(SIGN_WORDS).at(-1)}.`;
+
+export interface SignedSite {
+  id: number;
+  name: string;
+  city: string;
+  state: string;
+  /** The signs it shows, in SIGN_WORDS order and words. */
+  signs: string[];
+}
+
+/**
+ * The open public sites whose federal record lists them for medium- or
+ * heavy-duty trucks and that show at least one sign of serving trucks, by
+ * state, city and name.
+ */
+export function signedSites(stations: readonly Station[]): SignedSite[] {
+  const sites: SignedSite[] = [];
+  for (const station of stations) {
+    if (!isMarkedForTrucks(station)) continue;
+    const evidence = truckEvidence(station);
+    if (!evidence.any) continue;
+    const signs = (Object.keys(SIGN_WORDS) as (keyof typeof SIGN_WORDS)[])
+      .filter((key) => evidence[key])
+      .map((key) => SIGN_WORDS[key]);
+    sites.push({ id: station.id, name: station.name, city: station.city, state: station.state, signs });
+  }
+  return sites.sort(
+    (a, b) => a.state.localeCompare(b.state) || a.city.localeCompare(b.city) || a.name.localeCompare(b.name),
+  );
 }
 
 // Hub by hub -----------------------------------------------------------------------
@@ -161,16 +218,17 @@ export function chargerWords(hub: Hub): string | null {
   return plural(total, "charger");
 }
 
+/** The vehicle-class field in plain words: the largest vehicle that fits. */
 const CLASS_WORDS: Record<"HD" | "MD" | "LD" | "none", string> = {
-  HD: "marked heavy-duty",
-  MD: "marked medium-duty",
-  LD: "marked light-duty",
-  none: "no vehicle class",
+  HD: "fits heavy trucks",
+  MD: "fits medium trucks",
+  LD: "fits light vehicles only",
+  none: "vehicle size not given",
 };
 
 const classWords = (vehicleClass: VehicleClass) => CLASS_WORDS[vehicleClass ?? "none"];
 
-/** "Open, 50 ports, marked heavy-duty". */
+/** "Open, 50 ports, fits heavy trucks". */
 export function recordWords(record: FederalRecord): string {
   return `${STATUS_LABEL[record.status]}, ${plural(record.ports, "port")}, ${classWords(record.vehicleClass)}`;
 }
@@ -187,11 +245,20 @@ function recordText(label: FederalLabel): string | null {
   return label.records.map(recordWords).join("; ") || null;
 }
 
+/** Link words that say what the link does. */
+export const LOCATOR_TEXT = {
+  record: "See the federal record",
+  nearby: "See the nearby record",
+  missing: "Tell the locator it is missing",
+} as const;
+
 function locator(label: FederalLabel): FederalRow["locator"] {
-  if (label.kind === "missing") return { href: NEW_STATION_URL, text: "Add it", id: null };
+  if (label.kind === "missing") return { href: NEW_STATION_URL, text: LOCATOR_TEXT.missing, id: null };
   if (label.kind === "not-checked") return null;
   const first = label.records[0];
-  return first ? { href: stationUrl(first.id), text: "View record", id: first.id } : null;
+  if (!first) return null;
+  const text = label.kind === "possible-match" ? LOCATOR_TEXT.nearby : LOCATOR_TEXT.record;
+  return { href: stationUrl(first.id), text, id: first.id };
 }
 
 const NOT_CHECKED: FederalLabel = {

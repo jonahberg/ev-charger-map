@@ -2,13 +2,16 @@ import { describe, expect, it } from "vitest";
 import { federalLabels, type FederalLabel } from "@/lib/hubs/federal";
 import {
   BLANKET_RULE,
+  LOCATOR_TEXT,
   NEW_STATION_URL,
-  blanketLine,
+  SIGNS_NOTE,
   blanketRule,
   chargerWords,
+  federalOpening,
   federalRows,
   mediumDutyMarks,
   openHubCheck,
+  signedSites,
   stationUrl,
 } from "@/lib/hubs/federal-summary";
 import type { Station } from "@/lib/data/types";
@@ -62,6 +65,67 @@ describe("openHubCheck", () => {
   });
 });
 
+describe("federalOpening", () => {
+  const words = (text: string) => text.split(/\s+/).length;
+
+  it("states how many open hubs the locator lists and how many of those it shows as planned", () => {
+    const { hubs, labels } = fixture();
+    expect(federalOpening(openHubCheck(hubs, labels))).toBe(
+      "The federal station locator lists 4 of the 7 open hubs and shows 1 of those as still planned.",
+    );
+  });
+
+  it("reads right at the edges, in 30 words or fewer", () => {
+    const cases = [
+      federalOpening({ open: 52, listed: 23, saysPlanned: 0 }),
+      federalOpening({ open: 52, listed: 52, saysPlanned: 3 }),
+      federalOpening({ open: 52, listed: 0, saysPlanned: 0 }),
+      federalOpening({ open: 52, listed: 1, saysPlanned: 1 }),
+      federalOpening({ open: 0, listed: 0, saysPlanned: 0 }),
+    ];
+    expect(cases[0]).toBe(
+      "The federal station locator lists 23 of the 52 open hubs and shows none of them as still planned.",
+    );
+    expect(cases[1]).toBe(
+      "The federal station locator lists all 52 open hubs and shows 3 of those as still planned.",
+    );
+    expect(cases[2]).toBe("The federal station locator lists none of the 52 open hubs.");
+    expect(cases[3]).toBe(
+      "The federal station locator lists 1 of the 52 open hubs and shows it as still planned.",
+    );
+    for (const text of cases) expect(words(text)).toBeLessThanOrEqual(30);
+  });
+});
+
+describe("signedSites", () => {
+  it("lists the open public sites listed for trucks that show a sign, with the signs in words", () => {
+    const stations = [
+      station({ id: 1, vehicleClass: "HD", name: "Mesa Truck Stop", facility: "TRUCK_STOP", state: "AZ" }),
+      station({ id: 2, vehicleClass: "MD", name: "Main St Library" }),
+      station({ id: 3, vehicleClass: "MD", name: "Depot", maxKw: 1200, connectors: ["MCS"], state: "CA" }),
+      station({ id: 4, vehicleClass: null, name: "Freight Yard", facility: "TRUCK_STOP" }),
+      station({ id: 5, vehicleClass: "HD", name: "Freight Yard", status: "P" }),
+    ];
+    expect(signedSites(stations)).toEqual([
+      {
+        id: 1,
+        name: "Mesa Truck Stop",
+        city: "Town",
+        state: "AZ",
+        signs: ["a truck stop", "truck words in the name"],
+      },
+      { id: 3, name: "Depot", city: "Town", state: "CA", signs: ["a megawatt charger"] },
+    ]);
+  });
+
+  it("names the four signs in one line of 16 words or fewer", () => {
+    expect(SIGNS_NOTE).toBe(
+      "Signs: a megawatt charger, a truck stop, a truck charging operator, truck words in the name.",
+    );
+    expect(SIGNS_NOTE.split(/\s+/).length).toBeLessThanOrEqual(16);
+  });
+});
+
 describe("mediumDutyMarks", () => {
   /** `count` open public records on one network, `marked` of them medium-duty. */
   const network = (code: string | null, count: number, marked: number, from: number) =>
@@ -100,21 +164,16 @@ describe("mediumDutyMarks", () => {
     expect(BLANKET_RULE).toEqual({ minSites: 10, minShare: 0.8 });
   });
 
-  it("orders networks by marks and words the rule it used", () => {
+  it("orders networks by marks and words the rule it used in 16 words or fewer", () => {
     const stations = [...network("A", 10, 9, 1), ...network("B", 20, 20, 100)];
     const marks = mediumDutyMarks(stations);
     expect(marks.networks.map((entry) => entry.code)).toEqual(["B", "A"]);
-    expect(blanketLine(marks)).toBe(
-      "medium-duty marks come from 2 networks that mark nearly all their sites",
-    );
-    expect(blanketLine({ ...marks, networks: marks.networks.slice(0, 1) })).toBe(
-      "medium-duty marks come from 1 network that marks nearly all its sites",
-    );
     expect(blanketRule()).toBe(
-      "A network counts with 10 or more open public sites, at least 80% of them marked.",
+      "A network counts with 10 or more open public sites, at least 80% of them medium-duty.",
     );
+    expect(blanketRule().split(/\s+/).length).toBeLessThanOrEqual(16);
     expect(blanketRule({ minSites: 25, minShare: 0.9 })).toBe(
-      "A network counts with 25 or more open public sites, at least 90% of them marked.",
+      "A network counts with 25 or more open public sites, at least 90% of them medium-duty.",
     );
   });
 });
@@ -161,19 +220,19 @@ describe("federalRows", () => {
 
     expect(bySlug.matches).toMatchObject({
       label: "Matches",
-      record: "Open, 12 ports, marked heavy-duty",
-      locator: { href: stationUrl(1), text: "View record", id: 1 },
+      record: "Open, 12 ports, fits heavy trucks",
+      locator: { href: stationUrl(1), text: "See the federal record", id: 1 },
     });
-    expect(bySlug.planned.record).toBe("Planned, 12 ports, marked heavy-duty");
+    expect(bySlug.planned.record).toBe("Planned, 12 ports, fits heavy trucks");
     expect(bySlug.differs).toMatchObject({ label: "Differs", detail: "Lists 24 ports" });
-    expect(bySlug["no-mark"].record).toBe("Open, 1 port, no vehicle class");
+    expect(bySlug["no-mark"].record).toBe("Open, 1 port, vehicle size not given");
     expect(bySlug.missing).toMatchObject({
       label: "Missing",
       record: "No record found",
-      locator: { href: NEW_STATION_URL, text: "Add it", id: null },
+      locator: { href: NEW_STATION_URL, text: "Tell the locator it is missing", id: null },
     });
-    expect(bySlug.nearby.record).toMatch(/^1\d\d m away, Open, 4 ports, no vehicle class$/);
-    expect(bySlug.nearby.locator?.href).toBe(stationUrl(5));
+    expect(bySlug.nearby.record).toMatch(/^1\d\d m away, Open, 4 ports, vehicle size not given$/);
+    expect(bySlug.nearby.locator).toMatchObject({ href: stationUrl(5), text: LOCATOR_TEXT.nearby });
     expect(bySlug.unchecked).toMatchObject({ label: "Not yet checked", record: null, locator: null });
   });
 

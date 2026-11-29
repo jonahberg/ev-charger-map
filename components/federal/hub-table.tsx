@@ -91,21 +91,21 @@ export function HubTableView({
         <table className="w-full border-collapse text-left">
           <caption className="sr-only">
             Open hubs and what federal station records say about each, with a link to the record or to the
-            form for adding one.
+            locator&rsquo;s form for telling it about a missing one.
           </caption>
           <thead>
             <tr className="note border-y border-line-strong">
               <th scope="col" className={cx(CELL, "py-2.5 font-normal md:w-[19rem]")}>
                 Hub
               </th>
-              <th scope="col" className={cx(CELL, "py-2.5 font-normal")}>
-                Label
+              <th scope="col" className={cx(CELL, "py-2.5 font-normal whitespace-nowrap")}>
+                Federal record
               </th>
               <th scope="col" className={cx(CELL, "hidden py-2.5 font-normal md:table-cell")}>
-                Record
+                What the federal record shows
               </th>
               <th scope="col" className={cx(CELL, "hidden py-2.5 font-normal md:table-cell")}>
-                Locator
+                <span className="sr-only">Link</span>
               </th>
             </tr>
           </thead>
@@ -149,8 +149,8 @@ export function HubTableView({
 function Locator({ locator, name }: { locator: NonNullable<FederalRow["locator"]>; name: string }) {
   const label =
     locator.id === null
-      ? `Add ${name} to the federal station locator`
-      : `View federal record ${locator.id} for ${name}`;
+      ? `Tell the federal station locator that ${name} is missing`
+      : `${locator.text} ${locator.id} for ${name}`;
   return (
     <a href={locator.href} aria-label={label} className={LINK}>
       {locator.text}

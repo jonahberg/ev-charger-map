@@ -49,6 +49,37 @@ describe("federal label for a reviewed hub", () => {
     );
   });
 
+  it("matches a hub not yet open only when a record says planned, and its count agrees", () => {
+    const announced = (overrides: Partial<Hub> = {}) => reviewed({ status: "announced", ...overrides });
+    // Planned is "permitted or under construction": it agrees with announced and with being built.
+    expect(labelOf(announced({ chargers: [] }), [own({ status: "P" })]).kind).toBe("matches");
+    expect(labelOf(announced(), [own({ status: "P" })]).kind).toBe("matches");
+    expect(labelOf(reviewed({ status: "building" }), [own({ status: "P" })]).kind).toBe("matches");
+    expect(labelOf(announced(), [own({ status: "P", ports: 4 })])).toMatchObject({
+      kind: "differs",
+      detail: "Lists 4 ports",
+    });
+    expect(labelOf(announced(), [own({ status: "T" })])).toMatchObject({
+      kind: "differs",
+      detail: "Says temporarily unavailable",
+    });
+    expect(labelOf(announced(), [own({ status: "E" })])).toMatchObject({
+      kind: "differs",
+      detail: "Says open",
+    });
+  });
+
+  it("compares the count with the records whose status agrees with the hub's", () => {
+    const two = reviewed({ federalIds: [100, 101] });
+    // 6 open and 6 planned ports do not make the 12 chargers an open hub has.
+    expect(labelOf(two, [own({ ports: 6 }), own({ id: 101, ports: 6, status: "P" })])).toMatchObject({
+      kind: "differs",
+      detail: "Lists 6 open ports",
+      federalPorts: 12,
+    });
+    expect(labelOf(two, [own({ ports: 12 }), own({ id: 101, ports: 8, status: "P" })]).kind).toBe("matches");
+  });
+
   it("has no truck mark when no record marks a medium- or heavy-duty class", () => {
     expect(labelOf(reviewed(), [own({ vehicleClass: null })])).toMatchObject({
       kind: "no-truck-mark",

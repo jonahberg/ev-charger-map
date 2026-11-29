@@ -2,39 +2,41 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Figure } from "@/components/federal/figure";
 import { HubTable, HubTableView } from "@/components/federal/hub-table";
+import { SignedSites } from "@/components/federal/signed-sites";
+import { withTerms } from "@/components/shell/term";
 import { Card, CardTitle, Page, PageHeader } from "@/components/page";
+import { SIGNS_NOTE } from "@/lib/hubs/federal-summary";
 import { getFederalPage } from "./data";
 
 const TITLE = "What federal records miss about truck charging";
 
-/* One sentence, and no number a figure already shows. */
-const LEDE =
-  "Here is what the federal station locator lists, marks wrongly or misses for each open hub, and where its marks for trucks come from.";
-
 export const metadata: Metadata = {
   title: TITLE,
-  description: LEDE,
+  description:
+    "Which open truck charging hubs the federal station locator lists, which it still shows as planned or misses, and how few of the sites it lists for trucks show any sign of serving them.",
   alternates: { canonical: "/federal-records" },
 };
 
-/** For a reader who relies on the federal station locator: what it lists, marks wrongly or misses, hub by hub. */
+/** For a reader who relies on the federal station locator: what it lists, gets wrong or misses, hub by hub. */
 export default async function FederalRecordsPage() {
   const page = await getFederalPage();
   const table = { rows: page.rows, filters: page.filters, total: page.open };
 
   return (
     <Page>
-      <PageHeader title={TITLE} lede={LEDE} />
+      <PageHeader title={TITLE} lede={page.opening} />
 
-      <div className="grid gap-4 md:grid-cols-3">
-        <Figure value={page.listed} of={page.open} tone="hd">
-          open hubs appear in federal records
-        </Figure>
-        <Figure value={page.marked.withSign} of={page.marked.marked}>
-          sites marked for trucks show any sign of serving them
+      <div className="grid gap-4 md:grid-cols-2">
+        <Figure
+          value={page.marked.withSign}
+          of={page.marked.marked}
+          note={withTerms(SIGNS_NOTE, new Set())}
+          action={page.marked.sites.length ? <SignedSites sites={page.marked.sites} /> : null}
+        >
+          sites listed for trucks that show a sign
         </Figure>
         <Figure value={page.mediumDuty.fromBlanket} of={page.mediumDuty.marked} note={page.mediumDuty.rule}>
-          {page.mediumDuty.line}
+          medium-duty listings from networks listing nearly all sites
         </Figure>
       </div>
 
