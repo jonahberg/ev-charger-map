@@ -64,6 +64,17 @@ describe("usableBy", () => {
       expect(usableBy(hub({ status: "announced" }), driver)).toBe(false);
     }
   });
+
+  it("counts hubs being built and announced as if open when asked, under the same access rules", () => {
+    expect(usableBy(hub({ status: "announced", access: "any-truck" }), "any", true)).toBe(true);
+    expect(usableBy(hub({ status: "building", access: "account" }), "fleet", true)).toBe(true);
+    expect(usableBy(hub({ status: "building", access: "account" }), "any", true)).toBe(false);
+    expect(usableBy(hub({ status: "announced", access: "maker-network" }), "tesla", true)).toBe(true);
+    for (const driver of ["any", "fleet", "tesla"] as const) {
+      expect(usableBy(hub({ status: "announced", access: "unknown" }), driver, true)).toBe(false);
+      expect(usableBy(hub({ status: "open", access: "unknown" }), driver, true)).toBe(false);
+    }
+  });
 });
 
 describe("placeHubs", () => {
@@ -221,24 +232,29 @@ describe("the query in the URL", () => {
   });
   const params = (text: string) => new URLSearchParams(text);
 
-  it("defaults to the two ends, 250 miles and any truck", () => {
+  it("defaults to the two ends, 250 miles, any truck and open hubs only", () => {
     expect(parseQuery(params(""), places)).toEqual({
       from: "start-ca",
       to: "end-az",
       range: 250,
       driver: "any",
+      planned: false,
     });
     expect(defaultQuery(places)).toEqual(parseQuery(params(""), places));
   });
 
   it("reads known values and ignores unknown ones", () => {
-    expect(parseQuery(params("from=middle-ca&range=400&driver=tesla"), places)).toEqual({
+    expect(parseQuery(params("from=middle-ca&range=400&driver=tesla&planned=1"), places)).toEqual({
       from: "middle-ca",
       to: "end-az",
       range: 400,
       driver: "tesla",
+      planned: true,
     });
-    expect(parseQuery(params("from=nowhere&range=300&driver=bus"), places)).toEqual(defaultQuery(places));
+    expect(parseQuery(params("planned=TRUE"), places).planned).toBe(true);
+    expect(parseQuery(params("from=nowhere&range=300&driver=bus&planned=yes"), places)).toEqual(
+      defaultQuery(places),
+    );
   });
 
   it("moves To off From when they are the same", () => {
@@ -248,10 +264,19 @@ describe("the query in the URL", () => {
 
   it("writes only what differs from the default, and reads back what it wrote", () => {
     expect(queryString(defaultQuery(places), places)).toBe("");
-    const query = { from: "end-az", to: "middle-ca", range: 150 as const, driver: "fleet" as const };
+    const query = {
+      from: "end-az",
+      to: "middle-ca",
+      range: 150 as const,
+      driver: "fleet" as const,
+      planned: false,
+    };
     const text = queryString(query, places);
     expect(text).toBe("?from=end-az&to=middle-ca&range=150&driver=fleet");
     expect(parseQuery(params(text.slice(1)), places)).toEqual(query);
+    const planned = { ...defaultQuery(places), planned: true };
+    expect(queryString(planned, places)).toBe("?planned=1");
+    expect(parseQuery(params("planned=1"), places)).toEqual(planned);
   });
 });
 
@@ -338,6 +363,31 @@ describe("checkStretch", () => {
     expect(check.usable).toBe(2);
     expect(check.legs.map((leg) => leg.miles)).toEqual([295]);
   });
+
+  it("with hubs being built and announced counted, uses them under the driver, never with unknown access", () => {
+    const planned = [
+      at(60, { access: "any-truck" }),
+      at(150, { access: "any-truck", status: "announced" }),
+      at(170, { access: "unknown", status: "building" }),
+      at(200, { access: "account", status: "building" }),
+      at(250, { access: "maker-network", status: "announced" }),
+    ];
+    const off = checkStretch(planned, 0, 300, 250, "any");
+    expect(off.stops.map((stop) => stop.usable)).toEqual([true, false, false, false, false]);
+    expect(off.longest).toMatchObject({ from: 60, to: 300, miles: 240 });
+
+    const on = checkStretch(planned, 0, 300, 250, "any", true);
+    expect(on.stops.map((stop) => stop.usable)).toEqual([true, true, false, false, false]);
+    expect(on.usable).toBe(2);
+    expect(on.legs.map((leg) => leg.miles)).toEqual([60, 90, 150]);
+    expect(on.longest).toMatchObject({ from: 150, to: 300, miles: 150 });
+    expect(on.longest.start?.hub.status).toBe("announced");
+
+    expect(checkStretch(planned, 0, 300, 250, "fleet", true).usable).toBe(3);
+    expect(checkStretch(planned, 0, 300, 250, "tesla", true).usable).toBe(3);
+    // Off is the default.
+    expect(checkStretch(planned, 0, 300, 250, "fleet").usable).toBe(1);
+  });
 });
 
 describe("usableCounts", () => {
@@ -350,6 +400,18 @@ describe("usableCounts", () => {
       at(500, { access: "any-truck" }),
     ];
     expect(usableCounts(placed, 0, 100)).toEqual({ any: 1, fleet: 2, tesla: 2 });
+  });
+
+  it("counts hubs being built and announced for each driver when asked, and never unknown access", () => {
+    const placed = [
+      at(10, { access: "reservation", status: "building" }),
+      at(20, { access: "any-truck" }),
+      at(25, { access: "any-truck", status: "announced" }),
+      at(30, { access: "maker-network", status: "announced" }),
+      at(40, { access: "unknown", status: "announced" }),
+    ];
+    expect(usableCounts(placed, 0, 100)).toEqual({ any: 1, fleet: 1, tesla: 1 });
+    expect(usableCounts(placed, 0, 100, true)).toEqual({ any: 2, fleet: 3, tesla: 3 });
   });
 });
 

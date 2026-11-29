@@ -2,8 +2,10 @@ import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import { findRoute, INTERSTATES } from "@/lib/corridors/data";
 import type { PlaceRef, RouteData } from "@/lib/corridors/types";
+import { DATASET_TAG } from "@/lib/data/queries";
 import { formatPower } from "@/lib/format";
-import { getHubs, HUBS_TAG } from "@/lib/hubs/queries";
+import { federalFallback, type FederalFacts } from "@/lib/hubs/federal-detail";
+import { getFederalCheck, getHubs, HUBS_TAG } from "@/lib/hubs/queries";
 import {
   chargerLine,
   checkStretch,
@@ -29,6 +31,12 @@ export interface RouteHub {
   chargers: string;
   /** The highest power any of its chargers is rated at, e.g. "1.2 MW"; null when no source states one. */
   power: string | null;
+  /**
+   * For a hub not open yet, when it is expected: the operator's words, or else the date its reviewed
+   * planned federal record gives, with `federal` set so the page marks it as the record's. Null for an
+   * open hub, or when neither gives one.
+   */
+  expected: { text: string; federal: boolean } | null;
 }
 
 export interface RouteCheckData {
@@ -43,7 +51,8 @@ export function routeName(route: Pick<RouteData, "name" | "qualifier">): string 
   return route.qualifier ? `${route.name} (${route.qualifier})` : route.name;
 }
 
-function toRouteHub(hub: Hub): RouteHub {
+function toRouteHub(hub: Hub, facts: FederalFacts | undefined): RouteHub {
+  const record = federalFallback(hub, facts);
   return {
     slug: hub.slug,
     name: hub.name,
@@ -54,6 +63,14 @@ function toRouteHub(hub: Hub): RouteHub {
     confidence: hub.confidence,
     chargers: chargerLine(hub.chargers),
     power: topPower(hub),
+    expected:
+      hub.status === "open"
+        ? null
+        : hub.expected
+          ? { text: hub.expected, federal: false }
+          : record.expected
+            ? { text: record.expected, federal: true }
+            : null,
   };
 }
 
@@ -66,16 +83,18 @@ function topPower(hub: Hub): string | null {
 export async function getRouteCheckData(id: string): Promise<RouteCheckData | null> {
   "use cache";
   cacheLife("hours");
-  cacheTag(HUBS_TAG);
+  // The expected dates can come from the federal snapshot, so the daily refresh moves this too.
+  cacheTag(HUBS_TAG, DATASET_TAG);
   const route = findRoute(id);
   if (!route) return null;
-  const placed = placeHubs(route, await getHubs());
+  const [hubs, federal] = await Promise.all([getHubs(), getFederalCheck()]);
+  const placed = placeHubs(route, hubs);
   const towns = placed.map((entry) => ({ name: entry.hub.city, state: entry.hub.state, mile: entry.mile }));
   return {
     id: route.id,
     name: routeName(route),
     places: routePlaces(route, towns),
-    hubs: placed.map((entry) => ({ ...entry, hub: toRouteHub(entry.hub) })),
+    hubs: placed.map((entry) => ({ ...entry, hub: toRouteHub(entry.hub, federal.facts[entry.hub.slug]) })),
   };
 }
 

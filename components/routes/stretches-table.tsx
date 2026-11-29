@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { cx } from "@/lib/cx";
+import { STATUS_LABEL } from "@/lib/hubs/labels";
 import { legMiles, type Leg, type RoutePlace, type StretchStop } from "@/lib/hubs/routes";
 import type { RouteHub } from "@/app/routes/_lib/queries";
 
@@ -7,12 +8,18 @@ const HEAD = "py-3 pr-4 align-bottom font-normal";
 const CELL = "py-2.5 pr-4 align-top";
 const LINK = "underline decoration-line-strong underline-offset-4 hover:decoration-ink";
 
+/** A place, or a hub; a hub that is not open yet, counted only with the switch on, says its status. */
 function End({ stop, place }: { stop: StretchStop<RouteHub> | null; place: RoutePlace }) {
   if (!stop) return <>{`${place.name}, ${place.state}`}</>;
   return (
-    <Link href={`/hubs/${stop.hub.slug}`} className={LINK}>
-      {stop.hub.name}
-    </Link>
+    <>
+      <Link href={`/hubs/${stop.hub.slug}`} className={LINK}>
+        {stop.hub.name}
+      </Link>
+      {stop.hub.status !== "open" ? (
+        <span className="note block text-ink-3">{STATUS_LABEL[stop.hub.status]}</span>
+      ) : null}
+    </>
   );
 }
 

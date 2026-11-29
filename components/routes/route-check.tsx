@@ -12,6 +12,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { Switch } from "@/components/ui/switch";
 import { formatNumber, plural } from "@/lib/format";
 import {
   allowanceNote,
@@ -21,6 +22,9 @@ import {
   DRIVER_LABEL,
   DRIVERS,
   parseQuery,
+  PLANNED_LABEL,
+  PLANNED_NOTE,
+  PLANNED_PARAM,
   queryString,
   RANGES,
   stretchMiles,
@@ -140,6 +144,11 @@ function Controls({
           ))}
         </SegmentedControl>
       </Field>
+      {/* The label sits level with the other controls' boxes, not their small labels. */}
+      <label className="flex min-h-10 cursor-default items-center gap-2.5 text-[0.9375rem] text-ink-2 hover:text-ink">
+        <Switch checked={query.planned} onCheckedChange={(planned) => onChange({ ...query, planned })} />
+        {PLANNED_LABEL}
+      </label>
     </div>
   );
 }
@@ -158,10 +167,13 @@ function RouteCheckView({
   const to = data.places.find((place) => place.id === query.to) ?? data.places[data.places.length - 1];
   const { fromMile, toMile } = stretchMiles(from, to);
   const check = useMemo(
-    () => checkStretch(data.hubs, fromMile, toMile, query.range, query.driver),
-    [data.hubs, fromMile, toMile, query.range, query.driver],
+    () => checkStretch(data.hubs, fromMile, toMile, query.range, query.driver, query.planned),
+    [data.hubs, fromMile, toMile, query.range, query.driver, query.planned],
   );
-  const counts = useMemo(() => usableCounts(data.hubs, fromMile, toMile), [data.hubs, fromMile, toMile]);
+  const counts = useMemo(
+    () => usableCounts(data.hubs, fromMile, toMile, query.planned),
+    [data.hubs, fromMile, toMile, query.planned],
+  );
   const { longest, longestMiles } = check;
   const startName = endName(longest, "start", from, to);
   const finishName = endName(longest, "end", from, to);
@@ -213,6 +225,7 @@ function RouteCheckView({
             That is {check.withinRange ? "within" : "beyond"} a {query.range}-mile range.
           </span>
         </p>
+        {query.planned ? <p className="note w-full text-ink-2">{PLANNED_NOTE}</p> : null}
       </section>
 
       <StretchStrip
@@ -226,6 +239,7 @@ function RouteCheckView({
         longestMiles={longestMiles}
         usable={check.usable}
         driver={query.driver}
+        planned={query.planned}
         note={allowanceNote()}
       />
 
@@ -241,7 +255,7 @@ function RouteCheckView({
  * stretch, it hides the default answer until the browser has drawn the linked one, so a link never shows
  * the wrong numbers first. If the page's script never runs, the default shows again after a few seconds.
  */
-const HIDE_DEFAULT = `(function(){var n=document.currentScript&&document.currentScript.previousElementSibling;if(!n||!/[?&](from|to|range|driver)=/.test(location.search))return;n.setAttribute("data-pending","");setTimeout(function(){n.removeAttribute("data-pending")},4000)})()`;
+const HIDE_DEFAULT = `(function(){var n=document.currentScript&&document.currentScript.previousElementSibling;if(!n||!/[?&](from|to|range|driver|${PLANNED_PARAM})=/.test(location.search))return;n.setAttribute("data-pending","");setTimeout(function(){n.removeAttribute("data-pending")},4000)})()`;
 
 /**
  * A script for the server-rendered HTML only: on the client it is inert text, so React neither runs it

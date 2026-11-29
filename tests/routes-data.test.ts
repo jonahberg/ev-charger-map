@@ -59,6 +59,24 @@ describe("the route check on the committed data", () => {
     for (const entry of wide) expect(entry.hub.coordsFrom).toBe("city");
   });
 
+  it.each(routes.map((entry) => [entry.route.id, entry] as const))(
+    "%s counts, with the switch on, every open hub it counted before, and only more hubs not open yet whose access is known",
+    (_, { route, placed }) => {
+      for (const driver of ["any", "fleet", "tesla"] as const) {
+        const off = checkStretch(placed, 0, route.miles, 250, driver).stops;
+        const on = checkStretch(placed, 0, route.miles, 250, driver, true).stops;
+        expect(on.map((stop) => stop.hub.slug)).toEqual(off.map((stop) => stop.hub.slug));
+        on.forEach((stop, index) => {
+          if (off[index].usable) expect(stop.usable).toBe(true);
+          if (stop.usable && !off[index].usable) {
+            expect(stop.hub.status).not.toBe("open");
+            expect(stop.hub.access).not.toBe("unknown");
+          }
+        });
+      }
+    },
+  );
+
   it("puts every hub placed at Phoenix's center on I-10 between Los Angeles and Phoenix", () => {
     const { placed, places } = routes.find((entry) => entry.route.id === "i-10")!;
     const place = (id: string) => places.find((entry) => entry.id === id)!;

@@ -65,10 +65,23 @@ export type Range = (typeof RANGES)[number];
 export const DEFAULT_RANGE: Range = 250;
 export const DEFAULT_DRIVER: Driver = "any";
 
-/** Only open hubs count, and only those whose access the driver may use. */
-export function usableBy(hub: Pick<Hub, "status" | "access">, driver: Driver): boolean {
-  return hub.status === "open" && DRIVER_ACCESS[driver].includes(hub.access);
+/**
+ * Only open hubs count, and only those whose access the driver may use. With
+ * `planned`, hubs being built and announced count too, as if they were open;
+ * a hub whose access no source states still never counts.
+ */
+export function usableBy(hub: Pick<Hub, "status" | "access">, driver: Driver, planned = false): boolean {
+  return (planned || hub.status === "open") && DRIVER_ACCESS[driver].includes(hub.access);
 }
+
+/** The query parameter that turns on counting hubs being built and announced. */
+export const PLANNED_PARAM = "planned";
+
+/** The switch's label, the same whether it is on or off. */
+export const PLANNED_LABEL = "Count hubs being built and announced";
+
+/** The one line the answer adds while the switch is on: the picture if those hubs open. */
+export const PLANNED_NOTE = "This is the picture if those hubs open.";
 
 export interface PlacedHub<H> {
   hub: H;
@@ -235,6 +248,8 @@ export interface StretchQuery {
   to: string;
   range: Range;
   driver: Driver;
+  /** Count hubs being built and announced as if they were open. Off by default. */
+  planned: boolean;
 }
 
 export function defaultQuery(places: readonly RoutePlace[]): StretchQuery {
@@ -243,14 +258,15 @@ export function defaultQuery(places: readonly RoutePlace[]): StretchQuery {
     to: places[places.length - 1].id,
     range: DEFAULT_RANGE,
     driver: DEFAULT_DRIVER,
+    planned: false,
   };
 }
 
 /**
- * Reads `from`, `to`, `range` and `driver` from a query string. Anything
- * missing or unknown falls back to the default. When From and To are the same
- * place, To moves to the interstate's far end, or to its start when From is
- * the far end.
+ * Reads `from`, `to`, `range`, `driver` and `planned` from a query string.
+ * Anything missing or unknown falls back to the default; `planned` is on for
+ * "1" or "true". When From and To are the same place, To moves to the
+ * interstate's far end, or to its start when From is the far end.
  */
 export function parseQuery(
   params: { get(name: string): string | null },
@@ -263,7 +279,8 @@ export function parseQuery(
   if (to === from) to = from === fallback.to ? fallback.from : fallback.to;
   const range = RANGES.find((value) => String(value) === params.get("range")) ?? DEFAULT_RANGE;
   const driver = DRIVERS.find((value) => value === params.get("driver")) ?? DEFAULT_DRIVER;
-  return { from, to, range, driver };
+  const planned = ["1", "true"].includes(params.get(PLANNED_PARAM)?.toLowerCase() ?? "");
+  return { from, to, range, driver, planned };
 }
 
 /** The query string for a stretch, with defaults left out: "" when everything is the default. */
@@ -274,6 +291,7 @@ export function queryString(query: StretchQuery, places: readonly RoutePlace[]):
   if (query.to !== fallback.to) params.set("to", query.to);
   if (query.range !== fallback.range) params.set("range", String(query.range));
   if (query.driver !== fallback.driver) params.set("driver", query.driver);
+  if (query.planned) params.set(PLANNED_PARAM, "1");
   const text = params.toString();
   return text ? `?${text}` : "";
 }
@@ -319,7 +337,8 @@ export interface StretchCheck<H> {
 /**
  * The hubs between two miles of an interstate, the legs between those the
  * driver may use, and the longest leg against the range. Hubs being built or
- * announced, and hubs with unknown access, are listed but never usable.
+ * announced are listed, and usable only with `planned`; hubs with unknown
+ * access are listed but never usable.
  */
 export function checkStretch<H extends Pick<Hub, "status" | "access">>(
   placed: readonly PlacedHub<H>[],
@@ -327,6 +346,7 @@ export function checkStretch<H extends Pick<Hub, "status" | "access">>(
   toMile: number,
   range: number,
   driver: Driver,
+  planned = false,
 ): StretchCheck<H> {
   const reversed = toMile < fromMile;
   const length = Math.abs(toMile - fromMile);
@@ -337,7 +357,7 @@ export function checkStretch<H extends Pick<Hub, "status" | "access">>(
     .map((entry) => ({
       ...entry,
       at: Math.min(Math.max(reversed ? fromMile - entry.mile : entry.mile - fromMile, 0), length),
-      usable: usableBy(entry.hub, driver),
+      usable: usableBy(entry.hub, driver, planned),
     }))
     .sort((a, b) => a.at - b.at || Number(b.usable) - Number(a.usable) || a.offMiles - b.offMiles);
   const usableStops = stops.filter((stop) => stop.usable);
@@ -361,17 +381,21 @@ export function checkStretch<H extends Pick<Hub, "status" | "access">>(
   };
 }
 
-/** Usable hubs between two miles, for each driver: the counts the "who is driving" control carries. */
+/**
+ * Usable hubs between two miles, for each driver: the counts the "who is
+ * driving" control carries. With `planned`, hubs being built and announced count.
+ */
 export function usableCounts(
   placed: readonly PlacedHub<Pick<Hub, "status" | "access">>[],
   fromMile: number,
   toMile: number,
+  planned = false,
 ): Record<Driver, number> {
   const low = Math.min(fromMile, toMile) - MILE_TOLERANCE;
   const high = Math.max(fromMile, toMile) + MILE_TOLERANCE;
   const inside = placed.filter((entry) => entry.mile >= low && entry.mile <= high);
   return Object.fromEntries(
-    DRIVERS.map((driver) => [driver, inside.filter((entry) => usableBy(entry.hub, driver)).length]),
+    DRIVERS.map((driver) => [driver, inside.filter((entry) => usableBy(entry.hub, driver, planned)).length]),
   ) as Record<Driver, number>;
 }
 
