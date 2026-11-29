@@ -1,0 +1,72 @@
+import { describe, expect, it } from "vitest";
+import { LAMP_CELL } from "@/lib/geo/lamps";
+import { boardCells, cellCenter, groupLamps, lampDiameter } from "@/lib/hubs/map";
+
+const at = (column: number, row: number) => ({
+  x: Math.round((column * LAMP_CELL + LAMP_CELL / 2) * 10) / 10,
+  y: Math.round((row * LAMP_CELL + LAMP_CELL / 2) * 10) / 10,
+});
+
+describe("cellCenter", () => {
+  it("snaps a point to the center of its cell", () => {
+    expect(cellCenter({ x: 1, y: 1 })).toEqual(at(0, 0));
+    expect(cellCenter({ x: 8.7, y: 17.3 })).toEqual(at(1, 2));
+  });
+});
+
+describe("groupLamps", () => {
+  it("puts hubs in one cell on one lamp, filled when any is open", () => {
+    const lamps = groupLamps([
+      { id: "a", cell: at(10, 4), open: false },
+      { id: "b", cell: at(10, 4), open: true },
+      { id: "c", cell: at(2, 4), open: false },
+      { id: "d", cell: null, open: true },
+    ]);
+    expect(lamps.map((lamp) => lamp.items.map((item) => item.id))).toEqual([["c"], ["a", "b"]]);
+    expect(lamps.map((lamp) => lamp.open)).toEqual([false, true]);
+  });
+
+  it("orders lamps west to east, then north to south", () => {
+    const lamps = groupLamps([
+      { cell: at(5, 9), open: true },
+      { cell: at(5, 1), open: true },
+      { cell: at(1, 30), open: true },
+    ]);
+    expect(lamps.map((lamp) => [lamp.x, lamp.y])).toEqual([
+      [at(1, 30).x, at(1, 30).y],
+      [at(5, 1).x, at(5, 1).y],
+      [at(5, 9).x, at(5, 9).y],
+    ]);
+  });
+
+  it("shrinks hit areas between neighbors so they never overlap", () => {
+    const lamps = groupLamps([
+      { cell: at(9, 42), open: true },
+      { cell: at(10, 42), open: true },
+      { cell: at(14, 42), open: true },
+      { cell: at(40, 10), open: true },
+    ]);
+    expect(lamps.map((lamp) => lamp.reach)).toEqual([0, 0, 1, 2]);
+    for (const a of lamps) {
+      for (const b of lamps) {
+        if (a === b) continue;
+        const cells = Math.round(Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y)) / LAMP_CELL);
+        expect(a.reach + b.reach).toBeLessThan(cells);
+      }
+    }
+  });
+});
+
+describe("lampDiameter", () => {
+  it("grows with the hubs a lamp holds, up to five", () => {
+    expect(lampDiameter(1)).toBeLessThan(lampDiameter(2));
+    expect(lampDiameter(5)).toBe(lampDiameter(40));
+  });
+});
+
+describe("boardCells", () => {
+  it("keeps the cell centers the land test accepts", () => {
+    const cells = boardCells((x) => x < 10, 20, 9);
+    expect(cells).toEqual([at(0, 0), at(0, 1)]);
+  });
+});

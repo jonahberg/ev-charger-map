@@ -29,8 +29,18 @@ import {
 import { usePreference } from "@/components/ui/preferences";
 import { cx } from "@/lib/cx";
 import { plural } from "@/lib/format";
+import { hubTitle } from "@/lib/hubs/filter";
 import { ACCESS_LABEL, STATUS_LABEL } from "@/lib/hubs/labels";
-import { hubHref, hubKeywords, matchScore, type SearchHub, type SearchIndex } from "@/lib/search-index";
+import {
+  hubHref,
+  hubKeywords,
+  matchScore,
+  routeHref,
+  routeKeywords,
+  type SearchHub,
+  type SearchIndex,
+  type SearchRoute,
+} from "@/lib/search-index";
 import { NAV, SITE } from "@/lib/site";
 
 /** Pages besides the main navigation that search should find. */
@@ -51,7 +61,10 @@ const THEME_PREFIX = "action:theme:";
 const THEMES_ENABLED = false;
 
 type Entry =
-  { kind: "page"; label: string } | { kind: "action"; label: string } | { kind: "hub"; hub: SearchHub };
+  | { kind: "page"; label: string }
+  | { kind: "action"; label: string }
+  | { kind: "route"; route: SearchRoute }
+  | { kind: "hub"; hub: SearchHub };
 
 let request: Promise<SearchIndex> | undefined;
 
@@ -122,10 +135,18 @@ export function CommandMenu({ className }: { className?: string }) {
     ];
     for (const action of actions) entries.set(action.value, { kind: "action", label: action.label });
 
+    // An interstate by its number: "I-10" goes to /routes/i-10.
+    const routes: CommandDataItem[] = (index?.routes ?? []).map((route) => {
+      const value = routeHref(route.id);
+      entries.set(value, { kind: "route", route });
+      return { value, label: route.name, keywords: routeKeywords(route) };
+    });
+
+    // A hub by its name, operator, city or state.
     const hubs: CommandDataItem[] = (index?.hubs ?? []).map((hub) => {
       const value = hubHref(hub.slug);
       entries.set(value, { kind: "hub", hub });
-      return { value, label: hub.name, keywords: hubKeywords(hub) };
+      return { value, label: hubTitle(hub), keywords: [hub.name, ...hubKeywords(hub)] };
     });
 
     const base: CommandData = [
@@ -134,6 +155,7 @@ export function CommandMenu({ className }: { className?: string }) {
     ];
     const all: CommandData = [
       ...base,
+      ...(routes.length ? [{ type: "group" as const, label: "Routes", items: routes }] : []),
       ...(hubs.length ? [{ type: "group" as const, label: "Hubs", items: hubs }] : []),
     ];
     return { items: all, emptyItems: base, entries };
@@ -199,6 +221,21 @@ export function CommandMenu({ className }: { className?: string }) {
           </CommandItem>
         );
       }
+      if (meta.kind === "route") {
+        return (
+          <CommandItem key={entry.value} {...common} render={link}>
+            <CommandItemIcon>
+              <RouteIcon />
+            </CommandItemIcon>
+            <span className="min-w-0 flex-1">
+              <span className="block truncate font-medium">{meta.route.name}</span>
+              {meta.route.qualifier ? (
+                <span className="block truncate text-sm text-ink-2">{meta.route.qualifier}</span>
+              ) : null}
+            </span>
+          </CommandItem>
+        );
+      }
       const { hub } = meta;
       const open = hub.status === "open";
       return (
@@ -216,9 +253,9 @@ export function CommandMenu({ className }: { className?: string }) {
             />
           </CommandItemIcon>
           <span className="min-w-0 flex-1">
-            <span className="block truncate font-medium">{hub.name}</span>
+            <span className="block truncate font-medium">{entry.label}</span>
             <span className="block truncate text-sm text-ink-2">
-              {hub.operator}. {hub.city}, {hub.state}.
+              {hub.city}, {hub.state}
             </span>
           </span>
           <span className="note shrink-0 text-right leading-relaxed text-ink-3 max-sm:hidden">
@@ -251,14 +288,16 @@ export function CommandMenu({ className }: { className?: string }) {
       >
         <SearchIcon />
         <span className="text-left whitespace-nowrap max-sm:sr-only">
-          Search<span className="sr-only"> pages and hubs</span>
+          Search<span className="sr-only"> hubs, places and interstates</span>
         </span>
         {hydrated ? <DialogShortcut className="ml-auto max-lg:hidden" /> : null}
       </DialogTrigger>
       <DialogBackdrop />
       <DialogContent className="mt-[min(12vh,7rem)] mb-auto [--dialog-height:38rem] [--dialog-width:42rem]">
         <DialogTitle className="sr-only">Search {SITE.name}</DialogTitle>
-        <DialogDescription className="sr-only">Jump to a page or a hub, or run an action.</DialogDescription>
+        <DialogDescription className="sr-only">
+          Jump to a hub, an interstate or a page, or run an action.
+        </DialogDescription>
         <Command
           items={items}
           emptyItems={emptyItems}
@@ -273,7 +312,10 @@ export function CommandMenu({ className }: { className?: string }) {
             <>
               <div className="flex items-center gap-3 border-b border-line-strong px-4">
                 <SearchIcon className="text-ink-3" />
-                <CommandInput aria-label="Search pages and hubs" placeholder="Search pages and hubs" />
+                <CommandInput
+                  aria-label="Search hubs, places and interstates"
+                  placeholder="Hub, operator, city, state or I-10"
+                />
               </div>
               <CommandStatus className={(state) => (state.status === "idle" ? "sr-only" : undefined)}>
                 {(state) =>
@@ -317,6 +359,21 @@ function SearchIcon({ className }: { className?: string }) {
     >
       <circle cx="7" cy="7" r="4.75" />
       <path d="M10.5 10.5 14 14" />
+    </svg>
+  );
+}
+
+function RouteIcon() {
+  return (
+    <svg
+      aria-hidden
+      viewBox="0 0 16 16"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+    >
+      <path d="M5.5 14 7 2M10.5 14 9 2M8 3.5V5M8 7v2M8 11v2" />
     </svg>
   );
 }
