@@ -118,7 +118,7 @@ export function HubMap({ rows, className }: { rows: BoardRow[]; className?: stri
               <Lamp kind="hd-planned" /> Not open yet
             </li>
           ) : null}
-          {anyShared ? <li>A bigger dot holds more hubs.</li> : null}
+          {anyShared ? <li>Bigger dots hold more hubs.</li> : null}
         </ul>
       ) : null}
     </section>

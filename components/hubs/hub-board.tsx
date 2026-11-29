@@ -1,7 +1,7 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
   Select,
@@ -140,9 +140,20 @@ export function HubBoard({ rows, view = EMPTY_VIEW }: { rows: BoardRow[]; view?:
   const show = activeShow(view, counts);
   const active = HUB_FILTERS.find((item) => item.id === show) ?? HUB_FILTERS[0];
 
+  // On a phone the chips scroll sideways; keep the pressed one in sight, without scrolling the page.
+  const chips = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const pressed = chips.current?.querySelector<HTMLElement>("[data-pressed]");
+    const row = pressed?.parentElement;
+    if (!pressed || !row || row.scrollWidth <= row.clientWidth) return;
+    const box = row.getBoundingClientRect();
+    const chip = pressed.getBoundingClientRect();
+    if (chip.left < box.left || chip.right > box.right) row.scrollLeft += chip.left - box.left - 20;
+  }, [show]);
+
   const shown = useMemo(() => (placeMissing ? [] : narrow(rows, scope, show)), [rows, scope, placeMissing, show]);
-  const states = useMemo(() => stateOptions(rows, scope, show), [rows, scope, show]);
-  const operators = useMemo(() => operatorOptions(rows, scope, show), [rows, scope, show]);
+  const states = useMemo(() => stateOptions(rows, scope), [rows, scope]);
+  const operators = useMemo(() => operatorOptions(rows, scope), [rows, scope]);
   // The tallies count open hubs in the view's state and place; the years also follow its operator.
   const openHere = placeMissing ? [] : narrow(rows, { ...scope, operator: null }, "open").map((entry) => entry.item);
   const openShown = operator ? openHere.filter((row) => row.operator === operator) : openHere;
@@ -160,7 +171,7 @@ export function HubBoard({ rows, view = EMPTY_VIEW }: { rows: BoardRow[]; view?:
 
   return (
     <>
-      <div className="flex flex-col gap-3">
+      <div ref={chips} className="flex flex-col gap-3">
         <ToggleGroup
           variant="chips"
           aria-label="Show"

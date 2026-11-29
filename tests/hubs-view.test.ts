@@ -82,22 +82,38 @@ describe("narrowing", () => {
     expect(activeShow({ ...EMPTY_VIEW, show: "open" }, counts)).toBe("open");
   });
 
-  it("lists every state and operator with counts for the rest of the view, most first", () => {
-    const scope = { state: null, operator: "Tesla", place: null };
-    expect(stateOptions(items, scope, "open")).toEqual([
+  it("lists only the states and operators with hubs in the rest of the view, of any status, most first", () => {
+    expect(stateOptions(items, { state: null, operator: "Tesla", place: null })).toEqual([
+      { value: "CA", label: "California", count: 1 },
       { value: "TX", label: "Texas", count: 1 },
-      { value: "CA", label: "California", count: 0 },
     ]);
-    expect(operatorOptions(items, { state: "CA", operator: null, place: null }, "open")).toEqual([
+    expect(operatorOptions(items, { state: "CA", operator: null, place: null })).toEqual([
       { value: "WattEV", label: "WattEV", count: 2 },
-      { value: "Tesla", label: "Tesla", count: 0 },
+      { value: "Tesla", label: "Tesla", count: 1 },
     ]);
-    expect(stateOptions(items, { state: "NV", operator: null, place: null }, "open").at(-1)).toEqual({
+    expect(stateOptions(items, { state: null, operator: "WattEV", place: null })).toEqual([
+      { value: "CA", label: "California", count: 2 },
+    ]);
+    expect(operatorName(items, "wattev")).toBe("WattEV");
+  });
+
+  it("keeps the chosen value in its list even with no hub, so the control can show it", () => {
+    expect(stateOptions(items, { state: "NV", operator: null, place: null }).at(-1)).toEqual({
       value: "NV",
       label: "Nevada",
       count: 0,
     });
-    expect(operatorName(items, "wattev")).toBe("WattEV");
+    expect(operatorOptions(items, { state: "TX", operator: "wattev", place: null })).toEqual([
+      { value: "Tesla", label: "Tesla", count: 1 },
+      { value: "WattEV", label: "WattEV", count: 0 },
+    ]);
+  });
+
+  it("gives a picked value the count its status filters add up to", () => {
+    const options = stateOptions(items, { state: null, operator: null, place: null });
+    const ca = options.find((option) => option.value === "CA")?.count;
+    const counts = showCounts(items, { state: "CA", operator: null, place: null });
+    expect(ca).toBe(counts.open + counts.building + counts.announced);
   });
 });
 

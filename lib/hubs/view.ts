@@ -132,47 +132,46 @@ export function activeShow(view: HubView, counts: Record<FilterId, number>): Fil
 export interface ViewOption {
   value: string;
   label: string;
-  /** How many hubs the view would show with this value chosen. */
+  /** How many hubs, of any status, the rest of the view keeps with this value chosen. */
   count: number;
 }
 
+/**
+ * The values of one dimension that have hubs within the rest of the scope,
+ * each with its hubs of every status, most first. Hubs of every status, so the
+ * number reads the same whichever status filter is pressed, and adds up to the
+ * status filters' counts once the value is chosen.
+ */
 function options(
   items: readonly ViewItem[],
   scope: Scope,
-  show: FilterId,
   dimension: Dimension,
   labelOf: (value: string) => string,
 ): ViewOption[] {
-  const totals = new Map<string, number>();
   const counts = new Map<string, number>();
   for (const item of items) {
-    const value = item[dimension];
-    totals.set(value, (totals.get(value) ?? 0) + 1);
-    const kept = inScope(item, scope, dimension) && item.filters.includes(show);
-    counts.set(value, (counts.get(value) ?? 0) + (kept ? 1 : 0));
+    if (!inScope(item, scope, dimension)) continue;
+    counts.set(item[dimension], (counts.get(item[dimension]) ?? 0) + 1);
   }
-  const list = [...totals.keys()].map((value) => ({ value, label: labelOf(value), count: counts.get(value) ?? 0 }));
-  // A value the URL names that no hub has stays in the list, so the control can show it.
+  const list = [...counts].map(([value, count]) => ({ value, label: labelOf(value), count }));
+  // The value the view names stays in the list even with no hub, so the control can show it.
   const chosen = scope[dimension];
   if (chosen && !list.some((option) => option.value.toLowerCase() === chosen.toLowerCase())) {
-    list.push({ value: chosen, label: labelOf(chosen), count: 0 });
+    const known = items.find((item) => item[dimension].toLowerCase() === chosen.toLowerCase());
+    const value = known ? known[dimension] : chosen;
+    list.push({ value, label: labelOf(value), count: 0 });
   }
-  return list.sort(
-    (a, b) =>
-      b.count - a.count ||
-      (totals.get(b.value) ?? 0) - (totals.get(a.value) ?? 0) ||
-      a.label.localeCompare(b.label),
-  );
+  return list.sort((a, b) => b.count - a.count || a.label.localeCompare(b.label));
 }
 
-/** Every state with a hub on the list, with how many the rest of the view keeps there, most first. */
-export function stateOptions(items: readonly ViewItem[], scope: Scope, show: FilterId): ViewOption[] {
-  return options(items, scope, show, "state", (code) => STATE_NAMES[code] ?? code);
+/** The states with hubs in the rest of the view, with how many, most first. */
+export function stateOptions(items: readonly ViewItem[], scope: Scope): ViewOption[] {
+  return options(items, scope, "state", (code) => STATE_NAMES[code] ?? code);
 }
 
-/** Every operator on the list, with how many hubs the rest of the view keeps for it, most first. */
-export function operatorOptions(items: readonly ViewItem[], scope: Scope, show: FilterId): ViewOption[] {
-  return options(items, scope, show, "operator", (name) => name);
+/** The operators with hubs in the rest of the view, with how many, most first. */
+export function operatorOptions(items: readonly ViewItem[], scope: Scope): ViewOption[] {
+  return options(items, scope, "operator", (name) => name);
 }
 
 /** The operator's name as the list spells it, for a name typed in any case. */
