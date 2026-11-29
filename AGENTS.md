@@ -127,9 +127,9 @@ Shared pieces: `components/ui/button.tsx` (`Button`, and `buttonClass` for links
   decisions into `review.json`; `npm run hubs` then builds the list.
 - **Names are curated.** Every hub's `name` and `operator` are set by hand in
   `data/hubs/research/checks/decisions.json` (a `set` entry keyed by slug, with the reason in `note`; the slug
-  never changes). A name reads well on its own, starts with a short operator name ("WattEV San Bernardino",
-  "Tesla Megacharger, Bloomington", "Kearny Point (EV Edison)"), stays within 40 characters and names no
-  state. Every page, the search index, the API and the downloads show `hub.name` exactly as it is: never
+  never changes). A name reads well on its own, usually starts with a short operator name ("WattEV San
+  Bernardino", "Tesla Megacharger, Bloomington"; a few lead with the place, as in "Kearny Point (EV Edison)"),
+  stays within 40 characters and names no state. Every page, the search index, the API and the downloads show `hub.name` exactly as it is: never
   prepend the operator or strip a state in code. `tests/hubs-data.test.ts` checks the rules.
 - `accessNote` holds the source's own words on access, and the hub page sets them in quotation marks. Do not
   put a researcher's words there.

@@ -265,7 +265,7 @@ export const HUB_CSV_COLUMNS: readonly HubCsvColumn[] = [
   },
   {
     name: "name",
-    meaning: "The hub's name on this site, starting with its operator.",
+    meaning: "The hub's name on this site.",
     cell: ({ hub }) => text(hub.name),
   },
   { name: "operator", meaning: "The company that runs the chargers.", cell: ({ hub }) => text(hub.operator) },

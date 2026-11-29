@@ -9,7 +9,7 @@ const TITLE = "What federal records miss about truck charging";
 
 /* One sentence, and no number a figure already shows. */
 const LEDE =
-  "What the federal station locator lists, marks wrongly or misses for each open hub, and where its marks for trucks come from.";
+  "Here is what the federal station locator lists, marks wrongly or misses for each open hub, and where its marks for trucks come from.";
 
 export const metadata: Metadata = {
   title: TITLE,
