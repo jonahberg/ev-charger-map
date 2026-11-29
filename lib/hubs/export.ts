@@ -4,12 +4,14 @@
  * app/api/v1/hubs*. Each hub carries its federal label, computed from the
  * snapshot dated `federalAsOf`.
  */
+import { STATE_NAMES } from "../data/labels";
 import { STATUS_NAME, csvField, csvNumber, csvText, type StatusName } from "../data/export";
 import type { VehicleClass } from "../data/types";
 import type { FederalLabel, FederalLabelKind } from "./federal";
 import { stationUrl } from "./federal-summary";
 import { ACCESS_LABEL, CONNECTOR_LABEL } from "./labels";
-import { chargerTotal, hasMegawatt, topKw } from "./stats";
+import { isPlaceSlug, type NearPlace } from "./places";
+import { chargerTotal, hasMegawatt, hasPullThrough, topKw } from "./stats";
 import {
   HUB_ACCESS,
   HUB_STATUSES,
@@ -18,6 +20,7 @@ import {
   type HubChargers,
   type HubStatus,
 } from "./types";
+import { nearMiles, sameOperator } from "./view";
 
 // Query parameters -------------------------------------------------------------
 
@@ -26,12 +29,25 @@ export interface HubQuery {
   status: HubStatus[] | "all";
   /** The access values to keep, or "all". */
   access: HubAccess[] | "all";
+  /** A two-letter state code, upper case. */
+  state?: string;
+  /** An operator's name, matched in any case. */
+  operator?: string;
+  /** true keeps hubs with an MCS or Megacharger plug, false those without one. */
+  megawatt?: boolean;
+  /** true keeps hubs a source says have pull-through chargers or lanes, false the rest. */
+  pullThrough?: boolean;
+  /** A census place slug, such as "los-angeles-ca": hubs within 50 miles of it, nearest first. */
+  near?: string;
 }
 
 export const HUB_QUERY_VALUES = {
   status: [...HUB_STATUSES, "all"],
   access: [...HUB_ACCESS, "all"],
 } as const;
+
+/** The other query parameters, for an error message and the docs. */
+export const HUB_QUERY_PARAMS = ["status", "access", "state", "operator", "megawatt", "pull_through", "near"];
 
 export type ParsedHubQuery = { ok: true; query: HubQuery } | { ok: false; error: string };
 
@@ -56,23 +72,81 @@ function pickList<T extends string>(
   return allowed.filter((value) => values.includes(value));
 }
 
-/** Reads status and access from a URL's query string. Each takes one value or a comma-separated list. */
+const present = (params: URLSearchParams, name: string) => (params.get(name) ?? "").trim();
+
+function pickBoolean(params: URLSearchParams, name: string): boolean | undefined | { error: string } {
+  const raw = present(params, name).toLowerCase();
+  if (raw === "") return undefined;
+  if (raw === "true") return true;
+  if (raw === "false") return false;
+  return { error: `${name} must be true or false; got "${raw.slice(0, 40)}".` };
+}
+
+/**
+ * Reads the list's filters from a URL's query string. status and access take
+ * one value or a comma-separated list; state takes a two-letter code and
+ * operator a name, each in any case; megawatt and pull_through take true or
+ * false; near takes a census place slug. Whether the operator and the place
+ * exist is the route's to check, since it holds the list.
+ */
 export function parseHubQuery(params: URLSearchParams): ParsedHubQuery {
   const status = pickList(params, "status", HUB_STATUSES);
   if (typeof status === "object" && "error" in status) return { ok: false, error: status.error };
   const access = pickList(params, "access", HUB_ACCESS);
   if (typeof access === "object" && "error" in access) return { ok: false, error: access.error };
-  return { ok: true, query: { status, access } };
+  const query: HubQuery = { status, access };
+
+  const state = present(params, "state").toUpperCase();
+  if (state) {
+    if (!STATE_NAMES[state]) {
+      return { ok: false, error: `state must be a two-letter state code, such as TX; got "${state.slice(0, 40)}".` };
+    }
+    query.state = state;
+  }
+  const operator = present(params, "operator");
+  if (operator) query.operator = operator.slice(0, 100);
+  const megawatt = pickBoolean(params, "megawatt");
+  if (typeof megawatt === "object") return { ok: false, error: megawatt.error };
+  if (megawatt !== undefined) query.megawatt = megawatt;
+  const pullThrough = pickBoolean(params, "pull_through");
+  if (typeof pullThrough === "object") return { ok: false, error: pullThrough.error };
+  if (pullThrough !== undefined) query.pullThrough = pullThrough;
+  const near = present(params, "near").toLowerCase();
+  if (near) {
+    if (!isPlaceSlug(near)) {
+      return {
+        ok: false,
+        error: `near must be a place slug, such as los-angeles-ca; got "${near.slice(0, 40)}".`,
+      };
+    }
+    query.near = near;
+  }
+  return { ok: true, query };
 }
 
-export function matchesHubQuery(hub: Hub, query: HubQuery): boolean {
+/** Whether a hub passes every filter. `place` is the place `near` names, found by the route. */
+export function matchesHubQuery(hub: Hub, query: HubQuery, place: NearPlace | null = null): boolean {
   if (query.status !== "all" && !query.status.includes(hub.status)) return false;
   if (query.access !== "all" && !query.access.includes(hub.access)) return false;
+  if (query.state && hub.state !== query.state) return false;
+  if (query.operator && !sameOperator(hub.operator, query.operator)) return false;
+  if (query.megawatt !== undefined && hasMegawatt(hub) !== query.megawatt) return false;
+  if (query.pullThrough !== undefined && hasPullThrough(hub) !== query.pullThrough) return false;
+  if (place && nearMiles(place, pointOf(hub)) === null) return false;
   return true;
 }
 
-export function filterHubs(hubs: readonly Hub[], query: HubQuery): Hub[] {
-  return hubs.filter((hub) => matchesHubQuery(hub, query));
+const pointOf = (hub: Hub) => (hub.lat !== null && hub.lng !== null ? { lat: hub.lat, lng: hub.lng } : null);
+
+/** The hubs that pass every filter, in the list's order, or nearest first with a place. */
+export function filterHubs(hubs: readonly Hub[], query: HubQuery, place: NearPlace | null = null): Hub[] {
+  const kept = hubs.filter((hub) => matchesHubQuery(hub, query, place));
+  if (!place) return kept;
+  const miles = new Map(kept.map((hub) => [hub.slug, nearMiles(place, pointOf(hub)) ?? 0]));
+  return kept
+    .map((hub, order) => ({ hub, order }))
+    .sort((a, b) => (miles.get(a.hub.slug) ?? 0) - (miles.get(b.hub.slug) ?? 0) || a.order - b.order)
+    .map(({ hub }) => hub);
 }
 
 // One hub ------------------------------------------------------------------------

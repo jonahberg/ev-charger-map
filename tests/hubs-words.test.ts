@@ -14,18 +14,24 @@ import {
 import { hub } from "./hub-fixtures";
 
 describe("hubSentence", () => {
-  it("names the operator, the place and the status", () => {
+  it("names the operator, the place and the status in one sentence", () => {
     expect(hubSentence(hub({ operator: "WattEV", city: "San Bernardino", state: "CA" }))).toBe(
-      "A WattEV hub in San Bernardino, California. Open.",
+      "A WattEV hub in San Bernardino, California, now open.",
     );
   });
 
   it("adds when it opened or is expected", () => {
-    expect(hubSentence(hub({ operator: "WattEV", opened: "2024-04-15" }))).toBe(
-      "A WattEV hub in Town, California. Open since April 15, 2024.",
+    expect(
+      hubSentence(hub({ operator: "WattEV", city: "San Bernardino", state: "CA", opened: "2024-04-15" })),
+    ).toBe("A WattEV hub in San Bernardino, California, open since April 15, 2024.");
+    expect(hubSentence(hub({ operator: "Zeem", opened: "2022-04" }))).toBe(
+      "A Zeem hub in Town, California, open since April 2022.",
     );
     expect(hubSentence(hub({ operator: "Greenlane", status: "building", expected: "early 2027" }))).toBe(
-      "A Greenlane hub in Town, California. Being built, expected early 2027.",
+      "A Greenlane hub in Town, California, being built, expected early 2027.",
+    );
+    expect(hubSentence(hub({ operator: "WattEV", status: "announced", expected: null }))).toBe(
+      "A WattEV hub in Town, California, announced.",
     );
   });
 
@@ -33,7 +39,7 @@ describe("hubSentence", () => {
     expect(article("Electric Island")).toBe("An");
     expect(article("Tesla")).toBe("A");
     expect(hubSentence(hub({ operator: "Electrify Commercial", status: "announced" }))).toBe(
-      "An Electrify Commercial hub in Town, California. Announced.",
+      "An Electrify Commercial hub in Town, California, announced.",
     );
   });
 });
@@ -104,12 +110,15 @@ describe("federal links and words", () => {
     expect(AFDC_NEW_STATION_URL).toBe("https://afdc.energy.gov/stations/#/station/new");
   });
 
-  it("says what a record says, in the site's words", () => {
-    expect(federalRecordLine({ status: "E", ports: 24, vehicleClass: "HD" })).toBe(
-      "Open, 24 ports, marked for heavy-duty trucks.",
+  it("says what a record says besides its chargers, with the date a planned one expects", () => {
+    expect(federalRecordLine({ status: "E", expected: null, vehicleClass: "HD" })).toBe(
+      "Open. Marked for heavy-duty trucks.",
     );
-    expect(federalRecordLine({ status: "P", ports: 1, vehicleClass: null })).toBe(
-      "Planned, 1 port, no vehicle class given.",
+    expect(federalRecordLine({ status: "P", expected: "2024-12-01", vehicleClass: "HD" })).toBe(
+      "Planned, expected December 1, 2024. Marked for heavy-duty trucks.",
+    );
+    expect(federalRecordLine({ status: "P", expected: null, vehicleClass: null })).toBe(
+      "Planned. No vehicle class given.",
     );
   });
 });

@@ -3,7 +3,6 @@ import {
   chargerSummary,
   compareBySize,
   federalListed,
-  federalText,
   federalTone,
   filterCounts,
   filterHref,
@@ -86,13 +85,13 @@ describe("chargerSummary", () => {
     pullThrough: number | boolean | null = null,
   ) => chargerSummary({ chargers, pullThrough });
 
-  it("names the plug and puts megawatt last", () => {
+  it("names the plug, puts megawatt last and ends with the top power", () => {
     expect(
       summary([
         { count: 6, connector: "MCS", kw: 1200 },
         { count: 54, connector: "CCS", kw: 360 },
       ]),
-    ).toBe("54 CCS, 6 megawatt");
+    ).toBe("54 CCS, 6 megawatt, up to 1.2 MW");
   });
 
   it("adds up entries of one plug at different powers", () => {
@@ -104,10 +103,10 @@ describe("chargerSummary", () => {
         ],
         12,
       ),
-    ).toBe("41 CCS, 12 pull-through");
+    ).toBe("41 CCS, up to 400 kW, 12 pull-through");
   });
 
-  it("gives the power when the plug is not stated", () => {
+  it("gives the power when the plug is not stated, and does not repeat it", () => {
     expect(summary([{ count: 18, connector: null, kw: 350 }])).toBe("18 chargers at 350 kW");
     expect(summary([{ count: 26, connector: null, kw: null }])).toBe("26 chargers");
     expect(summary([{ count: 1, connector: null, kw: null }])).toBe("1 charger");
@@ -115,7 +114,9 @@ describe("chargerSummary", () => {
   });
 
   it("says when a count is missing", () => {
-    expect(summary([{ count: null, connector: "Megacharger", kw: 750 }])).toBe("Megawatt, count not stated");
+    expect(summary([{ count: null, connector: "Megacharger", kw: 750 }])).toBe(
+      "Megawatt, count not stated, up to 750 kW",
+    );
     expect(summary([{ count: null, connector: null, kw: null }])).toBe("Chargers, count not stated");
     expect(summary([{ count: 2, connector: "MCS", kw: null }])).toBe("2 megawatt");
     expect(
@@ -123,7 +124,16 @@ describe("chargerSummary", () => {
         { count: 10, connector: "CCS", kw: 240 },
         { count: null, connector: "CCS", kw: 400 },
       ]),
-    ).toBe("At least 10 CCS");
+    ).toBe("At least 10 CCS, up to 400 kW");
+  });
+
+  it("gives no top power when a kind of charger states none", () => {
+    expect(
+      summary([
+        { count: 44, connector: "CCS", kw: 360 },
+        { count: 2, connector: "MCS", kw: null },
+      ]),
+    ).toBe("44 CCS, 2 megawatt");
   });
 
   it("says not stated for an empty list", () => {
@@ -132,16 +142,6 @@ describe("chargerSummary", () => {
 });
 
 describe("federal words", () => {
-  it("shows how a record differs instead of the bare label", () => {
-    expect(federalText({ kind: "differs", label: "Differs", detail: "Lists 24 ports" })).toBe(
-      "Lists 24 ports",
-    );
-    expect(federalText({ kind: "missing", label: "Missing", detail: "Its record is no longer listed" })).toBe(
-      "Missing",
-    );
-    expect(federalText({ kind: "matches", label: "Matches", detail: null })).toBe("Matches");
-  });
-
   it("counts a hub as listed only when reviewed records were found", () => {
     expect(federalListed({ federalPorts: 24 })).toBe(true);
     expect(federalListed({ federalPorts: 0 })).toBe(true);

@@ -2,16 +2,18 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { HubChargers } from "@/components/hubs/hub-chargers";
+import { chargerTerms, HubChargers } from "@/components/hubs/hub-chargers";
 import { HubFederal } from "@/components/hubs/hub-federal";
 import { CELL, HEAD, STACK_ROW, STACK_TABLE } from "@/components/hubs/hub-table";
-import { hubSentence, mapsUrl } from "@/components/hubs/hub-words";
+import { hubSentence, mapsUrl, type Term } from "@/components/hubs/hub-words";
+import { termWord } from "@/components/hubs/term";
 import { Card, CardTitle, Page, PageHeader } from "@/components/page";
 import { cx } from "@/lib/cx";
 import { formatDate } from "@/lib/format";
 import { ACCESS_LABEL, STATUS_LABEL } from "@/lib/hubs/labels";
 import { distanceText, nearbyHubs } from "@/lib/hubs/nearby";
 import { getHub, getHubFederal, getHubs, getHubSlugs } from "@/lib/hubs/queries";
+import { getFederalDetails } from "./data";
 
 /*
  * Every hub is prerendered. `ensureStatic = "navigation"` makes a request for
@@ -69,8 +71,14 @@ export default function HubPage({ params }: Props) {
 /** One hub: who can use it, its chargers, where it is, its sources, its federal record and its neighbors. */
 async function HubContent({ params }: Props) {
   const hub = await load(params);
-  const [hubs, federal] = await Promise.all([getHubs(), getHubFederal(hub.slug)]);
+  const [hubs, federal, details] = await Promise.all([
+    getHubs(),
+    getHubFederal(hub.slug),
+    getFederalDetails(hub.slug),
+  ]);
   const nearby = nearbyHubs(hub, hubs);
+  // Method-page words link where they first appear: the chargers card comes before the federal record.
+  const linkedAbove = chargerTerms(hub);
 
   return (
     <Page>
@@ -118,7 +126,7 @@ async function HubContent({ params }: Props) {
         <Card className="p-5">
           <CardTitle title="Federal record" />
           <div className="mt-3">
-            <HubFederal label={federal} />
+            <HubFederal label={federal} details={details} skip={linkedAbove} />
           </div>
         </Card>
       </div>
@@ -127,7 +135,11 @@ async function HubContent({ params }: Props) {
         <CardTitle
           className="px-5 pt-5"
           title={hub.sources.length === 1 ? "Source" : "Sources"}
-          description={hub.confidence === "reported" ? "Reported: no operator page confirms it." : undefined}
+          description={
+            hub.confidence === "reported" ? (
+              <>{termWord("reported", new Set<Term>(), "Reported")}: no operator page confirms it.</>
+            ) : undefined
+          }
         />
         <table className={cx(STACK_TABLE, "mt-3")}>
           <thead className="max-md:sr-only">

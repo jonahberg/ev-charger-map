@@ -142,12 +142,21 @@ function groupWords(group: Group): string {
 }
 
 /**
- * A hub's chargers in a few words for the list: "54 CCS, 6 megawatt",
- * "18 chargers at 350 kW", "Not stated". Pull-through lanes follow when a
- * source gives them: "41 CCS, 12 pull-through".
+ * A hub's chargers in a few words for the list: "54 CCS, 6 megawatt, up to
+ * 1.2 MW", "18 chargers at 350 kW", "Not stated". The top power follows the
+ * chargers when a source states one, and pull-through lanes when a source
+ * gives them: "41 CCS, up to 400 kW, 12 pull-through".
  */
 export function chargerSummary(hub: Pick<Hub, "chargers" | "pullThrough">): string {
   const parts = groupChargers(hub.chargers).map(groupWords);
+  // The top power is known only when every kind of charger states one: "2 megawatt" with no power
+  // beside "44 CCS at 360 kW" is not "up to 360 kW".
+  const powers = hub.chargers.map((entry) => entry.kw);
+  if (powers.length && powers.every((kw) => !!kw)) {
+    const top = formatPower(Math.max(...(powers as number[])));
+    // "18 chargers at 350 kW" already says it.
+    if (!parts.some((part) => part.endsWith(` at ${top}`))) parts.push(`up to ${top}`);
+  }
   if (typeof hub.pullThrough === "number" && hub.pullThrough > 0) {
     parts.push(`${formatNumber(hub.pullThrough)} pull-through`);
   } else if (hub.pullThrough === true) {
@@ -156,11 +165,6 @@ export function chargerSummary(hub: Pick<Hub, "chargers" | "pullThrough">): stri
   if (parts.length === 0) return "Not stated";
   const text = parts.join(", ");
   return text[0].toUpperCase() + text.slice(1);
-}
-
-/** The words the list shows for a federal label: how a record differs, otherwise the label. */
-export function federalText(label: Pick<FederalLabel, "kind" | "label" | "detail">): string {
-  return label.kind === "differs" && label.detail ? label.detail : label.label;
 }
 
 /** Federal records list the hub: a reviewer matched it to records that are in the snapshot. */

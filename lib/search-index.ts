@@ -1,12 +1,14 @@
 import { STATE_NAMES } from "@/lib/data/labels";
+import type { PlacesPayload } from "@/lib/finder/places";
 import { ACCESS_LABEL, STATUS_LABEL } from "@/lib/hubs/labels";
 import { hasMegawatt } from "@/lib/hubs/stats";
 import type { Hub, HubAccess, HubStatus } from "@/lib/hubs/types";
 
 /**
- * The small index the command palette searches: every hub on the list. Built
- * on the server, served as JSON, and fetched by the browser only when the
- * palette first opens.
+ * The small index the command palette searches: every hub on the list, every
+ * interstate, and the census places within 50 miles of a hub. Built on the
+ * server, served as JSON, and fetched by the browser only when the palette
+ * first opens or the front page is asked for hubs near a place.
  */
 
 export interface SearchHub {
@@ -20,6 +22,8 @@ export interface SearchHub {
   /** An MCS or Megacharger plug. */
   megawatt: boolean;
   confidence: Hub["confidence"];
+  lat: number | null;
+  lng: number | null;
 }
 
 /** An interstate on the Routes page, found by its number: "I-10", "i10", "interstate 10". */
@@ -39,6 +43,22 @@ export interface SearchIndex {
   checked: string;
   hubs: SearchHub[];
   routes: SearchRoute[];
+  /** The places within 50 miles of a hub, in the gazetteer's own compact form. */
+  places: PlacesPayload;
+}
+
+const NO_PLACES: PlacesPayload = { source: "", names: "", states: "", lat: [], lng: [], zoom: "" };
+
+let request: Promise<SearchIndex> | undefined;
+
+/** Fetches the index once per page load, for the palette and the front page alike; a failure can be retried. */
+export function loadSearchIndex(): Promise<SearchIndex> {
+  request ??= fetch("/search-index.json").then((response) => {
+    if (!response.ok) throw new Error(`Search index: ${response.status}`);
+    return response.json() as Promise<SearchIndex>;
+  });
+  request.catch(() => (request = undefined));
+  return request;
 }
 
 export function hubHref(slug: string): string {
@@ -55,16 +75,18 @@ export function routeKeywords(route: SearchRoute): string[] {
   return [route.sign, `interstate ${number}`, ...(route.qualifier ? [route.qualifier] : [])];
 }
 
-/** Open hubs first, then being built, then announced; by name within each. Routes keep their order. */
+/** Open hubs first, then being built, then announced; by name within each. Routes and places keep their order. */
 export function buildSearchIndex(
   hubs: readonly Hub[],
   checked: string,
   routes: readonly SearchRoute[] = [],
+  places: PlacesPayload = NO_PLACES,
 ): SearchIndex {
   const order: Record<HubStatus, number> = { open: 0, building: 1, announced: 2 };
   return {
     checked,
     routes: routes.map(({ id, name, qualifier, sign }) => ({ id, name, qualifier, sign })),
+    places,
     hubs: hubs
       .map((hub) => ({
         slug: hub.slug,
@@ -76,6 +98,8 @@ export function buildSearchIndex(
         access: hub.access,
         megawatt: hasMegawatt(hub),
         confidence: hub.confidence,
+        lat: hub.lat,
+        lng: hub.lng,
       }))
       .sort((a, b) => order[a.status] - order[b.status] || a.name.localeCompare(b.name)),
   };

@@ -1,6 +1,7 @@
 import "server-only";
 import { connection } from "next/server";
 import {
+  HUB_QUERY_PARAMS,
   HUB_QUERY_VALUES,
   filterHubs,
   hubsCsv,
@@ -9,7 +10,9 @@ import {
   parseHubQuery,
   type HubPayloadMeta,
 } from "@/lib/hubs/export";
+import { placeBySlug } from "@/lib/hubs/place-index";
 import { getCheckedDate, getFederalCheck, getHubs } from "@/lib/hubs/queries";
+import { sameOperator } from "@/lib/hubs/view";
 import { SITE } from "@/lib/site";
 import { CSV_TYPE, GEOJSON_TYPE, JSON_TYPE, apiError, apiStream } from "../../_lib/respond";
 
@@ -22,14 +25,27 @@ export async function hubData() {
   return { hubs, labels: federal.labels, meta };
 }
 
-/** GET /api/v1/hubs.{json,csv,geojson}?status=&access= */
+/** GET /api/v1/hubs.{json,csv,geojson}?status=&access=&state=&operator=&megawatt=&pull_through=&near= */
 export async function hubList(request: Request, format: HubFormat): Promise<Response> {
   await connection();
   const parsed = parseHubQuery(new URL(request.url).searchParams);
-  if (!parsed.ok) return apiError(400, parsed.error, { allowed: HUB_QUERY_VALUES });
+  if (!parsed.ok) {
+    return apiError(400, parsed.error, { allowed: HUB_QUERY_VALUES, parameters: HUB_QUERY_PARAMS });
+  }
+  const { query } = parsed;
 
   const { hubs, labels, meta } = await hubData();
-  const kept = filterHubs(hubs, parsed.query);
+  if (query.operator && !hubs.some((hub) => sameOperator(hub.operator, query.operator ?? ""))) {
+    const operators = [...new Set(hubs.map((hub) => hub.operator))].sort((a, b) => a.localeCompare(b));
+    return apiError(400, `No operator on the list is called "${query.operator.slice(0, 40)}".`, {
+      allowed: { operator: operators },
+    });
+  }
+  const place = query.near ? placeBySlug(query.near) : null;
+  if (query.near && !place) {
+    return apiError(400, `No census place has the slug "${query.near}". Slugs read like los-angeles-ca.`);
+  }
+  const kept = filterHubs(hubs, query, place);
 
   if (format === "csv") {
     return apiStream([hubsCsv(kept, labels, meta)], CSV_TYPE, {
@@ -37,11 +53,11 @@ export async function hubList(request: Request, format: HubFormat): Promise<Resp
     });
   }
   if (format === "geojson") {
-    return apiStream([hubsGeoJson(kept, labels, meta, parsed.query)], GEOJSON_TYPE, {
+    return apiStream([hubsGeoJson(kept, labels, meta, query)], GEOJSON_TYPE, {
       "Content-Disposition": `inline; filename="chargefleet-hubs-${meta.checked}.geojson"`,
     });
   }
-  return apiStream([hubsJson(kept, labels, meta, parsed.query)], JSON_TYPE, {
+  return apiStream([hubsJson(kept, labels, meta, query)], JSON_TYPE, {
     "Content-Disposition": `inline; filename="chargefleet-hubs-${meta.checked}.json"`,
   });
 }

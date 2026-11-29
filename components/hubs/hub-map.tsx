@@ -52,6 +52,10 @@ export function HubMap({ rows, className }: { rows: BoardRow[]; className?: stri
     [rows],
   );
   const [controller] = useState(() => createPopoverController<HubLamp>());
+  // The legend names only what the map shows.
+  const anyOpen = lamps.some((lamp) => lamp.open);
+  const anyHollow = lamps.some((lamp) => !lamp.open);
+  const anyShared = lamps.some((lamp) => lamp.items.length > 1);
 
   return (
     <section
@@ -102,15 +106,21 @@ export function HubMap({ rows, className }: { rows: BoardRow[]; className?: stri
           </Popover>
         </div>
       </div>
-      <ul className="note mt-auto flex flex-wrap gap-x-5 gap-y-1.5 border-t border-line-strong px-5 py-3">
-        <li className="flex items-center gap-2">
-          <Lamp kind="hd" /> Open
-        </li>
-        <li className="flex items-center gap-2">
-          <Lamp kind="hd-planned" /> Not open yet
-        </li>
-        <li>A bigger lamp holds more hubs.</li>
-      </ul>
+      {lamps.length ? (
+        <ul className="note mt-auto flex flex-wrap gap-x-5 gap-y-1.5 border-t border-line-strong px-5 py-3">
+          {anyOpen ? (
+            <li className="flex items-center gap-2">
+              <Lamp kind="hd" /> Open
+            </li>
+          ) : null}
+          {anyHollow ? (
+            <li className="flex items-center gap-2">
+              <Lamp kind="hd-planned" /> Not open yet
+            </li>
+          ) : null}
+          {anyShared ? <li>A bigger dot holds more hubs.</li> : null}
+        </ul>
+      ) : null}
     </section>
   );
 }
@@ -118,7 +128,7 @@ export function HubMap({ rows, className }: { rows: BoardRow[]; className?: stri
 function LampHubs({ lamp }: { lamp: HubLamp }) {
   return (
     <>
-      <PopoverTitle className="sr-only">Hubs at this lamp</PopoverTitle>
+      <PopoverTitle className="sr-only">Hubs at this dot</PopoverTitle>
       <ul className="flex flex-col gap-2.5">
         {lamp.items.map((row) => (
           <li key={row.slug}>
