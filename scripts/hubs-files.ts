@@ -1,6 +1,6 @@
 /**
  * Reading and writing the hub research files, shared by scripts/build-hubs.ts,
- * scripts/geocode-hubs.ts and scripts/seed-hubs-from-audit.ts.
+ * scripts/geocode-hubs.ts and scripts/apply-checks.ts.
  */
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";

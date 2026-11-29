@@ -1,11 +1,4 @@
 {
-  "daimler-truck-north-america-and-portland-general-electric-electric-island": {
-    "federalReviewed": true,
-    "federalIds": [
-      302789
-    ],
-    "note": "Audit 2026-11-28: found-untagged. 'DTNA E ISLAND PL', 1 port 200 kW; class blank. FreightWaves (Apr 21 2021) reported 8 stations at opening, most public"
-  },
   "forum-mobility-fm-harbor-long-beach": {
     "federalReviewed": true,
     "federalIds": [],
@@ -22,16 +15,6 @@
       391821
     ],
     "note": "Audit 2026-11-28: found-tagged. 12 x 400 + 29 x 240 kW CCS; matches operator"
-  },
-  "terawatt-infrastructure-rancho-dominguez-md-hd-hub": {
-    "federalReviewed": true,
-    "federalIds": [],
-    "note": "Audit 2026-11-28: not found. private shared site; not in public or private pull"
-  },
-  "terawatt-infrastructure-rialto-i-10-hub": {
-    "federalReviewed": true,
-    "federalIds": [],
-    "note": "Audit 2026-11-28: not found. no Rialto truck record; only eVgo/ChargeLab car sites"
   },
   "tesla-bloomington-ca-megacharger": {
     "federalReviewed": true,
@@ -77,11 +60,6 @@
     "federalReviewed": true,
     "federalIds": [],
     "note": "Audit 2026-11-28: not found. Vernon has WattEV and two Tesla car Superchargers only"
-  },
-  "travelcenters-of-america-ta-ontario-mhd-charging": {
-    "federalReviewed": true,
-    "federalIds": [],
-    "note": "Audit 2026-11-28: not found. no TA Ontario record of any class"
   },
   "wattev-baker": {
     "set": {
@@ -194,15 +172,5 @@
       347229
     ],
     "note": "Audit 2026-11-28: found-tagged. 1 MCS + 4 CCS; matches"
-  },
-  "zeem-solutions-lax-yard-626-isis-ave-inglewood": {
-    "federalReviewed": true,
-    "federalIds": [],
-    "note": "Audit 2026-11-28: not found. operator: Live, 26 DC fast"
-  },
-  "zeem-solutions-lax-yard-8831-aviation-blvd-inglewood": {
-    "federalReviewed": true,
-    "federalIds": [],
-    "note": "Audit 2026-11-28: not found. operator: Live, 52 DC fast"
   }
 }

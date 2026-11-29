@@ -34,6 +34,13 @@ import {
 const CHECKS_DIR = path.join(RESEARCH_DIR, "checks");
 const BASE_FILE = path.join(CHECKS_DIR, "base-review.json");
 
+/** Source kinds the checkers used that the list folds into its own. */
+const SOURCE_KIND: Record<string, string> = {
+  "host-page": "host-release",
+  "government-filing": "government",
+  "operator-blog": "operator-release",
+};
+
 interface Source {
   url: string;
   quote: string;
@@ -173,7 +180,10 @@ function main() {
       }
       if (typeof corrections.city === "string" && !unstated) set.city = corrections.city;
 
-      const added = (check.addedSources ?? []).filter((source) => source?.url && source?.quote);
+      // A checker may cite the local federal snapshot, which has no web address; the federal ids carry that.
+      const added = (check.addedSources ?? [])
+        .filter((source) => /^https?:\/\//.test(String(source?.url ?? "")) && source?.quote)
+        .map((source) => ({ ...source, kind: SOURCE_KIND[String(source.kind)] ?? source.kind }));
       if (added.length) {
         const own = Array.isArray(raw.sources) ? (raw.sources as Source[]) : [];
         const seen = new Set(own.map((source) => `${source.url}|${source.quote}`));

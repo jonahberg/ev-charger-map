@@ -19,5 +19,45 @@
       "accessNote": "Access 24/7 … Charge without a contract at your convenience. Simply use your credit card at one of our public-facing sites."
     },
     "note": "Decision, Nov 29 2026: WattEV's card for this site says \"Access 24/7\" where its Gardena, Vernon and Oxnard cards say \"Reservation Only\", and WattEV says its public-facing sites take walk-up card payment. No WattEV page names this site as public-facing, so this is a reading of the access field, not a quote about the site."
+  },
+  "terawatt-infrastructure-rancho-dominguez": {
+    "set": {
+      "lat": 33.9,
+      "lng": -118.27,
+      "coordsFrom": "city"
+    },
+    "note": "Decision, Nov 29 2026: Terawatt publishes no address and Rancho Dominguez is not a census place, so the point is the center of West Rancho Dominguez, marked approximate."
+  },
+  "mn8-energy-gateway-to-hunts-point-fdc-bronx": {
+    "set": {
+      "lat": 40.81,
+      "lng": -73.88,
+      "coordsFrom": "city"
+    },
+    "note": "Decision, Nov 29 2026: the Bronx is a borough, not a census place, so the point is the Hunts Point peninsula to two decimals, marked approximate."
+  },
+  "zeem-solutions-zeem-los-angeles-lax-aviation-blvd-yard-inglewood": {
+    "set": {
+      "chargers": [
+        {
+          "count": 52,
+          "connector": null,
+          "kw": null
+        }
+      ]
+    },
+    "note": "Decision, Nov 29 2026: the list counts fast chargers. Zeem's Level 2 ports stay in the record's notes and out of the charger count."
+  },
+  "zeem-solutions-zeem-los-angeles-lax-isis-ave-yard-inglewood": {
+    "set": {
+      "chargers": [
+        {
+          "count": 26,
+          "connector": null,
+          "kw": null
+        }
+      ]
+    },
+    "note": "Decision, Nov 29 2026: the list counts fast chargers. Zeem's Level 2 ports stay in the record's notes and out of the charger count."
   }
 }

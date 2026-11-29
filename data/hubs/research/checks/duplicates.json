@@ -1,0 +1,107 @@
+[
+  {
+    "records": [
+      {
+        "file": "a-wattev-greenlane-tesla.json",
+        "index": 36,
+        "name": "Ontario, CA Megacharger"
+      },
+      {
+        "file": "c-rest-of-country.json",
+        "index": 0,
+        "name": "TA Ontario truck charging station"
+      }
+    ],
+    "sameSite": true,
+    "keep": {
+      "file": "c-rest-of-country.json",
+      "index": 0
+    },
+    "why": "Same address (4265 E Guasti Rd); the Tesla record's host is the TA truck stop. The Megachargers are two bays of the bp pulse/TA site, so keep the whole-site record and fold in the Tesla detail (two 750 kW MCS bays, Semi-only for now)."
+  },
+  {
+    "records": [
+      {
+        "file": "b-shared-depots.json",
+        "index": 31,
+        "name": "Gateway to Hunts Point FDC"
+      },
+      {
+        "file": "c-rest-of-country.json",
+        "index": 11,
+        "name": "Gateway to Hunts Point"
+      }
+    ],
+    "sameSite": true,
+    "keep": {
+      "file": "b-shared-depots.json",
+      "index": 31
+    },
+    "why": "Same Gateway to Hunts Point depot. b31 rests on MN8's own release (reservation access, construction 2027, operations by 2029); c11 rests on press and repeats a 2026 groundbreaking that MN8 contradicts."
+  },
+  {
+    "records": [
+      {
+        "file": "b-shared-depots.json",
+        "index": 32,
+        "name": "Truck Net truck stop (Otay Mesa) public DC fast chargers"
+      },
+      {
+        "file": "c-rest-of-country.json",
+        "index": 13,
+        "name": "Truck Net Otay Mesa public DC fast chargers"
+      }
+    ],
+    "sameSite": true,
+    "keep": {
+      "file": "b-shared-depots.json",
+      "index": 32
+    },
+    "why": "Same address (8490 Avenida de la Fuente). b32 cites SDG&E's own release. Both carry '250 kW'; the federal records (250470, 250554, 250559, 250560) show 40-62 kW per port, so correct kW on the kept record."
+  },
+  {
+    "records": [
+      {
+        "file": "a-wattev-greenlane-tesla.json",
+        "index": 19,
+        "name": "Long Beach, CA"
+      },
+      {
+        "file": "b-shared-depots.json",
+        "index": 28,
+        "name": "Clean Truck Program Terminal Access Center charging station"
+      }
+    ],
+    "sameSite": "unsure",
+    "keep": {
+      "file": "a-wattev-greenlane-tesla.json",
+      "index": 19
+    },
+    "why": "Both at 1265 Harbor Ave: an older Port of Long Beach two-charger station (b28, status unconfirmed since 2022) and Greenlane's 'Coming Soon' site 'located within Port of Long Beach' (a19, operator page). It may be the same lot under new management or two facilities sharing a lot. If merged, keep the Greenlane record. Federal 323547 (POLB Maintenance, 1108 Caspian Ave, 166 m away, 3 x 200 kW, temporarily unavailable) may be the older chargers."
+  },
+  {
+    "records": [
+      {
+        "file": "a-wattev-greenlane-tesla.json",
+        "index": 32,
+        "name": "Vernon, CA Megacharger"
+      },
+      {
+        "file": "a-wattev-greenlane-tesla.json",
+        "index": 4,
+        "name": "Vernon"
+      },
+      {
+        "file": "b-shared-depots.json",
+        "index": 27,
+        "name": "Prologis Vernon Hub (Vernon Public Charging Hub)"
+      }
+    ],
+    "sameSite": "unsure",
+    "keep": {
+      "file": "a-wattev-greenlane-tesla.json",
+      "index": 4
+    },
+    "why": "Probably separate; listed only because the Tesla Vernon Megacharger has no address. No source places it at WattEV (4199 Bandini Blvd) or Prologis (4515 Loma Vista Ave), and no federal Tesla truck record exists in Vernon. Keep all three unless an address shows a shared site; if it does, keep the addressed record."
+  }
+]

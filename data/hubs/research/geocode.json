@@ -126,6 +126,13 @@
     "matched": "2612 S 208TH ST, SEATAC, WA, 98198",
     "asked": "2026-11-28"
   },
+  "272 marlin st truck welcome center marlin and kellogg streets, newark, nj": {
+    "query": "272 Marlin Street (truck welcome center, Marlin and Kellogg streets), Newark, NJ",
+    "lat": 40.700433014878,
+    "lng": -74.14559198039,
+    "matched": "MARLIN ST & KELLOGG ST, NEWARK, NJ, 07114",
+    "asked": "2026-11-29"
+  },
   "3755 industrial blvd, west sacramento, ca": {
     "query": "3755 Industrial Boulevard, West Sacramento, CA",
     "lat": 38.572411120892,
