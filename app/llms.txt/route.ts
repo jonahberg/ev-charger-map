@@ -36,7 +36,9 @@ ${SITE.name} is a checked list of truck charging hubs in the United States: plac
 
 - ${base}/: the hub list and map.
 - ${base}/hubs/{slug}: one hub, with its sources and its federal record.
+- ${base}/?state=tx, ?operator=wattev, ?near=los-angeles-ca: the list narrowed; the filters combine.
 - ${base}/routes: hubs along an interstate.
+- ${base}/routes/{id}?from=los-angeles-ca&to=phoenix-az&driver=any|fleet|tesla&range=150|250|400: one stretch of an interstate, its hubs in order and the gaps between them.
 - ${base}/federal-records: what federal records miss, hub by hub.
 - ${base}/download: the list as CSV, JSON and GeoJSON.
 - ${base}/method: how a hub gets on the list and how it is checked.
@@ -55,6 +57,10 @@ Filters for the three list endpoints, as query parameters; each takes one value 
 
 - status: ${list(HUB_QUERY_VALUES.status)} (the default).
 - access: ${list(HUB_QUERY_VALUES.access)} (the default).
+- state: a two-letter state code.
+- operator: an operator's name as the list gives it, in any case.
+- megawatt=true: hubs with a megawatt charger. pull_through=true: hubs that state pull-through.
+- near: a census place slug such as los-angeles-ca; hubs within 50 miles of it.
 
 Example: ${api}/hubs.csv?status=open&access=any-truck,reservation
 

@@ -11,12 +11,14 @@ const TERMS: { pattern: RegExp; id: string }[] = [
   { pattern: /\breported\b/i, id: "reported" },
 ];
 
-const LINK = "underline decoration-dotted decoration-ink-3 underline-offset-[3px] hover:decoration-ink";
+/** How a word linked to its line on /method looks, everywhere. */
+export const TERM_LINK =
+  "underline decoration-dotted decoration-ink-3 underline-offset-[3px] hover:decoration-ink";
 
 /** A word a general reader may not know, linked to its line on /method. */
 export function Term({ id, children }: { id: string; children: ReactNode }) {
   return (
-    <Link href={`/method#${id}`} className={LINK}>
+    <Link href={`/method#${id}`} className={TERM_LINK}>
       {children}
     </Link>
   );

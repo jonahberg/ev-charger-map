@@ -1,8 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { TERM_LINK } from "@/components/shell/term";
 import { termHref, type Term } from "./hub-words";
-
-const LINK = "underline decoration-line-strong underline-offset-[0.2em] hover:decoration-ink";
 
 /**
  * A word the method page defines, linked to its line there the first time a
@@ -14,7 +13,7 @@ export function termWord(term: Term | null, linked: Set<Term>, children: ReactNo
   if (!term || linked.has(term)) return children;
   linked.add(term);
   return (
-    <Link key={key} href={termHref(term)} className={LINK}>
+    <Link key={key} href={termHref(term)} className={TERM_LINK}>
       {children}
     </Link>
   );
