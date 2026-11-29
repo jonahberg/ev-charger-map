@@ -32,7 +32,7 @@
           "kind": "operator-page",
           "published": null,
           "read": "2026-11-28",
-          "supports": "status, access and chargers",
+          "supports": "status, access and chargers; the quote is the audit summary of this source, not its words",
           "quote": "26 CCS 240-360 kW; MCS coming soon"
         }
       ],
@@ -75,7 +75,7 @@
           "kind": "operator-page",
           "published": null,
           "read": "2026-11-28",
-          "supports": "status, access and chargers",
+          "supports": "status, access and chargers; the quote is the audit summary of this source, not its words",
           "quote": "54 CCS 240-360 kW + 6 MCS 1.2 MW"
         }
       ],
@@ -113,7 +113,7 @@
           "kind": "operator-page",
           "published": null,
           "read": "2026-11-28",
-          "supports": "status, access and chargers",
+          "supports": "status, access and chargers; the quote is the audit summary of this source, not its words",
           "quote": "12 CCS 360 kW"
         }
       ],
@@ -156,7 +156,7 @@
           "kind": "operator-page",
           "published": null,
           "read": "2026-11-28",
-          "supports": "status, access and chargers",
+          "supports": "status, access and chargers; the quote is the audit summary of this source, not its words",
           "quote": "47 CCS 240-360 kW + 3 MCS 1.2 MW"
         }
       ],
@@ -199,7 +199,7 @@
           "kind": "operator-page",
           "published": null,
           "read": "2026-11-28",
-          "supports": "status, access and chargers",
+          "supports": "status, access and chargers; the quote is the audit summary of this source, not its words",
           "quote": "4 CCS 240 kW + 1 MCS"
         }
       ],
@@ -242,7 +242,7 @@
           "kind": "operator-page",
           "published": null,
           "read": "2026-11-28",
-          "supports": "status, access and chargers",
+          "supports": "status, access and chargers; the quote is the audit summary of this source, not its words",
           "quote": "10 CCS 240 kW + 2 MCS"
         }
       ],
@@ -285,7 +285,7 @@
           "kind": "operator-page",
           "published": null,
           "read": "2026-11-28",
-          "supports": "status, access and chargers",
+          "supports": "status, access and chargers; the quote is the audit summary of this source, not its words",
           "quote": "15 CCS 240 kW + 7 MCS"
         }
       ],
@@ -328,7 +328,7 @@
           "kind": "operator-page",
           "published": null,
           "read": "2026-11-28",
-          "supports": "status, access and chargers",
+          "supports": "status, access and chargers; the quote is the audit summary of this source, not its words",
           "quote": "25 CCS 240 kW + 7 MCS"
         }
       ],
@@ -360,7 +360,7 @@
           "kind": "operator-page",
           "published": null,
           "read": "2026-11-28",
-          "supports": "status, access and chargers",
+          "supports": "status, access and chargers; the quote is the audit summary of this source, not its words",
           "quote": "I-10 corridor"
         }
       ],
@@ -403,7 +403,7 @@
           "kind": "operator-page",
           "published": null,
           "read": "2026-11-28",
-          "supports": "status, access and chargers",
+          "supports": "status, access and chargers; the quote is the audit summary of this source, not its words",
           "quote": "12 x 400 kW CCS pull-through + 29 x 240 kW CCS bobtail"
         }
       ],
@@ -441,7 +441,7 @@
           "kind": "operator-page",
           "published": null,
           "read": "2026-11-28",
-          "supports": "status, access and chargers",
+          "supports": "status, access and chargers; the quote is the audit summary of this source, not its words",
           "quote": "1 pull-through charger; more coming"
         }
       ],
@@ -479,7 +479,7 @@
           "kind": "operator-release",
           "published": null,
           "read": "2026-11-28",
-          "supports": "status, access and chargers",
+          "supports": "status, access and chargers; the quote is the audit summary of this source, not its words",
           "quote": "20 pull-through and bobtail DC stalls, 7 MW"
         }
       ],
@@ -517,7 +517,7 @@
           "kind": "operator-release",
           "published": null,
           "read": "2026-11-28",
-          "supports": "status, access and chargers",
+          "supports": "status, access and chargers; the quote is the audit summary of this source, not its words",
           "quote": "18 pull-through DC stalls x 350 kW"
         }
       ],
@@ -560,7 +560,7 @@
           "kind": "operator-page",
           "published": null,
           "read": "2026-11-28",
-          "supports": "status, access and chargers",
+          "supports": "status, access and chargers; the quote is the audit summary of this source, not its words",
           "quote": "44 CCS 360 kW + 2 MCS, 9 MW"
         }
       ],
@@ -598,7 +598,7 @@
           "kind": "host-release",
           "published": null,
           "read": "2026-11-28",
-          "supports": "status, access and chargers",
+          "supports": "status, access and chargers; the quote is the audit summary of this source, not its words",
           "quote": "6 stalls up to 1.2 MW"
         }
       ],
@@ -636,7 +636,7 @@
           "kind": "host-release",
           "published": null,
           "read": "2026-11-28",
-          "supports": "status, access and chargers",
+          "supports": "status, access and chargers; the quote is the audit summary of this source, not its words",
           "quote": "Megacharger stalls"
         }
       ],
@@ -674,7 +674,7 @@
           "kind": "host-release",
           "published": null,
           "read": "2026-11-28",
-          "supports": "status, access and chargers",
+          "supports": "status, access and chargers; the quote is the audit summary of this source, not its words",
           "quote": "Megacharger"
         }
       ],
@@ -712,7 +712,7 @@
           "kind": "host-release",
           "published": null,
           "read": "2026-11-28",
-          "supports": "status, access and chargers",
+          "supports": "status, access and chargers; the quote is the audit summary of this source, not its words",
           "quote": "Megacharger"
         }
       ],
@@ -750,7 +750,7 @@
           "kind": "operator-page",
           "published": null,
           "read": "2026-11-28",
-          "supports": "status, access and chargers",
+          "supports": "status, access and chargers; the quote is the audit summary of this source, not its words",
           "quote": "26 DC fast + 35 L2, Class 1-8"
         }
       ],
@@ -788,7 +788,7 @@
           "kind": "operator-page",
           "published": null,
           "read": "2026-11-28",
-          "supports": "status, access and chargers",
+          "supports": "status, access and chargers; the quote is the audit summary of this source, not its words",
           "quote": "52 DC fast + 18 L2, Class 1-8"
         }
       ],
@@ -820,7 +820,7 @@
           "kind": "utility",
           "published": "2020-12-01",
           "read": "2026-11-28",
-          "supports": "status, access and chargers",
+          "supports": "status, access and chargers; the quote is the audit summary of this source, not its words",
           "quote": "Up to 9 stations, >1 MW planned"
         }
       ],
@@ -858,7 +858,7 @@
           "kind": "operator-release",
           "published": "2024-07-24",
           "read": "2026-11-28",
-          "supports": "status, access and chargers",
+          "supports": "status, access and chargers; the quote is the audit summary of this source, not its words",
           "quote": "4 x 400 kW + 1 MW planned 2026"
         }
       ],
@@ -896,7 +896,7 @@
           "kind": "press",
           "published": "2026-11-18",
           "read": "2026-11-28",
-          "supports": "status, access and chargers",
+          "supports": "status, access and chargers; the quote is the audit summary of this source, not its words",
           "quote": "6 stalls"
         }
       ],
@@ -934,7 +934,7 @@
           "kind": "press",
           "published": "2026-11-18",
           "read": "2026-11-28",
-          "supports": "status, access and chargers",
+          "supports": "status, access and chargers; the quote is the audit summary of this source, not its words",
           "quote": "6 stalls"
         }
       ],
@@ -972,7 +972,7 @@
           "kind": "press",
           "published": "2026-11-18",
           "read": "2026-11-28",
-          "supports": "status, access and chargers",
+          "supports": "status, access and chargers; the quote is the audit summary of this source, not its words",
           "quote": "8 stalls"
         }
       ],
@@ -1010,7 +1010,7 @@
           "kind": "press",
           "published": "2026-11-18",
           "read": "2026-11-28",
-          "supports": "status, access and chargers",
+          "supports": "status, access and chargers; the quote is the audit summary of this source, not its words",
           "quote": "6 stalls"
         }
       ],
@@ -1048,7 +1048,7 @@
           "kind": "press",
           "published": "2026-11-18",
           "read": "2026-11-28",
-          "supports": "status, access and chargers",
+          "supports": "status, access and chargers; the quote is the audit summary of this source, not its words",
           "quote": "8 stalls"
         }
       ],

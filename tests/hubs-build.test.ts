@@ -172,6 +172,29 @@ describe("buildHubs", () => {
     expect(result.notices.join("\n")).toMatch(/Nowhere.*no point/);
   });
 
+  it("skips a geocoder match a person rejected, and names seed records still on the list", () => {
+    const key = addressKey("1 Main St", "Town", "CA")!;
+    const result = build(
+      [seed(researched())],
+      {},
+      {
+        geocode: {
+          [key]: {
+            query: "1 Main St, Town, CA",
+            lat: 34.9,
+            lng: -117.9,
+            matched: "1 MAIN PL",
+            asked: "2026-11-28",
+            rejected: "matched Main Pl, not Main St",
+          },
+        },
+      },
+    );
+    expect(result.hubs[0]).toMatchObject({ coordsFrom: "city", lat: TOWN.lat });
+    expect(result.notices.join("\n")).toMatch(/not used: matched Main Pl/);
+    expect(result.notices.join("\n")).toMatch(/still the audit seed/);
+  });
+
   it("reports every invalid record instead of writing it", () => {
     const result = build([research(researched({ sources: [source({ quote: "" })], status: "soon" }))]);
     expect(result.errors.join("\n")).toMatch(/no quote/);

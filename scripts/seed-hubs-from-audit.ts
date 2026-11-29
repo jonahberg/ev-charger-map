@@ -344,7 +344,8 @@ function main() {
           kind: reading.kind,
           published: reading.published ?? null,
           read: AUDIT_DATE,
-          supports: "status, access and chargers",
+          supports:
+            "status, access and chargers; the quote is the audit summary of this source, not its words",
           quote: row.operator_detail,
         },
       ],

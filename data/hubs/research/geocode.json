@@ -11,7 +11,8 @@
     "lat": 33.63996579781,
     "lng": -84.329682749384,
     "matched": "1820 ROCK CUT PL, CONLEY, GA, 30288",
-    "asked": "2026-11-28"
+    "asked": "2026-11-28",
+    "rejected": "Matched 1820 Rock Cut Pl, not Rock Cut Road, and no federal record in Conley to check it against."
   },
   "18434 valley blvd, bloomington, ca": {
     "query": "18434 Valley Blvd, Bloomington, CA",

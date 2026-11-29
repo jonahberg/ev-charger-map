@@ -53,6 +53,8 @@ export interface GeocodeEntry {
   matched: string | null;
   /** When it was asked, YYYY-MM-DD. */
   asked: string;
+  /** Set by a person who judged the match wrong, with why. The build then skips it; the answer stays on record. */
+  rejected?: string;
 }
 
 export type GeocodeCache = Record<string, GeocodeEntry>;
@@ -266,7 +268,8 @@ export function fillPoint(
 
   const key = addressKey(hub.street, hub.city, hub.state);
   const coded = key ? input.geocode[key] : undefined;
-  if (coded && coded.lat !== null && coded.lng !== null) {
+  if (coded?.rejected) notices.push(`geocoder match not used: ${coded.rejected}`);
+  if (coded && !coded.rejected && coded.lat !== null && coded.lng !== null) {
     const point = { lat: coded.lat, lng: coded.lng };
     set(point, "geocoder");
     const street = (text: string) => addressKey(text.split(",")[0], "", "")?.split(",")[0];
@@ -323,6 +326,9 @@ export function buildHubs(input: BuildInput): BuildOutput {
     }
     for (const notice of fillPoint(hub, input)) notices.push(`${label(entry)}: ${notice}`);
     for (const problem of validateHub(hub)) errors.push(`${label(entry)}: ${problem}`);
+    // A seed with a researched twin under another operator name or city would ship beside it unnoticed.
+    if (entry.seed)
+      notices.push(`${label(entry)}: still the audit seed; its quote is a summary, not the source's words`);
     hubs.push(hub);
   }
 

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-29T06:33:57.542Z",
+  "generated": "2026-11-29T06:47:45.730Z",
   "hubs": [
     {
       "slug": "greenlane-greater-phoenix-az",
@@ -644,7 +644,7 @@
           "kind": "operator-page",
           "published": null,
           "read": "2026-11-28",
-          "supports": "status, access and chargers",
+          "supports": "status, access and chargers; the quote is the audit summary of this source, not its words",
           "quote": "26 DC fast + 35 L2, Class 1-8"
         }
       ],
@@ -686,7 +686,7 @@
           "kind": "operator-page",
           "published": null,
           "read": "2026-11-28",
-          "supports": "status, access and chargers",
+          "supports": "status, access and chargers; the quote is the audit summary of this source, not its words",
           "quote": "52 DC fast + 18 L2, Class 1-8"
         }
       ],
@@ -733,7 +733,7 @@
           "kind": "operator-page",
           "published": null,
           "read": "2026-11-28",
-          "supports": "status, access and chargers",
+          "supports": "status, access and chargers; the quote is the audit summary of this source, not its words",
           "quote": "44 CCS 360 kW + 2 MCS, 9 MW"
         }
       ],
@@ -1000,7 +1000,7 @@
           "kind": "operator-release",
           "published": "2024-07-24",
           "read": "2026-11-28",
-          "supports": "status, access and chargers",
+          "supports": "status, access and chargers; the quote is the audit summary of this source, not its words",
           "quote": "4 x 400 kW + 1 MW planned 2026"
         }
       ],
@@ -1214,7 +1214,7 @@
           "kind": "operator-release",
           "published": null,
           "read": "2026-11-28",
-          "supports": "status, access and chargers",
+          "supports": "status, access and chargers; the quote is the audit summary of this source, not its words",
           "quote": "20 pull-through and bobtail DC stalls, 7 MW"
         }
       ],
@@ -1256,7 +1256,7 @@
           "kind": "operator-release",
           "published": null,
           "read": "2026-11-28",
-          "supports": "status, access and chargers",
+          "supports": "status, access and chargers; the quote is the audit summary of this source, not its words",
           "quote": "18 pull-through DC stalls x 350 kW"
         }
       ],
@@ -1672,9 +1672,9 @@
       "street": "1820 Rock Cut Road",
       "city": "Conley",
       "state": "GA",
-      "lat": 33.639966,
-      "lng": -84.329683,
-      "coordsFrom": "geocoder",
+      "lat": 33.64,
+      "lng": -84.33,
+      "coordsFrom": "city",
       "status": "open",
       "opened": "2026-10",
       "expected": null,
@@ -2032,7 +2032,7 @@
           "kind": "utility",
           "published": "2020-12-01",
           "read": "2026-11-28",
-          "supports": "status, access and chargers",
+          "supports": "status, access and chargers; the quote is the audit summary of this source, not its words",
           "quote": "Up to 9 stations, >1 MW planned"
         }
       ],
