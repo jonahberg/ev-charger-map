@@ -123,7 +123,7 @@ export function placeHubs<H extends Placeable>(
 
 /** The one line of small print that states both allowances. */
 export function allowanceNote(): string {
-  return `Hubs count within ${ON_ROUTE_MILES} miles of the interstate, ${CITY_ROUTE_MILES} if placed at a city center.`;
+  return `Within ${ON_ROUTE_MILES} miles of the route; ${CITY_ROUTE_MILES} for hubs placed by city.`;
 }
 
 /**

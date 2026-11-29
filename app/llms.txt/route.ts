@@ -30,7 +30,7 @@ ${SITE.name} is a checked list of truck charging hubs in the United States: plac
 
 - status: ${list(HUB_STATUSES.map((status) => named(status, STATUS_LABEL[status])))}.
 - access: ${list(HUB_ACCESS.map((access) => named(access, ACCESS_LABEL[access])))}.
-- confidence: confirmed by the operator or another first-hand source, or reported when it rests on press reports alone. Count both when you count hubs. The site uses "reported" for that second group only.
+- confidence: confirmed when the operator's or host's own page or release supports the hub's status, or reported when its status rests on others' reports (the press, a utility, a public record). Count both when you count hubs. The site uses "reported" for that second group only.
 - coordsFrom: operator (its own page), geocoder (U.S. Census Bureau geocoder on the street address), federal (a reviewed federal record) or city (the city's center, approximate).
 - federal: what the ${SITE.source.agency}'s ${SITE.source.name} station records say about the hub, one of ${list(KIND_ORDER.map((kind) => FEDERAL_LABEL[kind]))}. Federal records are a cross-check, not the source. Their vehicle-class field is the largest vehicle that can physically reach a site, not a statement that the site serves trucks.
 - federal.status, federal.expected, federal.chargers, federal.topKw: what the reviewed federal records say, summed (CSV: federal_status, federal_expected, federal_chargers, federal_top_kw). They are the records' figures, never the operator's; the hub's own expected and chargers come from its sources. For a hub not open yet whose sources leave them out, the site shows these, marked "Federal record".

@@ -69,7 +69,7 @@ export function OperatorTally({
             <Link href="/method#reported" className={LINK}>
               reported
             </Link>
-            , not confirmed by their operators.
+            , not confirmed by their operators or hosts.
           </>
         ) : null
       }

@@ -200,9 +200,10 @@ export function federalTone(kind: FederalLabelKind): FederalTone {
 
 /**
  * The front page's sentence: how many hubs are open, how many of them are
- * confirmed by their operators and how many reported in the press, and how
- * many federal records list. "Reported" means one thing on every page: a hub
- * that rests on press reports alone. `open` counts open hubs; `listed` is how
+ * confirmed by their operators or hosts and how many reported by others, and
+ * how many federal records list. "Reported" means one thing on every page: a
+ * hub whose open status rests on others' reports (the press, a utility, a
+ * public record), not the operator's or host's own word. `open` counts open hubs; `listed` is how
  * many of those records list.
  */
 export function openingSentence(open: Count, listed: number): string {
@@ -211,12 +212,12 @@ export function openingSentence(open: Count, listed: number): string {
   const hubs = n === 1 ? "truck charging hub is" : "truck charging hubs are";
   const confirmed =
     open.confirmed === 0
-      ? "none confirmed by an operator"
-      : `${formatNumber(open.confirmed)} confirmed by ${open.confirmed === 1 ? "its operator" : "their operators"}`;
+      ? "none confirmed by an operator or host"
+      : `${formatNumber(open.confirmed)} confirmed by ${open.confirmed === 1 ? "its operator or host" : "their operators or hosts"}`;
   const first =
     open.reported === 0
-      ? `${formatNumber(n)} ${hubs} open in the United States, ${n === 1 ? "confirmed by its operator" : "each confirmed by its operator"}.`
-      : `${formatNumber(n)} ${hubs} open in the United States: ${confirmed}, ${formatNumber(open.reported)} reported in the press.`;
+      ? `${formatNumber(n)} ${hubs} open in the United States, ${n === 1 ? "confirmed by its operator or host" : "each confirmed by its operator or host"}.`
+      : `${formatNumber(n)} ${hubs} open in the United States: ${confirmed}, ${formatNumber(open.reported)} reported by others.`;
   const second =
     listed === 0
       ? n === 1

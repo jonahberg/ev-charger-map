@@ -178,15 +178,15 @@ describe("federal words", () => {
 });
 
 describe("openingSentence", () => {
-  it("splits open hubs between those confirmed by their operators and those reported in the press", () => {
+  it("splits open hubs between those confirmed by their operators or hosts and those reported by others", () => {
     expect(openingSentence({ total: 32, confirmed: 24, reported: 8 }, 14)).toBe(
-      "32 truck charging hubs are open in the United States: 24 confirmed by their operators, 8 reported in the press. Federal records list 14 of them.",
+      "32 truck charging hubs are open in the United States: 24 confirmed by their operators or hosts, 8 reported by others. Federal records list 14 of them.",
     );
   });
 
   it("says each is confirmed when no open hub rests on the press", () => {
     expect(openingSentence({ total: 12, confirmed: 12, reported: 0 }, 0)).toBe(
-      "12 truck charging hubs are open in the United States, each confirmed by its operator. Federal records list none of them.",
+      "12 truck charging hubs are open in the United States, each confirmed by its operator or host. Federal records list none of them.",
     );
   });
 
@@ -195,13 +195,13 @@ describe("openingSentence", () => {
       "No truck charging hub is open in the United States yet.",
     );
     expect(openingSentence({ total: 1, confirmed: 1, reported: 0 }, 1)).toBe(
-      "1 truck charging hub is open in the United States, confirmed by its operator. Federal records list it.",
+      "1 truck charging hub is open in the United States, confirmed by its operator or host. Federal records list it.",
     );
     expect(openingSentence({ total: 1, confirmed: 0, reported: 1 }, 0)).toBe(
-      "1 truck charging hub is open in the United States: none confirmed by an operator, 1 reported in the press. Federal records do not list it.",
+      "1 truck charging hub is open in the United States: none confirmed by an operator or host, 1 reported by others. Federal records do not list it.",
     );
     expect(openingSentence({ total: 3, confirmed: 1, reported: 2 }, 3)).toBe(
-      "3 truck charging hubs are open in the United States: 1 confirmed by its operator, 2 reported in the press. Federal records list all of them.",
+      "3 truck charging hubs are open in the United States: 1 confirmed by its operator or host, 2 reported by others. Federal records list all of them.",
     );
   });
 

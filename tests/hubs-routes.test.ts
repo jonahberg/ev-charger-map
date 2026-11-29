@@ -110,7 +110,7 @@ describe("placeHubs", () => {
   it("states both allowances in one line of 16 words or fewer", () => {
     const note = allowanceNote();
     expect(note).toContain(`${ON_ROUTE_MILES} miles`);
-    expect(note).toContain(`${CITY_ROUTE_MILES} if placed at a city center`);
+    expect(note).toContain(`${CITY_ROUTE_MILES} for hubs placed by city`);
     expect(note.split(/\s+/).length).toBeLessThanOrEqual(16);
   });
 });

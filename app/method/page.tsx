@@ -110,7 +110,7 @@ export default async function MethodPage() {
               {
                 id: "reported",
                 term: "Reported",
-                meaning: `Resting on press reports alone; a confirmed hub has a first-hand source. ${formatNumber(open.reported)} of the ${formatNumber(open.total)} open hubs are reported.`,
+                meaning: `Open on the word of others (the press, a utility or a public record), not the operator’s or host’s own. ${formatNumber(open.reported)} of the ${formatNumber(open.total)} open hubs are reported.`,
               },
               {
                 id: "ccs",

@@ -455,7 +455,7 @@ export const HUB_CSV_COLUMNS: readonly HubCsvColumn[] = [
   {
     name: "confidence",
     meaning:
-      "confirmed by the operator or another first-hand source, or reported when it rests on press reports alone.",
+      "confirmed when the operator’s or host’s own page or release supports the hub’s status, or reported when its status rests on others’ reports.",
     cell: ({ hub }) => text(hub.confidence),
   },
   { name: "checked", meaning: "The date the record was last checked.", cell: ({ hub }) => text(hub.checked) },
