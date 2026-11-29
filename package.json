@@ -15,7 +15,8 @@
     "prebuild": "node scripts/copy-map-worker.mjs",
     "places": "tsx scripts/build-places.ts",
     "hubs": "tsx scripts/build-hubs.ts",
-    "hubs:geocode": "tsx scripts/geocode-hubs.ts"
+    "hubs:geocode": "tsx scripts/geocode-hubs.ts",
+    "hubs:checks": "tsx scripts/apply-checks.ts"
   },
   "dependencies": {
     "@ui-sdk/core": "0.1.0-beta.17",

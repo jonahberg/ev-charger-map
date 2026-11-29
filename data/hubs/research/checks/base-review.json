@@ -1,0 +1,208 @@
+{
+  "daimler-truck-north-america-and-portland-general-electric-electric-island": {
+    "federalReviewed": true,
+    "federalIds": [
+      302789
+    ],
+    "note": "Audit 2026-11-28: found-untagged. 'DTNA E ISLAND PL', 1 port 200 kW; class blank. FreightWaves (Apr 21 2021) reported 8 stations at opening, most public"
+  },
+  "forum-mobility-fm-harbor-long-beach": {
+    "federalReviewed": true,
+    "federalIds": [],
+    "note": "Audit 2026-11-28: not found. operator: operational, 44 CCS + 2 MCS"
+  },
+  "greenlane-blythe-ca": {
+    "federalReviewed": true,
+    "federalIds": [],
+    "note": "Audit 2026-11-28: not found. operator: open for select customers"
+  },
+  "greenlane-colton-ca-greenlane-center": {
+    "federalReviewed": true,
+    "federalIds": [
+      391821
+    ],
+    "note": "Audit 2026-11-28: found-tagged. 12 x 400 + 29 x 240 kW CCS; matches operator"
+  },
+  "terawatt-infrastructure-rancho-dominguez-md-hd-hub": {
+    "federalReviewed": true,
+    "federalIds": [],
+    "note": "Audit 2026-11-28: not found. private shared site; not in public or private pull"
+  },
+  "terawatt-infrastructure-rialto-i-10-hub": {
+    "federalReviewed": true,
+    "federalIds": [],
+    "note": "Audit 2026-11-28: not found. no Rialto truck record; only eVgo/ChargeLab car sites"
+  },
+  "tesla-bloomington-ca-megacharger": {
+    "federalReviewed": true,
+    "federalIds": [],
+    "note": "Audit 2026-11-28: not found."
+  },
+  "tesla-conley-ga-megacharger": {
+    "federalReviewed": true,
+    "federalIds": [],
+    "note": "Audit 2026-11-28: not found."
+  },
+  "tesla-flying-j-1071-tulare": {
+    "federalReviewed": true,
+    "federalIds": [],
+    "note": "Audit 2026-11-28: not found."
+  },
+  "tesla-flying-j-553-fort-stockton": {
+    "federalReviewed": true,
+    "federalIds": [],
+    "note": "Audit 2026-11-28: not found (car chargers only). same street address holds a Tesla car Supercharger (8 NACS 150 kW) AFDC 116815 is not this hub."
+  },
+  "tesla-hodgkins-il-megacharger": {
+    "federalReviewed": true,
+    "federalIds": [],
+    "note": "Audit 2026-11-28: not found."
+  },
+  "tesla-mesquite-tx-megacharger": {
+    "federalReviewed": true,
+    "federalIds": [],
+    "note": "Audit 2026-11-28: not found."
+  },
+  "tesla-pilot-1390-ellabell": {
+    "federalReviewed": true,
+    "federalIds": [],
+    "note": "Audit 2026-11-28: not found (car chargers only). AFDC has the EVgo car site at Pilot 1390 (4 x 350 kW CCS), not the 6 Megacharger stalls AFDC 455876 is not this hub."
+  },
+  "tesla-pilot-341-north-las-vegas": {
+    "federalReviewed": true,
+    "federalIds": [],
+    "note": "Audit 2026-11-28: not found. under construction"
+  },
+  "tesla-vernon-ca-megacharger": {
+    "federalReviewed": true,
+    "federalIds": [],
+    "note": "Audit 2026-11-28: not found. Vernon has WattEV and two Tesla car Superchargers only"
+  },
+  "travelcenters-of-america-ta-ontario-mhd-charging": {
+    "federalReviewed": true,
+    "federalIds": [],
+    "note": "Audit 2026-11-28: not found. no TA Ontario record of any class"
+  },
+  "wattev-baker": {
+    "set": {
+      "coordsFrom": "city"
+    },
+    "note": "Researcher, Nov 28 2026: no street address on the operator page, so its pin is probably a city-level placeholder."
+  },
+  "wattev-bakersfield": {
+    "federalReviewed": true,
+    "federalIds": [
+      347218
+    ],
+    "note": "Audit 2026-11-28: found-tagged. 3 MCS + 47 CCS; matches"
+  },
+  "wattev-blythe": {
+    "federalReviewed": true,
+    "federalIds": [
+      347219
+    ],
+    "note": "Audit 2026-11-28: found-tagged. operator: Under development; expected date passed Researcher, Nov 28 2026: no street address on the operator page, so its pin is probably a city-level placeholder.",
+    "set": {
+      "coordsFrom": "city"
+    }
+  },
+  "wattev-fresno": {
+    "federalReviewed": true,
+    "federalIds": [],
+    "note": "Audit 2026-11-28: not found. operator: Operating, 15 CCS + 7 MCS at 4131 S Chestnut Ave; nearest record is an unrelated planned LD truck-stop record 0.47 km away (470334)"
+  },
+  "wattev-gardena": {
+    "federalReviewed": true,
+    "federalIds": [
+      347220
+    ],
+    "note": "Audit 2026-11-28: found-tagged. 12 CCS 360 kW; matches"
+  },
+  "wattev-gustine": {
+    "set": {
+      "coordsFrom": "city"
+    },
+    "note": "Researcher, Nov 28 2026: no street address on the operator page, so its pin is probably a city-level placeholder."
+  },
+  "wattev-otay-mesa": {
+    "set": {
+      "coordsFrom": "city"
+    },
+    "note": "Researcher, Nov 28 2026: no street address on the operator page, so its pin is probably a city-level placeholder."
+  },
+  "wattev-oxnard": {
+    "federalReviewed": true,
+    "federalIds": [
+      347223
+    ],
+    "note": "Audit 2026-11-28: found-tagged, wrong status. operator: Operating with 2 MCS; AFDC still planned, no MCS"
+  },
+  "wattev-perris": {
+    "set": {
+      "coordsFrom": "city"
+    },
+    "note": "Researcher, Nov 28 2026: no street address on the operator page, so its pin is probably a city-level placeholder."
+  },
+  "wattev-port-of-long-beach": {
+    "federalReviewed": true,
+    "federalIds": [
+      347225
+    ],
+    "note": "Audit 2026-11-28: found-tagged. 26 CCS 360 kW; matches operator CCS count"
+  },
+  "wattev-port-of-oakland": {
+    "federalReviewed": true,
+    "federalIds": [
+      347222
+    ],
+    "note": "Audit 2026-11-28: found-tagged, wrong status. operator: Operating"
+  },
+  "wattev-sacramento": {
+    "set": {
+      "coordsFrom": "city"
+    },
+    "note": "Researcher, Nov 28 2026: no street address on the operator page, so its pin is probably a city-level placeholder."
+  },
+  "wattev-salem": {
+    "set": {
+      "coordsFrom": "city"
+    },
+    "note": "Researcher, Nov 28 2026: no street address on the operator page, so its pin is probably a city-level placeholder."
+  },
+  "wattev-san-bernardino": {
+    "federalReviewed": true,
+    "federalIds": [
+      347227
+    ],
+    "note": "Audit 2026-11-28: found-tagged. AFDC 24 CCS, no MCS; operator lists 54 CCS + 6 MCS"
+  },
+  "wattev-stockton": {
+    "set": {
+      "coordsFrom": "city"
+    },
+    "note": "Researcher, Nov 28 2026: no street address on the operator page, so its pin is probably a city-level placeholder."
+  },
+  "wattev-taft": {
+    "set": {
+      "coordsFrom": "city"
+    },
+    "note": "Researcher, Nov 28 2026: no street address on the operator page, so its pin is probably a city-level placeholder."
+  },
+  "wattev-vernon": {
+    "federalReviewed": true,
+    "federalIds": [
+      347229
+    ],
+    "note": "Audit 2026-11-28: found-tagged. 1 MCS + 4 CCS; matches"
+  },
+  "zeem-solutions-lax-yard-626-isis-ave-inglewood": {
+    "federalReviewed": true,
+    "federalIds": [],
+    "note": "Audit 2026-11-28: not found. operator: Live, 26 DC fast"
+  },
+  "zeem-solutions-lax-yard-8831-aviation-blvd-inglewood": {
+    "federalReviewed": true,
+    "federalIds": [],
+    "note": "Audit 2026-11-28: not found. operator: Live, 52 DC fast"
+  }
+}

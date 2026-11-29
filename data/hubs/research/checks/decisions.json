@@ -1,0 +1,23 @@
+{
+  "wattev-port-of-long-beach": {
+    "set": {
+      "access": "any-truck",
+      "accessNote": "Access 24/7 … Charge without a contract at your convenience. Simply use your credit card at one of our public-facing sites."
+    },
+    "note": "Decision, Nov 29 2026: WattEV's card for this site says \"Access 24/7\" where its Gardena, Vernon and Oxnard cards say \"Reservation Only\", and WattEV says its public-facing sites take walk-up card payment. No WattEV page names this site as public-facing, so this is a reading of the access field, not a quote about the site."
+  },
+  "wattev-san-bernardino": {
+    "set": {
+      "access": "any-truck",
+      "accessNote": "Access 24/7 … Charge without a contract at your convenience. Simply use your credit card at one of our public-facing sites."
+    },
+    "note": "Decision, Nov 29 2026: WattEV's card for this site says \"Access 24/7\" where its Gardena, Vernon and Oxnard cards say \"Reservation Only\", and WattEV says its public-facing sites take walk-up card payment. No WattEV page names this site as public-facing, so this is a reading of the access field, not a quote about the site."
+  },
+  "wattev-bakersfield": {
+    "set": {
+      "access": "any-truck",
+      "accessNote": "Access 24/7 … Charge without a contract at your convenience. Simply use your credit card at one of our public-facing sites."
+    },
+    "note": "Decision, Nov 29 2026: WattEV's card for this site says \"Access 24/7\" where its Gardena, Vernon and Oxnard cards say \"Reservation Only\", and WattEV says its public-facing sites take walk-up card payment. No WattEV page names this site as public-facing, so this is a reading of the access field, not a quote about the site."
+  }
+}
