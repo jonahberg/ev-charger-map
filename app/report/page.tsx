@@ -43,7 +43,7 @@ export default async function ReportPage() {
             fast-charging sites for medium- or heavy-duty trucks, and {formatNumber(mix.HD)} of those for
             heavy-duty.
             {mix.none > 0
-              ? ` ${formatShare(mix.none, mix.total)} of records name no vehicle class, so every count here is a floor.`
+              ? ` ${formatShare(mix.none, mix.total)} of those open sites have no vehicle class on record, so every count here is a floor.`
               : ""}
           </>
         }

@@ -6,19 +6,12 @@ import { tip } from "./tip";
 /** One lamp's pitch in a column, in pixels. */
 const PITCH = 12;
 
-/** How far through its quarter a date falls, 0 to 1. */
-function quarterFraction(iso: string): number {
-  const [year, month, day] = iso.split("-").map(Number);
-  const startMonth = Math.floor((month - 1) / 3) * 3;
-  const start = Date.UTC(year, startMonth, 1);
-  const end = Date.UTC(year, startMonth + 3, 1);
-  return (Date.UTC(year, month - 1, day) - start) / (end - start);
-}
-
 /**
  * Each planned truck site as a hollow lamp in the quarter its record expects
  * it to open, heavy-duty at the foot of each column, with the snapshot date
- * drawn across, so the dates that have already passed sit to its left.
+ * drawn across. The axis is in whole quarters, so the line stands in the
+ * middle of the snapshot's quarter and that quarter's lamps split around it:
+ * dates already passed on its left, dates still ahead on its right.
  */
 export function ExpectedDates({ sites, date, passed }: { sites: SiteRow[]; date: string; passed: number }) {
   const dated = sites.filter((site) => site.expected);
@@ -38,7 +31,29 @@ export function ExpectedDates({ sites, date, passed }: { sites: SiteRow[]; date:
   );
   const tallest = Math.max(...columns.map((column) => column.length), 1);
   const nowIndex = quarters.indexOf(quarterKey(date));
-  const nowLeft = ((nowIndex + quarterFraction(date)) / quarters.length) * 100;
+  const nowLeft = ((nowIndex + 0.5) / quarters.length) * 100;
+
+  const lamp = (site: SiteRow) => {
+    const heavy = site.vehicleClass === "HD";
+    return (
+      <span
+        key={site.id}
+        className="lamps-hollow block size-2.5 transition-[scale] duration-150 hover:scale-150 motion-reduce:transition-none"
+        style={{ "--lamp": heavy ? "var(--hd)" : "var(--md)" } as CSSProperties}
+        data-tip={tip({
+          title: site.name,
+          lines: [
+            {
+              value: heavy ? "Heavy-duty" : "Medium-duty",
+              label: "planned",
+              kind: heavy ? "hd-planned" : "md-planned",
+            },
+          ],
+          note: `${site.city}, ${site.state}. Expected ${formatDate(site.expected!)}.`,
+        })}
+      />
+    );
+  };
 
   return (
     <div aria-hidden className="flex flex-1 flex-col">
@@ -55,31 +70,22 @@ export function ExpectedDates({ sites, date, passed }: { sites: SiteRow[]; date:
           <span className="block">as of {formatDate(date)}</span>
         </span>
         <div className="absolute inset-x-0 bottom-0 flex border-b border-line-strong">
-          {columns.map((column, index) => (
-            <div key={quarters[index]} className="flex flex-1 flex-col-reverse items-center gap-0.5 pb-1">
-              {column.map((site) => {
-                const heavy = site.vehicleClass === "HD";
-                return (
-                  <span
-                    key={site.id}
-                    className="lamps-hollow block size-2.5 transition-[scale] duration-150 hover:scale-150 motion-reduce:transition-none"
-                    style={{ "--lamp": heavy ? "var(--hd)" : "var(--md)" } as CSSProperties}
-                    data-tip={tip({
-                      title: site.name,
-                      lines: [
-                        {
-                          value: heavy ? "Heavy-duty" : "Medium-duty",
-                          label: "planned",
-                          kind: heavy ? "hd-planned" : "md-planned",
-                        },
-                      ],
-                      note: `${site.city}, ${site.state}. Expected ${formatDate(site.expected!)}.`,
-                    })}
-                  />
-                );
-              })}
-            </div>
-          ))}
+          {columns.map((column, index) =>
+            index === nowIndex ? (
+              <div key={quarters[index]} className="flex flex-1 items-end justify-center gap-1.5 pb-1">
+                <div className="flex w-2.5 flex-col-reverse gap-0.5">
+                  {column.filter((site) => site.expected! < date).map(lamp)}
+                </div>
+                <div className="flex w-2.5 flex-col-reverse gap-0.5">
+                  {column.filter((site) => site.expected! >= date).map(lamp)}
+                </div>
+              </div>
+            ) : (
+              <div key={quarters[index]} className="flex flex-1 flex-col-reverse items-center gap-0.5 pb-1">
+                {column.map(lamp)}
+              </div>
+            ),
+          )}
         </div>
       </div>
       <div className="flex">

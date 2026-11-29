@@ -187,8 +187,8 @@ export default async function OverviewPage() {
           </p>
           <div className="mt-auto pt-7">
             <p className="border-l-2 border-hd pl-4 text-[1.0625rem] leading-snug">
-              {notReportedShare}% of records name no vehicle class, so the truck counts here are a floor, not
-              a census.
+              {notReportedShare}% of open sites have no vehicle class on record, so the truck counts here are
+              a floor, not a census.
             </p>
             <Link
               href="/methodology"

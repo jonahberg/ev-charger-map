@@ -32,7 +32,11 @@ export function PlannedDates({ overview }: { overview: Overview }) {
             />
           ) : undefined
         }
-        note={total > 0 ? "One lamp is one site, in the quarter its record expects it to open." : undefined}
+        note={
+          total > 0
+            ? "One lamp is one site, in the quarter its record expects it to open. The line is the day the records were read: passed dates sit to its left."
+            : undefined
+        }
         bodyClassName="flex flex-col"
       >
         {total > 0 ? (
