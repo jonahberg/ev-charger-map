@@ -1,7 +1,7 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { Field, FieldLabel } from "@/components/ui/field";
 import { SegmentedControl, SegmentedItem } from "@/components/ui/segmented-control";
 import {
@@ -226,17 +226,45 @@ function RouteCheckView({
   );
 }
 
-/** The page as the prerendered HTML holds it: the default stretch, before the URL is read. */
-export function RouteCheckFallback({ data }: { data: RouteCheckData }) {
-  return <RouteCheckView data={data} query={defaultQuery(data.places)} onChange={() => {}} />;
+/*
+ * Runs while the browser parses the prerendered HTML, before the first paint: when the address names a
+ * stretch, it hides the default answer until the browser has drawn the linked one, so a link never shows
+ * the wrong numbers first. If the page's script never runs, the default shows again after a few seconds.
+ */
+const HIDE_DEFAULT = `(function(){var n=document.currentScript&&document.currentScript.previousElementSibling;if(!n||!/[?&](from|to|range|driver)=/.test(location.search))return;n.setAttribute("data-pending","");setTimeout(function(){n.removeAttribute("data-pending")},4000)})()`;
+
+/**
+ * A script for the server-rendered HTML only: on the client it is inert text, so React neither runs it
+ * nor warns about it (see the Next.js guide on preventing a flash before hydration).
+ */
+function InlineScript({ html }: { html: string }) {
+  return (
+    <script
+      type={typeof window === "undefined" ? "text/javascript" : "text/plain"}
+      suppressHydrationWarning
+      dangerouslySetInnerHTML={{ __html: html }}
+    />
+  );
 }
 
-/** The route check, with its controls kept in the URL so an answer can be linked. */
+/** The page as the prerendered HTML holds it: the default stretch, before the URL is read. */
+export function RouteCheckFallback({ data }: { data: RouteCheckData }) {
+  return (
+    <>
+      <div className="contents data-pending:invisible">
+        <RouteCheckView data={data} query={defaultQuery(data.places)} onChange={() => {}} />
+      </div>
+      <InlineScript html={HIDE_DEFAULT} />
+    </>
+  );
+}
+
+/** The route check, with its controls kept in the URL so an answer can be linked. The URL is the state. */
 export function RouteCheck({ data }: { data: RouteCheckData }) {
   const params = useSearchParams();
-  const [query, setQuery] = useState(() => parseQuery(params, data.places));
+  const query = parseQuery(params, data.places);
+  // Native history updates sync with useSearchParams, so the check follows the URL.
   const change: Change = (next) => {
-    setQuery(next);
     window.history.replaceState(null, "", `${window.location.pathname}${queryString(next, data.places)}`);
   };
   return <RouteCheckView data={data} query={query} onChange={change} />;

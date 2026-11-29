@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { HubChargers } from "@/components/hubs/hub-chargers";
 import { HubFederal } from "@/components/hubs/hub-federal";
 import { CELL, HEAD, STACK_ROW, STACK_TABLE } from "@/components/hubs/hub-table";
@@ -41,23 +42,39 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 const LINK = "underline decoration-line-strong underline-offset-[0.2em] hover:decoration-ink";
 
+const trail = (
+  <Link href="/" className="hover:text-ink">
+    Hubs
+  </Link>
+);
+
+/*
+ * The slug is URL data, so the page reads it inside Suspense and the shell every hub link shares is the
+ * trail. Each hub is still prerendered whole, since generateStaticParams names every slug.
+ */
+export default function HubPage({ params }: Props) {
+  return (
+    <Suspense
+      fallback={
+        <Page className="min-h-[80vh]">
+          <div className="note">{trail}</div>
+        </Page>
+      }
+    >
+      <HubContent params={params} />
+    </Suspense>
+  );
+}
+
 /** One hub: who can use it, its chargers, where it is, its sources, its federal record and its neighbors. */
-export default async function HubPage({ params }: Props) {
+async function HubContent({ params }: Props) {
   const hub = await load(params);
   const [hubs, federal] = await Promise.all([getHubs(), getHubFederal(hub.slug)]);
   const nearby = nearbyHubs(hub, hubs);
 
   return (
     <Page>
-      <PageHeader
-        trail={
-          <Link href="/" className="hover:text-ink">
-            Hubs
-          </Link>
-        }
-        title={hub.name}
-        lede={hubSentence(hub)}
-      />
+      <PageHeader trail={trail} title={hub.name} lede={hubSentence(hub)} />
 
       <div className="grid gap-4 lg:grid-cols-2">
         <Card className="p-5">
