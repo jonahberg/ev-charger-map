@@ -1,8 +1,8 @@
 {
-  "generated": "2026-11-29T17:56:45.472Z",
+  "generated": "2026-11-29T19:43:03.309Z",
   "date": "2026-11-29",
   "comparedWith": null,
-  "note": "Written by npm run hubs:leads; read by people, never by the hub build. Every entry is a lead to follow to the operator's own page (data/hubs/RECHECK.md). CALSTART's sites are leads only: none of their facts goes on the list.",
+  "note": "Written by npm run hubs:leads; read by people, never by the hub build. Every entry is a lead to follow to the operator's own page (data/hubs/RECHECK.md). CALSTART's sites are leads only: none of their facts goes on the list, and this file holds only an id for each (the details are in other-lists.local.json, which git ignores).",
   "sources": {
     "pages": [
       {
@@ -691,6 +691,79 @@
         ]
       },
       {
+        "url": "https://www.drivegreenlane.com/news/greenlane-opens-flagship-charging-hub-in-socal-advancing-zero-emission-freight-on-i-15/",
+        "outcome": "read",
+        "reason": null,
+        "httpStatus": 200,
+        "finalUrl": null,
+        "textHash": "ad55a7230634e58f",
+        "textChars": 9123,
+        "hashDate": "2026-11-29",
+        "flags": [],
+        "quotes": [
+          {
+            "hub": "greenlane-baker-ca",
+            "source": 1,
+            "quoteHash": "b11cb25a01216b43",
+            "status": "found",
+            "pieces": 1,
+            "found": 1,
+            "inSourceOnly": 0,
+            "assembled": 0,
+            "words": 30,
+            "wordsFound": 30,
+            "missing": [],
+            "last": {
+              "status": "found",
+              "found": 1,
+              "wordsFound": 30,
+              "date": "2026-11-29"
+            },
+            "flags": []
+          },
+          {
+            "hub": "greenlane-barstow-ca",
+            "source": 1,
+            "quoteHash": "b11cb25a01216b43",
+            "status": "found",
+            "pieces": 1,
+            "found": 1,
+            "inSourceOnly": 0,
+            "assembled": 0,
+            "words": 30,
+            "wordsFound": 30,
+            "missing": [],
+            "last": {
+              "status": "found",
+              "found": 1,
+              "wordsFound": 30,
+              "date": "2026-11-29"
+            },
+            "flags": []
+          },
+          {
+            "hub": "greenlane-colton-ca-greenlane-center",
+            "source": 1,
+            "quoteHash": "8e0982100380bdd0",
+            "status": "found",
+            "pieces": 2,
+            "found": 2,
+            "inSourceOnly": 0,
+            "assembled": 0,
+            "words": 62,
+            "wordsFound": 62,
+            "missing": [],
+            "last": {
+              "status": "found",
+              "found": 2,
+              "wordsFound": 62,
+              "date": "2026-11-29"
+            },
+            "flags": []
+          }
+        ]
+      },
+      {
         "url": "https://wattev.wattsystems.com/locations",
         "outcome": "read",
         "reason": null,
@@ -1062,79 +1135,6 @@
         ]
       },
       {
-        "url": "https://www.drivegreenlane.com/news/greenlane-opens-flagship-charging-hub-in-socal-advancing-zero-emission-freight-on-i-15/",
-        "outcome": "read",
-        "reason": null,
-        "httpStatus": 200,
-        "finalUrl": null,
-        "textHash": "ad55a7230634e58f",
-        "textChars": 9123,
-        "hashDate": "2026-11-29",
-        "flags": [],
-        "quotes": [
-          {
-            "hub": "greenlane-baker-ca",
-            "source": 1,
-            "quoteHash": "b11cb25a01216b43",
-            "status": "found",
-            "pieces": 1,
-            "found": 1,
-            "inSourceOnly": 0,
-            "assembled": 0,
-            "words": 30,
-            "wordsFound": 30,
-            "missing": [],
-            "last": {
-              "status": "found",
-              "found": 1,
-              "wordsFound": 30,
-              "date": "2026-11-29"
-            },
-            "flags": []
-          },
-          {
-            "hub": "greenlane-barstow-ca",
-            "source": 1,
-            "quoteHash": "b11cb25a01216b43",
-            "status": "found",
-            "pieces": 1,
-            "found": 1,
-            "inSourceOnly": 0,
-            "assembled": 0,
-            "words": 30,
-            "wordsFound": 30,
-            "missing": [],
-            "last": {
-              "status": "found",
-              "found": 1,
-              "wordsFound": 30,
-              "date": "2026-11-29"
-            },
-            "flags": []
-          },
-          {
-            "hub": "greenlane-colton-ca-greenlane-center",
-            "source": 1,
-            "quoteHash": "8e0982100380bdd0",
-            "status": "found",
-            "pieces": 2,
-            "found": 2,
-            "inSourceOnly": 0,
-            "assembled": 0,
-            "words": 62,
-            "wordsFound": 62,
-            "missing": [],
-            "last": {
-              "status": "found",
-              "found": 2,
-              "wordsFound": 62,
-              "date": "2026-11-29"
-            },
-            "flags": []
-          }
-        ]
-      },
-      {
         "url": "https://www.wattsystems.com/news/wattev-opens-worlds-largest-solar-powered-truck-charging-depot-boasting-megawatt-charging-fourth-station-to-open-in-one-year",
         "outcome": "read",
         "reason": null,
@@ -1487,79 +1487,6 @@
         ]
       },
       {
-        "url": "https://www.wattsystems.com/news/wattev-secures-record-breaking-75-6-million-in-federal-grants-to-expand-west-coast-electric-truck-charging-corridor",
-        "outcome": "read",
-        "reason": null,
-        "httpStatus": 200,
-        "finalUrl": "https://www.wattsystems.com/news/wattev-secures-record-breaking-75-6-million-in-federal-grants-to-expand-west-coast-electric-truck-charging-corridor?brand=wattev",
-        "textHash": "71090fabb3893dcb",
-        "textChars": 8761,
-        "hashDate": "2026-11-29",
-        "flags": [],
-        "quotes": [
-          {
-            "hub": "wattev-blythe",
-            "source": 1,
-            "quoteHash": "d1c68dbca3ba1a4a",
-            "status": "found",
-            "pieces": 2,
-            "found": 2,
-            "inSourceOnly": 0,
-            "assembled": 0,
-            "words": 47,
-            "wordsFound": 47,
-            "missing": [],
-            "last": {
-              "status": "found",
-              "found": 2,
-              "wordsFound": 47,
-              "date": "2026-11-29"
-            },
-            "flags": []
-          },
-          {
-            "hub": "wattev-gustine",
-            "source": 1,
-            "quoteHash": "b5b6dea5d6663b86",
-            "status": "found",
-            "pieces": 2,
-            "found": 2,
-            "inSourceOnly": 0,
-            "assembled": 0,
-            "words": 56,
-            "wordsFound": 56,
-            "missing": [],
-            "last": {
-              "status": "found",
-              "found": 2,
-              "wordsFound": 56,
-              "date": "2026-11-29"
-            },
-            "flags": []
-          },
-          {
-            "hub": "wattev-taft",
-            "source": 1,
-            "quoteHash": "1094ed5f078151f9",
-            "status": "found",
-            "pieces": 1,
-            "found": 1,
-            "inSourceOnly": 0,
-            "assembled": 0,
-            "words": 18,
-            "wordsFound": 18,
-            "missing": [],
-            "last": {
-              "status": "found",
-              "found": 1,
-              "wordsFound": 18,
-              "date": "2026-11-29"
-            },
-            "flags": []
-          }
-        ]
-      },
-      {
         "url": "https://www.drivegreenlane.com/locations/blythe-ca/",
         "outcome": "read",
         "reason": null,
@@ -1712,6 +1639,79 @@
               "status": "found",
               "found": 3,
               "wordsFound": 32,
+              "date": "2026-11-29"
+            },
+            "flags": []
+          }
+        ]
+      },
+      {
+        "url": "https://www.wattsystems.com/news/wattev-secures-record-breaking-75-6-million-in-federal-grants-to-expand-west-coast-electric-truck-charging-corridor",
+        "outcome": "read",
+        "reason": null,
+        "httpStatus": 200,
+        "finalUrl": "https://www.wattsystems.com/news/wattev-secures-record-breaking-75-6-million-in-federal-grants-to-expand-west-coast-electric-truck-charging-corridor?brand=wattev",
+        "textHash": "71090fabb3893dcb",
+        "textChars": 8761,
+        "hashDate": "2026-11-29",
+        "flags": [],
+        "quotes": [
+          {
+            "hub": "wattev-blythe",
+            "source": 1,
+            "quoteHash": "d1c68dbca3ba1a4a",
+            "status": "found",
+            "pieces": 2,
+            "found": 2,
+            "inSourceOnly": 0,
+            "assembled": 0,
+            "words": 47,
+            "wordsFound": 47,
+            "missing": [],
+            "last": {
+              "status": "found",
+              "found": 2,
+              "wordsFound": 47,
+              "date": "2026-11-29"
+            },
+            "flags": []
+          },
+          {
+            "hub": "wattev-gustine",
+            "source": 1,
+            "quoteHash": "b5b6dea5d6663b86",
+            "status": "found",
+            "pieces": 2,
+            "found": 2,
+            "inSourceOnly": 0,
+            "assembled": 0,
+            "words": 56,
+            "wordsFound": 56,
+            "missing": [],
+            "last": {
+              "status": "found",
+              "found": 2,
+              "wordsFound": 56,
+              "date": "2026-11-29"
+            },
+            "flags": []
+          },
+          {
+            "hub": "wattev-taft",
+            "source": 1,
+            "quoteHash": "1094ed5f078151f9",
+            "status": "found",
+            "pieces": 1,
+            "found": 1,
+            "inSourceOnly": 0,
+            "assembled": 0,
+            "words": 18,
+            "wordsFound": 18,
+            "missing": [],
+            "last": {
+              "status": "found",
+              "found": 1,
+              "wordsFound": 18,
               "date": "2026-11-29"
             },
             "flags": []
@@ -3261,8 +3261,8 @@
         "reason": null,
         "httpStatus": 200,
         "finalUrl": null,
-        "textHash": "e03bb96e81c5325e",
-        "textChars": 6881,
+        "textHash": "d48f21bd98a5263d",
+        "textChars": 6889,
         "hashDate": "2026-11-29",
         "flags": [],
         "quotes": [
@@ -3844,7 +3844,7 @@
         "reason": null,
         "httpStatus": 200,
         "finalUrl": null,
-        "textHash": "f9237ce7130f4fbb",
+        "textHash": "c412567006f16e56",
         "textChars": 6706,
         "hashDate": "2026-11-29",
         "flags": [],
@@ -3937,7 +3937,7 @@
         "reason": null,
         "httpStatus": 200,
         "finalUrl": null,
-        "textHash": "7dda2bda462da482",
+        "textHash": "f7350383c8f07860",
         "textChars": 6435,
         "hashDate": "2026-11-29",
         "flags": [],
@@ -3990,8 +3990,8 @@
         "reason": null,
         "httpStatus": 200,
         "finalUrl": "https://www.thedrive.com/news/tesla-semis-are-now-charging-at-mainstream-truck-stops",
-        "textHash": "c2c77f3f013116dc",
-        "textChars": 6080,
+        "textHash": "2ee08d1d10a8f823",
+        "textChars": 6086,
         "hashDate": "2026-11-29",
         "flags": [],
         "quotes": [
@@ -4023,7 +4023,7 @@
         "reason": null,
         "httpStatus": 200,
         "finalUrl": null,
-        "textHash": "c2192ec479a8efc5",
+        "textHash": "96b9fef1d5e0c704",
         "textChars": 6415,
         "hashDate": "2026-11-29",
         "flags": [],
@@ -4122,8 +4122,8 @@
         "reason": null,
         "httpStatus": 200,
         "finalUrl": null,
-        "textHash": "258e867b74e35046",
-        "textChars": 4854,
+        "textHash": "e2333a4c368dcb1a",
+        "textChars": 4839,
         "hashDate": "2026-11-29",
         "flags": [],
         "quotes": [
@@ -4268,8 +4268,8 @@
         "reason": null,
         "httpStatus": 200,
         "finalUrl": null,
-        "textHash": "828cc3f4fb96c3e9",
-        "textChars": 6453,
+        "textHash": "6c449f2e0cddb2ba",
+        "textChars": 6446,
         "hashDate": "2026-11-29",
         "flags": [],
         "quotes": [
@@ -4301,8 +4301,8 @@
         "reason": null,
         "httpStatus": 200,
         "finalUrl": "https://driveteslacanada.ca/news/tesla-megacharger-network-nearly-doubles/",
-        "textHash": "09f4ee27c151527b",
-        "textChars": 5329,
+        "textHash": "937eda5c6a175401",
+        "textChars": 5395,
         "hashDate": "2026-11-29",
         "flags": [],
         "quotes": [
@@ -4476,7 +4476,7 @@
         "reason": null,
         "httpStatus": 200,
         "finalUrl": null,
-        "textHash": "b5cd34dbce1408d2",
+        "textHash": "789549ea30de9bdd",
         "textChars": 5555,
         "hashDate": "2026-11-29",
         "flags": [],

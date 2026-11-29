@@ -16,6 +16,7 @@
  * The previous run's file, when present, is what this run compares with.
  */
 import { existsSync, mkdirSync, readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 import path from "node:path";
 import { gunzipSync } from "node:zlib";
 import { isStoreConfigured, readLatest, vercelBlobStore } from "../lib/data/store";
@@ -37,6 +38,7 @@ import {
   type DroppedRecord,
   type FetchResult,
   type LeadsFile,
+  type OtherLead,
   type OtherSite,
   type PageCheck,
   type QuoteCheck,
@@ -50,6 +52,20 @@ const LEADS_DIR = path.join(RESEARCH_DIR, "leads");
 const LEADS_FILE = path.join(LEADS_DIR, "latest.json");
 /** Leads a person already settled, kept by hand (see data/hubs/RECHECK.md). */
 const TRIAGED_FILE = path.join(LEADS_DIR, "triaged.json");
+/** Another organization's sites in full, for the person or agent doing this run. Git ignores it: its list is not ours to publish. */
+const OTHER_LOCAL_FILE = path.join(LEADS_DIR, "other-lists.local.json");
+
+/** A lead from another organization's list, as the committed file may show it: an id and this project's own notes. */
+interface PublishedOtherLead {
+  id: string;
+  nearestHub: OtherLead["nearestHub"];
+  alreadyDropped: OtherLead["alreadyDropped"];
+  new: boolean;
+  triaged: OtherLead["triaged"];
+}
+
+/** A stable id that does not carry the other list's words: the same site next week has the same id. */
+const leadId = (key: string) => createHash("sha256").update(key).digest("hex").slice(0, 16);
 
 /** A common desktop browser. No name of a person or of this site goes in any request. */
 const HEADERS = {
@@ -335,9 +351,8 @@ async function main() {
 
   // Another organization's list: leads only.
   const calstart = await calstartSites();
-  const previousOther = previous
-    ? new Set(previous.otherLists.flatMap((other) => other.leads.map((lead) => lead.key)))
-    : null;
+  const previousPublished = (previous?.otherLists[0]?.leads ?? []) as unknown as PublishedOtherLead[];
+  const previousOther = previous ? new Set(previousPublished.map((lead) => lead.id)) : null;
   const otherSites = "sites" in calstart ? calstart.sites : [];
 
   const file: LeadsFile = {
@@ -347,7 +362,8 @@ async function main() {
     note:
       "Written by npm run hubs:leads; read by people, never by the hub build. Every entry is a lead to follow " +
       "to the operator's own page (data/hubs/RECHECK.md). CALSTART's sites are leads only: none of their facts " +
-      "goes on the list.",
+      "goes on the list, and this file holds only an id for each (the details are in other-lists.local.json, " +
+      "which git ignores).",
     sources: { pages },
     federal: {
       snapshot: { date: dataset.date, from },
@@ -362,23 +378,52 @@ async function main() {
         outcome: "sites" in calstart ? "read" : "could-not-read",
         reason: "error" in calstart ? calstart.error : null,
         sites: "sites" in calstart ? calstart.sites.length : null,
-        leads: otherListLeads(otherSites, hubs, droppedRecords(), previousOther, triaged.calstart),
+        leads: otherListLeads(otherSites, hubs, droppedRecords(), null, {}).map((lead) => {
+          const id = leadId(lead.key);
+          return {
+            ...lead,
+            new: previousOther !== null && !previousOther.has(id),
+            triaged: triaged.calstart[id] ?? null,
+          };
+        }),
       },
     ],
     stale: staleHubs(hubs, today),
   };
+  // The other list's own words (names, places, statuses) stay in a file git ignores. The committed file
+  // carries an id per lead and this project's notes, enough to tell next week which leads are new.
+  let publishedLeads: PublishedOtherLead[] = file.otherLists[0].leads.map((lead) => ({
+    id: leadId(lead.key),
+    nearestHub: lead.nearestHub,
+    alreadyDropped: lead.alreadyDropped,
+    new: lead.new,
+    triaged: lead.triaged,
+  }));
   // A run whose list could not be read keeps last week's leads, so they are not lost or marked new next time.
   if ("error" in calstart && previous) {
-    file.otherLists[0].leads =
-      previous.otherLists[0]?.leads.map((lead) => ({
-        ...lead,
-        new: false,
-        triaged: triaged.calstart[lead.key] ?? null,
-      })) ?? [];
+    publishedLeads = previousPublished.map((lead) => ({
+      ...lead,
+      new: false,
+      triaged: triaged.calstart[lead.id] ?? null,
+    }));
   }
 
   mkdirSync(LEADS_DIR, { recursive: true });
-  writeJson(LEADS_FILE, file);
+  if ("sites" in calstart) {
+    writeJson(OTHER_LOCAL_FILE, {
+      generated: file.generated,
+      note: "Leads only, never committed and never copied onto the list. Match a lead to latest.json by its id.",
+      lists: file.otherLists.map((other) => ({
+        name: other.name,
+        url: other.url,
+        leads: other.leads.map((lead) => ({ id: leadId(lead.key), ...lead })),
+      })),
+    });
+  }
+  writeJson(LEADS_FILE, {
+    ...file,
+    otherLists: [{ ...file.otherLists[0], leads: publishedLeads }],
+  });
 
   const n = leadCounts(file);
   const seconds = Math.round((Date.now() - started) / 1000);

@@ -21,7 +21,7 @@ Node 20.9 or newer. In order:
 ## The leads file
 
 Work every entry with `flags`, then as many leads with `triaged` null as time allows, `"new": true` first.
-Record each lead you settle in `research/leads/triaged.json` (federal by id, CALSTART by `key`):
+Record each lead you settle in `research/leads/triaged.json` (federal by id, CALSTART by its `id`):
 `{ "date": "2026-12-06", "note": "Single-fleet depot, per <url>." }`.
 
 - **`sources.pages`**: for `text changed` or `quote lost`, open the page and recheck every fact on each hub in
@@ -31,9 +31,10 @@ Record each lead you settle in `research/leads/triaged.json` (federal by id, CAL
   committed snapshot; say so in the pull request.
 - **`federal.leads`**: unclaimed records with a truck sign or within 300 m of a hub, mostly car chargers at
   truck stops. Find who runs one and whether several fleets' trucks may charge.
-- **`otherLists`**: CALSTART's map of truck charging sites. It states no license: follow a lead to the
-  operator's own page and take nothing from CALSTART. Skip `alreadyDropped` leads unless a new source answers
-  the reason.
+- **`otherLists`**: CALSTART's map of truck charging sites, which states no license. `latest.json` holds only an
+  `id` per lead; the run writes the names and places to `research/leads/other-lists.local.json`, which git
+  ignores. Never commit that file or copy from it. Follow a lead to the operator's own page and take nothing
+  from CALSTART. Skip `alreadyDropped` leads unless a new source answers the reason.
 - **`stale`**: past its expected date, or no source read in 60 days. Re-open its sources.
 
 When a page will not load, use the operator's release, the host's page (a truck stop, a port), or a utility
