@@ -102,10 +102,10 @@ export function HubTableView({
                 Label
               </th>
               <th scope="col" className={cx(CELL, "hidden py-2.5 font-normal md:table-cell")}>
-                The record says
+                Record
               </th>
               <th scope="col" className={cx(CELL, "hidden py-2.5 font-normal md:table-cell")}>
-                Federal locator
+                Locator
               </th>
             </tr>
           </thead>

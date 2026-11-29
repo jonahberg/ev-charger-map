@@ -146,13 +146,16 @@ export function mediumDutyMarks(
   return { marked, fromBlanket: networks.reduce((sum, network) => sum + network.marked, 0), networks };
 }
 
-/** "medium-duty marks come from 5 networks that mark at least 80% of their sites" */
+/** "medium-duty marks come from 5 networks with 10 or more sites that mark at least 80% of them": the whole rule. */
 export function blanketLine(marks: MediumDutyMarks, rule: BlanketRule = BLANKET_RULE): string {
   const share = `${Math.round(rule.minShare * 100)}%`;
+  const sites = `${formatNumber(rule.minSites)} or more sites`;
   const count = marks.networks.length;
   const networks =
-    count === 1 ? "1 network that marks at least" : `${formatNumber(count)} networks that mark at least`;
-  return `medium-duty marks come from ${networks} ${share} of ${count === 1 ? "its" : "their"} sites`;
+    count === 1
+      ? `1 network with ${sites} that marks`
+      : `${formatNumber(count)} networks with ${sites} that mark`;
+  return `medium-duty marks come from ${networks} at least ${share} of them`;
 }
 
 // Hub by hub -----------------------------------------------------------------------

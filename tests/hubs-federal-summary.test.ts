@@ -139,10 +139,13 @@ describe("mediumDutyMarks", () => {
     const marks = mediumDutyMarks(stations);
     expect(marks.networks.map((entry) => entry.code)).toEqual(["B", "A"]);
     expect(blanketLine(marks)).toBe(
-      "medium-duty marks come from 2 networks that mark at least 80% of their sites",
+      "medium-duty marks come from 2 networks with 10 or more sites that mark at least 80% of them",
     );
     expect(blanketLine({ ...marks, networks: marks.networks.slice(0, 1) })).toBe(
-      "medium-duty marks come from 1 network that marks at least 80% of its sites",
+      "medium-duty marks come from 1 network with 10 or more sites that marks at least 80% of them",
+    );
+    expect(blanketLine(marks, { minSites: 25, minShare: 0.9 })).toBe(
+      "medium-duty marks come from 2 networks with 25 or more sites that mark at least 90% of them",
     );
   });
 });
