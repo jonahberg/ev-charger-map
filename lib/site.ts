@@ -14,8 +14,20 @@ export const SITE = {
     name: "Alternative Fuels Data Center",
     agency: "U.S. Department of Energy",
     url: "https://afdc.energy.gov/stations",
+    /** The station API's field reference, which /method quotes; checked November 2026. */
+    fieldDocs: "https://developer.nlr.gov/docs/transportation/alt-fuel-stations-v1/all/",
   },
 } as const;
+
+/** A path on this site as a full address, for the sitemap, robots.txt and JSON-LD. */
+export function absoluteUrl(path: string): string {
+  return new URL(path, SITE.url).toString();
+}
+
+/** JSON for a `<script type="application/ld+json">`, with `<` escaped so no value can close the tag. */
+export function jsonLdHtml(data: object): string {
+  return JSON.stringify(data).replace(/</g, "\\u003c");
+}
 
 export const NAV = [
   { href: "/", label: "Hubs" },

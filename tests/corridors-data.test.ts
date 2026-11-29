@@ -1,22 +1,19 @@
 /**
- * Checks on the committed corridor files (data/corridors/), against things that
- * can be reasoned about independently: published route lengths, the strategy's
- * Table 1, and where known truck charging sites sit along I-5 and I-10.
+ * Checks on the committed interstates file (data/corridors/interstates.json),
+ * against things that can be reasoned about independently: published route
+ * ends and where known truck charging sites sit along I-5 and I-10.
  */
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { gunzipSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
-import { placeSites } from "@/lib/corridors/analysis";
-import type { CorridorsFile, HubsFile, InterstatesFile, PortsFile } from "@/lib/corridors/types";
+import { locateOnRoute } from "@/lib/corridors/place";
+import type { InterstatesFile } from "@/lib/corridors/types";
 import type { Dataset } from "@/lib/data/types";
 
 const read = <T>(name: string): T =>
   JSON.parse(readFileSync(path.join(process.cwd(), "data", "corridors", name), "utf8")) as T;
 const interstates = read<InterstatesFile>("interstates.json");
-const corridors = read<CorridorsFile>("zef-corridors.json");
-const hubs = read<HubsFile>("zef-hubs.json");
-const ports = read<PortsFile>("zef-ports.json");
 const route = (id: string) => interstates.routes.find((entry) => entry.id === id)!;
 
 describe("interstate centrelines", () => {
@@ -89,48 +86,16 @@ describe("interstate centrelines", () => {
   });
 });
 
-describe("zero-emission freight corridors", () => {
-  it("measure close to Table 1 of the strategy in every phase", () => {
-    for (const phase of corridors.phases) {
-      expect(Math.abs(phase.miles - phase.strategyMiles) / phase.strategyMiles).toBeLessThan(0.03);
-    }
-  });
-
-  it("add up: each phase's new miles are its total less the phase before", () => {
-    const [p1, p2, p3, p4] = corridors.phases;
-    expect(p1.newMiles).toBe(p1.miles);
-    expect(p2.miles).toBeCloseTo(p1.miles + p2.newMiles, -1);
-    expect(p3.miles).toBeCloseTo(p2.miles + p3.newMiles, -1);
-    expect(p4.miles).toBeCloseTo(p3.miles + p4.newMiles, -1);
-  });
-
-  it("draw lines for every phase", () => {
-    for (const phase of [1, 2, 3, 4]) expect(corridors.lines.some((line) => line.phase === phase)).toBe(true);
-  });
-
-  it("have 15 hub areas in phases 1 and 2, as drawn in the federal file", () => {
-    expect(hubs.sets[0].phases).toEqual([1, 2]);
-    expect(hubs.sets[0].areas).toHaveLength(15);
-    for (const set of hubs.sets) {
-      for (const area of set.areas) {
-        for (const ring of area.rings) expect(ring[0]).toEqual(ring[ring.length - 1]);
-      }
-    }
-  });
-
-  it("list the principal ports of phases 1 and 2", () => {
-    expect(ports.ports.length).toBe(20);
-    expect(ports.ports.map((port) => port.name)).toContain("Port of Long Beach");
-  });
-});
-
 describe("known truck charging sites land where they should", () => {
   const seed = JSON.parse(
     gunzipSync(readFileSync(path.join(process.cwd(), "data", "seed", "stations.json.gz"))).toString("utf8"),
   ) as Dataset;
   const wattev = seed.stations.filter((station) => station.network === "WATT_EV");
   const at = (id: string, name: string) =>
-    placeSites(route(id), wattev).find((entry) => entry.site.name.includes(name));
+    wattev
+      .filter((station) => station.name.includes(name))
+      .map((station) => locateOnRoute(route(id), [station.lng, station.lat]))
+      .find((hit) => hit !== null) ?? undefined;
 
   it("puts WattEV San Bernardino on I-10 about 70 miles from Santa Monica", () => {
     const hit = at("i-10", "San Bernardino");

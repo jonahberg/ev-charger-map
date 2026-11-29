@@ -7,8 +7,7 @@ import { QUERY_VALUES, STATUS_NAME } from "@/lib/data/export";
 import { formatDate } from "@/lib/format";
 import { HUB_CSV_COLUMNS, HUB_QUERY_VALUES } from "@/lib/hubs/export";
 import { getCheckedDate, getHubSlugs } from "@/lib/hubs/queries";
-import { absoluteUrl } from "@/lib/seo";
-import { SITE } from "@/lib/site";
+import { absoluteUrl, SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Download the list",

@@ -1,11 +1,7 @@
 /**
- * Shapes of the committed corridor files in data/corridors/, written by
+ * The shape of data/corridors/interstates.json, written by
  * scripts/build-corridors.ts. Coordinates are [longitude, latitude] in WGS84.
  */
-
-export type Phase = 1 | 2 | 3 | 4;
-
-export const PHASES: Phase[] = [1, 2, 3, 4];
 
 export interface PlaceRef {
   name: string;
@@ -59,42 +55,4 @@ export interface RouteData {
 export interface InterstatesFile {
   built: string;
   routes: RouteData[];
-}
-
-export interface PhaseInfo {
-  phase: Phase;
-  years: string;
-  outcome: string;
-  /** Corridor miles in Table 1 of the strategy, and the share of the freight network. */
-  strategyMiles: number;
-  strategyShare: number;
-  /** Corridor miles in the federal GIS file with this phase's flag set, measured on its geometry. */
-  miles: number;
-  /** Of those, the miles first prioritised in this phase. */
-  newMiles: number;
-}
-
-export interface CorridorsFile {
-  built: string;
-  phases: PhaseInfo[];
-  /** Corridor lines by the first phase that includes them. */
-  lines: { phase: Phase; coords: [number, number][] }[];
-}
-
-export interface HubArea {
-  /** The two largest places inside, e.g. "Los Angeles and San Diego". */
-  name: string;
-  /** The outer ring first, then any holes. */
-  rings: [number, number][][];
-}
-
-export interface HubsFile {
-  built: string;
-  /** One set per federal hub file. Phases 1 and 2 share one file. */
-  sets: { phases: Phase[]; areas: HubArea[] }[];
-}
-
-export interface PortsFile {
-  built: string;
-  ports: { name: string; city: string; state: string; lng: number; lat: number }[];
 }

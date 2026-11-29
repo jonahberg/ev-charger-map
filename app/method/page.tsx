@@ -9,7 +9,6 @@ import { ACCESS_LABEL, STATUS_LABEL } from "@/lib/hubs/labels";
 import { getBlanketNetworks, getHubs } from "@/lib/hubs/queries";
 import { countHubs } from "@/lib/hubs/stats";
 import type { HubAccess, HubStatus } from "@/lib/hubs/types";
-import { AFDC_LINKS } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -151,7 +150,7 @@ export default async function MethodPage() {
               Federal station records are a cross-check here, not the source: their vehicle-class field is
               &ldquo;the maximum vehicle size that can physically access the fueling infrastructure&rdquo; and
               &ldquo;does not take into account station capacity or other considerations&rdquo; (
-              <a href={AFDC_LINKS.fieldDocs}>field reference</a>). It is blank on {blank}% of open public
+              <a href={SITE.source.fieldDocs}>field reference</a>). It is blank on {blank}% of open public
               records, so a mark does not show that a site was built for trucks.
             </p>
             {networks.length ? (

@@ -1,8 +1,8 @@
-# Freight corridor data: sources and how the files were made
+# Interstate data: sources and how the file was made
 
 Built by `scripts/build-corridors.ts` on November 27, 2026
 (`PATH=/opt/homebrew/bin:$PATH npx tsx scripts/build-corridors.ts --cache <dir>`). Downloads go to the cache
-directory, outside the repo; pages read only the four committed JSON files here. Nothing is fetched at build or
+directory, outside the repo; pages read only the committed `interstates.json` here. Nothing is fetched at build or
 request time.
 
 ## Sources
@@ -17,16 +17,6 @@ request time.
   coordinates. Each page is checked for its expected record count, and the build asserts 12,989 unique ids.
 - Acknowledgment: **Federal Highway Administration (FHWA) and the Bureau of Transportation Statistics (BTS).**
 
-### National Zero-Emission Freight Corridor Strategy GIS files
-
-- `https://driveelectric.gov/files/zef-gis-files.zip` (40.6 MB, 12 nested shapefile zips), published with the
-  strategy (March 2024).
-- Strategy figures checked against the PDF at `https://driveelectric.gov/files/zef-corridor-strategy.pdf`, Table 1:
-  12,000 / 19,000 / 37,000 / 49,000 corridor miles (23 / 36 / 72 / 94% of the NHFN) for 2024–2027 / 2027–2030 /
-  2030–2035 / 2035–2040.
-- Acknowledgment: **Joint Office of Energy and Transportation, National Zero-Emission Freight Corridor Strategy
-  (2024).**
-
 ### FHWA Interstate route log, Table 1 (main routes), "as of January 2026"
 
 - `https://www.fhwa.dot.gov/planning/national_highway_system/interstate_highway_system/routefinder/table01.cfm`.
@@ -40,20 +30,17 @@ request time.
   (Vintage 2024 estimates, incorporated places).
 - Locations: `https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2024_Gazetteer/2024_Gaz_place_national.zip`
   (internal points and land area, all places including CDPs).
-- Used for city ticks on the strip maps (places of 50,000 or more), route-end labels and hub-area names.
+- Used for the places along each route (50,000 people or more) and route-end labels.
 
 ## Files
 
 | File | What it holds |
 | --- | --- |
 | `interstates.json` | 25 interstate centrelines (`[lng, lat, mile]`), state runs, stretches carried on other routes' roads, cities, and the length reconciliation below. |
-| `zef-corridors.json` | Corridor lines by the first phase that includes them, and per-phase miles. |
-| `zef-hubs.json` | Hub areas per federal hub file (Phases 1 and 2 share one), outer ring then holes. |
-| `zef-ports.json` | The principal ports in the Phase 1–2 facilities file. |
 
 Coordinates are rounded to 4 decimals (about 11 m) and simplified with Douglas-Peucker at 0.002° (about 0.14 mi),
 far inside the 5-mile proximity test. Route mile values are measured on the 20 m source geometry before
-simplification, so simplifying does not shorten a route. Total size about 308 KB gzipped.
+simplification, so simplifying does not shorten a route.
 
 ## How the interstates were assembled
 
@@ -111,29 +98,3 @@ one of the two FHWA readings, not always the same one.
 Straight joins (no mapped road): I-70 at the Mississippi River in St. Louis (1.8 mi; the Stan Musial bridge is not
 in the NHFN), near Troy, Ill. (0.6 mi) and at Breezewood, Pa. (1.1 mi); I-77 at the West Virginia–Virginia line
 (0.5 mi); I-90 near Tomah, Wis. (0.6 mi); I-95 at the Capital Beltway (0.7 mi).
-
-## Corridor phases
-
-The Phase 4 corridor file carries all four phase flags; each segment is drawn by its first phase. Three segments
-have flags that skip a phase (`1011` twice, `0101` once); they are drawn by their first set flag. The corridor files
-are stored in USA Contiguous Equidistant Conic (ESRI:102005, GRS 1980) and are reprojected with Snyder's ellipsoidal
-inverse (checked against NHFN vertices to the service's 5-decimal rounding). They are not cut at the same places as
-the NHFN (only 6,844 of 12,951 segments pair with an NHFN record by route, state and both ends), so phase miles are
-measured on the reprojected geometry:
-
-| Phase | Years | Measured miles | Table 1 | Share of NHFN `LENGTH` total (52,065 mi) |
-| --- | --- | ---: | ---: | ---: |
-| 1 | 2024–2027 | 12,039 | 12,000 (23%) | 23.1% |
-| 2 | 2027–2030 | 18,786 | 19,000 (36%) | 36.1% |
-| 3 | 2030–2035 | 37,079 | 37,000 (72%) | 71.2% |
-| 4 | 2035–2040 | 48,547 | 49,000 (94%) | 93.2% |
-
-Phase 4 covers 94% of the network by design, which is why it sits below the NHFN total.
-
-Hubs: one multipolygon per file. Outer rings are hub areas; holes are assigned to the outer ring that contains them
-and excluded from containment tests. Phases 1 and 2 share an identical file of 15 areas; the Phase 3 file has 13
-(several Phase 1–2 areas merge into one eastern region); the Phase 4 file has 4 (the contiguous states as one area,
-Alaska, Hawaii and Puerto Rico). Areas are named after the two most populous Census places inside them.
-
-Ports: the Phase 1–2 facilities file has 23 rows of `TYPE` `Principal_Ports`; three repeat a port with no geometry
-(Los Angeles, Long Beach, Houston), leaving 20.

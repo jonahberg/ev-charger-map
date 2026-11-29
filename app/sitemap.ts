@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { ROUTE_IDS } from "@/lib/corridors/data";
 import { getCheckedDate, getHubs } from "@/lib/hubs/queries";
-import { absoluteUrl } from "@/lib/seo";
+import { absoluteUrl } from "@/lib/site";
 
 /**
  * Every page worth indexing: the fixed pages, a page per hub and a page per

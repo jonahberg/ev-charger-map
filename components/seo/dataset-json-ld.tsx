@@ -1,6 +1,5 @@
 import { getCheckedDate } from "@/lib/hubs/queries";
-import { absoluteUrl } from "@/lib/seo";
-import { SITE } from "@/lib/site";
+import { absoluteUrl, SITE } from "@/lib/site";
 import { JsonLd } from "./json-ld";
 
 /** The hub list as a schema.org Dataset, with its three downloads. Built from the site's own facts only. */
