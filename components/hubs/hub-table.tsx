@@ -75,7 +75,8 @@ export function HubTable({
       <table className="w-full border-collapse text-[0.9375rem] @max-2xl:block">
         <thead className="@max-2xl:sr-only">
           <tr className="note text-left">
-            <th scope="col" className={cx(BOARD_HEAD, "pl-5")}>
+            {/* The name is what a reader scans for, so it gets the room; the other columns wrap. */}
+            <th scope="col" className={cx(BOARD_HEAD, "pl-5 @2xl:w-[38%]")}>
               Hub
             </th>
             {near ? (
@@ -142,10 +143,7 @@ export function HubTable({
                 <Phrases text={row.chargers} />
               </td>
               {last === "federal" ? (
-                <td
-                  data-label={lastHead}
-                  className={cx(BOARD_CELL, "@2xl:pr-5 @max-2xl:col-span-2")}
-                >
+                <td data-label={lastHead} className={cx(BOARD_CELL, "@2xl:pr-5 @max-2xl:col-span-2")}>
                   <span className={cx("whitespace-nowrap", FEDERAL_TONE_CLASS[row.federal.tone])}>
                     {row.federal.label}
                   </span>
