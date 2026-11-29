@@ -5475,10 +5475,7 @@
           "truck words in the name"
         ],
         "new": false,
-        "triaged": {
-          "date": "2026-11-28",
-          "note": "Reviewed by the audit and left off the list (audit/q2_strong_untagged_reviewed.csv): heavy-truck dealer; likely truck-capable, public access unknown; Peterbilt dealer."
-        }
+        "triaged": null
       },
       {
         "id": 451781,
@@ -5583,10 +5580,7 @@
           "truck words in the name"
         ],
         "new": false,
-        "triaged": {
-          "date": "2026-11-28",
-          "note": "Reviewed by the audit and left off the list (audit/q2_strong_untagged_reviewed.csv): heavy-truck dealer; likely truck-capable, public access unknown; Kenworth dealer."
-        }
+        "triaged": null
       },
       {
         "id": 333464,

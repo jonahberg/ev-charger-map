@@ -93,5 +93,5 @@ The body lists:
 2. **Could not read**: pages and leads left unsettled, and why.
 3. **Leads left for next week.**
 
-If no research file, decision or triage entry changed, open no pull request; say so in the run's final
-message, with the could-not-read list.
+If you added no record, decision or triage entry, open no pull request; say so in the run's final message,
+with the could-not-read list.
