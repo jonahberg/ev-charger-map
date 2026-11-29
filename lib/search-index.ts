@@ -22,21 +22,49 @@ export interface SearchHub {
   confidence: Hub["confidence"];
 }
 
+/** An interstate on the Routes page, found by its number: "I-10", "i10", "interstate 10". */
+export interface SearchRoute {
+  /** URL slug, e.g. "i-10". */
+  id: string;
+  /** "I-10". */
+  name: string;
+  /** Tells apart two interstates that share a number. */
+  qualifier: string | null;
+  /** As the freight network files it, e.g. "I10". */
+  sign: string;
+}
+
 export interface SearchIndex {
   /** The list's checked date, YYYY-MM-DD. */
   checked: string;
   hubs: SearchHub[];
+  routes: SearchRoute[];
 }
 
 export function hubHref(slug: string): string {
   return `/hubs/${slug}`;
 }
 
-/** Open hubs first, then being built, then announced; by name within each. */
-export function buildSearchIndex(hubs: readonly Hub[], checked: string): SearchIndex {
+export function routeHref(id: string): string {
+  return `/routes/${id}`;
+}
+
+/** The words an interstate can be found by besides its name. */
+export function routeKeywords(route: SearchRoute): string[] {
+  const number = route.name.replace(/^I-/i, "");
+  return [route.sign, `interstate ${number}`, ...(route.qualifier ? [route.qualifier] : [])];
+}
+
+/** Open hubs first, then being built, then announced; by name within each. Routes keep their order. */
+export function buildSearchIndex(
+  hubs: readonly Hub[],
+  checked: string,
+  routes: readonly SearchRoute[] = [],
+): SearchIndex {
   const order: Record<HubStatus, number> = { open: 0, building: 1, announced: 2 };
   return {
     checked,
+    routes: routes.map(({ id, name, qualifier, sign }) => ({ id, name, qualifier, sign })),
     hubs: hubs
       .map((hub) => ({
         slug: hub.slug,
