@@ -131,6 +131,14 @@ describe("the download holds exactly the rows the page shows", () => {
   const la = findPlace(places, "los-angeles-ca");
   const fresno = findPlace(places, "fresno-ca");
 
+  it("asks for every status for every hub, so a state's whole list downloads at once", () => {
+    expect(apiParams("all", { state: "TX", operator: null, near: null }).toString()).toBe(
+      "status=open%2Cbuilding%2Cannounced&state=TX",
+    );
+    const parsed = parseHubQuery(apiParams("all", { state: null, operator: null, near: null }));
+    expect(parsed.ok && filterHubs(hubs, parsed.query)).toHaveLength(hubs.length);
+  });
+
   it("finds the places it checks", () => {
     expect(la).toMatchObject({ name: "Los Angeles", state: "CA" });
     expect(fresno).toMatchObject({ name: "Fresno", state: "CA" });

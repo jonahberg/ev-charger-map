@@ -18,7 +18,7 @@ import {
 } from "./stats";
 import type { Hub, HubChargers, HubConnector } from "./types";
 
-export type FilterId = "open" | "any-truck" | "megawatt" | "pull-through" | "building" | "announced";
+export type FilterId = "open" | "any-truck" | "megawatt" | "pull-through" | "building" | "announced" | "all";
 
 export interface HubFilter {
   id: FilterId;
@@ -28,7 +28,8 @@ export interface HubFilter {
 
 /**
  * One filter is active at a time. The first four are open hubs and the open
- * hubs with one feature; the last two are the hubs not open yet.
+ * hubs with one feature; the next two are the hubs not open yet, and the last
+ * is every hub, whatever its status.
  */
 export const HUB_FILTERS: readonly HubFilter[] = [
   { id: "open", label: "All open hubs", keep: isOpen },
@@ -37,6 +38,7 @@ export const HUB_FILTERS: readonly HubFilter[] = [
   { id: "pull-through", label: "Pull-through lanes", keep: (hub) => isOpen(hub) && hasPullThrough(hub) },
   { id: "building", label: "Being built", keep: isBuilding },
   { id: "announced", label: "Announced", keep: isAnnounced },
+  { id: "all", label: "Every hub", keep: () => true },
 ];
 
 export const DEFAULT_FILTER: FilterId = "open";
@@ -72,21 +74,29 @@ export function filterCounts(hubs: readonly Hub[]): Record<FilterId, number> {
   ) as Record<FilterId, number>;
 }
 
-/** 0 for hubs with a stated count, 1 for chargers listed without one, 2 for none listed. */
-function sizeRank(hub: Hub): number {
+/**
+ * 0 for hubs with a stated count, 1 for chargers listed without one, 2 for a
+ * hub whose sources state none but whose federal record lists some, 3 for
+ * none at all. With the count the rank is ordered by.
+ */
+function size(hub: Hub, federal: (hub: Hub) => number): { rank: number; count: number } {
   const chargers = chargerTotal(hub);
-  if (chargers.total > 0) return 0;
-  return chargers.stated ? 1 : 2;
+  if (chargers.total > 0) return { rank: 0, count: chargers.total };
+  if (chargers.stated) return { rank: 1, count: 0 };
+  const listed = federal(hub);
+  return listed > 0 ? { rank: 2, count: listed } : { rank: 3, count: 0 };
 }
 
 /**
  * Largest first by stated chargers. Hubs that list chargers without a count
- * come after every counted hub, and hubs that state none come last.
+ * come after every counted hub, then hubs whose sources state none but whose
+ * federal record the list shows in their place (`federal` gives that count, 0
+ * for none), largest first, and hubs that state none come last.
  */
-export function compareBySize(a: Hub, b: Hub): number {
-  return (
-    sizeRank(a) - sizeRank(b) || chargerTotal(b).total - chargerTotal(a).total || a.name.localeCompare(b.name)
-  );
+export function compareBySize(a: Hub, b: Hub, federal: (hub: Hub) => number = () => 0): number {
+  const first = size(a, federal);
+  const second = size(b, federal);
+  return first.rank - second.rank || second.count - first.count || a.name.localeCompare(b.name);
 }
 
 const isMegawattConnector = (connector: HubConnector | null) =>
@@ -189,25 +199,29 @@ export function federalTone(kind: FederalLabelKind): FederalTone {
 }
 
 /**
- * The front page's sentence: how many hubs are open, how many of them rest on
- * their operators' word and how many on the press, and how many federal records
- * list. `open` counts open hubs; `listed` is how many of those records list.
+ * The front page's sentence: how many hubs are open, how many of them are
+ * confirmed by their operators and how many reported in the press, and how
+ * many federal records list. "Reported" means one thing on every page: a hub
+ * that rests on press reports alone. `open` counts open hubs; `listed` is how
+ * many of those records list.
  */
 export function openingSentence(open: Count, listed: number): string {
   const n = open.total;
-  if (n === 0) return "No truck charging hub is reported open in the United States yet.";
+  if (n === 0) return "No truck charging hub is open in the United States yet.";
   const hubs = n === 1 ? "truck charging hub is" : "truck charging hubs are";
+  const confirmed =
+    open.confirmed === 0
+      ? "none confirmed by an operator"
+      : `${formatNumber(open.confirmed)} confirmed by ${open.confirmed === 1 ? "its operator" : "their operators"}`;
   const first =
     open.reported === 0
-      ? `${formatNumber(n)} ${hubs} open in the United States, by ${n === 1 ? "its operator's" : "their operators'"} account.`
-      : `${formatNumber(n)} ${hubs} reported open in the United States: ${
-          open.confirmed === 0
-            ? "none by their operators"
-            : `${formatNumber(open.confirmed)} by ${open.confirmed === 1 ? "its operator" : "their operators"}`
-        }, ${formatNumber(open.reported)} in the press.`;
+      ? `${formatNumber(n)} ${hubs} open in the United States, ${n === 1 ? "confirmed by its operator" : "each confirmed by its operator"}.`
+      : `${formatNumber(n)} ${hubs} open in the United States: ${confirmed}, ${formatNumber(open.reported)} reported in the press.`;
   const second =
     listed === 0
-      ? "Federal records list none of them."
+      ? n === 1
+        ? "Federal records do not list it."
+        : "Federal records list none of them."
       : listed >= n
         ? n === 1
           ? "Federal records list it."

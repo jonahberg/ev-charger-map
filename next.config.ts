@@ -11,7 +11,8 @@ const nextConfig: NextConfig = {
       { source: "/report", destination: "/", permanent: true },
       { source: "/map", destination: "/", permanent: true },
       { source: "/states", destination: "/", permanent: true },
-      { source: "/states/:code", destination: "/?state=:code", permanent: true },
+      // A state page showed every hub in the state, whatever its status, so it lands on "Every hub".
+      { source: "/states/:code", destination: "/?show=all&state=:code", permanent: true },
       { source: "/sites/:id", destination: "/", permanent: true },
       { source: "/corridors", destination: "/routes", permanent: true },
       { source: "/corridors/:route", destination: "/routes/:route", permanent: true },

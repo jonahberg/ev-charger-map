@@ -9,6 +9,7 @@ import { STATE_NAMES } from "../data/labels";
 import { distanceMiles, type LatLng } from "../geo/distance";
 import { DEFAULT_FILTER, FILTER_PARAM, HUB_FILTERS, isFilterId, type FilterId } from "./filter";
 import { NEAR_MILES, isPlaceSlug, type NearPlace } from "./places";
+import { HUB_STATUSES } from "./types";
 
 export const STATE_PARAM = "state";
 export const OPERATOR_PARAM = "operator";
@@ -182,7 +183,8 @@ export function operatorName(items: readonly ViewItem[], operator: string | null
 
 /**
  * The list API's query for a view, so a download holds exactly the hubs the
- * page shows. Three filters are open hubs with one feature.
+ * page shows. Three filters are open hubs with one feature; "Every hub" names
+ * every status.
  */
 export function apiParams(
   show: FilterId,
@@ -210,6 +212,9 @@ export function apiParams(
       break;
     case "announced":
       params.set("status", "announced");
+      break;
+    case "all":
+      params.set("status", HUB_STATUSES.join(","));
       break;
   }
   if (view.state) params.set("state", view.state);

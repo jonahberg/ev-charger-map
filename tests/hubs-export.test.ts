@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { federalLabels } from "@/lib/hubs/federal";
+import { federalFactsBySlug } from "@/lib/hubs/federal-detail";
 import {
   HUB_CSV_COLUMNS,
   HUB_CSV_HEADER,
@@ -256,6 +257,59 @@ describe("CSV", () => {
       federal_as_of: "2026-11-27",
       page_url: "https://example.org/hubs/example-yard-town",
     });
+  });
+
+  it("adds what the reviewed federal records say, summed, in the last four columns", () => {
+    const planned = hub({
+      status: "announced",
+      chargers: [],
+      expected: null,
+      federalReviewed: true,
+      federalIds: [20],
+    });
+    const stations = [
+      station({
+        id: 20,
+        status: "P",
+        expected: "2026-12-01",
+        vehicleClass: "HD",
+        ports: 48,
+        maxKw: 240,
+        portGroups: [{ connector: "CCS", kw: 240, count: 48 }],
+      }),
+    ];
+    const labels = federalLabels([planned], stations);
+    const facts = federalFactsBySlug([planned], stations);
+    expect(HUB_CSV_HEADER.slice(-4)).toEqual([
+      "federal_status",
+      "federal_expected",
+      "federal_chargers",
+      "federal_top_kw",
+    ]);
+    const cells = parse(hubCsvRow(planned, labels[planned.slug], meta, facts[planned.slug]));
+    expect(cells.slice(-4)).toEqual(["planned", "2026-12-01", "48", "240"]);
+    // The hub's own fields stay as its sources give them.
+    expect(row(planned, labels[planned.slug])).toMatchObject({
+      expected: "",
+      chargers: "",
+      charger_count: "",
+    });
+    expect(row(planned, labels[planned.slug])).toMatchObject({ federal_status: "", federal_chargers: "" });
+
+    const api = toApiHub(planned, labels[planned.slug], meta.base, facts[planned.slug]);
+    expect(api.federal).toMatchObject({
+      status: "planned",
+      expected: "2026-12-01",
+      chargers: 48,
+      topKw: 240,
+    });
+    expect(api.expected).toBeNull();
+    expect(api.chargers).toEqual([]);
+    const json = JSON.parse(hubsJson([planned], labels, meta, { status: "all", access: "all" }, facts));
+    expect(json.hubs[0].federal).toMatchObject({ expected: "2026-12-01", chargers: 48 });
+    const geo = JSON.parse(hubsGeoJson([planned], labels, meta, { status: "all", access: "all" }, facts));
+    expect(geo.features[0].properties.federal).toMatchObject({ status: "planned", topKw: 240 });
+    expect(hubsCsv([planned], labels, meta, facts)).toContain(",planned,2026-12-01,48,240\r\n");
   });
 
   it("leaves empty what no source says", () => {

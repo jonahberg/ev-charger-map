@@ -3,34 +3,13 @@
  * tests/hubs-words.test.ts.
  */
 import { STATE_NAMES } from "@/lib/data/labels";
-import { formatNumber, formatPower, plural } from "@/lib/format";
+import { formatNumber, formatPartialDate, formatPower, plural } from "@/lib/format";
 import type { FederalRecord } from "@/lib/hubs/federal";
 import type { FederalDetail } from "@/lib/hubs/federal-detail";
 import { STATUS_LABEL } from "@/lib/hubs/labels";
 import type { Hub, HubChargers } from "@/lib/hubs/types";
 
-const LONG_MONTHS = [
-  "January",
-  "February",
-  "March",
-  "April",
-  "May",
-  "June",
-  "July",
-  "August",
-  "September",
-  "October",
-  "November",
-  "December",
-];
-
-/** "2024-04-15" -> "April 15, 2024", "2024-05" -> "May 2024", "2026" -> "2026". */
-export function formatPartialDate(value: string): string {
-  const [year, month, day] = value.split("-").map(Number);
-  if (!month) return String(year);
-  if (!day) return `${LONG_MONTHS[month - 1]} ${year}`;
-  return `${LONG_MONTHS[month - 1]} ${day}, ${year}`;
-}
+export { formatPartialDate };
 
 /** "a" or "an" before a word, by its first letter. */
 export function article(word: string): "A" | "An" {

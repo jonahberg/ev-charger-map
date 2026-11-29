@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { HubBoard, HubBoardFromUrl } from "@/components/hubs/hub-board";
 import { Page, PageHeader } from "@/components/page";
+import { withTerms } from "@/components/shell/term";
 import { buttonClass } from "@/components/ui/button";
 import { getBoard } from "./data";
 
@@ -12,7 +13,8 @@ export default async function HubsPage() {
     <Page>
       <PageHeader
         title="Where electric trucks can charge"
-        lede={sentence}
+        // "Reported" first appears here, so it links to its line on /method here.
+        lede={withTerms(sentence, new Set())}
         actions={
           <>
             <Link href="/download" className={buttonClass("outline")}>

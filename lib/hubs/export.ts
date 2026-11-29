@@ -8,6 +8,7 @@ import { STATE_NAMES } from "../data/labels";
 import { STATUS_NAME, csvField, csvNumber, csvText, type StatusName } from "../data/export";
 import type { VehicleClass } from "../data/types";
 import type { FederalLabel, FederalLabelKind } from "./federal";
+import type { FederalFacts } from "./federal-detail";
 import { stationUrl } from "./federal-summary";
 import { ACCESS_LABEL, CONNECTOR_LABEL } from "./labels";
 import { isPlaceSlug, type NearPlace } from "./places";
@@ -173,6 +174,15 @@ export interface ApiFederal {
   label: string;
   /** How it differs, e.g. "Lists 24 ports"; null otherwise. */
   detail: string | null;
+  /**
+   * What the reviewed records say, summed; each is null when no reviewed record is in the snapshot.
+   * `status`: each record's status once, joined with "; ". `expected`: the latest date a planned
+   * record gives, YYYY-MM-DD. `chargers`: fast ports. `topKw`: the highest power, in kW.
+   */
+  status: string | null;
+  expected: string | null;
+  chargers: number | null;
+  topKw: number | null;
   /** The reviewed records, or for a possible match the unreviewed records nearby. */
   records: ApiFederalRecord[];
 }
@@ -198,11 +208,15 @@ export function hubPageUrl(base: string, slug: string): string {
   return `${base}/hubs/${slug}`;
 }
 
-export function toApiFederal(label: FederalLabel): ApiFederal {
+export function toApiFederal(label: FederalLabel, facts: FederalFacts | null = null): ApiFederal {
   return {
     kind: label.kind,
     label: label.label,
     detail: label.detail,
+    status: facts?.status ?? null,
+    expected: facts?.expected ?? null,
+    chargers: facts?.chargers ?? null,
+    topKw: facts?.topKw ?? null,
     records: label.records.map((record) => ({
       id: record.id,
       name: record.name,
@@ -223,9 +237,19 @@ function published(hub: Hub): Omit<Hub, "notes"> {
   return copy as Omit<Hub, "notes">;
 }
 
-export function toApiHub(hub: Hub, label: FederalLabel, base: string): ApiHub {
-  return { ...published(hub), url: hubPageUrl(base, hub.slug), federal: toApiFederal(label) };
+export function toApiHub(
+  hub: Hub,
+  label: FederalLabel,
+  base: string,
+  facts: FederalFacts | null = null,
+): ApiHub {
+  return { ...published(hub), url: hubPageUrl(base, hub.slug), federal: toApiFederal(label, facts) };
 }
+
+/** What each hub's reviewed records say, summed, keyed by slug (see `federalFactsBySlug`). */
+export type FactsBySlug = Record<string, FederalFacts>;
+
+const factsFor = (facts: FactsBySlug, hub: Hub) => facts[hub.slug] ?? null;
 
 /** The label a hub gets when none was computed for it. */
 export const UNLABELED: FederalLabel = {
@@ -244,13 +268,14 @@ export function hubsJson(
   labels: Record<string, FederalLabel>,
   meta: HubPayloadMeta,
   query: HubQuery,
+  facts: FactsBySlug = {},
 ): string {
   return JSON.stringify({
     checked: meta.checked,
     federalAsOf: meta.federalAsOf,
     query,
     count: hubs.length,
-    hubs: hubs.map((hub) => toApiHub(hub, labelFor(labels, hub), meta.base)),
+    hubs: hubs.map((hub) => toApiHub(hub, labelFor(labels, hub), meta.base, factsFor(facts, hub))),
   });
 }
 
@@ -265,8 +290,13 @@ export interface HubFeature {
 }
 
 /** One hub as a GeoJSON Feature: longitude first, no lat or lng in its properties. */
-export function hubFeature(hub: Hub, label: FederalLabel, base: string): HubFeature {
-  const { lat, lng, ...properties } = toApiHub(hub, label, base);
+export function hubFeature(
+  hub: Hub,
+  label: FederalLabel,
+  base: string,
+  facts: FederalFacts | null = null,
+): HubFeature {
+  const { lat, lng, ...properties } = toApiHub(hub, label, base, facts);
   return {
     type: "Feature",
     id: hub.slug,
@@ -280,6 +310,7 @@ export function hubsGeoJson(
   labels: Record<string, FederalLabel>,
   meta: HubPayloadMeta,
   query: HubQuery,
+  facts: FactsBySlug = {},
 ): string {
   return JSON.stringify({
     type: "FeatureCollection",
@@ -287,7 +318,7 @@ export function hubsGeoJson(
     federalAsOf: meta.federalAsOf,
     query,
     count: hubs.length,
-    features: hubs.map((hub) => hubFeature(hub, labelFor(labels, hub), meta.base)),
+    features: hubs.map((hub) => hubFeature(hub, labelFor(labels, hub), meta.base, factsFor(facts, hub))),
   });
 }
 
@@ -315,6 +346,8 @@ interface CsvRow {
   hub: Hub;
   label: FederalLabel;
   meta: HubPayloadMeta;
+  /** What its reviewed federal records say, summed; null when none is in the snapshot. */
+  facts: FederalFacts | null;
 }
 
 type CsvValue =
@@ -472,6 +505,28 @@ export const HUB_CSV_COLUMNS: readonly HubCsvColumn[] = [
     meaning: "The hub's page on this site.",
     cell: ({ hub, meta }) => text(hubPageUrl(meta.base, hub.slug)),
   },
+  {
+    name: "federal_status",
+    meaning:
+      "What the reviewed federal records give as status: open, planned or temporarily_unavailable, separated by semicolons.",
+    cell: ({ facts }) => text(facts?.status ?? null),
+  },
+  {
+    name: "federal_expected",
+    meaning:
+      "When a planned federal record expects the site to open, YYYY-MM-DD: the record's date, not the operator's.",
+    cell: ({ facts }) => text(facts?.expected ?? null),
+  },
+  {
+    name: "federal_chargers",
+    meaning: "The fast-charging ports the reviewed federal records list, added up.",
+    cell: ({ facts }) => number(facts?.chargers ?? null),
+  },
+  {
+    name: "federal_top_kw",
+    meaning: "The highest power the reviewed federal records give, in kW.",
+    cell: ({ facts }) => number(facts?.topKw ?? null),
+  },
 ];
 
 export const HUB_CSV_HEADER: readonly string[] = HUB_CSV_COLUMNS.map((column) => column.name);
@@ -482,8 +537,13 @@ function cell(value: CsvValue): string {
   return csvText(value.value);
 }
 
-export function hubCsvRow(hub: Hub, label: FederalLabel, meta: HubPayloadMeta): string {
-  return HUB_CSV_COLUMNS.map((column) => cell(column.cell({ hub, label, meta }))).join(",");
+export function hubCsvRow(
+  hub: Hub,
+  label: FederalLabel,
+  meta: HubPayloadMeta,
+  facts: FederalFacts | null = null,
+): string {
+  return HUB_CSV_COLUMNS.map((column) => cell(column.cell({ hub, label, meta, facts }))).join(",");
 }
 
 /**
@@ -495,7 +555,11 @@ export function hubsCsv(
   hubs: readonly Hub[],
   labels: Record<string, FederalLabel>,
   meta: HubPayloadMeta,
+  facts: FactsBySlug = {},
 ): string {
-  const lines = [HUB_CSV_HEADER.join(","), ...hubs.map((hub) => hubCsvRow(hub, labelFor(labels, hub), meta))];
+  const lines = [
+    HUB_CSV_HEADER.join(","),
+    ...hubs.map((hub) => hubCsvRow(hub, labelFor(labels, hub), meta, factsFor(facts, hub))),
+  ];
   return `﻿${lines.join("\r\n")}\r\n`;
 }

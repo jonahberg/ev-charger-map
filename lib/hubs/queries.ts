@@ -4,6 +4,7 @@ import { networkName } from "@/lib/data/labels";
 import { loadDataset } from "@/lib/data/load";
 import { DATASET_TAG } from "@/lib/data/queries";
 import { federalLabels, type FederalLabel } from "./federal";
+import { federalFactsBySlug, type FederalFacts } from "./federal-detail";
 import { mediumDutyMarks } from "./federal-summary";
 import { loadHubList } from "./load";
 import type { Hub } from "./types";
@@ -51,15 +52,22 @@ export interface FederalCheck {
   date: string;
   /** Every hub's federal label, keyed by slug. */
   labels: Record<string, FederalLabel>;
+  /** What each hub's reviewed records say, summed, keyed by slug; only hubs with a reviewed record in the snapshot. */
+  facts: Record<string, FederalFacts>;
 }
 
-/** Every hub's federal label, computed from the current snapshot. */
+/** Every hub's federal label and facts, computed from the current snapshot. */
 export async function getFederalCheck(): Promise<FederalCheck> {
   "use cache";
   cacheLife("hours");
   cacheTag(HUBS_TAG, DATASET_TAG);
   const dataset = await loadDataset();
-  return { date: dataset.date, labels: federalLabels(loadHubList().hubs, dataset.stations) };
+  const { hubs } = loadHubList();
+  return {
+    date: dataset.date,
+    labels: federalLabels(hubs, dataset.stations),
+    facts: federalFactsBySlug(hubs, dataset.stations),
+  };
 }
 
 /** One hub's federal label, or null for an unknown slug. */

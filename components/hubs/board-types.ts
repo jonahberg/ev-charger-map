@@ -16,12 +16,22 @@ export interface BoardRow {
   reported: boolean;
   /** Who can use it, in the site's words. */
   access: string;
-  /** "54 CCS, 6 megawatt, up to 1.2 MW". */
+  /** "54 CCS, 6 megawatt, up to 1.2 MW", from its sources. */
   chargers: string;
+  /**
+   * For a hub not open yet whose sources state no chargers, what its reviewed federal record lists:
+   * "48 CCS at 240 kW". Shown in place of `chargers`, marked as the record's. Null otherwise.
+   */
+  federalChargers: string | null;
   /** The federal label, and how a record differs when it does. */
   federal: { label: string; detail: string | null; tone: FederalTone };
   /** When the operator expects it to open, in its own words. */
   expected: string | null;
+  /**
+   * For a hub not open yet whose sources give no date, the date its reviewed planned federal record
+   * gives: "December 1, 2026". Shown in place of `expected`, marked as the record's. Null otherwise.
+   */
+  federalExpected: string | null;
   /** The year it opened, when a source says. */
   openedYear: number | null;
   /** The filters that keep it. */

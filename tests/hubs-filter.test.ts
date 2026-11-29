@@ -7,6 +7,7 @@ import {
   filterCounts,
   filterHref,
   filtersOf,
+  HUB_FILTERS,
   openingSentence,
   parseFilter,
 } from "@/lib/hubs/filter";
@@ -26,7 +27,7 @@ describe("filters", () => {
     hub({ slug: "e", status: "announced", pullThrough: 6 }),
   ];
 
-  it("counts the feature filters among open hubs only", () => {
+  it("counts the feature filters among open hubs only, and every hub last", () => {
     expect(filterCounts(list)).toEqual({
       open: 3,
       "any-truck": 1,
@@ -34,12 +35,14 @@ describe("filters", () => {
       "pull-through": 2,
       building: 1,
       announced: 1,
+      all: 5,
     });
+    expect(HUB_FILTERS.at(-1)).toMatchObject({ id: "all", label: "Every hub" });
   });
 
   it("lists the filters that keep a hub", () => {
-    expect(filtersOf(list[0])).toEqual(["open", "any-truck", "megawatt"]);
-    expect(filtersOf(list[3])).toEqual(["building"]);
+    expect(filtersOf(list[0])).toEqual(["open", "any-truck", "megawatt", "all"]);
+    expect(filtersOf(list[3])).toEqual(["building", "all"]);
   });
 
   it("reads the filter from the URL and falls back to all open hubs", () => {
@@ -74,6 +77,24 @@ describe("compareBySize", () => {
       "big",
       "small",
       "uncounted",
+      "none",
+    ]);
+  });
+
+  it("puts hubs shown with their federal record's chargers after every hub whose sources state some", () => {
+    const hubs = [
+      hub({ slug: "none", name: "None", chargers: [] }),
+      hub({ slug: "record-small", name: "Record small", chargers: [], status: "announced" }),
+      hub({ slug: "uncounted", name: "Uncounted", chargers: [{ count: null, connector: "MCS", kw: null }] }),
+      hub({ slug: "record-big", name: "Record big", chargers: [], status: "announced" }),
+      hub({ slug: "small", name: "Small", chargers: [{ count: 4, connector: null, kw: 400 }] }),
+    ];
+    const federal = (entry: { slug: string }) => ({ "record-small": 36, "record-big": 108 })[entry.slug] ?? 0;
+    expect([...hubs].sort((a, b) => compareBySize(a, b, federal)).map((entry) => entry.slug)).toEqual([
+      "small",
+      "uncounted",
+      "record-big",
+      "record-small",
       "none",
     ]);
   });
@@ -157,25 +178,43 @@ describe("federal words", () => {
 });
 
 describe("openingSentence", () => {
-  it("splits open hubs between operators and the press", () => {
-    expect(openingSentence({ total: 23, confirmed: 17, reported: 6 }, 9)).toBe(
-      "23 truck charging hubs are reported open in the United States: 17 by their operators, 6 in the press. Federal records list 9 of them.",
+  it("splits open hubs between those confirmed by their operators and those reported in the press", () => {
+    expect(openingSentence({ total: 32, confirmed: 24, reported: 8 }, 14)).toBe(
+      "32 truck charging hubs are open in the United States: 24 confirmed by their operators, 8 reported in the press. Federal records list 14 of them.",
     );
   });
 
-  it("drops the press when no open hub rests on it", () => {
+  it("says each is confirmed when no open hub rests on the press", () => {
     expect(openingSentence({ total: 12, confirmed: 12, reported: 0 }, 0)).toBe(
-      "12 truck charging hubs are open in the United States, by their operators' account. Federal records list none of them.",
+      "12 truck charging hubs are open in the United States, each confirmed by its operator. Federal records list none of them.",
     );
   });
 
-  it("handles one hub and full coverage", () => {
+  it("handles no hub, one hub, none confirmed and full coverage", () => {
+    expect(openingSentence({ total: 0, confirmed: 0, reported: 0 }, 0)).toBe(
+      "No truck charging hub is open in the United States yet.",
+    );
     expect(openingSentence({ total: 1, confirmed: 1, reported: 0 }, 1)).toBe(
-      "1 truck charging hub is open in the United States, by its operator's account. Federal records list it.",
+      "1 truck charging hub is open in the United States, confirmed by its operator. Federal records list it.",
+    );
+    expect(openingSentence({ total: 1, confirmed: 0, reported: 1 }, 0)).toBe(
+      "1 truck charging hub is open in the United States: none confirmed by an operator, 1 reported in the press. Federal records do not list it.",
     );
     expect(openingSentence({ total: 3, confirmed: 1, reported: 2 }, 3)).toBe(
-      "3 truck charging hubs are reported open in the United States: 1 by its operator, 2 in the press. Federal records list all of them.",
+      "3 truck charging hubs are open in the United States: 1 confirmed by its operator, 2 reported in the press. Federal records list all of them.",
     );
+  });
+
+  it("uses reported only for hubs that rest on the press", () => {
+    for (const count of [
+      { total: 32, confirmed: 24, reported: 8 },
+      { total: 12, confirmed: 12, reported: 0 },
+      { total: 0, confirmed: 0, reported: 0 },
+    ]) {
+      const text = openingSentence(count, 3);
+      expect(text).not.toMatch(/reported open/);
+      expect(text.match(/reported/g)?.length ?? 0).toBe(count.reported ? 1 : 0);
+    }
   });
 
   it("stays within the 30-word opening", () => {

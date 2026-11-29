@@ -1,7 +1,7 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import { Button } from "@/components/ui/button";
 import {
   Select,
@@ -68,6 +68,38 @@ function useNearPlace(slug: string | null): PlaceState {
   if (!found || found.slug !== slug) return { status: "loading", place: null };
   if (found.place) return { status: "found", place: found.place };
   return { status: found.failed ? "failed" : "unknown", place: null };
+}
+
+type Edges = "start" | "end" | "both";
+
+/* An alpha mask, not a color: it fades the chips themselves toward an edge with more of them past it. */
+const FADE: Record<Edges, string> = {
+  end: "max-sm:[mask-image:linear-gradient(to_right,black_calc(100%-3rem),transparent)]",
+  start: "max-sm:[mask-image:linear-gradient(to_left,black_calc(100%-3rem),transparent)]",
+  both: "max-sm:[mask-image:linear-gradient(to_right,transparent,black_3rem,black_calc(100%-3rem),transparent)]",
+};
+
+/**
+ * Which edges of the sideways-scrolling row `ref` holds have more past them.
+ * It starts at "end", what a phone sees before the page runs, and clears where
+ * the row does not scroll or has reached that end. Call `measure` on scroll.
+ */
+function useScrollFade(ref: RefObject<HTMLElement | null>) {
+  const [edges, setEdges] = useState<Edges | null>("end");
+  const measure = useCallback(() => {
+    const row = ref.current;
+    if (!row) return;
+    const more = row.scrollWidth - row.clientWidth;
+    const start = more > 1 && row.scrollLeft > 1;
+    const end = more > 1 && row.scrollLeft < more - 1;
+    setEdges(start && end ? "both" : start ? "start" : end ? "end" : null);
+  }, [ref]);
+  useEffect(() => {
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, [measure]);
+  return { edges, measure };
 }
 
 /** Native history updates sync with useSearchParams, so the board follows the URL. */
@@ -152,6 +184,8 @@ export function HubBoard({ rows, view = EMPTY_VIEW }: { rows: BoardRow[]; view?:
     const chip = pressed.getBoundingClientRect();
     if (chip.left < box.left || chip.right > box.right) row.scrollLeft += chip.left - box.left - 20;
   }, [show]);
+  const chipRow = useRef<HTMLDivElement>(null);
+  const fade = useScrollFade(chipRow);
 
   const shown = useMemo(
     () => (placeMissing ? [] : narrow(rows, scope, show)),
@@ -184,8 +218,14 @@ export function HubBoard({ rows, view = EMPTY_VIEW }: { rows: BoardRow[]; view?:
           aria-label="Show"
           value={[show]}
           deselectable={false}
-          // On a phone the chips scroll sideways, so the list starts on the first screen.
-          className="max-sm:-mx-5 max-sm:flex-nowrap max-sm:overflow-x-auto max-sm:px-5 max-sm:[scrollbar-width:none]"
+          ref={chipRow}
+          onScroll={fade.measure}
+          // On a phone the chips scroll sideways, so the list starts on the first screen; a fade at an edge
+          // says more chips lie that way.
+          className={cx(
+            "max-sm:-mx-5 max-sm:flex-nowrap max-sm:overflow-x-auto max-sm:px-5 max-sm:[scrollbar-width:none]",
+            fade.edges && FADE[fade.edges],
+          )}
           onValueChange={(value) => {
             const next = value[0];
             if (isFilterId(next) && next !== show) go({ ...view, show: next });
@@ -260,6 +300,7 @@ export function HubBoard({ rows, view = EMPTY_VIEW }: { rows: BoardRow[]; view?:
             last={show === "building" || show === "announced" ? "expected" : "federal"}
             near={placeName}
             empty={empty}
+            withStatus={show === "all"}
           />
         </div>
         <div className="flex min-w-0 flex-col gap-4 lg:col-start-1 lg:row-start-1">

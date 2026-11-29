@@ -27,6 +27,14 @@ export function formatDate(iso: string, style: "short" | "long" = "short"): stri
   return `${names[month - 1]} ${day}, ${year}`;
 }
 
+/** "2024-04-15" -> "April 15, 2024", "2024-05" -> "May 2024", "2026" -> "2026". */
+export function formatPartialDate(value: string): string {
+  const [year, month, day] = value.split("-").map(Number);
+  if (!month) return String(year);
+  if (!day) return `${LONG_MONTHS[month - 1]} ${year}`;
+  return `${LONG_MONTHS[month - 1]} ${day}, ${year}`;
+}
+
 /** 1200 -> "1.2 MW", 360 -> "360 kW", 0 -> "Not reported". */
 export function formatPower(kw: number): string {
   if (!kw) return "Not reported";

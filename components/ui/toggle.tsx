@@ -18,7 +18,7 @@ const ITEM: Record<Variant, string> = {
   joined:
     "h-8 border-l border-line-strong px-2.5 text-sm whitespace-nowrap text-ink-2 first:border-l-0 hover:text-ink data-pressed:bg-ink data-pressed:text-paper",
   chips:
-    "inline-flex h-11 items-center gap-2.5 border border-line-strong bg-panel px-3.5 text-[0.9375rem] whitespace-nowrap text-ink hover:border-ink-3 data-pressed:border-ink data-pressed:bg-ink data-pressed:font-semibold data-pressed:text-paper",
+    "inline-flex h-11 items-center gap-2 border border-line-strong bg-panel px-3 text-[0.9375rem] whitespace-nowrap text-ink hover:border-ink-3 data-pressed:border-ink data-pressed:bg-ink data-pressed:font-semibold data-pressed:text-paper",
 };
 
 /**
