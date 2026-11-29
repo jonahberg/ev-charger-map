@@ -3,7 +3,11 @@ import { CopyButton } from "@/components/ui/copy-button";
 
 export const CODE = "font-mono text-[0.875em]";
 
-/** One endpoint: its path, a few words on what it returns, and an example request to copy. */
+/**
+ * One endpoint: its path, a few words on what it returns, and an example
+ * request to copy. The example wraps, breaking a long address anywhere, so it
+ * is readable whole at any width.
+ */
 export function Endpoint({
   path,
   children,
@@ -20,7 +24,7 @@ export function Endpoint({
       </h3>
       <p className="mt-1 text-ink-2">{children}</p>
       <div className="mt-2.5 flex items-start gap-3 border border-line-strong bg-paper py-2.5 pr-2.5 pl-3.5">
-        <code className="block min-w-0 flex-1 overflow-x-auto pt-1 pb-1 font-mono text-sm whitespace-nowrap">
+        <code className="block min-w-0 flex-1 py-1 font-mono text-sm [overflow-wrap:anywhere]">
           {example}
         </code>
         <CopyButton text={example} label={`Copy the example request for ${path}`} />

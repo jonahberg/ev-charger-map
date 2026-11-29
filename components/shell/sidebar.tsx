@@ -47,7 +47,7 @@ export function Sidebar() {
             <svg
               aria-hidden
               viewBox="0 0 16 16"
-              className="size-4 shrink-0"
+              className="size-4 shrink-0 max-sm:hidden"
               fill="none"
               stroke="currentColor"
               strokeWidth="1.5"

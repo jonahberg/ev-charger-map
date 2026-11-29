@@ -1,14 +1,17 @@
 import Link from "next/link";
-import { getSummary } from "@/lib/data/queries";
 import { formatDate } from "@/lib/format";
 import { getCheckedDate } from "@/lib/hubs/queries";
 import { SITE } from "@/lib/site";
 
 const LINK = "underline decoration-line-strong hover:text-ink hover:decoration-ink";
 
-/** Who made it, where the facts come from and how fresh they are, and where to go next. */
+/**
+ * Who made it, where the data comes from, and where to go next. A page shows
+ * one date: the list's checked date, which the sidebar carries from `lg` up;
+ * below that the sidebar is a bar without it, so the footer carries it there.
+ */
 export async function SiteFooter() {
-  const [summary, checked] = await Promise.all([getSummary(), getCheckedDate()]);
+  const checked = await getCheckedDate();
 
   return (
     <footer className="mt-16 w-full max-w-[86rem] px-5 sm:px-8 print:mt-10">
@@ -30,19 +33,18 @@ export async function SiteFooter() {
             Source
           </h2>
           <p className="mt-3 max-w-[44ch]">
-            Hubs read from their operators, checked{" "}
-            <time dateTime={checked} className="num text-ink">
-              {formatDate(checked, "long")}
-            </time>
-            . Federal station records from the {SITE.source.agency}&rsquo;s{" "}
+            Each hub comes from the public sources linked on its page, and federal station records from the{" "}
+            {SITE.source.agency}&rsquo;s{" "}
             <a href={SITE.source.url} className={LINK}>
               {SITE.source.name}
             </a>
-            , as of{" "}
-            <time dateTime={summary.date} className="num text-ink">
-              {formatDate(summary.date, "long")}
-            </time>
             .
+          </p>
+          <p className="mt-2 lg:hidden">
+            Checked{" "}
+            <time dateTime={checked} className="num text-ink">
+              {formatDate(checked, "long")}
+            </time>
           </p>
         </section>
         <nav aria-labelledby="footer-more" className="print:hidden">
