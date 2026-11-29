@@ -1,16 +1,52 @@
 import type { Metadata } from "next";
-import { Page, PageHeader } from "@/components/page";
+import { Suspense } from "react";
+import { Figure } from "@/components/federal/figure";
+import { HubTable, HubTableView } from "@/components/federal/hub-table";
+import { Card, CardTitle, Page, PageHeader } from "@/components/page";
+import { getFederalPage } from "./data";
 
-export const metadata: Metadata = { title: "Federal record check" };
+const TITLE = "What federal records miss about truck charging";
 
-/** Placeholder: what federal records list, mark wrongly or miss, hub by hub. */
-export default function FederalRecordsPage() {
+export async function generateMetadata(): Promise<Metadata> {
+  const page = await getFederalPage();
+  return {
+    title: TITLE,
+    description: page.lede,
+    alternates: { canonical: "/federal-records" },
+  };
+}
+
+/** For a reader who relies on the federal station locator: what it lists, marks wrongly or misses, hub by hub. */
+export default async function FederalRecordsPage() {
+  const page = await getFederalPage();
+  const table = { rows: page.rows, filters: page.filters, total: page.open };
+
   return (
     <Page>
-      <PageHeader
-        title="Federal record check"
-        lede="How each hub on the list appears in federal station records."
-      />
+      <PageHeader title={TITLE} lede={page.lede} />
+
+      <div className="grid gap-4 md:grid-cols-3">
+        <Figure value={page.listed} of={page.open} tone="hd">
+          open hubs appear in federal records
+        </Figure>
+        <Figure value={page.marked.withSign} of={page.marked.marked}>
+          sites marked for trucks show any sign of serving them
+        </Figure>
+        <Figure
+          value={page.mediumDuty.fromBlanket}
+          of={page.mediumDuty.marked}
+          note={page.mediumDuty.networks.length ? page.mediumDuty.networks.join(", ") : undefined}
+        >
+          {page.mediumDuty.line}
+        </Figure>
+      </div>
+
+      <Card className="pt-5 pb-1" id="hubs">
+        <CardTitle title="Hub by hub" className="mb-4 px-5" />
+        <Suspense fallback={<HubTableView {...table} />}>
+          <HubTable {...table} />
+        </Suspense>
+      </Card>
     </Page>
   );
 }
