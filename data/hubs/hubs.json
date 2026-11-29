@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-29T17:16:08.794Z",
+  "generated": "2026-11-29T19:32:20.673Z",
   "hubs": [
     {
       "slug": "forum-mobility-fm-phoenix",
@@ -464,7 +464,18 @@
       "expected": null,
       "access": "any-truck",
       "accessNote": "earmarked for the establishment of a publicly accessible, multi-class electric vehicle charging facility on a 127-acre parcel of land in Riverside County, California, near the state line with Arizona",
-      "chargers": [],
+      "chargers": [
+        {
+          "count": 30,
+          "connector": "CCS",
+          "kw": null
+        },
+        {
+          "count": 6,
+          "connector": "MCS",
+          "kw": null
+        }
+      ],
       "pullThrough": null,
       "trailerNote": null,
       "sources": [

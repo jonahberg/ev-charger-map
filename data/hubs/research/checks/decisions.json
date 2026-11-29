@@ -360,9 +360,21 @@
   "wattev-blythe": {
     "set": {
       "name": "WattEV Blythe",
-      "operator": "WattEV"
+      "operator": "WattEV",
+      "chargers": [
+        {
+          "count": 30,
+          "connector": "CCS",
+          "kw": null
+        },
+        {
+          "count": 6,
+          "connector": "MCS",
+          "kw": null
+        }
+      ]
     },
-    "note": "Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
+    "note": "Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is. | Decision, Nov 29 2026: chargers are the planned full build from WattEV's Jan 26, 2024 release (\"30 CCS chargers ... six MCS chargers\"), already among the record's sources."
   },
   "wattev-fresno": {
     "set": {

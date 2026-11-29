@@ -1558,7 +1558,7 @@
     "federalIds": [
       347219
     ],
-    "note": "347219 \"WattEV - Blythe\", 2100 E Donlon St, status P, HD, 36 CCS 240 kW, expected 2024-12 (stale). 2.8 km from the record's city-centre pin. Greenlane Blythe (index 18) is a separate site ~9 km west. | Access from the operator's site-specific words above. Address and coordinates come only from federal record 347219 \"WattEV - Blythe\", 2100 E Donlon St (planned, expected 2024-12, stale); the operator page says \"Address to be announced.\" Use them only if federal-sourced pins are acceptable; otherwise show no pin. Pin is the city centre the operator page uses for every site without an address (no street on the page). | Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is.",
+    "note": "347219 \"WattEV - Blythe\", 2100 E Donlon St, status P, HD, 36 CCS 240 kW, expected 2024-12 (stale). 2.8 km from the record's city-centre pin. Greenlane Blythe (index 18) is a separate site ~9 km west. | Access from the operator's site-specific words above. Address and coordinates come only from federal record 347219 \"WattEV - Blythe\", 2100 E Donlon St (planned, expected 2024-12, stale); the operator page says \"Address to be announced.\" Use them only if federal-sourced pins are acceptable; otherwise show no pin. Pin is the city centre the operator page uses for every site without an address (no street on the page). | Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is. | Decision, Nov 29 2026: chargers are the planned full build from WattEV's Jan 26, 2024 release (\"30 CCS chargers ... six MCS chargers\"), already among the record's sources.",
     "set": {
       "coordsFrom": null,
       "status": "announced",
@@ -1568,7 +1568,19 @@
       "lat": null,
       "lng": null,
       "name": "WattEV Blythe",
-      "operator": "WattEV"
+      "operator": "WattEV",
+      "chargers": [
+        {
+          "count": 30,
+          "connector": "CCS",
+          "kw": null
+        },
+        {
+          "count": 6,
+          "connector": "MCS",
+          "kw": null
+        }
+      ]
     }
   },
   "wattev-fresno": {
