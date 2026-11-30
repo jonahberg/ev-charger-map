@@ -104,7 +104,36 @@
     "472103": {
       "date": "2026-11-28",
       "note": "Reviewed by the audit and left off the list (audit/q2_strong_untagged_reviewed.csv): truck-stop location; record says LD."
+    },
+    "235541": {
+      "date": "2026-11-30",
+      "note": "Car-class public chargers at a Peterbilt dealer (2 CCS stalls up to 120 kW, weekday dealer hours); the page states no provision for trucks. Left off. Opened https://dcfctracker.com/stations/235541 (no operator page found)."
+    },
+    "367603": {
+      "date": "2026-11-30",
+      "note": "Travel plaza with 2 CCS stalls up to 150 kW; the page states no heavy-duty provision or truck parking. Left off. Opened https://dcfctracker.com/stations/367603 (no operator page found)."
+    },
+    "429748": {
+      "date": "2026-11-30",
+      "note": "Truck dealer site; listing shows CCS connectors at 50 kW and no mention of trucks or who may use it. Left off. Opened https://www.openchargemap.org/poi/details/468150 (no operator page opened)."
     }
   },
-  "calstart": {}
+  "calstart": {
+    "6873da1050312cc2": {
+      "date": "2026-11-30",
+      "note": "Wheeler Ridge (TA): the host's own page lists no electric charging, only 'Electric Svc' under truck maintenance. Nothing to add. Opened https://www.ta-petro.com/location/ca/ta-wheeler-ridge/."
+    },
+    "3d0cb4db123148ec": {
+      "date": "2026-11-30",
+      "note": "Barstow: the host's own page lists no electric charging, only 'Electric Svc' under truck maintenance. Nothing to add. Opened https://www.ta-petro.com/location/ca/ta-barstow/."
+    },
+    "0ac29fb24d558116": {
+      "date": "2026-11-30",
+      "note": "Coachella: the host's own page lists no electric charging, only 'Electric Svc' under truck maintenance. Nothing to add. Opened https://www.ta-petro.com/location/ca/ta-coachella/."
+    },
+    "fef8a0fd82ce29c6": {
+      "date": "2026-11-30",
+      "note": "Wheeler Ridge (Petro): the host's own page lists no electric charging, only 'Electric Svc' under truck maintenance. Nothing to add. Opened https://www.ta-petro.com/location/ca/petro-wheeler-ridge/."
+    }
+  }
 }
