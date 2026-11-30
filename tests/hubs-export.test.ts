@@ -4,6 +4,7 @@ import {
   HUB_CSV_COLUMNS,
   HUB_CSV_HEADER,
   chargersText,
+  fileSentence,
   filterHubs,
   hubCsvRow,
   hubFeature,
@@ -391,5 +392,30 @@ describe("charger and pull-through words", () => {
     expect(pullThroughText(true)).toBe("yes");
     expect(pullThroughText(false)).toBe("no");
     expect(pullThroughText(null)).toBeNull();
+  });
+});
+
+describe("fileSentence", () => {
+  const count = (total: number, reported = 0) => ({ total, confirmed: total - reported, reported });
+
+  it("says how many hubs each file holds, how many are reported, and each status", () => {
+    const counts = { all: count(68, 8), open: count(32, 8), building: count(8), announced: count(28) };
+    const text = fileSentence(counts);
+    expect(text).toBe(
+      "Each file holds all 68 hubs, 8 of them reported: 32 open, 8 being built and 28 announced.",
+    );
+    expect(text.split(/\s+/).length).toBeLessThanOrEqual(30);
+  });
+
+  it("reads right at the edges", () => {
+    expect(fileSentence({ all: count(0), open: count(0), building: count(0), announced: count(0) })).toBe(
+      "The list holds no hub yet.",
+    );
+    expect(fileSentence({ all: count(1), open: count(1), building: count(0), announced: count(0) })).toBe(
+      "Each file holds the one hub: 1 open.",
+    );
+    expect(fileSentence({ all: count(5), open: count(0), building: count(2), announced: count(3) })).toBe(
+      "Each file holds all 5 hubs: 2 being built and 3 announced.",
+    );
   });
 });

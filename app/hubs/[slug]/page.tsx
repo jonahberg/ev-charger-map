@@ -4,8 +4,7 @@ import { notFound } from "next/navigation";
 import { Fragment, Suspense } from "react";
 import { chargerTerms, HubChargers } from "@/components/hubs/hub-chargers";
 import { CELL, HEAD, STACK_ROW, STACK_TABLE } from "@/components/hubs/hub-table";
-import { hubSentence, mapsUrl, type Term } from "@/components/hubs/hub-words";
-import { termWord } from "@/components/hubs/term";
+import { hubSentence, mapsUrl } from "@/components/hubs/hub-words";
 import { Card, CardTitle, Page, PageHeader } from "@/components/page";
 import { withTerms } from "@/components/shell/term";
 import { cx } from "@/lib/cx";
@@ -13,7 +12,7 @@ import { formatDate } from "@/lib/format";
 import { federalFallback, recordWords, stationUrl } from "@/lib/hubs/federal-detail";
 import { ACCESS_LABEL, STATUS_LABEL } from "@/lib/hubs/labels";
 import { distanceText, nearbyHubs } from "@/lib/hubs/nearby";
-import { getFederalRecords, getHub, getHubs, getHubSlugs } from "@/lib/hubs/queries";
+import { getCheckedDate, getFederalRecords, getHub, getHubs, getHubSlugs } from "@/lib/hubs/queries";
 import { SITE } from "@/lib/site";
 
 /*
@@ -76,19 +75,35 @@ export default function HubPage({ params }: Props) {
  */
 async function HubContent({ params }: Props) {
   const hub = await load(params);
-  const [hubs, federal] = await Promise.all([getHubs(), getFederalRecords()]);
+  const [hubs, federal, checked] = await Promise.all([getHubs(), getFederalRecords(), getCheckedDate()]);
   const nearby = nearbyHubs(hub, hubs);
   const facts = federal.facts[hub.slug] ?? null;
-  const fallback = federalFallback(hub, facts);
+  const fallback = federalFallback(hub, facts, checked);
   // The record is a source on this page only where a figure on it comes from the record.
   const record = facts && (fallback.chargers || fallback.expected) ? facts : null;
   const sourceCount = hub.sources.length + (record ? 1 : 0);
-  // Method-page words link where they first appear: the chargers card comes before the sources.
+  // Method-page words link where they first appear: the opening, then the chargers card, then the sources.
   const linkedAbove = chargerTerms(hub, fallback.chargers);
+  const lede = withTerms(hubSentence(hub, fallback.expected), linkedAbove);
+  // The reader's way to prices, hours, booking and contact, which the list does not hold.
+  const operatorPage = hub.sources.find((source) => source.kind === "operator-page") ?? null;
 
   return (
     <Page>
-      <PageHeader trail={trail} title={hub.name} lede={hubSentence(hub, fallback.expected)} />
+      <PageHeader
+        trail={trail}
+        title={
+          <>
+            {hub.name}
+            {hub.confidence === "reported" ? (
+              <span className="ml-3 inline-block border border-line-strong px-2 align-middle text-sm leading-[1.6] font-normal tracking-normal text-ink-2">
+                Reported
+              </span>
+            ) : null}
+          </>
+        }
+        lede={lede}
+      />
 
       <div className="grid gap-4 lg:grid-cols-2">
         <Card className="p-5">
@@ -97,6 +112,13 @@ async function HubContent({ params }: Props) {
           {hub.accessNote ? (
             <p className="mt-1.5 max-w-[60ch] text-ink-2">
               <q>{hub.accessNote}</q>
+            </p>
+          ) : null}
+          {operatorPage ? (
+            <p className="mt-3">
+              <a href={operatorPage.url} className={LINK}>
+                Operator&rsquo;s page
+              </a>
             </p>
           ) : null}
         </Card>
@@ -135,20 +157,15 @@ async function HubContent({ params }: Props) {
       </div>
 
       <Card>
-        <CardTitle
-          className="px-5 pt-5"
-          title={sourceCount === 1 ? "Source" : "Sources"}
-          description={
-            hub.confidence === "reported" ? (
-              <>{termWord("reported", new Set<Term>(), "Reported")}: no operator page confirms it.</>
-            ) : undefined
-          }
-        />
+        <CardTitle className="px-5 pt-5" title={sourceCount === 1 ? "Source" : "Sources"} />
         <table className={cx(STACK_TABLE, "mt-3")}>
           <thead className="max-md:sr-only">
             <tr className="note text-left">
               <th scope="col" className={cx(HEAD, "pl-5")}>
                 Publisher
+              </th>
+              <th scope="col" className={HEAD}>
+                Published
               </th>
               <th scope="col" className={HEAD}>
                 Read
@@ -161,11 +178,24 @@ async function HubContent({ params }: Props) {
           <tbody className="max-md:block">
             {hub.sources.map((source) => (
               <tr key={`${source.url}-${source.supports}`} className={STACK_ROW}>
-                <th scope="row" className="py-3 pr-3 pl-5 text-left align-top font-medium max-md:p-0">
+                <th
+                  scope="row"
+                  className="py-3 pr-3 pl-5 text-left align-top font-medium max-md:col-span-2 max-md:p-0"
+                >
                   <a href={source.url} className={LINK}>
                     {source.publisher}
                   </a>
                 </th>
+                <td
+                  data-label={source.published ? "Published" : undefined}
+                  className={cx(CELL, "whitespace-nowrap text-ink-2")}
+                >
+                  {source.published ? (
+                    <time dateTime={source.published} className="num">
+                      {formatDate(source.published, "long")}
+                    </time>
+                  ) : null}
+                </td>
                 <td data-label="Read" className={cx(CELL, "whitespace-nowrap text-ink-2")}>
                   <time dateTime={source.read} className="num">
                     {formatDate(source.read, "long")}
@@ -182,7 +212,10 @@ async function HubContent({ params }: Props) {
             {record ? (
               // A record, not a quote: what it says in plain words, read from the snapshot of that date.
               <tr className={STACK_ROW}>
-                <th scope="row" className="py-3 pr-3 pl-5 text-left align-top font-medium max-md:p-0">
+                <th
+                  scope="row"
+                  className="py-3 pr-3 pl-5 text-left align-top font-medium max-md:col-span-2 max-md:p-0"
+                >
                   {record.records.length === 1 ? (
                     <a href={stationUrl(record.records[0].id)} className={LINK}>
                       {SITE.source.agency} station record
@@ -203,6 +236,7 @@ async function HubContent({ params }: Props) {
                     </>
                   )}
                 </th>
+                <td className={CELL} />
                 <td data-label="Read" className={cx(CELL, "whitespace-nowrap text-ink-2")}>
                   <time dateTime={federal.date} className="num">
                     {formatDate(federal.date, "long")}

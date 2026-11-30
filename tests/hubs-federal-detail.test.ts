@@ -170,6 +170,8 @@ describe("federal facts", () => {
 });
 
 describe("federalFallback", () => {
+  /** The list's checked date. */
+  const ASOF = "2026-11-28";
   const facts = {
     status: "planned",
     expected: "2026-12-01",
@@ -180,7 +182,7 @@ describe("federalFallback", () => {
   };
 
   it("fills in what the sources of a hub not open yet leave out", () => {
-    expect(federalFallback(hub({ status: "announced", chargers: [], expected: null }), facts)).toEqual({
+    expect(federalFallback(hub({ status: "announced", chargers: [], expected: null }), facts, ASOF)).toEqual({
       chargers: "48 CCS at 240 kW",
       expected: "December 1, 2026",
     });
@@ -192,24 +194,44 @@ describe("federalFallback", () => {
       chargers: [{ count: 30, connector: "CCS", kw: null }],
       expected: "Q1 2027",
     });
-    expect(federalFallback(stated, facts)).toEqual({ chargers: null, expected: null });
-    expect(federalFallback(hub({ status: "announced", chargers: [], expected: "2026" }), facts)).toEqual({
+    expect(federalFallback(stated, facts, ASOF)).toEqual({ chargers: null, expected: null });
+    expect(
+      federalFallback(hub({ status: "announced", chargers: [], expected: "2026" }), facts, ASOF),
+    ).toEqual({
       chargers: "48 CCS at 240 kW",
       expected: null,
     });
   });
 
+  it("never gives a date that has passed as an expected opening", () => {
+    const planned = hub({ status: "announced", chargers: [], expected: null });
+    expect(federalFallback(planned, { ...facts, expected: "2024-12-01" }, ASOF)).toEqual({
+      chargers: "48 CCS at 240 kW",
+      expected: null,
+    });
+    expect(federalFallback(planned, { ...facts, expected: "2026-11-27" }, ASOF).expected).toBeNull();
+    expect(federalFallback(planned, { ...facts, expected: "2026-11-28" }, ASOF).expected).toBe(
+      "November 28, 2026",
+    );
+    // A month still under way has not passed.
+    expect(federalFallback(planned, { ...facts, expected: "2026-11" }, ASOF).expected).toBe("November 2026");
+  });
+
   it("never fills in an open hub, or one with no reviewed record", () => {
-    expect(federalFallback(hub({ status: "open", chargers: [], expected: null }), facts)).toEqual({
+    expect(federalFallback(hub({ status: "open", chargers: [], expected: null }), facts, ASOF)).toEqual({
       chargers: null,
       expected: null,
     });
-    expect(federalFallback(hub({ status: "announced", chargers: [] }), null)).toEqual({
+    expect(federalFallback(hub({ status: "announced", chargers: [] }), null, ASOF)).toEqual({
       chargers: null,
       expected: null,
     });
     expect(
-      federalFallback(hub({ status: "announced", chargers: [] }), { ...facts, expected: null, words: "" }),
+      federalFallback(
+        hub({ status: "announced", chargers: [] }),
+        { ...facts, expected: null, words: "" },
+        ASOF,
+      ),
     ).toEqual({ chargers: null, expected: null });
   });
 });

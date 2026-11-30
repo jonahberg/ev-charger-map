@@ -6,7 +6,7 @@ import { federalFallback } from "@/lib/hubs/federal-detail";
 import { chargerSummary, compareBySize, filtersOf, openingSentence } from "@/lib/hubs/filter";
 import { ACCESS_LABEL } from "@/lib/hubs/labels";
 import { cellCenter } from "@/lib/hubs/map";
-import { getFederalRecords, getHubs, HUBS_TAG } from "@/lib/hubs/queries";
+import { getCheckedDate, getFederalRecords, getHubs, HUBS_TAG } from "@/lib/hubs/queries";
 import { countHubs, isOpen } from "@/lib/hubs/stats";
 import type { Hub } from "@/lib/hubs/types";
 import type { BoardRow } from "@/components/hubs/board-types";
@@ -22,8 +22,8 @@ export async function getBoard(): Promise<Board> {
   "use cache";
   cacheLife("hours");
   cacheTag(HUBS_TAG, DATASET_TAG);
-  const [hubs, federal] = await Promise.all([getHubs(), getFederalRecords()]);
-  const fallback = (hub: Hub) => federalFallback(hub, federal.facts[hub.slug]);
+  const [hubs, federal, checked] = await Promise.all([getHubs(), getFederalRecords(), getCheckedDate()]);
+  const fallback = (hub: Hub) => federalFallback(hub, federal.facts[hub.slug], checked);
   // A hub shown with its federal record's chargers sorts by that count, after every hub whose sources give one.
   const federalCount = (hub: Hub) => (fallback(hub).chargers ? (federal.facts[hub.slug]?.chargers ?? 0) : 0);
 

@@ -40,7 +40,7 @@ The site does three jobs for them:
 | Path                      | Job                                                                                                     |
 | ------------------------- | ------------------------------------------------------------------------------------------------------- |
 | `/`                       | Hubs: the map, the list, and filters that carry the counts.                                             |
-| `/hubs/[slug]`            | One hub: who can use it, chargers, pull-through, its sources and the date each was read.                |
+| `/hubs/[slug]`            | One hub: who can use it, chargers, pull-through, its operator's page, its sources and their dates.      |
 | `/routes`, `/routes/[id]` | An interstate from the federal freight network file, with a start and end along it. No general routing. |
 | `/download`               | The list as CSV, JSON and GeoJSON, and the API.                                                         |
 | `/method`                 | How a hub gets on the list and how it is checked. The only place method is explained.                   |
@@ -61,7 +61,7 @@ pages, the corridor phase pages, the 16,000-site finder or the federal records p
   count says how many are confirmed by their operators and how many are reported.
 - No page compares a hub, or the list, with federal station records: no labels, no counts of what the
   records list or miss. A reviewed federal record is a source like any other. It fills a planned hub's
-  chargers or expected date when the operator states none, marked "Federal record:" wherever that figure is
+  chargers or expected date when the operator states none (a date that has passed is no expected date), marked "Federal record:" wherever that figure is
   shown, and only then is it a row in that hub's Sources. On every other hub page it does not appear. Why
   the list is not built from federal records is said once, on `/method`.
 - One word per thing: **hub**, **charger** (one plug a truck uses), **megawatt** (an MCS or Megacharger

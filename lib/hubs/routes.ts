@@ -334,6 +334,11 @@ export interface StretchCheck<H> {
   approximate: boolean;
 }
 
+/** A stretch, in whole miles as the page shows it, is longer than the truck's range. */
+export function beyondRange(miles: number, range: number): boolean {
+  return Math.round(miles) > range;
+}
+
 /**
  * The hubs between two miles of an interstate, the legs between those the
  * driver may use, and the longest leg against the range. Hubs being built or
@@ -376,7 +381,7 @@ export function checkStretch<H extends Pick<Hub, "status" | "access">>(
     legs,
     longest,
     longestMiles,
-    withinRange: longestMiles <= range,
+    withinRange: !beyondRange(longest.miles, range),
     approximate: Boolean(longest.start?.approximate || longest.end?.approximate),
   };
 }

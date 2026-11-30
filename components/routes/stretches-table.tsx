@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { cx } from "@/lib/cx";
 import { STATUS_LABEL } from "@/lib/hubs/labels";
-import { legMiles, type Leg, type RoutePlace, type StretchStop } from "@/lib/hubs/routes";
+import { beyondRange, legMiles, type Leg, type RoutePlace, type StretchStop } from "@/lib/hubs/routes";
 import type { RouteHub } from "@/app/routes/_lib/queries";
 
 const HEAD = "py-3 pr-4 align-bottom font-normal";
@@ -26,16 +26,20 @@ function End({ stop, place }: { stop: StretchStop<RouteHub> | null; place: Route
 /**
  * Every stretch the truck drives without a hub it may use, in order: from the
  * start to the first usable hub, between usable hubs, and from the last one to
- * the end. The longest is marked in words.
+ * the end. Each stretch longer than the range is marked, and otherwise the
+ * longest; one short mark per row.
  */
 export function StretchesTable({
   legs,
   longest,
+  range,
   from,
   to,
 }: {
   legs: Leg<RouteHub>[];
   longest: Leg<RouteHub>;
+  /** The truck's range in miles. */
+  range: number;
   from: RoutePlace;
   to: RoutePlace;
 }) {
@@ -61,11 +65,13 @@ export function StretchesTable({
           </thead>
           <tbody>
             {legs.map((leg, index) => {
+              const beyond = beyondRange(leg.miles, range);
               const isLongest = leg === longest;
+              const mark = beyond ? "Beyond range" : isLongest ? "Longest stretch" : null;
               return (
                 <tr
                   key={`${leg.from}-${leg.to}`}
-                  className={cx("border-b border-line align-top last:border-b-0", isLongest && "bg-paper")}
+                  className={cx("border-b border-line align-top last:border-b-0", mark && "bg-paper")}
                 >
                   <td className={`${CELL} pl-5`}>
                     <End stop={index > 0 ? (legs[index - 1].end ?? leg.start) : leg.start} place={from} />
@@ -74,8 +80,8 @@ export function StretchesTable({
                     <End stop={leg.end} place={to} />
                   </td>
                   <td className={`${CELL} pr-5 text-right whitespace-nowrap`}>
-                    <span className={cx("num", isLongest && "font-semibold")}>{legMiles(leg.miles)}</span>
-                    {isLongest ? <span className="note block text-ink-2">Longest stretch</span> : null}
+                    <span className={cx("num", mark && "font-semibold")}>{legMiles(leg.miles)}</span>
+                    {mark ? <span className="note block text-ink-2">{mark}</span> : null}
                   </td>
                 </tr>
               );

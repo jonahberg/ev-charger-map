@@ -6,11 +6,12 @@
  */
 import { STATE_NAMES } from "../data/labels";
 import { STATUS_NAME, csvField, csvNumber, csvText, type StatusName } from "../data/export";
+import { formatNumber } from "../format";
 import type { VehicleClass } from "../data/types";
 import { stationUrl, type FederalFacts } from "./federal-detail";
 import { ACCESS_LABEL, CONNECTOR_LABEL } from "./labels";
 import { isPlaceSlug, type NearPlace } from "./places";
-import { chargerTotal, hasMegawatt, hasPullThrough, topKw } from "./stats";
+import { chargerTotal, hasMegawatt, hasPullThrough, topKw, type HubCounts } from "./stats";
 import {
   HUB_ACCESS,
   HUB_STATUSES,
@@ -285,6 +286,28 @@ export function hubsGeoJson(
     count: hubs.length,
     features: hubs.map((hub) => hubFeature(hub, meta.base, factsFor(facts, hub))),
   });
+}
+
+// The download page's opening --------------------------------------------------------------
+
+/**
+ * What every file holds, counted, 30 words or fewer: "Each file holds all 68
+ * hubs, 8 of them reported: 32 open, 8 being built and 28 announced."
+ */
+export function fileSentence(counts: Pick<HubCounts, "all" | "open" | "building" | "announced">): string {
+  const n = formatNumber;
+  const { all } = counts;
+  if (all.total === 0) return "The list holds no hub yet.";
+  const hubs = all.total === 1 ? "the one hub" : `all ${n(all.total)} hubs`;
+  const reported =
+    all.reported === 0 ? "" : `, ${all.reported === all.total ? "all" : n(all.reported)} of them reported`;
+  const parts = [
+    counts.open.total ? `${n(counts.open.total)} open` : null,
+    counts.building.total ? `${n(counts.building.total)} being built` : null,
+    counts.announced.total ? `${n(counts.announced.total)} announced` : null,
+  ].filter((part): part is string => part !== null);
+  const list = parts.length > 1 ? `${parts.slice(0, -1).join(", ")} and ${parts.at(-1)}` : parts[0];
+  return `Each file holds ${hubs}${reported}: ${list}.`;
 }
 
 // CSV -------------------------------------------------------------------------------------
