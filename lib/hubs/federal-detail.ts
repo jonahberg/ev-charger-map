@@ -14,14 +14,23 @@ import type { Connector, PortGroup, Station, Status, VehicleClass } from "../dat
 import { formatNumber, formatPartialDate, formatPower, plural } from "../format";
 import type { Hub } from "./types";
 
+/** The federal locator's page for one station record. */
+export function stationUrl(id: number): string {
+  return `https://afdc.energy.gov/stations/#/station/${id}`;
+}
+
 export interface FederalDetail {
   id: number;
+  /** The station's name in the record. */
+  name: string;
   status: Status;
   /** YYYY-MM-DD, as the record gives it, for a planned record. */
   expected: string | null;
   vehicleClass: VehicleClass;
   /** Fast ports. A port with two plugs counts once here and once per plug in `groups`. */
   ports: number;
+  /** The highest power the record gives, in kW; 0 when it gives none. */
+  maxKw: number;
   /** Plugs by connector and power; a kW of 0 means the record gives none. */
   groups: PortGroup[];
 }
@@ -49,10 +58,12 @@ export function federalDetails(
     return [
       {
         id,
+        name: station.name,
         status: station.status,
         expected: station.status === "P" ? station.expected : null,
         vehicleClass: station.vehicleClass,
         ports: station.ports,
+        maxKw: station.maxKw,
         // Largest power first, as the hub's own chargers read.
         groups: [...station.portGroups].sort((a, b) => b.kw - a.kw || a.connector.localeCompare(b.connector)),
       },
@@ -69,7 +80,7 @@ export interface RecordGroup {
 export function groupRecords(details: readonly FederalDetail[]): RecordGroup[] {
   const groups = new Map<string, RecordGroup>();
   for (const detail of details) {
-    const key = JSON.stringify({ ...detail, id: 0 });
+    const key = JSON.stringify({ ...detail, id: 0, name: "" });
     const group = groups.get(key);
     if (group) group.ids.push(detail.id);
     else groups.set(key, { ids: [detail.id], detail });
@@ -154,6 +165,8 @@ export interface FederalFacts {
   topKw: number | null;
   /** The chargers in words, as `recordChargerText` says them for all the records together; "" when none. */
   words: string;
+  /** The records themselves, in the reviewer's order. */
+  records: FederalDetail[];
 }
 
 /**
@@ -184,6 +197,7 @@ export function federalFacts(details: readonly FederalDetail[]): FederalFacts | 
     chargers: ports,
     topKw: powers.length ? Math.max(...powers) : null,
     words: recordChargerText({ ports, groups }),
+    records: [...details],
   };
 }
 

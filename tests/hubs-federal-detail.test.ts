@@ -123,13 +123,17 @@ describe("federal facts", () => {
     const facts = federalFacts(
       federalDetails([1, 2], [planned(1, "2026-12-01", 48), planned(2, "2027-03-01", 12, 400)]),
     );
-    expect(facts).toEqual({
+    expect(facts).toMatchObject({
       status: "planned",
       expected: "2027-03-01",
       chargers: 60,
       topKw: 400,
       words: "12 CCS at 400 kW, 48 CCS at 240 kW",
     });
+    expect(facts?.records.map((record) => [record.id, record.name, record.maxKw])).toEqual([
+      [1, "Site", 240],
+      [2, "Site", 400],
+    ]);
   });
 
   it("merges plugs of one kind and power, names each status once, and takes dates only from planned records", () => {
@@ -167,6 +171,7 @@ describe("federalFallback", () => {
     chargers: 48,
     topKw: 240,
     words: "48 CCS at 240 kW",
+    records: [],
   };
 
   it("fills in what the sources of a hub not open yet leave out", () => {

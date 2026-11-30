@@ -15,7 +15,7 @@ import { absoluteUrl, SITE } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Download the list",
   description:
-    "Every truck charging hub on the list as CSV, JSON or GeoJSON, with its address, chargers, access, sources and federal record label, and a small read-only API.",
+    "Every truck charging hub on the list as CSV, JSON or GeoJSON, with its address, chargers, access and sources, and a small read-only API.",
   alternates: { canonical: "/download" },
 };
 
@@ -217,8 +217,8 @@ export default async function DownloadPage() {
               <h3 className="font-medium text-ink">Federal station records</h3>
               <p className="mt-1">
                 <code className={CODE}>/api/v1/sites.json</code>, <code className={CODE}>.csv</code> and{" "}
-                <code className={CODE}>.geojson</code> serve the records the list is checked against, filtered
-                by <code className={CODE}>class</code> (<Values values={QUERY_VALUES.class} />
+                <code className={CODE}>.geojson</code> serve the federal station records, filtered by{" "}
+                <code className={CODE}>class</code> (<Values values={QUERY_VALUES.class} />
                 ), <code className={CODE}>state</code>, <code className={CODE}>status</code> and{" "}
                 <code className={CODE}>access</code>.
               </p>

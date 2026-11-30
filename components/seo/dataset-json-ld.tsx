@@ -36,7 +36,7 @@ export function hubsDatasetJsonLd(checked: string): object {
       "Pull-through",
       "Street address and coordinates",
       "Sources and date checked",
-      "Federal station record label",
+      "Federal station record status, date and chargers",
     ],
     distribution: [
       download("/api/v1/hubs.csv", "text/csv"),

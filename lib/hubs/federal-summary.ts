@@ -11,10 +11,9 @@ import type { FederalLabel, FederalLabelKind, FederalRecord } from "./federal";
 import { chargerTotal, isOpen } from "./stats";
 import type { Hub } from "./types";
 
-/** The federal locator's page for one station record. */
-export function stationUrl(id: number): string {
-  return `https://afdc.energy.gov/stations/#/station/${id}`;
-}
+import { stationUrl } from "./federal-detail";
+
+export { stationUrl };
 
 /** The federal locator's form for a station it does not list. */
 export const NEW_STATION_URL = "https://afdc.energy.gov/stations/#/station/new";
