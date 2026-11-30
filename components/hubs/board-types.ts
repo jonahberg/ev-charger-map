@@ -16,6 +16,8 @@ export interface BoardRow {
   reported: boolean;
   /** Who can use it, in the site's words. */
   access: string;
+  /** Its operator says trailers are not permitted. */
+  noTrailers: boolean;
   /** "54 CCS, 6 megawatt, up to 1.2 MW", from its sources: the chargers its access applies to. */
   chargers: string;
   /** "2 megawatt chargers for Tesla Semi only": chargers narrower than its access, or null. */

@@ -6,6 +6,7 @@ import { STATUS_LABEL } from "@/lib/hubs/labels";
 import { distanceText } from "@/lib/hubs/nearby";
 import type { Placed } from "@/lib/hubs/view";
 import type { BoardRow } from "./board-types";
+import { NoTrailersFlag } from "./no-trailers";
 
 /** A column head. */
 export const HEAD = "border-b border-line-strong px-3 py-3 font-normal";
@@ -173,6 +174,7 @@ export function HubTable({
                 )}
               >
                 {row.access}
+                {row.noTrailers ? <NoTrailersFlag /> : null}
               </td>
               <td
                 data-label="Chargers"

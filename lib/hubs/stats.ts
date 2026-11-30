@@ -36,6 +36,21 @@ export function hasPullThrough(hub: Hub): boolean {
   return hub.pullThrough === true || (typeof hub.pullThrough === "number" && hub.pullThrough > 0);
 }
 
+/** The words in a source that say trailers may not come in: "Trailers: Not permitted". Nothing looser. */
+const NO_TRAILERS = /\b(not permitted|no trailers)\b/i;
+
+/**
+ * The hub does not permit trailers: its trailer note, a source's own words,
+ * says "not permitted" or "no trailers". A tractor can charge there only
+ * without its trailer. False when no source says so, which is not a yes.
+ */
+export function noTrailers(hub: Pick<Hub, "trailerNote">): boolean {
+  return hub.trailerNote !== null && NO_TRAILERS.test(hub.trailerNote);
+}
+
+/** The flag the pages show beside who can use a hub that does not permit trailers. */
+export const NO_TRAILERS_LABEL = "No trailers";
+
 export interface ChargerTotal {
   /** The sum of the counts a source gives. */
   total: number;

@@ -1,7 +1,57 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { hasMegawatt, topKw } from "@/lib/hubs/chargers";
-import { chargerTotal, countHubs, hasPullThrough, hubCounts, isAnyTruck, isOpen } from "@/lib/hubs/stats";
+import {
+  chargerTotal,
+  countHubs,
+  hasPullThrough,
+  hubCounts,
+  isAnyTruck,
+  isOpen,
+  noTrailers,
+} from "@/lib/hubs/stats";
+import type { HubList } from "@/lib/hubs/types";
 import { hub, source } from "./hub-fixtures";
+
+describe("noTrailers", () => {
+  it("reads the operator's own words that trailers are not permitted, and nothing looser", () => {
+    expect(noTrailers(hub({ trailerNote: "Trailers: Not permitted" }))).toBe(true);
+    expect(noTrailers(hub({ trailerNote: "No trailers at this site." }))).toBe(true);
+    expect(noTrailers(hub({ trailerNote: null }))).toBe(false);
+    for (const note of [
+      "Amenities include 'Truck/trailer parking'.",
+      "Pull-through, trailer friendly, no height restrictions",
+      '"Pull-through lanes" / "No backing in with a chassis".',
+      "Trailers permitted",
+      "No trailer parking stated",
+    ]) {
+      expect(noTrailers(hub({ trailerNote: note })), note).toBe(false);
+    }
+  });
+
+  it("flags exactly the hubs on the list whose note says so", () => {
+    const list = JSON.parse(
+      readFileSync(path.join(process.cwd(), "data", "hubs", "hubs.json"), "utf8"),
+    ) as HubList;
+    const words = /\b(not permitted|no trailers)\b/i;
+    const flagged = list.hubs.filter(noTrailers);
+    for (const entry of list.hubs) {
+      expect(noTrailers(entry), entry.slug).toBe(words.test(entry.trailerNote ?? ""));
+    }
+    // The four open hubs whose operator says "Trailers: Not permitted" on November 28, 2026, pinned by slug
+    // while their notes still say so.
+    for (const slug of [
+      "wattev-gardena",
+      "wattev-port-of-long-beach",
+      "wattev-port-of-oakland",
+      "wattev-vernon",
+    ]) {
+      const entry = list.hubs.find((candidate) => candidate.slug === slug);
+      if (entry && words.test(entry.trailerNote ?? "")) expect(flagged).toContain(entry);
+    }
+  });
+});
 
 const press = { sources: [source({ kind: "press" })], confidence: "reported" as const };
 

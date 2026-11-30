@@ -7,7 +7,7 @@ import { chargerSummary, compareBySize, filtersOf, openingSentence, teslaOnlyLin
 import { ACCESS_LABEL } from "@/lib/hubs/labels";
 import { cellCenter } from "@/lib/hubs/map";
 import { getCheckedDate, getFederalRecords, getHubs, HUBS_TAG } from "@/lib/hubs/queries";
-import { countHubs, isOpen } from "@/lib/hubs/stats";
+import { countHubs, isOpen, noTrailers } from "@/lib/hubs/stats";
 import type { Hub } from "@/lib/hubs/types";
 import type { BoardRow } from "@/components/hubs/board-types";
 
@@ -41,6 +41,7 @@ export async function getBoard(): Promise<Board> {
         status: hub.status,
         reported: hub.confidence === "reported",
         access: ACCESS_LABEL[hub.access],
+        noTrailers: noTrailers(hub),
         chargers: chargerSummary(hub),
         teslaOnly: teslaOnlyLine(hub),
         federalChargers: record.chargers,

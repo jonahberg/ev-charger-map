@@ -324,14 +324,14 @@ describe("CSV", () => {
       }),
     ];
     const facts = federalFactsBySlug([planned], stations);
-    expect(HUB_CSV_HEADER.slice(-5, -1)).toEqual([
+    expect(HUB_CSV_HEADER.slice(-6, -2)).toEqual([
       "federal_status",
       "federal_expected",
       "federal_chargers",
       "federal_top_kw",
     ]);
     const cells = parse(hubCsvRow(planned, meta, facts[planned.slug]));
-    expect(cells.slice(-5, -1)).toEqual(["planned", "2026-12-01", "48", "240"]);
+    expect(cells.slice(-6, -2)).toEqual(["planned", "2026-12-01", "48", "240"]);
     // The hub's own fields stay as its sources give them.
     expect(row(planned, facts[planned.slug])).toMatchObject({
       expected: "",
@@ -353,7 +353,7 @@ describe("CSV", () => {
     expect(json.hubs[0].federal).toMatchObject({ expected: "2026-12-01", chargers: 48 });
     const geo = JSON.parse(hubsGeoJson([planned], meta, { status: "all", access: "all" }, facts));
     expect(geo.features[0].properties.federal).toMatchObject({ status: "planned", topKw: 240 });
-    expect(hubsCsv([planned], meta, facts)).toContain(",planned,2026-12-01,48,240,false\r\n");
+    expect(hubsCsv([planned], meta, facts)).toContain(",planned,2026-12-01,48,240,false,\r\n");
   });
 
   it("keeps megawatt for any megawatt plug, leaves Megachargers out of top_kw, and says when they are Tesla only", () => {
@@ -371,8 +371,16 @@ describe("CSV", () => {
     expect(row(wattev)).toMatchObject({ megawatt: "true", top_kw: "1200", megawatt_tesla_only: "false" });
     expect(row(hub())).toMatchObject({ megawatt: "false", megawatt_tesla_only: "false" });
     // New columns go at the end, so the old ones keep their places.
-    expect(HUB_CSV_HEADER.indexOf("megawatt_tesla_only")).toBe(HUB_CSV_HEADER.length - 1);
+    expect(HUB_CSV_HEADER.slice(-2)).toEqual(["megawatt_tesla_only", "trailers_permitted"]);
     expect(HUB_CSV_HEADER.indexOf("top_kw")).toBe(18);
+  });
+
+  it("says trailers are not permitted only where the operator says so, and never says they are", () => {
+    expect(row(hub({ trailerNote: "Trailers: Not permitted" }))).toMatchObject({
+      trailers_permitted: "false",
+    });
+    expect(row(hub({ trailerNote: "Dedicated trailer parking" }))).toMatchObject({ trailers_permitted: "" });
+    expect(row(hub({ trailerNote: null }))).toMatchObject({ trailers_permitted: "" });
   });
 
   it("leaves empty what no source says", () => {

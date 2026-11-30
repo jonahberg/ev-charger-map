@@ -12,7 +12,7 @@ import { stationUrl, type FederalFacts } from "./federal-detail";
 import { ACCESS_LABEL, CONNECTOR_LABEL } from "./labels";
 import { isPlaceSlug, type NearPlace } from "./places";
 import { hasMegawatt, megawattTeslaOnly, topKw } from "./chargers";
-import { chargerTotal, hasPullThrough, type HubCounts } from "./stats";
+import { chargerTotal, hasPullThrough, noTrailers, type HubCounts } from "./stats";
 import {
   HUB_ACCESS,
   HUB_STATUSES,
@@ -530,6 +530,13 @@ export const HUB_CSV_COLUMNS: readonly HubCsvColumn[] = [
     meaning:
       "true when every megawatt plug is for the Tesla Semi only: a Megacharger, or any plug at a hub whose access is maker-network.",
     cell: ({ hub }) => ({ type: "boolean", value: megawattTeslaOnly(hub) }),
+  },
+  {
+    name: "trailers_permitted",
+    meaning:
+      "false when the operator says trailers are not permitted, so a tractor charges without its trailer; empty when no source says.",
+    // Never true by inference: room for a trailer is what trailer_note says, in the source's words.
+    cell: ({ hub }) => ({ type: "boolean", value: noTrailers(hub) ? false : null }),
   },
 ];
 

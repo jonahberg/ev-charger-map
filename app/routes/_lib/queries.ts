@@ -20,6 +20,7 @@ import {
   type PlacedHub,
   type RoutePlace,
 } from "@/lib/hubs/routes";
+import { noTrailers } from "@/lib/hubs/stats";
 import type { Hub, HubChargers } from "@/lib/hubs/types";
 
 /** What the route page's client needs about one hub: no geometry, no sources. */
@@ -31,6 +32,8 @@ export interface RouteHub {
   state: string;
   status: Hub["status"];
   access: Hub["access"];
+  /** Its operator says trailers are not permitted. */
+  noTrailers: boolean;
   confidence: Hub["confidence"];
   /** The chargers its access applies to, "54 CCS, 6 megawatt". */
   chargers: string;
@@ -70,6 +73,7 @@ function toRouteHub(hub: Hub, facts: FederalFacts | undefined, checked: string):
     state: hub.state,
     status: hub.status,
     access: hub.access,
+    noTrailers: noTrailers(hub),
     confidence: hub.confidence,
     chargers: chargerLine(offeredChargers(hub)),
     teslaOnly: teslaOnlyLine(hub),

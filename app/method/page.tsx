@@ -5,7 +5,7 @@ import { formatNumber } from "@/lib/format";
 import { whyNotFederal } from "@/lib/hubs/federal-summary";
 import { ACCESS_LABEL, STATUS_LABEL } from "@/lib/hubs/labels";
 import { getFederalFigures, getHubs } from "@/lib/hubs/queries";
-import { countHubs, isOpen } from "@/lib/hubs/stats";
+import { countHubs, isOpen, NO_TRAILERS_LABEL } from "@/lib/hubs/stats";
 import type { HubAccess, HubStatus } from "@/lib/hubs/types";
 import { SITE } from "@/lib/site";
 
@@ -138,6 +138,12 @@ export default async function MethodPage() {
                 term: ACCESS_LABEL[access],
                 meaning: ACCESS_MEANING[access],
               })),
+              {
+                id: "no-trailers",
+                term: NO_TRAILERS_LABEL,
+                meaning:
+                  "The operator says trailers are not permitted: a tractor charges without its trailer.",
+              },
             ]}
           />
         </Block>

@@ -4,7 +4,9 @@ import { withTerms } from "@/components/shell/term";
 import { cx } from "@/lib/cx";
 import { formatNumber } from "@/lib/format";
 import { FEDERAL_MARK } from "@/lib/hubs/federal-detail";
+import { NoTrailersFlag } from "@/components/hubs/no-trailers";
 import { ACCESS_LABEL, CONFIDENCE_LABEL, STATUS_LABEL } from "@/lib/hubs/labels";
+import { NO_TRAILERS_LABEL } from "@/lib/hubs/stats";
 import type { Driver, RoutePlace, StretchStop } from "@/lib/hubs/routes";
 import type { RouteHub } from "@/app/routes/_lib/queries";
 import { StopDot, stopMark } from "./stretch-strip";
@@ -118,7 +120,8 @@ export function StopsTable({
                         </Link>
                         {/* On a phone the last columns fold in under the name. */}
                         <span className="block text-sm text-ink-2 sm:hidden">
-                          {ACCESS_LABEL[stop.hub.access]}. {folded}
+                          {ACCESS_LABEL[stop.hub.access]}
+                          {stop.hub.noTrailers ? `, ${NO_TRAILERS_LABEL.toLowerCase()}` : null}. {folded}
                           {stop.hub.teslaOnly ? `. ${stop.hub.teslaOnly}` : null}
                           {power ? `. Top power ${power}` : null}
                           {notOpen && stop.hub.expected
@@ -133,6 +136,7 @@ export function StopsTable({
                   </th>
                   <td className={cx(CELL, "hidden sm:table-cell", stop.usable ? "text-ink" : "text-ink-2")}>
                     {ACCESS_LABEL[stop.hub.access]}
+                    {stop.hub.noTrailers ? <NoTrailersFlag /> : null}
                   </td>
                   <td className={`${CELL} hidden text-ink-2 sm:table-cell`}>
                     {chargers}
