@@ -1,5 +1,5 @@
 import { connection } from "next/server";
-import { HUB_QUERY_VALUES } from "@/lib/hubs/export";
+import { HUB_QUERY_PARAMS, HUB_QUERY_VALUES } from "@/lib/hubs/export";
 import { HUB_FILTERS } from "@/lib/hubs/filter";
 import { ACCESS_LABEL, STATUS_LABEL } from "@/lib/hubs/labels";
 import { getCheckedDate } from "@/lib/hubs/queries";
@@ -31,7 +31,7 @@ ${SITE.name} is a checked list of truck charging hubs in the United States: plac
 - chargers: each kind of charger with its plug, power and count, as the sources give them. A Megacharger is Tesla's own plug, for the Tesla Semi only, whatever the hub's access says; every charger at a maker-network hub is too. The CSV's top_kw leaves such a Megacharger out at a hub open to other trucks, and megawatt_tesla_only is true when every megawatt plug is for the Tesla Semi only.
 - trailerNote: a source's words on room for a trailer. Where the operator says trailers are not permitted, the site flags the hub "No trailers" wherever it shows who can use it, and the CSV's trailers_permitted is false; it is empty, never true, otherwise.
 - coordsFrom: operator (its own page), geocoder (U.S. Census Bureau geocoder on the street address), federal (a reviewed federal record) or city (the city's center, approximate).
-- federalIds: the ${SITE.source.agency}'s ${SITE.source.name} station records a person reviewed and matched to the hub (CSV: federal_ids). federal.records lists them; federal.status, federal.expected, federal.chargers and federal.topKw are what they say, summed (CSV: federal_status, federal_expected, federal_chargers, federal_top_kw). They are the records' figures, never the operator's; the hub's own expected and chargers come from its sources. For a hub not open yet whose sources leave them out, the site shows these, marked "Federal record", but never a date that has passed.
+- federalIds: the ${SITE.source.agency}'s ${SITE.source.name} station records a person reviewed and matched to the hub (CSV: federal_ids). For a hub not open yet whose sources state no chargers or no expected date, the site shows the records' figure in their place, marked "Federal record", but never a date that has passed. federal.expected and federal.chargers (CSV: federal_expected, federal_chargers) hold that figure only where a page shows it, and federal.records the records it comes from; they are empty for every other hub. The hub's own expected and chargers come from its sources.
 
 ## Pages
 
@@ -48,22 +48,23 @@ ${SITE.name} is a checked list of truck charging hubs in the United States: plac
 
 Read-only, no key, CORS open to any origin.
 
-- ${api}/hubs.json: every hub, with checked and federalAsOf dates.
+- ${api}/hubs.json: every hub, with the date the list was checked.
 - ${api}/hubs.csv: the same hubs as CSV, one row per hub.
 - ${api}/hubs.geojson: the same hubs as a GeoJSON FeatureCollection; a hub with no point yet has a null geometry.
 - ${api}/hubs/{slug}.json: one hub.
 - ${api}/summary.json: the list in counts.
 
-Filters for the three list endpoints, as query parameters; each takes one value or a comma-separated list:
+Filters for the three list endpoints, as query parameters (${list(HUB_QUERY_PARAMS)}); any other parameter is refused with a 400 that names it. status and access take one value or a comma-separated list:
 
 - status: ${list(HUB_QUERY_VALUES.status)} (the default).
 - access: ${list(HUB_QUERY_VALUES.access)} (the default).
 - state: a two-letter state code.
 - operator: an operator's name as the list gives it, in any case.
 - megawatt=true: hubs with a megawatt charger of any kind. megawatt_tesla_only=false with megawatt=true: megawatt charging a truck of any make may use (the site's "Megawatt, any make"). pull_through=true: hubs that state pull-through.
+- min_kw: a number of kW; hubs whose top_kw is at least that. A hub whose sources state no power is left out.
 - near: a census place slug such as los-angeles-ca; hubs within 50 miles of it.
 
-Example: ${api}/hubs.csv?status=open&access=any-truck,reservation
+Example: ${api}/hubs.csv?status=open&access=any-truck,reservation&min_kw=350
 
 ## More
 

@@ -1,14 +1,14 @@
 /**
  * The hub list as the public API and the downloads publish it: query
  * parsing, and the JSON, GeoJSON and CSV shapes. Pure; the routes are in
- * app/api/v1/hubs*. Each hub carries what its reviewed federal station
- * records say, from the snapshot dated `federalAsOf`.
+ * app/api/v1/hubs*. A hub carries a figure from its reviewed federal station
+ * records only where its page shows that figure (see `federalFallback`).
  */
 import { STATE_NAMES } from "../data/labels";
 import { STATUS_NAME, csvField, csvNumber, csvText, type StatusName } from "../data/export";
 import { formatNumber } from "../format";
 import type { VehicleClass } from "../data/types";
-import { stationUrl, type FederalFacts } from "./federal-detail";
+import { federalFallback, stationUrl, type FederalFacts } from "./federal-detail";
 import { ACCESS_LABEL, CONNECTOR_LABEL } from "./labels";
 import { isPlaceSlug, type NearPlace } from "./places";
 import { hasMegawatt, megawattTeslaOnly, topKw } from "./chargers";
@@ -43,6 +43,11 @@ export interface HubQuery {
   megawattTeslaOnly?: boolean;
   /** true keeps hubs a source says have pull-through chargers or lanes, false the rest. */
   pullThrough?: boolean;
+  /**
+   * Keeps hubs whose `top_kw` (`topKw`) is at least this many kW. A hub whose sources state no power is
+   * left out.
+   */
+  minKw?: number;
   /** A census place slug, such as "los-angeles-ca": hubs within 50 miles of it, nearest first. */
   near?: string;
 }
@@ -52,7 +57,10 @@ export const HUB_QUERY_VALUES = {
   access: [...HUB_ACCESS, "all"],
 } as const;
 
-/** The other query parameters, for an error message and the docs. */
+/**
+ * Every query parameter the list endpoints take: the one list the 400 for an
+ * unknown parameter, the download page and llms.txt name.
+ */
 export const HUB_QUERY_PARAMS = [
   "status",
   "access",
@@ -61,8 +69,14 @@ export const HUB_QUERY_PARAMS = [
   "megawatt",
   "megawatt_tesla_only",
   "pull_through",
+  "min_kw",
   "near",
-];
+] as const;
+
+export type HubQueryParam = (typeof HUB_QUERY_PARAMS)[number];
+
+/** The highest `min_kw` accepted, in kW: well past any charger on the list. */
+const MAX_MIN_KW = 100_000;
 
 export type ParsedHubQuery = { ok: true; query: HubQuery } | { ok: false; error: string };
 
@@ -101,10 +115,21 @@ function pickBoolean(params: URLSearchParams, name: string): boolean | undefined
  * Reads the list's filters from a URL's query string. status and access take
  * one value or a comma-separated list; state takes a two-letter code and
  * operator a name, each in any case; megawatt, megawatt_tesla_only and
- * pull_through take true or false; near takes a census place slug. Whether the operator and the place
- * exist is the route's to check, since it holds the list.
+ * pull_through take true or false; min_kw a number of kW; near takes a census
+ * place slug. A parameter not in HUB_QUERY_PARAMS is refused, so a misspelled
+ * filter never quietly returns the whole list. Whether the operator and the
+ * place exist is the route's to check, since it holds the list.
  */
 export function parseHubQuery(params: URLSearchParams): ParsedHubQuery {
+  const unknown = [...new Set(params.keys())].find(
+    (name) => !(HUB_QUERY_PARAMS as readonly string[]).includes(name),
+  );
+  if (unknown !== undefined) {
+    return {
+      ok: false,
+      error: `Unknown parameter "${unknown.slice(0, 40)}". The list takes ${HUB_QUERY_PARAMS.join(", ")}.`,
+    };
+  }
   const status = pickList(params, "status", HUB_STATUSES);
   if (typeof status === "object" && "error" in status) return { ok: false, error: status.error };
   const access = pickList(params, "access", HUB_ACCESS);
@@ -132,6 +157,17 @@ export function parseHubQuery(params: URLSearchParams): ParsedHubQuery {
   const pullThrough = pickBoolean(params, "pull_through");
   if (typeof pullThrough === "object") return { ok: false, error: pullThrough.error };
   if (pullThrough !== undefined) query.pullThrough = pullThrough;
+  const minKw = present(params, "min_kw");
+  if (minKw) {
+    const kw = /^\d{1,6}(\.\d+)?$/.test(minKw) ? Number(minKw) : NaN;
+    if (!(kw >= 0 && kw <= MAX_MIN_KW)) {
+      return {
+        ok: false,
+        error: `min_kw must be a number of kilowatts, such as 350; got "${minKw.slice(0, 40)}".`,
+      };
+    }
+    query.minKw = kw;
+  }
   const near = present(params, "near").toLowerCase();
   if (near) {
     if (!isPlaceSlug(near)) {
@@ -156,6 +192,7 @@ export function matchesHubQuery(hub: Hub, query: HubQuery, place: NearPlace | nu
     return false;
   }
   if (query.pullThrough !== undefined && hasPullThrough(hub) !== query.pullThrough) return false;
+  if (query.minKw !== undefined && (topKw(hub) ?? -1) < query.minKw) return false;
   if (place && nearMiles(place, pointOf(hub)) === null) return false;
   return true;
 }
@@ -186,34 +223,33 @@ export interface ApiFederalRecord {
   url: string;
 }
 
+/**
+ * What a hub's pages show from its reviewed federal records, and nothing
+ * more, so the files and the pages always agree: for a hub not open yet whose
+ * sources state no chargers or no date, the record's figure, by the same
+ * `federalFallback` the pages use. Every field is empty for any other hub.
+ */
 export interface ApiFederal {
-  /**
-   * What the reviewed records say, summed; each is null when no reviewed record is in the snapshot.
-   * `status`: each record's status once, joined with "; ". `expected`: the latest date a planned
-   * record gives, YYYY-MM-DD. `chargers`: fast ports. `topKw`: the highest power, in kW.
-   */
-  status: string | null;
+  /** The date a planned record expects the hub to open, YYYY-MM-DD, when its page shows it. */
   expected: string | null;
+  /** The fast-charging ports the records list, when its page shows the records' chargers. */
   chargers: number | null;
-  topKw: number | null;
-  /** The reviewed records in the snapshot, in the reviewer's order. */
+  /** The records those figures come from, in the reviewer's order, when its page shows one. */
   records: ApiFederalRecord[];
 }
 
 /**
  * A hub as the API publishes it: the record in data/hubs/hubs.json, its page
- * and what its reviewed federal records say. `notes` are the researchers'
- * working notes, for maintainers; they stay in the file and out of every
- * payload and page.
+ * and what its page shows from its reviewed federal records. `notes` are the
+ * researchers' working notes, for maintainers; they stay in the file and out
+ * of every payload and page.
  */
 export type ApiHub = Omit<Hub, "notes"> & { url: string; federal: ApiFederal };
 
 /** What every hub payload says about itself. */
 export interface HubPayloadMeta {
-  /** The list's checked date, YYYY-MM-DD. */
+  /** The list's checked date, YYYY-MM-DD; a federal date before it has passed. */
   checked: string;
-  /** The federal snapshot the federal figures come from, YYYY-MM-DD. */
-  federalAsOf: string;
   /** The site's own address, with no trailing slash, for page links. */
   base: string;
 }
@@ -222,13 +258,18 @@ export function hubPageUrl(base: string, slug: string): string {
   return `${base}/hubs/${slug}`;
 }
 
-export function toApiFederal(facts: FederalFacts | null = null): ApiFederal {
+/** What the hub's page shows from its federal records (see ApiFederal), from the records summed. */
+export function toApiFederal(
+  hub: Hub,
+  facts: FederalFacts | null = null,
+  checked: string = hub.checked,
+): ApiFederal {
+  const shown = federalFallback(hub, facts, checked);
+  const records = facts && (shown.chargers || shown.expected) ? facts.records : [];
   return {
-    status: facts?.status ?? null,
-    expected: facts?.expected ?? null,
-    chargers: facts?.chargers ?? null,
-    topKw: facts?.topKw ?? null,
-    records: (facts?.records ?? []).map((record) => ({
+    expected: shown.expectedDate,
+    chargers: shown.chargerCount,
+    records: records.map((record) => ({
       id: record.id,
       name: record.name,
       status: STATUS_NAME[record.status],
@@ -247,8 +288,16 @@ function published(hub: Hub): Omit<Hub, "notes"> {
   return copy as Omit<Hub, "notes">;
 }
 
-export function toApiHub(hub: Hub, base: string, facts: FederalFacts | null = null): ApiHub {
-  return { ...published(hub), url: hubPageUrl(base, hub.slug), federal: toApiFederal(facts) };
+export function toApiHub(
+  hub: Hub,
+  meta: Pick<HubPayloadMeta, "base" | "checked">,
+  facts: FederalFacts | null = null,
+): ApiHub {
+  return {
+    ...published(hub),
+    url: hubPageUrl(meta.base, hub.slug),
+    federal: toApiFederal(hub, facts, meta.checked),
+  };
 }
 
 /** What each hub's reviewed records say, summed, keyed by slug (see `federalFactsBySlug`). */
@@ -256,7 +305,7 @@ export type FactsBySlug = Record<string, FederalFacts>;
 
 const factsFor = (facts: FactsBySlug, hub: Hub) => facts[hub.slug] ?? null;
 
-/** `{ checked, federalAsOf, query, count, hubs }`. */
+/** `{ checked, query, count, hubs }`. */
 export function hubsJson(
   hubs: readonly Hub[],
   meta: HubPayloadMeta,
@@ -265,10 +314,9 @@ export function hubsJson(
 ): string {
   return JSON.stringify({
     checked: meta.checked,
-    federalAsOf: meta.federalAsOf,
     query,
     count: hubs.length,
-    hubs: hubs.map((hub) => toApiHub(hub, meta.base, factsFor(facts, hub))),
+    hubs: hubs.map((hub) => toApiHub(hub, meta, factsFor(facts, hub))),
   });
 }
 
@@ -283,8 +331,12 @@ export interface HubFeature {
 }
 
 /** One hub as a GeoJSON Feature: longitude first, no lat or lng in its properties. */
-export function hubFeature(hub: Hub, base: string, facts: FederalFacts | null = null): HubFeature {
-  const { lat, lng, ...properties } = toApiHub(hub, base, facts);
+export function hubFeature(
+  hub: Hub,
+  meta: Pick<HubPayloadMeta, "base" | "checked">,
+  facts: FederalFacts | null = null,
+): HubFeature {
+  const { lat, lng, ...properties } = toApiHub(hub, meta, facts);
   return {
     type: "Feature",
     id: hub.slug,
@@ -302,10 +354,9 @@ export function hubsGeoJson(
   return JSON.stringify({
     type: "FeatureCollection",
     checked: meta.checked,
-    federalAsOf: meta.federalAsOf,
     query,
     count: hubs.length,
-    features: hubs.map((hub) => hubFeature(hub, meta.base, factsFor(facts, hub))),
+    features: hubs.map((hub) => hubFeature(hub, meta, factsFor(facts, hub))),
   });
 }
 
@@ -374,7 +425,11 @@ const text = (value: string | null): CsvValue => ({ type: "text", value });
 const number = (value: number | null): CsvValue => ({ type: "number", value });
 const first = (hub: Hub) => hub.sources[0] ?? null;
 
-/** Column order is part of the API: add new columns at the end only. */
+/**
+ * Column order is part of the API: add new columns at the end only. (On
+ * November 30, 2026 federal_as_of, federal_status and federal_top_kw were
+ * taken out, so the files show no federal figure the pages do not.)
+ */
 export const HUB_CSV_COLUMNS: readonly HubCsvColumn[] = [
   {
     name: "slug",
@@ -494,36 +549,21 @@ export const HUB_CSV_COLUMNS: readonly HubCsvColumn[] = [
     cell: ({ hub }) => text(hub.federalIds.join("; ") || null),
   },
   {
-    name: "federal_as_of",
-    meaning: "The date of the federal snapshot the federal columns come from.",
-    cell: ({ meta }) => text(meta.federalAsOf),
-  },
-  {
     name: "page_url",
     meaning: "The hub's page on this site.",
     cell: ({ hub, meta }) => text(hubPageUrl(meta.base, hub.slug)),
   },
   {
-    name: "federal_status",
-    meaning:
-      "What the reviewed federal records give as status: open, planned or temporarily_unavailable, separated by semicolons.",
-    cell: ({ facts }) => text(facts?.status ?? null),
-  },
-  {
     name: "federal_expected",
     meaning:
-      "When a planned federal record expects the site to open, YYYY-MM-DD: the record's date, not the operator's.",
-    cell: ({ facts }) => text(facts?.expected ?? null),
+      "For a hub not open yet whose operator gives no date, the date its reviewed federal record expects, YYYY-MM-DD, as its page shows it; empty otherwise, and once the date has passed.",
+    cell: ({ hub, meta, facts }) => text(federalFallback(hub, facts, meta.checked).expectedDate),
   },
   {
     name: "federal_chargers",
-    meaning: "The fast-charging ports the reviewed federal records list, added up.",
-    cell: ({ facts }) => number(facts?.chargers ?? null),
-  },
-  {
-    name: "federal_top_kw",
-    meaning: "The highest power the reviewed federal records give, in kW.",
-    cell: ({ facts }) => number(facts?.topKw ?? null),
+    meaning:
+      "For a hub not open yet whose sources state no chargers, the fast-charging ports its reviewed federal records list, as its page shows them; empty otherwise.",
+    cell: ({ hub, meta, facts }) => number(federalFallback(hub, facts, meta.checked).chargerCount),
   },
   {
     name: "megawatt_tesla_only",

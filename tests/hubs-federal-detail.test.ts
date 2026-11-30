@@ -195,6 +195,9 @@ describe("federalFallback", () => {
     expect(federalFallback(hub({ status: "announced", chargers: [], expected: null }), facts, ASOF)).toEqual({
       chargers: "48 CCS at 240 kW",
       expected: "December 1, 2026",
+      // The same figures for the files, so a file never holds one the pages do not show.
+      chargerCount: 48,
+      expectedDate: "2026-12-01",
     });
   });
 
@@ -204,10 +207,10 @@ describe("federalFallback", () => {
       chargers: [{ count: 30, connector: "CCS", kw: null }],
       expected: "Q1 2027",
     });
-    expect(federalFallback(stated, facts, ASOF)).toEqual({ chargers: null, expected: null });
+    expect(federalFallback(stated, facts, ASOF)).toMatchObject({ chargers: null, expected: null });
     expect(
       federalFallback(hub({ status: "announced", chargers: [], expected: "2026" }), facts, ASOF),
-    ).toEqual({
+    ).toMatchObject({
       chargers: "48 CCS at 240 kW",
       expected: null,
     });
@@ -215,7 +218,7 @@ describe("federalFallback", () => {
 
   it("never gives a date that has passed as an expected opening", () => {
     const planned = hub({ status: "announced", chargers: [], expected: null });
-    expect(federalFallback(planned, { ...facts, expected: "2024-12-01" }, ASOF)).toEqual({
+    expect(federalFallback(planned, { ...facts, expected: "2024-12-01" }, ASOF)).toMatchObject({
       chargers: "48 CCS at 240 kW",
       expected: null,
     });
@@ -228,11 +231,13 @@ describe("federalFallback", () => {
   });
 
   it("never fills in an open hub, or one with no reviewed record", () => {
-    expect(federalFallback(hub({ status: "open", chargers: [], expected: null }), facts, ASOF)).toEqual({
-      chargers: null,
-      expected: null,
-    });
-    expect(federalFallback(hub({ status: "announced", chargers: [] }), null, ASOF)).toEqual({
+    expect(federalFallback(hub({ status: "open", chargers: [], expected: null }), facts, ASOF)).toMatchObject(
+      {
+        chargers: null,
+        expected: null,
+      },
+    );
+    expect(federalFallback(hub({ status: "announced", chargers: [] }), null, ASOF)).toMatchObject({
       chargers: null,
       expected: null,
     });
@@ -242,6 +247,6 @@ describe("federalFallback", () => {
         { ...facts, expected: null, words: "" },
         ASOF,
       ),
-    ).toEqual({ chargers: null, expected: null });
+    ).toMatchObject({ chargers: null, expected: null });
   });
 });

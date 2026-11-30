@@ -148,7 +148,9 @@ Shared pieces: `components/ui/button.tsx` (`Button`, and `buttonClass` for links
   point only when nothing better exists, and the page says so.
 - **Federal records.** A hub's `federalIds` are AFDC station ids a person has reviewed and matched to it;
   `federalReviewed` says a person looked. What those records say is read from the daily snapshot
-  (`lib/hubs/federal-detail.ts`) for the planned-hub fallback above and the downloads' federal columns. The
+  (`lib/hubs/federal-detail.ts`) for the planned-hub fallback above. The downloads carry `federal_ids`, and
+  `federal_expected` and `federal_chargers` (JSON: `federal.expected`, `federal.chargers`, `federal.records`)
+  only where a page shows that figure, by the same `federalFallback`; no other federal field is published. The
   weekly re-check watches them, and lists unreviewed records within 300 m of a hub as leads
   (`lib/hubs/federal.ts`); nearness is never a match.
 - `lib/hubs/` holds the reads and the pure logic (counts, filters, the federal fallback, placing hubs on a

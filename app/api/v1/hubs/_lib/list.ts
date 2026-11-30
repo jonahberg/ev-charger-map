@@ -21,11 +21,14 @@ export type HubFormat = "json" | "csv" | "geojson";
 /** The list, what each hub's reviewed federal records say, and the dates every payload carries. */
 export async function hubData() {
   const [hubs, federal, checked] = await Promise.all([getHubs(), getFederalRecords(), getCheckedDate()]);
-  const meta: HubPayloadMeta = { checked, federalAsOf: federal.date, base: SITE.url.replace(/\/$/, "") };
+  const meta: HubPayloadMeta = { checked, base: SITE.url.replace(/\/$/, "") };
   return { hubs, facts: federal.facts, meta };
 }
 
-/** GET /api/v1/hubs.{json,csv,geojson}?status=&access=&state=&operator=&megawatt=&pull_through=&near= */
+/**
+ * GET /api/v1/hubs.{json,csv,geojson}?status=&access=&state=&operator=&megawatt=&megawatt_tesla_only=
+ * &pull_through=&min_kw=&near=. Any other parameter is a 400 that names it.
+ */
 export async function hubList(request: Request, format: HubFormat): Promise<Response> {
   await connection();
   const parsed = parseHubQuery(new URL(request.url).searchParams);

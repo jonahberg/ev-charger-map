@@ -227,25 +227,49 @@ export function federalFactsBySlug(
 /** How a figure from the federal record is marked wherever it stands in for the operator's word. */
 export const FEDERAL_MARK = "Federal record";
 
+/** What a hub's pages and files show from its federal record, in place of figures its sources leave out. */
+export interface FederalFallback {
+  /** The record's chargers in words, "48 CCS at 240 kW", or null. */
+  chargers: string | null;
+  /** The record's expected date in words, "December 1, 2026", or null. */
+  expected: string | null;
+  /** The same chargers as the record's count of fast ports, for the files; null whenever `chargers` is. */
+  chargerCount: number | null;
+  /** The same date as the record gives it, YYYY-MM-DD, for the files; null whenever `expected` is. */
+  expectedDate: string | null;
+}
+
+const NO_FALLBACK: FederalFallback = {
+  chargers: null,
+  expected: null,
+  chargerCount: null,
+  expectedDate: null,
+};
+
 /**
- * What the list, the hub page and the route check show for a hub's chargers
- * and expected date when its own sources leave them out: for a hub not open
- * yet, its federal record's chargers when no source states any, and its date
- * when no source gives one, in words. Each is null when the hub's own word
+ * What the list, the hub page, the route check and the downloads show for a
+ * hub's chargers and expected date when its own sources leave them out: for a
+ * hub not open yet, its federal record's chargers when no source states any,
+ * and its date when no source gives one. Each is null when the hub's own word
  * stands, or the record has nothing to add. An open hub never falls back, and
  * a date earlier than `asOf` (the list's checked date, YYYY-MM-DD) has passed,
- * so it is no expected opening.
+ * so it is no expected opening. One decision, so the files and the pages
+ * always show the same figure.
  */
 export function federalFallback(
   hub: Pick<Hub, "status" | "chargers" | "expected">,
   facts: FederalFacts | null | undefined,
   asOf: string,
-): { chargers: string | null; expected: string | null } {
-  if (!facts || hub.status === "open") return { chargers: null, expected: null };
+): FederalFallback {
+  if (!facts || hub.status === "open") return NO_FALLBACK;
   const date = facts.expected;
   const ahead = date !== null && date >= asOf.slice(0, date.length);
+  const chargers = hub.chargers.length === 0 && facts.words ? facts.words : null;
+  const expected = !hub.expected && date && ahead ? date : null;
   return {
-    chargers: hub.chargers.length === 0 && facts.words ? facts.words : null,
-    expected: !hub.expected && date && ahead ? formatPartialDate(date) : null,
+    chargers,
+    expected: expected ? formatPartialDate(expected) : null,
+    chargerCount: chargers ? facts.chargers : null,
+    expectedDate: expected,
   };
 }
