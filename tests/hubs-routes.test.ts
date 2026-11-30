@@ -8,11 +8,18 @@ import {
   chargersFor,
   checkStretch,
   CITY_ROUTE_MILES,
+  correctedSearch,
+  DEFAULT_RANGE,
   defaultQuery,
   DRIVERS,
+  endsWithoutHub,
+  hubAtPlace,
   legMiles,
+  noHubSentence,
   ON_ROUTE_MILES,
   parseQuery,
+  parseRange,
+  wholeRoute,
   placeHubs,
   placeId,
   queryString,
@@ -279,9 +286,46 @@ describe("the query in the URL", () => {
       planned: true,
     });
     expect(parseQuery(params("planned=TRUE"), places).planned).toBe(true);
-    expect(parseQuery(params("from=nowhere&range=300&driver=bus&planned=yes"), places)).toEqual(
+    expect(parseQuery(params("from=nowhere&range=20&driver=bus&planned=yes"), places)).toEqual(
       defaultQuery(places),
     );
+  });
+
+  it("takes any whole number of miles from 50 to 1,000 as the range, and the default for anything else", () => {
+    for (const [raw, range] of [
+      ["200", 200],
+      ["50", 50],
+      ["1000", 1000],
+      [" 300 ", 300],
+      ["0200", 200],
+    ] as const) {
+      expect(parseRange(raw), raw).toBe(range);
+      expect(parseQuery(params(`range=${raw}`), places).range, raw).toBe(range);
+    }
+    for (const raw of ["49", "1001", "-200", "200.5", "2e2", "abc", "", "99999999"]) {
+      expect(parseRange(raw), raw).toBeNull();
+      expect(parseQuery(params(`range=${encodeURIComponent(raw)}`), places).range, raw).toBe(DEFAULT_RANGE);
+    }
+    expect(parseRange(null)).toBeNull();
+  });
+
+  it("puts the address right when it names what the page could not use, and leaves it alone otherwise", () => {
+    const corrected = (search: string) =>
+      correctedSearch(search, parseQuery(new URLSearchParams(search), places), places);
+    expect(corrected("")).toBeNull();
+    expect(corrected("?range=200&driver=tesla")).toBeNull();
+    expect(corrected("?range=250&driver=any")).toBeNull();
+    expect(corrected("?planned=true")).toBeNull();
+    // Out of range, not a number, or spelled another way.
+    expect(corrected("?range=20")).toBe("");
+    expect(corrected("?range=abc&driver=tesla")).toBe("?driver=tesla");
+    expect(corrected("?range=0200")).toBe("?range=200");
+    expect(corrected("?range=1200&from=middle-ca")).toBe("?from=middle-ca");
+    // Unknown places and drivers fall back, and so does the address; other parameters stay.
+    expect(corrected("?from=nowhere&utm_source=mail")).toBe("?utm_source=mail");
+    expect(corrected("?driver=bus&planned=no")).toBe("");
+    expect(corrected("?from=middle-ca&to=middle-ca")).toBe("?from=middle-ca");
+    expect(corrected("?range=200&range=300")).toBe("?range=200");
   });
 
   it("moves To off From when they are the same", () => {
@@ -421,6 +465,64 @@ describe("checkStretch", () => {
     expect(checkStretch(planned, 0, 300, 250, "tesla", true).usable).toBe(3);
     // Off is the default.
     expect(checkStretch(planned, 0, 300, 250, "fleet").usable).toBe(1);
+  });
+});
+
+describe("a hub at each end of a stretch", () => {
+  const place = (name: string, mile: number, span: [number, number] = [mile, mile]) => ({
+    id: name.toLowerCase(),
+    name,
+    state: "AZ",
+    mile,
+    span,
+    population: null,
+  });
+  const start = place("Los Angeles", 0);
+  const phoenix = place("Phoenix", 381);
+
+  it("counts a hub the driver may use within the on-route allowance of the place, past its end too", () => {
+    expect(hubAtPlace([at(384)], phoenix, "any")).toBe(true);
+    expect(hubAtPlace([at(381 + ON_ROUTE_MILES + 1)], phoenix, "any")).toBe(false);
+    expect(hubAtPlace([at(381 - CITY_ROUTE_MILES + 1, { coordsFrom: "city" })], phoenix, "any")).toBe(true);
+    // A town of hubs covers all of them.
+    expect(hubAtPlace([at(30)], place("Ontario", 20, [20, 40]), "any")).toBe(true);
+  });
+
+  it("counts only hubs the driver may use, and those not open only when asked", () => {
+    expect(hubAtPlace([at(381, { access: "maker-network" })], phoenix, "any")).toBe(false);
+    expect(hubAtPlace([at(381, { access: "maker-network" })], phoenix, "tesla")).toBe(true);
+    expect(hubAtPlace([at(381, { status: "announced" })], phoenix, "any")).toBe(false);
+    expect(hubAtPlace([at(381, { status: "announced" })], phoenix, "any", true)).toBe(true);
+  });
+
+  it("says plainly which ends have none, whether or not the longest stretch reaches them", () => {
+    const placed = [at(67), at(200)];
+    expect(endsWithoutHub(placed, start, phoenix, "any").map((end) => end.name)).toEqual([
+      "Los Angeles",
+      "Phoenix",
+    ]);
+    expect(noHubSentence(endsWithoutHub(placed, start, phoenix, "any"), "any")).toBe(
+      "There is no hub at Los Angeles or Phoenix open to any truck.",
+    );
+    expect(noHubSentence([phoenix], "tesla")).toBe("There is no hub at Phoenix open to a Tesla Semi.");
+    expect(noHubSentence(endsWithoutHub([at(2), at(380)], start, phoenix, "any"), "any")).toBeNull();
+  });
+
+  it("adds its sentence to a stretch within range that ends with nowhere to charge", () => {
+    // San Bernardino at mile 67 to Phoenix at 381: 314 miles, within 400, and no hub at Phoenix.
+    const placed = [at(67)];
+    const check = checkStretch(placed, 0, 381, 400, "any");
+    expect(check.withinRange).toBe(true);
+    expect(check.longest.end).toBeNull();
+    expect(noHubSentence(endsWithoutHub(placed, start, phoenix, "any"), "any")).toContain("Phoenix");
+  });
+});
+
+describe("wholeRoute", () => {
+  it("is the whole interstate when no hub counts, or the longest gap runs its whole length", () => {
+    expect(wholeRoute(null, 2384)).toBe(true);
+    expect(wholeRoute(770.2, 770.4)).toBe(true);
+    expect(wholeRoute(314, 770)).toBe(false);
   });
 });
 

@@ -99,8 +99,11 @@ export function StopsTable({
             {stops.map((stop) => {
               const notes = withTerms(hubNotes(stop).join(". "), seen);
               // The folded line on a phone and the column on a wider screen are never both shown: link both.
-              const folded = withTerms(stop.hub.chargers, new Set(seen));
-              const chargers = withTerms(stop.hub.chargers, seen);
+              // A hub not open yet whose sources state no chargers shows its federal record's, marked.
+              const words = stop.hub.federalChargers ?? stop.hub.chargers;
+              const mark = stop.hub.federalChargers ? `${FEDERAL_MARK}: ` : "";
+              const folded = withTerms(words, new Set(seen));
+              const chargers = withTerms(words, seen);
               const notOpen = stop.hub.status !== "open";
               const power = stop.hub.power[driver];
               return (
@@ -121,7 +124,8 @@ export function StopsTable({
                         {/* On a phone the last columns fold in under the name. */}
                         <span className="block text-sm text-ink-2 sm:hidden">
                           {ACCESS_LABEL[stop.hub.access]}
-                          {stop.hub.noTrailers ? `, ${NO_TRAILERS_LABEL.toLowerCase()}` : null}. {folded}
+                          {stop.hub.noTrailers ? `, ${NO_TRAILERS_LABEL.toLowerCase()}` : null}. {mark}
+                          {folded}
                           {stop.hub.teslaOnly ? `. ${stop.hub.teslaOnly}` : null}
                           {power ? `. Top power ${power}` : null}
                           {notOpen && stop.hub.expected
@@ -139,6 +143,7 @@ export function StopsTable({
                     {stop.hub.noTrailers ? <NoTrailersFlag /> : null}
                   </td>
                   <td className={`${CELL} hidden text-ink-2 sm:table-cell`}>
+                    {mark ? <span className="text-ink-3">{mark}</span> : null}
                     {chargers}
                     {stop.hub.teslaOnly ? <span className="block">{stop.hub.teslaOnly}</span> : null}
                   </td>

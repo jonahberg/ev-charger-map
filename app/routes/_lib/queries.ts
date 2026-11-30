@@ -37,6 +37,11 @@ export interface RouteHub {
   confidence: Hub["confidence"];
   /** The chargers its access applies to, "54 CCS, 6 megawatt". */
   chargers: string;
+  /**
+   * For a hub not open yet whose sources state no chargers, what its reviewed federal record lists:
+   * "108 CCS at 240 kW", shown marked as the record's, as the front page does (see federalFallback).
+   */
+  federalChargers: string | null;
   /** "2 megawatt chargers for Tesla Semi only": chargers narrower than its access, or null. */
   teslaOnly: string | null;
   /**
@@ -76,6 +81,7 @@ function toRouteHub(hub: Hub, facts: FederalFacts | undefined, checked: string):
     noTrailers: noTrailers(hub),
     confidence: hub.confidence,
     chargers: chargerLine(offeredChargers(hub)),
+    federalChargers: record.chargers,
     teslaOnly: teslaOnlyLine(hub),
     power: Object.fromEntries(
       DRIVERS.map((driver) => [driver, topPower(chargersFor(hub, driver))]),

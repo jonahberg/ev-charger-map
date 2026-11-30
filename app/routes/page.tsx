@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Page, PageHeader } from "@/components/page";
 import { LampBar } from "@/components/ui/lamps";
 import { formatNumber } from "@/lib/format";
+import { wholeRoute } from "@/lib/hubs/routes";
 import { getRoutesPage, type RouteRow } from "./_lib/queries";
 
 export const metadata: Metadata = {
@@ -81,10 +82,10 @@ export default async function RoutesPage() {
                     )}
                   </td>
                   <td className={`${CELL} pr-5 text-right whitespace-nowrap`}>
-                    {row.longestAnyTruck === null ? (
+                    {wholeRoute(row.longestAnyTruck, row.miles) ? (
                       <span className="text-ink-3">Whole route</span>
                     ) : (
-                      <span className="num">{formatNumber(Math.round(row.longestAnyTruck))} mi</span>
+                      <span className="num">{formatNumber(Math.round(row.longestAnyTruck ?? 0))} mi</span>
                     )}
                   </td>
                 </tr>

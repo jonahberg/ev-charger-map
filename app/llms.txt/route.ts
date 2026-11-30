@@ -3,7 +3,7 @@ import { HUB_QUERY_VALUES } from "@/lib/hubs/export";
 import { HUB_FILTERS } from "@/lib/hubs/filter";
 import { ACCESS_LABEL, STATUS_LABEL } from "@/lib/hubs/labels";
 import { getCheckedDate } from "@/lib/hubs/queries";
-import { PLANNED_PARAM } from "@/lib/hubs/routes";
+import { MAX_RANGE, MIN_RANGE, PLANNED_PARAM } from "@/lib/hubs/routes";
 import { HUB_ACCESS, HUB_STATUSES } from "@/lib/hubs/types";
 import { SITE } from "@/lib/site";
 
@@ -40,7 +40,7 @@ ${SITE.name} is a checked list of truck charging hubs in the United States: plac
 - ${base}/?state=tx, ?operator=wattev, ?near=los-angeles-ca: the list narrowed; the filters combine.
 - ${base}/?show=${HUB_FILTERS.map((filter) => filter.id).join("|")}: which hubs the list shows (${list(HUB_FILTERS.map((filter) => `${filter.id} is ${filter.label}`))}); open is the default.
 - ${base}/routes: hubs along an interstate.
-- ${base}/routes/{id}?from=los-angeles-ca&to=phoenix-az&driver=any|fleet|tesla&range=150|250|400&${PLANNED_PARAM}=1: one stretch of an interstate, its hubs in order and the gaps between them. Only open hubs count unless ${PLANNED_PARAM}=1, which counts hubs being built and announced as if they were open.
+- ${base}/routes/{id}?from=los-angeles-ca&to=phoenix-az&driver=any|fleet|tesla&range=250&${PLANNED_PARAM}=1: one stretch of an interstate, its hubs in order and the gaps between them. range is the truck's range, any whole number of miles from ${MIN_RANGE} to ${MAX_RANGE}; the page offers 150, 250 and 400 as presets. Only open hubs count unless ${PLANNED_PARAM}=1, which counts hubs being built and announced as if they were open.
 - ${base}/download: the list as CSV, JSON and GeoJSON.
 - ${base}/method: how a hub gets on the list, how it is checked, and why the list is not built from federal station records.
 
