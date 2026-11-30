@@ -57,7 +57,8 @@ pages, the corridor phase pages, the 16,000-site finder or the federal records p
   Never type a count into copy.
 - Every fact about a hub comes from a source on its record. Say what the source says, in plain words, and
   no more.
-- A hub that rests on press reports alone is **reported**, not confirmed. Wherever hubs are counted, the
+- A hub that is open only on the word of others (the press, a utility, a public record), with no current
+  page from its operator or host confirming it, is **reported**, not confirmed. Wherever hubs are counted, the
   count says how many are confirmed by their operators and how many are reported.
 - No page compares a hub, or the list, with federal station records: no labels, no counts of what the
   records list or miss. A reviewed federal record is a source like any other. It fills a planned hub's

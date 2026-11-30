@@ -152,7 +152,7 @@ export function StopsTable({
                     {stop.hub.teslaOnly ? <span className="block">{stop.hub.teslaOnly}</span> : null}
                   </td>
                   <td className={`${CELL} num hidden text-right whitespace-nowrap text-ink-2 sm:table-cell`}>
-                    {power?.words ?? "Not stated"}
+                    {power?.words ?? (stop.hub.federalChargers ? null : "Not stated")}
                   </td>
                   <td
                     className={cx(

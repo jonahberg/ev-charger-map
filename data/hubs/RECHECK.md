@@ -52,6 +52,10 @@ or port release. Press alone makes a hub "reported". Never fill a gap from memor
   release.
 - Where an operator's page and release disagree, follow the newer dated one and say which in the note.
 - Most depot operators give charger counts without connector types. Leave `connector` null.
+- Record the operator's exact words about trailers in `trailerNote`. The words "not permitted" or "no
+  trailers" put a "No trailers" flag on the hub wherever the site shows who can use it.
+- A `Megacharger` entry is shown as Tesla Semi only, even at a hub open to other trucks. Use it where the
+  source says the bays are for the Tesla Semi; at such a hub never record Semi-only bays as `MCS`.
 
 ## What counts as a hub
 

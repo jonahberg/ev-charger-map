@@ -115,7 +115,7 @@ export default async function MethodPage() {
                 id: "megawatt",
                 term: "Megawatt",
                 meaning:
-                  "A thousand kilowatts; on this list, an MCS or Megacharger plug. Megachargers, and every plug at a Tesla Semi only hub, serve the Tesla Semi alone. “Megawatt, any make” counts the other megawatt plugs.",
+                  "A thousand kilowatts; on this list, an MCS or Megacharger plug. “Megawatt, any make” leaves out the plugs only a Tesla Semi can use.",
               },
               {
                 id: "pull-through",
@@ -152,7 +152,7 @@ export default async function MethodPage() {
           <Prose>
             <p>
               It lists only places where trucks from more than one fleet can charge, each read from its
-              operator or, for a reported hub, the press. Single-fleet depots, hydrogen stations and sites
+              operator or, for a reported hub, from others. Single-fleet depots, hydrogen stations and sites
               with no source this project could open are left out, so its count is smaller than broader maps
               of truck charging.
             </p>

@@ -244,7 +244,18 @@ export interface ApiFederal {
  * researchers' working notes, for maintainers; they stay in the file and out
  * of every payload and page.
  */
-export type ApiHub = Omit<Hub, "notes"> & { url: string; federal: ApiFederal };
+export type ApiHub = Omit<Hub, "notes"> & {
+  url: string;
+  federal: ApiFederal;
+  /** The CSV's `top_kw`: the highest power any source states among the chargers the hub's access applies to. */
+  topKw: number | null;
+  /** The CSV's `megawatt`: the hub has a megawatt charger of any kind. */
+  megawatt: boolean;
+  /** The CSV's `megawatt_tesla_only`: every megawatt charger here is for the Tesla Semi only. */
+  megawattTeslaOnly: boolean;
+  /** The CSV's `trailers_permitted`: false when the operator says trailers are not permitted, else null. */
+  trailersPermitted: false | null;
+};
 
 /** What every hub payload says about itself. */
 export interface HubPayloadMeta {
@@ -297,6 +308,10 @@ export function toApiHub(
     ...published(hub),
     url: hubPageUrl(meta.base, hub.slug),
     federal: toApiFederal(hub, facts, meta.checked),
+    topKw: topKw(hub),
+    megawatt: hasMegawatt(hub),
+    megawattTeslaOnly: megawattTeslaOnly(hub),
+    trailersPermitted: noTrailers(hub) ? false : null,
   };
 }
 

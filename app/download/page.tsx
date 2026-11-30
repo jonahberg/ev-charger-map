@@ -158,7 +158,10 @@ export default async function DownloadPage() {
             </table>
           </div>
           <p className="note mt-3">
-            JSON and GeoJSON also carry every source with its quote, and federal records a page shows.
+            JSON and GeoJSON name fields in camel case (
+            <code className="font-mono text-[0.875em]">topKw</code>,{" "}
+            <code className="font-mono text-[0.875em]">trailersPermitted</code>) and also carry every source
+            with its quote, and federal records a page shows.
           </p>
         </Card>
 

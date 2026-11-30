@@ -250,6 +250,24 @@ describe("one hub", () => {
     });
   });
 
+  it("carries the facts the CSV derives: top power, megawatt, Tesla-only megawatt and trailers", () => {
+    const tesla = hub({
+      access: "any-truck",
+      trailerNote: "Trailers: Not permitted",
+      chargers: [
+        { count: 4, connector: "CCS", kw: 400 },
+        { count: 2, connector: "Megacharger", kw: 750 },
+      ],
+    });
+    expect(toApiHub(tesla, meta)).toMatchObject({
+      topKw: 400,
+      megawatt: true,
+      megawattTeslaOnly: true,
+      trailersPermitted: false,
+    });
+    expect(toApiHub(hub({ trailerNote: null }), meta).trailersPermitted).toBeNull();
+  });
+
   it("carries no federal figure for an open hub, whose page shows none", () => {
     expect(toApiHub(reviewed, meta, facts).federal).toEqual({ expected: null, chargers: null, records: [] });
     expect(toApiHub(hub(), meta).federal).toEqual({ expected: null, chargers: null, records: [] });
