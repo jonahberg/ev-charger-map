@@ -5,10 +5,10 @@ import { withTerms } from "@/components/shell/term";
 import { Card, CardTitle, Page, PageHeader } from "@/components/page";
 import { DatasetJsonLd } from "@/components/seo/dataset-json-ld";
 import { buttonClass } from "@/components/ui/button";
-import { QUERY_VALUES, STATUS_NAME } from "@/lib/data/export";
-import { HUB_CSV_COLUMNS, HUB_QUERY_VALUES } from "@/lib/hubs/export";
+import { fileSentence, HUB_CSV_COLUMNS, HUB_QUERY_VALUES } from "@/lib/hubs/export";
 import { getCheckedDate, getHubs } from "@/lib/hubs/queries";
 import { placeId } from "@/lib/hubs/routes";
+import { hubCounts } from "@/lib/hubs/stats";
 import type { Hub } from "@/lib/hubs/types";
 import { absoluteUrl, SITE } from "@/lib/site";
 
@@ -108,7 +108,7 @@ export default async function DownloadPage() {
   return (
     <Page>
       <DatasetJsonLd />
-      <PageHeader title="Download the list" />
+      <PageHeader title="Download the list" lede={withTerms(fileSentence(hubCounts(hubs)), seen)} />
 
       <div className="flex flex-wrap gap-2.5">
         {FILES.map((file, index) => (
@@ -212,25 +212,6 @@ export default async function DownloadPage() {
                 </table>
               </div>
               <p className="note mt-2">Status and access take several values joined with commas.</p>
-            </div>
-            <div className="mt-5 border-t border-line pt-4 text-ink-2">
-              <h3 className="font-medium text-ink">Federal station records</h3>
-              <p className="mt-1">
-                <code className={CODE}>/api/v1/sites.json</code>, <code className={CODE}>.csv</code> and{" "}
-                <code className={CODE}>.geojson</code> serve the federal station records, filtered by{" "}
-                <code className={CODE}>class</code> (<Values values={QUERY_VALUES.class} />
-                ), <code className={CODE}>state</code>, <code className={CODE}>status</code> and{" "}
-                <code className={CODE}>access</code>.
-              </p>
-              <p className="mt-1">
-                <code className={CODE}>/api/v1/sites/{"{id}"}.json</code> is one record and{" "}
-                <code className={CODE}>/api/v1/changes.json</code> what changed each day.
-              </p>
-              <p className="mt-1">
-                A record&rsquo;s <code className={CODE}>status</code> is{" "}
-                <Values values={Object.values(STATUS_NAME)} />; the filter takes{" "}
-                <Values values={QUERY_VALUES.status} />.
-              </p>
             </div>
           </Card>
 

@@ -243,7 +243,7 @@ function RouteCheckView({
         note={allowanceNote()}
       />
 
-      <StretchesTable legs={check.legs} longest={longest} from={from} to={to} />
+      <StretchesTable legs={check.legs} longest={longest} range={query.range} from={from} to={to} />
 
       <StopsTable from={from} to={to} length={check.length} stops={check.stops} />
     </>

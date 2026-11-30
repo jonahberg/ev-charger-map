@@ -12,6 +12,9 @@ import {
 import { station } from "./fixtures";
 import { hub } from "./hub-fixtures";
 
+/** A checked date before every record date in these fixtures. */
+const ASOF_WORDS = "2024-01-01";
+
 describe("federal record details", () => {
   const stations = [
     station({
@@ -79,22 +82,29 @@ describe("federal record details", () => {
   });
 
   it("says what the records say for the Sources table: status, a planned date and the chargers", () => {
-    expect(recordWords(federalDetails([1], stations))).toBe(
+    expect(recordWords(federalDetails([1], stations), ASOF_WORDS)).toBe(
       "Planned, expected December 1, 2024: 36 CCS at 240 kW.",
     );
-    expect(recordWords(federalDetails([2], stations))).toBe("Open: 6 MCS at 1.2 MW, 25 CCS at 240 kW.");
+    expect(recordWords(federalDetails([2], stations), ASOF_WORDS)).toBe(
+      "Open: 6 MCS at 1.2 MW, 25 CCS at 240 kW.",
+    );
     // Records with the same status add up; different ones are said in turn, never compared.
-    expect(recordWords(federalDetails([3, 4], stations))).toBe(
+    expect(recordWords(federalDetails([3, 4], stations), ASOF_WORDS)).toBe(
       "Open: 2 ports with CCS at 40 kW and CHAdeMO at 40 kW.",
     );
-    expect(recordWords(federalDetails([1, 2], stations))).toBe(
+    expect(recordWords(federalDetails([1, 2], stations), ASOF_WORDS)).toBe(
       "Planned, expected December 1, 2024: 36 CCS at 240 kW. Open: 6 MCS at 1.2 MW, 25 CCS at 240 kW.",
     );
     expect(
-      recordWords(federalDetails([5], [station({ id: 5, status: "T", ports: 0, portGroups: [] })])),
+      recordWords(
+        federalDetails([5], [station({ id: 5, status: "T", ports: 0, portGroups: [] })]),
+        ASOF_WORDS,
+      ),
     ).toBe("Temporarily unavailable.");
-    expect(recordWords([])).toBe("");
-    expect(recordWords(federalDetails([1], stations))).not.toMatch(/Marked|heavy-duty|vehicle/);
+    expect(recordWords([], ASOF_WORDS)).toBe("");
+    // A planned date that has passed is no expected opening.
+    expect(recordWords(federalDetails([1], stations), "2026-11-28")).toBe("Planned: 36 CCS at 240 kW.");
+    expect(recordWords(federalDetails([1], stations), ASOF_WORDS)).not.toMatch(/Marked|heavy-duty|vehicle/);
   });
 
   it("links each record on the federal locator", () => {
@@ -170,6 +180,8 @@ describe("federal facts", () => {
 });
 
 describe("federalFallback", () => {
+  /** The list's checked date. */
+  const ASOF = "2026-11-28";
   const facts = {
     status: "planned",
     expected: "2026-12-01",
@@ -180,7 +192,7 @@ describe("federalFallback", () => {
   };
 
   it("fills in what the sources of a hub not open yet leave out", () => {
-    expect(federalFallback(hub({ status: "announced", chargers: [], expected: null }), facts)).toEqual({
+    expect(federalFallback(hub({ status: "announced", chargers: [], expected: null }), facts, ASOF)).toEqual({
       chargers: "48 CCS at 240 kW",
       expected: "December 1, 2026",
     });
@@ -192,24 +204,44 @@ describe("federalFallback", () => {
       chargers: [{ count: 30, connector: "CCS", kw: null }],
       expected: "Q1 2027",
     });
-    expect(federalFallback(stated, facts)).toEqual({ chargers: null, expected: null });
-    expect(federalFallback(hub({ status: "announced", chargers: [], expected: "2026" }), facts)).toEqual({
+    expect(federalFallback(stated, facts, ASOF)).toEqual({ chargers: null, expected: null });
+    expect(
+      federalFallback(hub({ status: "announced", chargers: [], expected: "2026" }), facts, ASOF),
+    ).toEqual({
       chargers: "48 CCS at 240 kW",
       expected: null,
     });
   });
 
+  it("never gives a date that has passed as an expected opening", () => {
+    const planned = hub({ status: "announced", chargers: [], expected: null });
+    expect(federalFallback(planned, { ...facts, expected: "2024-12-01" }, ASOF)).toEqual({
+      chargers: "48 CCS at 240 kW",
+      expected: null,
+    });
+    expect(federalFallback(planned, { ...facts, expected: "2026-11-27" }, ASOF).expected).toBeNull();
+    expect(federalFallback(planned, { ...facts, expected: "2026-11-28" }, ASOF).expected).toBe(
+      "November 28, 2026",
+    );
+    // A month still under way has not passed.
+    expect(federalFallback(planned, { ...facts, expected: "2026-11" }, ASOF).expected).toBe("November 2026");
+  });
+
   it("never fills in an open hub, or one with no reviewed record", () => {
-    expect(federalFallback(hub({ status: "open", chargers: [], expected: null }), facts)).toEqual({
+    expect(federalFallback(hub({ status: "open", chargers: [], expected: null }), facts, ASOF)).toEqual({
       chargers: null,
       expected: null,
     });
-    expect(federalFallback(hub({ status: "announced", chargers: [] }), null)).toEqual({
+    expect(federalFallback(hub({ status: "announced", chargers: [] }), null, ASOF)).toEqual({
       chargers: null,
       expected: null,
     });
     expect(
-      federalFallback(hub({ status: "announced", chargers: [] }), { ...facts, expected: null, words: "" }),
+      federalFallback(
+        hub({ status: "announced", chargers: [] }),
+        { ...facts, expected: null, words: "" },
+        ASOF,
+      ),
     ).toEqual({ chargers: null, expected: null });
   });
 });

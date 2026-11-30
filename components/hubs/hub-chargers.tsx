@@ -19,7 +19,6 @@ export function chargerTerms(
   for (const entry of hub.chargers) {
     const term = chargerParts(entry).term;
     if (term) terms.add(term);
-    if (isMegawatt(entry)) terms.add("megawatt");
   }
   if (pullThroughText(hub.pullThrough)) terms.add("pull-through");
   return terms;
@@ -42,7 +41,7 @@ function pullThroughWords(text: string, linked: Set<Term>): ReactNode {
 /**
  * A hub's chargers: one lamp per charger, a row of lamps for each kind, with
  * the count and power beside them as text. Megawatt chargers are blue and
- * named; a hub not open yet has hollow lamps. CCS, MCS, megawatt and
+ * named by their plug; a hub not open yet has hollow lamps. CCS, MCS and
  * pull-through link to the method page where they first appear.
  *
  * When no source states its chargers, `record` holds what the reviewed
@@ -76,8 +75,7 @@ export function HubChargers({
           {parts.power}
         </>
       );
-    const tag = megawatt ? termWord("megawatt", linked, "Megawatt") : null;
-    return { entry, index, megawatt, words, tag };
+    return { entry, index, megawatt, words };
   });
   const pullWords = pullThrough ? pullThroughWords(`${pullThrough}.`, linked) : null;
 
@@ -102,12 +100,9 @@ export function HubChargers({
         )
       ) : (
         <ul className="flex flex-col gap-4">
-          {lines.map(({ entry, index, megawatt, words, tag }) => (
+          {lines.map(({ entry, index, megawatt, words }) => (
             <li key={index}>
-              <p className="flex flex-wrap items-baseline gap-x-2.5">
-                <span className="font-medium">{words}</span>
-                {tag ? <span className="note text-md">{tag}</span> : null}
-              </p>
+              <p className="font-medium">{words}</p>
               {entry.count ? (
                 <LampGrid
                   className="mt-2 max-w-[30rem]"

@@ -5,7 +5,7 @@ import type { PlaceRef, RouteData } from "@/lib/corridors/types";
 import { DATASET_TAG } from "@/lib/data/queries";
 import { formatPower } from "@/lib/format";
 import { federalFallback, type FederalFacts } from "@/lib/hubs/federal-detail";
-import { getFederalRecords, getHubs, HUBS_TAG } from "@/lib/hubs/queries";
+import { getCheckedDate, getFederalRecords, getHubs, HUBS_TAG } from "@/lib/hubs/queries";
 import {
   chargerLine,
   checkStretch,
@@ -51,8 +51,8 @@ export function routeName(route: Pick<RouteData, "name" | "qualifier">): string 
   return route.qualifier ? `${route.name} (${route.qualifier})` : route.name;
 }
 
-function toRouteHub(hub: Hub, facts: FederalFacts | undefined): RouteHub {
-  const record = federalFallback(hub, facts);
+function toRouteHub(hub: Hub, facts: FederalFacts | undefined, checked: string): RouteHub {
+  const record = federalFallback(hub, facts, checked);
   return {
     slug: hub.slug,
     name: hub.name,
@@ -87,14 +87,17 @@ export async function getRouteCheckData(id: string): Promise<RouteCheckData | nu
   cacheTag(HUBS_TAG, DATASET_TAG);
   const route = findRoute(id);
   if (!route) return null;
-  const [hubs, federal] = await Promise.all([getHubs(), getFederalRecords()]);
+  const [hubs, federal, checked] = await Promise.all([getHubs(), getFederalRecords(), getCheckedDate()]);
   const placed = placeHubs(route, hubs);
   const towns = placed.map((entry) => ({ name: entry.hub.city, state: entry.hub.state, mile: entry.mile }));
   return {
     id: route.id,
     name: routeName(route),
     places: routePlaces(route, towns),
-    hubs: placed.map((entry) => ({ ...entry, hub: toRouteHub(entry.hub, federal.facts[entry.hub.slug]) })),
+    hubs: placed.map((entry) => ({
+      ...entry,
+      hub: toRouteHub(entry.hub, federal.facts[entry.hub.slug], checked),
+    })),
   };
 }
 

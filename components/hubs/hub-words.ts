@@ -22,19 +22,30 @@ export function article(word: string): "A" | "An" {
  * the operator gives none, `federalExpected` (the date its reviewed federal
  * record gives, in words) follows, marked: "A WattEV hub in Gustine,
  * California, announced. Federal record: expected December 1, 2026."
+ *
+ * A reported hub says so up front: "A Tesla hub in Conley, Georgia,
+ * reported open since November 2026; its operator has not confirmed it is open."
  */
 export function hubSentence(
-  hub: Pick<Hub, "operator" | "city" | "state" | "status" | "opened" | "expected">,
+  hub: Pick<Hub, "operator" | "city" | "state" | "status" | "opened" | "expected" | "confidence">,
   federalExpected: string | null = null,
 ): string {
   const lead = `${article(hub.operator)} ${hub.operator} hub in ${hub.city}, ${STATE_NAMES[hub.state] ?? hub.state}`;
+  const reported = hub.confidence === "reported";
+  const unconfirmed = reported ? "; its operator has not confirmed it." : ".";
   if (hub.status === "open") {
-    return hub.opened ? `${lead}, open since ${formatPartialDate(hub.opened)}.` : `${lead}, now open.`;
+    const notSaid = reported ? "; its operator has not confirmed it is open." : ".";
+    const open = reported ? "reported open" : "open";
+    return hub.opened
+      ? `${lead}, ${open} since ${formatPartialDate(hub.opened)}${notSaid}`
+      : `${lead}, ${reported ? "reported open" : "now open"}${notSaid}`;
   }
-  const status = STATUS_LABEL[hub.status].toLowerCase();
-  if (hub.expected) return `${lead}, ${status}, expected ${hub.expected}.`;
-  if (federalExpected) return `${lead}, ${status}. ${FEDERAL_MARK}: expected ${federalExpected}.`;
-  return `${lead}, ${status}.`;
+  const status = `${reported ? "reported as " : ""}${STATUS_LABEL[hub.status].toLowerCase()}`;
+  if (hub.expected) return `${lead}, ${status}, expected ${hub.expected}${unconfirmed}`;
+  if (federalExpected) {
+    return `${lead}, ${status}${unconfirmed} ${FEDERAL_MARK}: expected ${federalExpected}.`;
+  }
+  return `${lead}, ${status}${unconfirmed}`;
 }
 
 export const isMegawatt = (entry: Pick<HubChargers, "connector">) =>

@@ -3,6 +3,7 @@ import type { RouteShape } from "@/lib/corridors/place";
 import {
   allowanceNote,
   answerLabel,
+  beyondRange,
   chargerLine,
   checkStretch,
   CITY_ROUTE_MILES,
@@ -313,6 +314,13 @@ describe("checkStretch", () => {
     expect(check.longestMiles).toBe(150);
     expect(check.withinRange).toBe(true);
     expect(checkStretch([at(151)], 0, 302, 150, "any").withinRange).toBe(false);
+  });
+
+  it("marks every stretch longer than the range, by the same whole-mile rule", () => {
+    expect(beyondRange(150.4, 150)).toBe(false);
+    expect(beyondRange(150.5, 150)).toBe(true);
+    const check = checkStretch([at(160), at(200)], 0, 380, 150, "any");
+    expect(check.legs.map((leg) => beyondRange(leg.miles, 150))).toEqual([true, false, true]);
   });
 
   it("makes the whole stretch one leg when no hub is usable", () => {

@@ -133,8 +133,10 @@ const RECORD_STATUS: Record<Status, string> = { E: "Open", P: "Planned", T: "Tem
  * the status, the date a planned record expects, and the chargers, the
  * records with the same status and date added up. "Open: 24 CCS at 360 kW."
  * or "Planned, expected December 1, 2026: 54 CCS at 240 kW." Empty for none.
+ * A date earlier than `asOf` (the list's checked date) has passed and is left
+ * out: "Planned: 36 CCS at 240 kW."
  */
-export function recordWords(details: readonly FederalDetail[]): string {
+export function recordWords(details: readonly FederalDetail[], asOf: string): string {
   const groups = new Map<string, FederalDetail[]>();
   for (const detail of details) {
     const key = `${detail.status}:${detail.expected ?? ""}`;
@@ -143,8 +145,9 @@ export function recordWords(details: readonly FederalDetail[]): string {
   return [...groups.values()]
     .map((records) => {
       const { status, expected } = records[0];
+      const ahead = expected !== null && expected >= asOf.slice(0, expected.length);
       const head =
-        status === "P" && expected
+        status === "P" && expected && ahead
           ? `${RECORD_STATUS.P}, expected ${formatPartialDate(expected)}`
           : RECORD_STATUS[status];
       const chargers = recordChargerText(merged(records));
@@ -229,15 +232,20 @@ export const FEDERAL_MARK = "Federal record";
  * and expected date when its own sources leave them out: for a hub not open
  * yet, its federal record's chargers when no source states any, and its date
  * when no source gives one, in words. Each is null when the hub's own word
- * stands, or the record has nothing to add. An open hub never falls back.
+ * stands, or the record has nothing to add. An open hub never falls back, and
+ * a date earlier than `asOf` (the list's checked date, YYYY-MM-DD) has passed,
+ * so it is no expected opening.
  */
 export function federalFallback(
   hub: Pick<Hub, "status" | "chargers" | "expected">,
   facts: FederalFacts | null | undefined,
+  asOf: string,
 ): { chargers: string | null; expected: string | null } {
   if (!facts || hub.status === "open") return { chargers: null, expected: null };
+  const date = facts.expected;
+  const ahead = date !== null && date >= asOf.slice(0, date.length);
   return {
     chargers: hub.chargers.length === 0 && facts.words ? facts.words : null,
-    expected: !hub.expected && facts.expected ? formatPartialDate(facts.expected) : null,
+    expected: !hub.expected && date && ahead ? formatPartialDate(date) : null,
   };
 }
