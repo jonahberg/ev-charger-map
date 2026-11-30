@@ -272,13 +272,7 @@
       "name": "Electric Island",
       "operator": "PGE and Daimler Truck",
       "accessNote": "will be open to public for all levels of EV charging … a majority of which are available for public use",
-      "chargers": [
-        {
-          "count": 8,
-          "connector": null,
-          "kw": null
-        }
-      ],
+      "chargers": [],
       "sources": [
         {
           "url": "https://portlandgeneral.com/news/2021-04-21-daimler-portland-general-electric-open-electric-charging-site",
@@ -326,9 +320,9 @@
           "quote": "To address infrastructure challenges, DTNA will utilize \"Electric Island\", the first-of-its-kind heavy-duty electric truck charging site opened in 2021 in Portland, OR."
         }
       ],
-      "notes": "Opening and the charger count rest on the operator's own April 2021 release: \"eight vehicle charging stations (a majority of which are available for public use) for the charging of electric cars, buses, box vans and semi-trucks\". 8 is that 2021 opening count; not all of them are public or for trucks, and no later source states the chargers. Connector types and kW are not given by the operator; the release says the site was built so today's chargers can be replaced by \"the planned 1+ megawatt chargers\", and no source confirms those were installed. The latest operator mention is a 2023 DTNA news story (filed under /news-stories/2023/, no date shown) saying DTNA will use Electric Island for its own eCascadia logistics trucks. Recheck 2026-11-30: portlandgeneral.com/electric-island still returns 404, portlandgeneral.com/electric-transportation now redirects to the Fleet Partner program page, which does not mention the site, and searches found no operator or host source after 2023 confirming public charging continues, so confidence stays 'reported' and status is unchanged. The earlier '1 CCS at 200 kW' came from federal record 302789 through a checker's correction and was removed: a federal record is not a source for an open hub."
+      "notes": "Opening rests on the operator's own April 2021 release, which counts \"eight vehicle charging stations (a majority of which are available for public use) for the charging of electric cars, buses, box vans and semi-trucks\". That is a count of stations for every kind of vehicle, not all public; no source states how many a truck can use, so the charger list is empty. Connector types and kW are not given by the operator; the release says the site was built so today's chargers can be replaced by \"the planned 1+ megawatt chargers\", and no source confirms those were installed. The latest operator mention is a 2023 DTNA news story (filed under /news-stories/2023/, no date shown) saying DTNA will use Electric Island for its own eCascadia logistics trucks. Recheck 2026-11-30: portlandgeneral.com/electric-island still returns 404, portlandgeneral.com/electric-transportation now redirects to the Fleet Partner program page, which does not mention the site, and searches found no operator or host source after 2023 confirming public charging continues, so confidence stays 'reported' and status is unchanged. The earlier '1 CCS at 200 kW' came from federal record 302789 through a checker's correction and was removed: a federal record is not a source for an open hub."
     },
-    "note": "Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is. Decision, Nov 29 2026: the access note held the researcher's own words around the source's; the hub page quotes it, so it keeps only the source's words. | Recheck 2026-11-30: chargers were 1 CCS at 200 kW, taken from federal record 302789 by the checker's correction; a federal record cannot fill an open hub, so they are now the eight stations PGE's April 21, 2021 release states (\"Electric Island opens with eight vehicle charging stations (a majority of which are available for public use)\"), connector and power not stated. No source after 2023 confirms public charging continues; status and confidence unchanged."
+    "note": "Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is. Decision, Nov 29 2026: the access note held the researcher's own words around the source's; the hub page quotes it, so it keeps only the source's words. | Recheck 2026-11-30: chargers were 1 CCS at 200 kW, taken from federal record 302789 by the checker's correction; a federal record cannot fill an open hub, and were removed. PGE's April 21, 2021 release counts \"eight vehicle charging stations (a majority of which are available for public use) for the charging of electric cars, buses, box vans and semi-trucks\": stations for every kind of vehicle, not all public, so no charger count for trucks is recorded. No source after 2023 confirms public charging continues; status and confidence unchanged."
   },
   "prologis-mobility-prologis-vernon-hub-vernon-public-charging-hub": {
     "set": {
