@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Page, PageHeader } from "@/components/page";
-import { LampBar } from "@/components/ui/lamps";
 import { formatNumber } from "@/lib/format";
 import { wholeRoute } from "@/lib/hubs/routes";
 import { getRoutesPage, type RouteRow } from "./_lib/queries";
@@ -71,7 +70,6 @@ export default async function RoutesPage() {
                   <td className={CELL}>
                     {row.open.total ? (
                       <span className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-                        <LampBar count={row.open.total} color="var(--hd)" className="max-sm:hidden" />
                         <span className="num">{formatNumber(row.open.total)}</span>
                         {row.open.reported ? (
                           <span className="note text-ink-3">{formatNumber(row.open.reported)} reported</span>

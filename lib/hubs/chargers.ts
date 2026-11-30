@@ -107,8 +107,9 @@ export function statedPower(chargers: readonly HubChargers[]): StatedPower | nul
 }
 
 /**
- * The top power in words, by one rule for the list, the route table and the
- * hub page, so none can overstate it: "400 kW" when every kind of charger
+ * The top power in words, by one rule for the list and the route table, so
+ * neither can overstate it (the hub page states each kind's own power and no
+ * top power): "400 kW" when every kind of charger
  * states its power, so nothing there is known to be faster; otherwise only
  * what is stated, "72 at 400 kW", which a page never sets after "up to".
  * Null when no source states a power.

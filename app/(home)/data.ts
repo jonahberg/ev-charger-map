@@ -47,7 +47,6 @@ export async function getBoard(): Promise<Board> {
         federalChargers: record.chargers,
         expected: hub.expected,
         federalExpected: record.expected,
-        openedYear: hub.opened ? Number(hub.opened.slice(0, 4)) : null,
         filters: filtersOf(hub),
         point: hub.lat !== null && hub.lng !== null ? { lat: hub.lat, lng: hub.lng } : null,
         cityPoint: hub.coordsFrom === "city",

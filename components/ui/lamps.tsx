@@ -3,38 +3,6 @@ import { cx } from "@/lib/cx";
 
 const SIZE = 10;
 
-/** A horizontal run of lamps, one per unit. Decorative: put the number beside it as text. */
-export function LampBar({
-  count,
-  color,
-  hollow = false,
-  glow = false,
-  className,
-}: {
-  count: number;
-  /** A CSS color, usually a token such as "var(--hd)". */
-  color: string;
-  hollow?: boolean;
-  glow?: boolean;
-  className?: string;
-}) {
-  if (count <= 0) return null;
-  return (
-    <span
-      aria-hidden
-      className={cx("block shrink-0", hollow ? "lamps-hollow" : "lamps", className)}
-      style={
-        {
-          "--lamp": color,
-          width: count * SIZE,
-          height: SIZE,
-          filter: glow ? `drop-shadow(0 0 5px ${color})` : undefined,
-        } as CSSProperties
-      }
-    />
-  );
-}
-
 /** One run of lamps in a grid. */
 export interface LampSegment {
   count: number;

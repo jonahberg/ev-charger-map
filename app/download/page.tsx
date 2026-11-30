@@ -158,7 +158,7 @@ export default async function DownloadPage() {
             </table>
           </div>
           <p className="note mt-3">
-            JSON and GeoJSON also carry every source with its quote, and any federal record a hub page shows.
+            JSON and GeoJSON also carry every source with its quote, and federal records a page shows.
           </p>
         </Card>
 
@@ -226,7 +226,14 @@ export default async function DownloadPage() {
             <p className="mt-2 text-ink-2">
               The hub facts come from the public sources linked on each hub&rsquo;s page, and are free to use
               with credit to {SITE.name}. Federal station records are public data from the{" "}
-              {SITE.source.agency}.
+              {SITE.source.agency}&rsquo;s{" "}
+              <a
+                href={SITE.source.url}
+                className="underline decoration-line-strong underline-offset-[0.2em] hover:decoration-ink"
+              >
+                {SITE.source.name}
+              </a>
+              .
             </p>
           </Card>
         </div>
