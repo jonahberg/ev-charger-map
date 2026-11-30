@@ -5,7 +5,7 @@ import type { PlaceRef, RouteData } from "@/lib/corridors/types";
 import { DATASET_TAG } from "@/lib/data/queries";
 import { formatPower } from "@/lib/format";
 import { federalFallback, type FederalFacts } from "@/lib/hubs/federal-detail";
-import { getFederalCheck, getHubs, HUBS_TAG } from "@/lib/hubs/queries";
+import { getFederalRecords, getHubs, HUBS_TAG } from "@/lib/hubs/queries";
 import {
   chargerLine,
   checkStretch,
@@ -87,7 +87,7 @@ export async function getRouteCheckData(id: string): Promise<RouteCheckData | nu
   cacheTag(HUBS_TAG, DATASET_TAG);
   const route = findRoute(id);
   if (!route) return null;
-  const [hubs, federal] = await Promise.all([getHubs(), getFederalCheck()]);
+  const [hubs, federal] = await Promise.all([getHubs(), getFederalRecords()]);
   const placed = placeHubs(route, hubs);
   const towns = placed.map((entry) => ({ name: entry.hub.city, state: entry.hub.state, mile: entry.mile }));
   return {

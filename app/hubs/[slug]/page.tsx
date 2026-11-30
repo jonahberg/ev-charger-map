@@ -1,19 +1,20 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
+import { Fragment, Suspense } from "react";
 import { chargerTerms, HubChargers } from "@/components/hubs/hub-chargers";
-import { HubFederal } from "@/components/hubs/hub-federal";
 import { CELL, HEAD, STACK_ROW, STACK_TABLE } from "@/components/hubs/hub-table";
 import { hubSentence, mapsUrl, type Term } from "@/components/hubs/hub-words";
 import { termWord } from "@/components/hubs/term";
 import { Card, CardTitle, Page, PageHeader } from "@/components/page";
+import { withTerms } from "@/components/shell/term";
 import { cx } from "@/lib/cx";
 import { formatDate } from "@/lib/format";
+import { federalFallback, recordWords, stationUrl } from "@/lib/hubs/federal-detail";
 import { ACCESS_LABEL, STATUS_LABEL } from "@/lib/hubs/labels";
 import { distanceText, nearbyHubs } from "@/lib/hubs/nearby";
-import { getHub, getHubFederal, getHubs, getHubSlugs } from "@/lib/hubs/queries";
-import { getFederalDetails } from "./data";
+import { getFederalRecords, getHub, getHubs, getHubSlugs } from "@/lib/hubs/queries";
+import { SITE } from "@/lib/site";
 
 /*
  * Every hub is prerendered. `ensureStatic = "navigation"` makes a request for
@@ -68,21 +69,26 @@ export default function HubPage({ params }: Props) {
   );
 }
 
-/** One hub: who can use it, its chargers, where it is, its sources, its federal record and its neighbors. */
+/**
+ * One hub: who can use it, its chargers, where it is, its sources and its
+ * neighbors. For a hub not open yet whose sources give no chargers or date,
+ * its reviewed federal record supplies them, marked, and joins its sources.
+ */
 async function HubContent({ params }: Props) {
   const hub = await load(params);
-  const [hubs, federal, details] = await Promise.all([
-    getHubs(),
-    getHubFederal(hub.slug),
-    getFederalDetails(hub.slug),
-  ]);
+  const [hubs, federal] = await Promise.all([getHubs(), getFederalRecords()]);
   const nearby = nearbyHubs(hub, hubs);
-  // Method-page words link where they first appear: the chargers card comes before the federal record.
-  const linkedAbove = chargerTerms(hub);
+  const facts = federal.facts[hub.slug] ?? null;
+  const fallback = federalFallback(hub, facts);
+  // The record is a source on this page only where a figure on it comes from the record.
+  const record = facts && (fallback.chargers || fallback.expected) ? facts : null;
+  const sourceCount = hub.sources.length + (record ? 1 : 0);
+  // Method-page words link where they first appear: the chargers card comes before the sources.
+  const linkedAbove = chargerTerms(hub, fallback.chargers);
 
   return (
     <Page>
-      <PageHeader trail={trail} title={hub.name} lede={hubSentence(hub)} />
+      <PageHeader trail={trail} title={hub.name} lede={hubSentence(hub, fallback.expected)} />
 
       <div className="grid gap-4 lg:grid-cols-2">
         <Card className="p-5">
@@ -95,10 +101,14 @@ async function HubContent({ params }: Props) {
           ) : null}
         </Card>
 
-        <Card className="p-5">
+        {/* The chargers card runs down beside the other two, so the grid has no gap. */}
+        <Card className="p-5 lg:row-span-2">
           <CardTitle title="Chargers" />
           <div className="mt-3">
-            <HubChargers hub={hub} />
+            <HubChargers
+              hub={hub}
+              record={facts && fallback.chargers ? { words: fallback.chargers, count: facts.chargers } : null}
+            />
           </div>
         </Card>
 
@@ -122,19 +132,12 @@ async function HubContent({ params }: Props) {
             <p className="note mt-3">It has no map point yet, so it is not on the map.</p>
           ) : null}
         </Card>
-
-        <Card className="p-5">
-          <CardTitle title="Federal record" />
-          <div className="mt-3">
-            <HubFederal label={federal} details={details} skip={linkedAbove} />
-          </div>
-        </Card>
       </div>
 
       <Card>
         <CardTitle
           className="px-5 pt-5"
-          title={hub.sources.length === 1 ? "Source" : "Sources"}
+          title={sourceCount === 1 ? "Source" : "Sources"}
           description={
             hub.confidence === "reported" ? (
               <>{termWord("reported", new Set<Term>(), "Reported")}: no operator page confirms it.</>
@@ -151,7 +154,7 @@ async function HubContent({ params }: Props) {
                 Read
               </th>
               <th scope="col" className={cx(HEAD, "pr-5")}>
-                Quoted words
+                What it says
               </th>
             </tr>
           </thead>
@@ -169,13 +172,50 @@ async function HubContent({ params }: Props) {
                   </time>
                 </td>
                 <td
-                  data-label="Quoted words"
+                  data-label="What it says"
                   className={cx(CELL, "max-w-[62ch] text-ink-2 md:pr-5 max-md:col-span-2")}
                 >
                   <q>{source.quote}</q>
                 </td>
               </tr>
             ))}
+            {record ? (
+              // A record, not a quote: what it says in plain words, read from the snapshot of that date.
+              <tr className={STACK_ROW}>
+                <th scope="row" className="py-3 pr-3 pl-5 text-left align-top font-medium max-md:p-0">
+                  {record.records.length === 1 ? (
+                    <a href={stationUrl(record.records[0].id)} className={LINK}>
+                      {SITE.source.agency} station record
+                    </a>
+                  ) : (
+                    <>
+                      {SITE.source.agency} station records
+                      <span className="note block font-normal">
+                        {record.records.map((entry, index) => (
+                          <Fragment key={entry.id}>
+                            {index > 0 ? ", " : null}
+                            <a href={stationUrl(entry.id)} className={LINK}>
+                              {entry.id}
+                            </a>
+                          </Fragment>
+                        ))}
+                      </span>
+                    </>
+                  )}
+                </th>
+                <td data-label="Read" className={cx(CELL, "whitespace-nowrap text-ink-2")}>
+                  <time dateTime={federal.date} className="num">
+                    {formatDate(federal.date, "long")}
+                  </time>
+                </td>
+                <td
+                  data-label="What it says"
+                  className={cx(CELL, "max-w-[62ch] text-ink-2 md:pr-5 max-md:col-span-2")}
+                >
+                  {withTerms(recordWords(record.records), linkedAbove)}
+                </td>
+              </tr>
+            ) : null}
           </tbody>
         </table>
       </Card>

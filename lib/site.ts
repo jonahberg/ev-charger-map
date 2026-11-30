@@ -3,7 +3,7 @@ export const SITE = {
   name: "ChargeFleet",
   tagline: "A checked list of truck charging hubs in the United States",
   description:
-    "Truck charging hubs in the United States, each read from its operator's own page or announcement, with the source, the date it was checked and what federal station records say.",
+    "Truck charging hubs in the United States, each read from its operator's own page or announcement, with the source and the date it was checked.",
   url: process.env.VERCEL_PROJECT_PRODUCTION_URL
     ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
     : "http://localhost:3000",
@@ -14,8 +14,6 @@ export const SITE = {
     name: "Alternative Fuels Data Center",
     agency: "U.S. Department of Energy",
     url: "https://afdc.energy.gov/stations",
-    /** The station API's field reference, which /method quotes; checked November 2026. */
-    fieldDocs: "https://developer.nlr.gov/docs/transportation/alt-fuel-stations-v1/all/",
   },
 } as const;
 
@@ -32,7 +30,6 @@ export function jsonLdHtml(data: object): string {
 export const NAV = [
   { href: "/", label: "Hubs" },
   { href: "/routes", label: "Routes" },
-  { href: "/federal-records", label: "Federal records" },
   { href: "/download", label: "Download" },
 ] as const;
 

@@ -53,9 +53,8 @@ const EXTRA_PAGES = [{ href: "/method", label: "Method" }] as const;
 const PAGE_KEYWORDS: Record<string, string[]> = {
   "/": ["home", "front page", "list", "map", "find a hub"],
   "/routes": ["interstate", "corridor", "gaps", "range"],
-  "/federal-records": ["afdc", "federal", "station records", "compare"],
   "/download": ["csv", "json", "geojson", "api", "export", "data"],
-  "/method": ["methodology", "how", "sources", "definitions"],
+  "/method": ["methodology", "how", "sources", "definitions", "federal records", "afdc"],
 };
 
 const COPY_LINK = "action:copy-link";

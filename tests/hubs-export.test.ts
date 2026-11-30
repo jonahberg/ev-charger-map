@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { federalLabels } from "@/lib/hubs/federal";
-import { federalFactsBySlug } from "@/lib/hubs/federal-detail";
+import { federalFactsBySlug, type FederalFacts } from "@/lib/hubs/federal-detail";
 import {
   HUB_CSV_COLUMNS,
   HUB_CSV_HEADER,
@@ -121,21 +120,19 @@ describe("filterHubs", () => {
 
 describe("one hub", () => {
   const reviewed = hub({ federalReviewed: true, federalIds: [10] });
-  const labels = federalLabels(
-    [reviewed],
-    [station({ id: 10, lat: 34, lng: -118, vehicleClass: "HD", ports: 12 })],
-  );
+  const stations = [station({ id: 10, lat: 34, lng: -118, vehicleClass: "HD", ports: 12 })];
+  const facts = federalFactsBySlug([reviewed], stations)[reviewed.slug];
 
-  it("carries the whole record, its page and its federal label with status words", () => {
-    const api = toApiHub(reviewed, labels[reviewed.slug], meta.base);
+  it("carries the whole record, its page and its reviewed federal records with status words", () => {
+    const api = toApiHub(reviewed, meta.base, facts);
     expect(api).toMatchObject({
       slug: "example-yard-town",
       url: "https://example.org/hubs/example-yard-town",
       sources: reviewed.sources,
+      federalIds: [10],
       federal: {
-        kind: "matches",
-        label: "Matches",
-        detail: null,
+        status: "open",
+        chargers: 12,
         records: [
           {
             id: 10,
@@ -149,25 +146,40 @@ describe("one hub", () => {
     });
   });
 
+  it("says what federal records say, never how they compare with the hub", () => {
+    const api = toApiHub(reviewed, meta.base, facts);
+    expect(Object.keys(api.federal).sort()).toEqual(["chargers", "expected", "records", "status", "topKw"]);
+    expect(Object.keys(api.federal.records[0])).not.toContain("meters");
+  });
+
+  it("has empty federal figures when no reviewed record is in the snapshot", () => {
+    expect(toApiHub(hub(), meta.base).federal).toEqual({
+      status: null,
+      expected: null,
+      chargers: null,
+      topKw: null,
+      records: [],
+    });
+  });
+
   it("is a GeoJSON point, longitude first, or an unlocated feature with no point", () => {
-    const feature = hubFeature(reviewed, labels[reviewed.slug], meta.base);
+    const feature = hubFeature(reviewed, meta.base, facts);
     expect(feature.geometry).toEqual({ type: "Point", coordinates: [-118, 34] });
     expect(feature.id).toBe("example-yard-town");
     expect(feature.properties).not.toHaveProperty("lat");
     expect(feature.properties.coordsFrom).toBe("operator");
     const pointless = hub({ lat: null, lng: null, coordsFrom: null });
-    expect(hubFeature(pointless, labels[reviewed.slug], meta.base).geometry).toBeNull();
+    expect(hubFeature(pointless, meta.base).geometry).toBeNull();
   });
 });
 
 describe("lists", () => {
   const hubs = [hub({ slug: "a" }), hub({ slug: "b", lat: null, lng: null, coordsFrom: null })];
-  const labels = federalLabels(hubs, []);
   const q: HubQuery = { status: "all", access: "all" };
 
   it("has the same count in JSON and GeoJSON, with the dates on top", () => {
-    const json = JSON.parse(hubsJson(hubs, labels, meta, q));
-    const geo = JSON.parse(hubsGeoJson(hubs, labels, meta, q));
+    const json = JSON.parse(hubsJson(hubs, meta, q));
+    const geo = JSON.parse(hubsGeoJson(hubs, meta, q));
     expect(json).toMatchObject({ checked: "2026-11-28", federalAsOf: "2026-11-27", query: q, count: 2 });
     expect(json.hubs).toHaveLength(2);
     expect(geo).toMatchObject({ type: "FeatureCollection", count: 2 });
@@ -177,18 +189,10 @@ describe("lists", () => {
 
   it("leaves the researchers' working notes out of every payload", () => {
     const noted = [hub({ slug: "a", notes: "LEAST SURE. No page I opened says so." })];
-    const noteLabels = federalLabels(noted, []);
-    expect(toApiHub(noted[0], noteLabels.a, meta.base)).not.toHaveProperty("notes");
-    expect(JSON.parse(hubsJson(noted, noteLabels, meta, q)).hubs[0]).not.toHaveProperty("notes");
-    expect(JSON.parse(hubsGeoJson(noted, noteLabels, meta, q)).features[0].properties).not.toHaveProperty(
-      "notes",
-    );
-    expect(hubsCsv(noted, noteLabels, meta)).not.toContain("LEAST SURE");
-  });
-
-  it("gives an unlabeled hub the not yet checked label", () => {
-    const json = JSON.parse(hubsJson(hubs, {}, meta, q));
-    expect(json.hubs[0].federal).toMatchObject({ kind: "not-checked", label: "Not yet checked" });
+    expect(toApiHub(noted[0], meta.base)).not.toHaveProperty("notes");
+    expect(JSON.parse(hubsJson(noted, meta, q)).hubs[0]).not.toHaveProperty("notes");
+    expect(JSON.parse(hubsGeoJson(noted, meta, q)).features[0].properties).not.toHaveProperty("notes");
+    expect(hubsCsv(noted, meta)).not.toContain("LEAST SURE");
   });
 });
 
@@ -215,14 +219,29 @@ describe("CSV", () => {
     cells.push(current);
     return cells;
   };
-  const row = (target = hub(), label = federalLabels([target], [])[target.slug]) =>
+  const row = (target = hub(), facts: FederalFacts | null = null) =>
     Object.fromEntries(
-      HUB_CSV_HEADER.map((name, index) => [name, parse(hubCsvRow(target, label, meta))[index]]),
+      HUB_CSV_HEADER.map((name, index) => [name, parse(hubCsvRow(target, meta, facts))[index]]),
     );
 
   it("has a meaning for every column, and unique names", () => {
     expect(new Set(HUB_CSV_HEADER).size).toBe(HUB_CSV_HEADER.length);
     for (const column of HUB_CSV_COLUMNS) expect(column.meaning.length).toBeGreaterThan(5);
+  });
+
+  it("has no column that compares the hub with federal records", () => {
+    expect(HUB_CSV_HEADER).not.toContain("federal_label");
+    expect(HUB_CSV_HEADER).not.toContain("federal_detail");
+    expect(HUB_CSV_HEADER).toEqual(
+      expect.arrayContaining([
+        "federal_ids",
+        "federal_as_of",
+        "federal_status",
+        "federal_expected",
+        "federal_chargers",
+        "federal_top_kw",
+      ]),
+    );
   });
 
   it("carries the address, the point and where it came from, the first source and the federal record", () => {
@@ -232,14 +251,14 @@ describe("CSV", () => {
       federalReviewed: true,
       federalIds: [10, 11],
     });
-    const labels = federalLabels(
+    const facts = federalFactsBySlug(
       [target],
       [
         station({ id: 10, lat: 34, lng: -118, vehicleClass: "HD", ports: 8 }),
         station({ id: 11, lat: 34, lng: -118, vehicleClass: "HD", ports: 4 }),
       ],
     );
-    expect(row(target, labels[target.slug])).toMatchObject({
+    expect(row(target, facts[target.slug])).toMatchObject({
       street: "1 Main St",
       lat: "34",
       lng: "-118",
@@ -253,9 +272,10 @@ describe("CSV", () => {
       source_read: "2026-11-20",
       source_count: "2",
       federal_ids: "10; 11",
-      federal_label: "Matches",
       federal_as_of: "2026-11-27",
       page_url: "https://example.org/hubs/example-yard-town",
+      federal_status: "open",
+      federal_chargers: "12",
     });
   });
 
@@ -278,7 +298,6 @@ describe("CSV", () => {
         portGroups: [{ connector: "CCS", kw: 240, count: 48 }],
       }),
     ];
-    const labels = federalLabels([planned], stations);
     const facts = federalFactsBySlug([planned], stations);
     expect(HUB_CSV_HEADER.slice(-4)).toEqual([
       "federal_status",
@@ -286,17 +305,17 @@ describe("CSV", () => {
       "federal_chargers",
       "federal_top_kw",
     ]);
-    const cells = parse(hubCsvRow(planned, labels[planned.slug], meta, facts[planned.slug]));
+    const cells = parse(hubCsvRow(planned, meta, facts[planned.slug]));
     expect(cells.slice(-4)).toEqual(["planned", "2026-12-01", "48", "240"]);
     // The hub's own fields stay as its sources give them.
-    expect(row(planned, labels[planned.slug])).toMatchObject({
+    expect(row(planned, facts[planned.slug])).toMatchObject({
       expected: "",
       chargers: "",
       charger_count: "",
     });
-    expect(row(planned, labels[planned.slug])).toMatchObject({ federal_status: "", federal_chargers: "" });
+    expect(row(planned)).toMatchObject({ federal_status: "", federal_chargers: "" });
 
-    const api = toApiHub(planned, labels[planned.slug], meta.base, facts[planned.slug]);
+    const api = toApiHub(planned, meta.base, facts[planned.slug]);
     expect(api.federal).toMatchObject({
       status: "planned",
       expected: "2026-12-01",
@@ -305,11 +324,11 @@ describe("CSV", () => {
     });
     expect(api.expected).toBeNull();
     expect(api.chargers).toEqual([]);
-    const json = JSON.parse(hubsJson([planned], labels, meta, { status: "all", access: "all" }, facts));
+    const json = JSON.parse(hubsJson([planned], meta, { status: "all", access: "all" }, facts));
     expect(json.hubs[0].federal).toMatchObject({ expected: "2026-12-01", chargers: 48 });
-    const geo = JSON.parse(hubsGeoJson([planned], labels, meta, { status: "all", access: "all" }, facts));
+    const geo = JSON.parse(hubsGeoJson([planned], meta, { status: "all", access: "all" }, facts));
     expect(geo.features[0].properties.federal).toMatchObject({ status: "planned", topKw: 240 });
-    expect(hubsCsv([planned], labels, meta, facts)).toContain(",planned,2026-12-01,48,240\r\n");
+    expect(hubsCsv([planned], meta, facts)).toContain(",planned,2026-12-01,48,240\r\n");
   });
 
   it("leaves empty what no source says", () => {
@@ -324,7 +343,7 @@ describe("CSV", () => {
       top_kw: "",
       pull_through: "",
       federal_ids: "",
-      federal_label: "Not yet checked",
+      federal_status: "",
     });
   });
 
@@ -339,17 +358,13 @@ describe("CSV", () => {
   });
 
   it("quotes commas, quotes and line breaks", () => {
-    const line = hubCsvRow(
-      hub({ name: 'Yard "A", north\nside' }),
-      federalLabels([hub()], [])[hub().slug],
-      meta,
-    );
+    const line = hubCsvRow(hub({ name: 'Yard "A", north\nside' }), meta);
     expect(line).toContain('"Yard ""A"", north\nside"');
   });
 
   it("opens with a byte-order mark and the header, one CRLF line per hub", () => {
     const hubs = [hub({ slug: "a" }), hub({ slug: "b" })];
-    const csv = hubsCsv(hubs, federalLabels(hubs, []), meta);
+    const csv = hubsCsv(hubs, meta);
     expect(csv.startsWith(`﻿${HUB_CSV_HEADER.join(",")}\r\n`)).toBe(true);
     expect(csv.endsWith("\r\n")).toBe(true);
     expect(csv.split("\r\n")).toHaveLength(4);

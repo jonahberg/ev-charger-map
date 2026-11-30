@@ -1,5 +1,5 @@
 import type { LatLng } from "@/lib/geo/distance";
-import type { FederalTone, FilterId } from "@/lib/hubs/filter";
+import type { FilterId } from "@/lib/hubs/filter";
 import type { MapPoint } from "@/lib/hubs/map";
 import type { HubStatus } from "@/lib/hubs/types";
 
@@ -23,8 +23,6 @@ export interface BoardRow {
    * "48 CCS at 240 kW". Shown in place of `chargers`, marked as the record's. Null otherwise.
    */
   federalChargers: string | null;
-  /** The federal label, and how a record differs when it does. */
-  federal: { label: string; detail: string | null; tone: FederalTone };
   /** When the operator expects it to open, in its own words. */
   expected: string | null;
   /**

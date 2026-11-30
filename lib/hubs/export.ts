@@ -1,15 +1,13 @@
 /**
  * The hub list as the public API and the downloads publish it: query
  * parsing, and the JSON, GeoJSON and CSV shapes. Pure; the routes are in
- * app/api/v1/hubs*. Each hub carries its federal label, computed from the
- * snapshot dated `federalAsOf`.
+ * app/api/v1/hubs*. Each hub carries what its reviewed federal station
+ * records say, from the snapshot dated `federalAsOf`.
  */
 import { STATE_NAMES } from "../data/labels";
 import { STATUS_NAME, csvField, csvNumber, csvText, type StatusName } from "../data/export";
 import type { VehicleClass } from "../data/types";
-import type { FederalLabel, FederalLabelKind } from "./federal";
-import type { FederalFacts } from "./federal-detail";
-import { stationUrl } from "./federal-summary";
+import { stationUrl, type FederalFacts } from "./federal-detail";
 import { ACCESS_LABEL, CONNECTOR_LABEL } from "./labels";
 import { isPlaceSlug, type NearPlace } from "./places";
 import { chargerTotal, hasMegawatt, hasPullThrough, topKw } from "./stats";
@@ -155,7 +153,7 @@ export function filterHubs(hubs: readonly Hub[], query: HubQuery, place: NearPla
 
 // One hub ------------------------------------------------------------------------
 
-/** A federal record as the hub API shows it. */
+/** A reviewed federal record as the hub API shows it. */
 export interface ApiFederalRecord {
   id: number;
   name: string;
@@ -163,17 +161,10 @@ export interface ApiFederalRecord {
   vehicleClass: VehicleClass;
   ports: number;
   maxKw: number;
-  /** Meters from the hub's point; null when the hub has no usable point. */
-  meters: number | null;
   url: string;
 }
 
 export interface ApiFederal {
-  kind: FederalLabelKind;
-  /** "Matches", "Differs", "Says planned", "No truck mark", "Missing", "Possible match" or "Not yet checked". */
-  label: string;
-  /** How it differs, e.g. "Lists 24 ports"; null otherwise. */
-  detail: string | null;
   /**
    * What the reviewed records say, summed; each is null when no reviewed record is in the snapshot.
    * `status`: each record's status once, joined with "; ". `expected`: the latest date a planned
@@ -183,14 +174,15 @@ export interface ApiFederal {
   expected: string | null;
   chargers: number | null;
   topKw: number | null;
-  /** The reviewed records, or for a possible match the unreviewed records nearby. */
+  /** The reviewed records in the snapshot, in the reviewer's order. */
   records: ApiFederalRecord[];
 }
 
 /**
  * A hub as the API publishes it: the record in data/hubs/hubs.json, its page
- * and its federal label. `notes` are the researchers' working notes, for
- * maintainers; they stay in the file and out of every payload and page.
+ * and what its reviewed federal records say. `notes` are the researchers'
+ * working notes, for maintainers; they stay in the file and out of every
+ * payload and page.
  */
 export type ApiHub = Omit<Hub, "notes"> & { url: string; federal: ApiFederal };
 
@@ -198,7 +190,7 @@ export type ApiHub = Omit<Hub, "notes"> & { url: string; federal: ApiFederal };
 export interface HubPayloadMeta {
   /** The list's checked date, YYYY-MM-DD. */
   checked: string;
-  /** The federal snapshot the labels come from, YYYY-MM-DD. */
+  /** The federal snapshot the federal figures come from, YYYY-MM-DD. */
   federalAsOf: string;
   /** The site's own address, with no trailing slash, for page links. */
   base: string;
@@ -208,23 +200,19 @@ export function hubPageUrl(base: string, slug: string): string {
   return `${base}/hubs/${slug}`;
 }
 
-export function toApiFederal(label: FederalLabel, facts: FederalFacts | null = null): ApiFederal {
+export function toApiFederal(facts: FederalFacts | null = null): ApiFederal {
   return {
-    kind: label.kind,
-    label: label.label,
-    detail: label.detail,
     status: facts?.status ?? null,
     expected: facts?.expected ?? null,
     chargers: facts?.chargers ?? null,
     topKw: facts?.topKw ?? null,
-    records: label.records.map((record) => ({
+    records: (facts?.records ?? []).map((record) => ({
       id: record.id,
       name: record.name,
       status: STATUS_NAME[record.status],
       vehicleClass: record.vehicleClass,
       ports: record.ports,
       maxKw: record.maxKw,
-      meters: record.meters,
       url: stationUrl(record.id),
     })),
   };
@@ -237,13 +225,8 @@ function published(hub: Hub): Omit<Hub, "notes"> {
   return copy as Omit<Hub, "notes">;
 }
 
-export function toApiHub(
-  hub: Hub,
-  label: FederalLabel,
-  base: string,
-  facts: FederalFacts | null = null,
-): ApiHub {
-  return { ...published(hub), url: hubPageUrl(base, hub.slug), federal: toApiFederal(label, facts) };
+export function toApiHub(hub: Hub, base: string, facts: FederalFacts | null = null): ApiHub {
+  return { ...published(hub), url: hubPageUrl(base, hub.slug), federal: toApiFederal(facts) };
 }
 
 /** What each hub's reviewed records say, summed, keyed by slug (see `federalFactsBySlug`). */
@@ -251,21 +234,9 @@ export type FactsBySlug = Record<string, FederalFacts>;
 
 const factsFor = (facts: FactsBySlug, hub: Hub) => facts[hub.slug] ?? null;
 
-/** The label a hub gets when none was computed for it. */
-export const UNLABELED: FederalLabel = {
-  kind: "not-checked",
-  label: "Not yet checked",
-  detail: null,
-  records: [],
-  federalPorts: null,
-};
-
-export const labelFor = (labels: Record<string, FederalLabel>, hub: Hub) => labels[hub.slug] ?? UNLABELED;
-
 /** `{ checked, federalAsOf, query, count, hubs }`. */
 export function hubsJson(
   hubs: readonly Hub[],
-  labels: Record<string, FederalLabel>,
   meta: HubPayloadMeta,
   query: HubQuery,
   facts: FactsBySlug = {},
@@ -275,7 +246,7 @@ export function hubsJson(
     federalAsOf: meta.federalAsOf,
     query,
     count: hubs.length,
-    hubs: hubs.map((hub) => toApiHub(hub, labelFor(labels, hub), meta.base, factsFor(facts, hub))),
+    hubs: hubs.map((hub) => toApiHub(hub, meta.base, factsFor(facts, hub))),
   });
 }
 
@@ -290,13 +261,8 @@ export interface HubFeature {
 }
 
 /** One hub as a GeoJSON Feature: longitude first, no lat or lng in its properties. */
-export function hubFeature(
-  hub: Hub,
-  label: FederalLabel,
-  base: string,
-  facts: FederalFacts | null = null,
-): HubFeature {
-  const { lat, lng, ...properties } = toApiHub(hub, label, base, facts);
+export function hubFeature(hub: Hub, base: string, facts: FederalFacts | null = null): HubFeature {
+  const { lat, lng, ...properties } = toApiHub(hub, base, facts);
   return {
     type: "Feature",
     id: hub.slug,
@@ -307,7 +273,6 @@ export function hubFeature(
 
 export function hubsGeoJson(
   hubs: readonly Hub[],
-  labels: Record<string, FederalLabel>,
   meta: HubPayloadMeta,
   query: HubQuery,
   facts: FactsBySlug = {},
@@ -318,7 +283,7 @@ export function hubsGeoJson(
     federalAsOf: meta.federalAsOf,
     query,
     count: hubs.length,
-    features: hubs.map((hub) => hubFeature(hub, labelFor(labels, hub), meta.base, factsFor(facts, hub))),
+    features: hubs.map((hub) => hubFeature(hub, meta.base, factsFor(facts, hub))),
   });
 }
 
@@ -344,7 +309,6 @@ export function pullThroughText(value: Hub["pullThrough"]): string | null {
 
 interface CsvRow {
   hub: Hub;
-  label: FederalLabel;
   meta: HubPayloadMeta;
   /** What its reviewed federal records say, summed; null when none is in the snapshot. */
   facts: FederalFacts | null;
@@ -485,19 +449,8 @@ export const HUB_CSV_COLUMNS: readonly HubCsvColumn[] = [
     cell: ({ hub }) => text(hub.federalIds.join("; ") || null),
   },
   {
-    name: "federal_label",
-    meaning:
-      "What federal records say: Matches, Differs, Says planned, No truck mark, Missing, Possible match or Not yet checked.",
-    cell: ({ label }) => text(label.label),
-  },
-  {
-    name: "federal_detail",
-    meaning: "How the federal record differs, such as Lists 24 ports.",
-    cell: ({ label }) => text(label.detail),
-  },
-  {
     name: "federal_as_of",
-    meaning: "The date of the federal snapshot the label comes from.",
+    meaning: "The date of the federal snapshot the federal columns come from.",
     cell: ({ meta }) => text(meta.federalAsOf),
   },
   {
@@ -537,13 +490,8 @@ function cell(value: CsvValue): string {
   return csvText(value.value);
 }
 
-export function hubCsvRow(
-  hub: Hub,
-  label: FederalLabel,
-  meta: HubPayloadMeta,
-  facts: FederalFacts | null = null,
-): string {
-  return HUB_CSV_COLUMNS.map((column) => cell(column.cell({ hub, label, meta, facts }))).join(",");
+export function hubCsvRow(hub: Hub, meta: HubPayloadMeta, facts: FederalFacts | null = null): string {
+  return HUB_CSV_COLUMNS.map((column) => cell(column.cell({ hub, meta, facts }))).join(",");
 }
 
 /**
@@ -551,15 +499,7 @@ export function hubCsvRow(
  * the header, then one row per hub, CRLF line endings. Text cells that would
  * open as a formula get a leading single quote (see csvText).
  */
-export function hubsCsv(
-  hubs: readonly Hub[],
-  labels: Record<string, FederalLabel>,
-  meta: HubPayloadMeta,
-  facts: FactsBySlug = {},
-): string {
-  const lines = [
-    HUB_CSV_HEADER.join(","),
-    ...hubs.map((hub) => hubCsvRow(hub, labelFor(labels, hub), meta, factsFor(facts, hub))),
-  ];
+export function hubsCsv(hubs: readonly Hub[], meta: HubPayloadMeta, facts: FactsBySlug = {}): string {
+  const lines = [HUB_CSV_HEADER.join(","), ...hubs.map((hub) => hubCsvRow(hub, meta, factsFor(facts, hub)))];
   return `﻿${lines.join("\r\n")}\r\n`;
 }

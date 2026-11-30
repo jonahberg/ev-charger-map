@@ -4,10 +4,10 @@ import {
   federalFacts,
   federalFactsBySlug,
   federalFallback,
-  groupRecords,
-  numbersIn,
   recordChargers,
   recordChargerText,
+  recordWords,
+  stationUrl,
 } from "@/lib/hubs/federal-detail";
 import { station } from "./fixtures";
 import { hub } from "./hub-fixtures";
@@ -68,14 +68,6 @@ describe("federal record details", () => {
     });
   });
 
-  it("does not say a count the label already said", () => {
-    const [detail] = federalDetails([1], stations);
-    expect(recordChargers(detail, numbersIn("Lists 36 ports")).plugs).toEqual([
-      { count: null, connector: "CCS", kw: 240 },
-    ]);
-    expect(recordChargers(detail).plugs[0].count).toBe(36);
-  });
-
   it("lists the plugs a port carries when a port has two", () => {
     expect(recordChargers(federalDetails([3], stations)[0])).toEqual({
       ports: 1,
@@ -86,14 +78,27 @@ describe("federal record details", () => {
     });
   });
 
-  it("reads identical records once", () => {
-    const groups = groupRecords(federalDetails([3, 4, 2], stations));
-    expect(groups.map((group) => group.ids)).toEqual([[3, 4], [2]]);
+  it("says what the records say for the Sources table: status, a planned date and the chargers", () => {
+    expect(recordWords(federalDetails([1], stations))).toBe(
+      "Planned, expected December 1, 2024: 36 CCS at 240 kW.",
+    );
+    expect(recordWords(federalDetails([2], stations))).toBe("Open: 6 MCS at 1.2 MW, 25 CCS at 240 kW.");
+    // Records with the same status add up; different ones are said in turn, never compared.
+    expect(recordWords(federalDetails([3, 4], stations))).toBe(
+      "Open: 2 ports with CCS at 40 kW and CHAdeMO at 40 kW.",
+    );
+    expect(recordWords(federalDetails([1, 2], stations))).toBe(
+      "Planned, expected December 1, 2024: 36 CCS at 240 kW. Open: 6 MCS at 1.2 MW, 25 CCS at 240 kW.",
+    );
+    expect(
+      recordWords(federalDetails([5], [station({ id: 5, status: "T", ports: 0, portGroups: [] })])),
+    ).toBe("Temporarily unavailable.");
+    expect(recordWords([])).toBe("");
+    expect(recordWords(federalDetails([1], stations))).not.toMatch(/Marked|heavy-duty|vehicle/);
   });
 
-  it("finds the numbers in a label's detail", () => {
-    expect([...numbersIn("Lists 1,024 ports")]).toEqual([1024]);
-    expect(numbersIn(null).size).toBe(0);
+  it("links each record on the federal locator", () => {
+    expect(stationUrl(347227)).toBe("https://afdc.energy.gov/stations/#/station/347227");
   });
 
   it("says a record's chargers in the hub page's words, without links", () => {
@@ -123,13 +128,17 @@ describe("federal facts", () => {
     const facts = federalFacts(
       federalDetails([1, 2], [planned(1, "2026-12-01", 48), planned(2, "2027-03-01", 12, 400)]),
     );
-    expect(facts).toEqual({
+    expect(facts).toMatchObject({
       status: "planned",
       expected: "2027-03-01",
       chargers: 60,
       topKw: 400,
       words: "12 CCS at 400 kW, 48 CCS at 240 kW",
     });
+    expect(facts?.records.map((record) => [record.id, record.name, record.maxKw])).toEqual([
+      [1, "Site", 240],
+      [2, "Site", 400],
+    ]);
   });
 
   it("merges plugs of one kind and power, names each status once, and takes dates only from planned records", () => {
@@ -167,6 +176,7 @@ describe("federalFallback", () => {
     chargers: 48,
     topKw: 240,
     words: "48 CCS at 240 kW",
+    records: [],
   };
 
   it("fills in what the sources of a hub not open yet leave out", () => {

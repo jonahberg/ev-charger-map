@@ -2,8 +2,6 @@ import { describe, expect, it } from "vitest";
 import {
   chargerSummary,
   compareBySize,
-  federalListed,
-  federalTone,
   filterCounts,
   filterHref,
   filtersOf,
@@ -162,47 +160,40 @@ describe("chargerSummary", () => {
   });
 });
 
-describe("federal words", () => {
-  it("counts a hub as listed only when reviewed records were found", () => {
-    expect(federalListed({ federalPorts: 24 })).toBe(true);
-    expect(federalListed({ federalPorts: 0 })).toBe(true);
-    expect(federalListed({ federalPorts: null })).toBe(false);
-  });
-
-  it("gives each label a tone", () => {
-    expect(federalTone("matches")).toBe("ok");
-    expect(federalTone("says-planned")).toBe("differs");
-    expect(federalTone("missing")).toBe("missing");
-    expect(federalTone("possible-match")).toBe("unsure");
-  });
-});
-
 describe("openingSentence", () => {
   it("splits open hubs between those confirmed by their operators or hosts and those reported by others", () => {
-    expect(openingSentence({ total: 32, confirmed: 24, reported: 8 }, 14)).toBe(
-      "32 truck charging hubs are open in the United States: 24 confirmed by their operators or hosts, 8 reported by others. Federal records list 14 of them.",
+    expect(openingSentence({ total: 32, confirmed: 24, reported: 8 })).toBe(
+      "32 truck charging hubs are open in the United States: 24 confirmed by their operators or hosts, 8 reported by others.",
     );
   });
 
   it("says each is confirmed when no open hub rests on the press", () => {
-    expect(openingSentence({ total: 12, confirmed: 12, reported: 0 }, 0)).toBe(
-      "12 truck charging hubs are open in the United States, each confirmed by its operator or host. Federal records list none of them.",
+    expect(openingSentence({ total: 12, confirmed: 12, reported: 0 })).toBe(
+      "12 truck charging hubs are open in the United States, each confirmed by its operator or host.",
     );
   });
 
-  it("handles no hub, one hub, none confirmed and full coverage", () => {
-    expect(openingSentence({ total: 0, confirmed: 0, reported: 0 }, 0)).toBe(
-      "No truck charging hub is open in the United States yet.",
-    );
-    expect(openingSentence({ total: 1, confirmed: 1, reported: 0 }, 1)).toBe(
-      "1 truck charging hub is open in the United States, confirmed by its operator or host. Federal records list it.",
-    );
-    expect(openingSentence({ total: 1, confirmed: 0, reported: 1 }, 0)).toBe(
-      "1 truck charging hub is open in the United States: none confirmed by an operator or host, 1 reported by others. Federal records do not list it.",
-    );
-    expect(openingSentence({ total: 3, confirmed: 1, reported: 2 }, 3)).toBe(
-      "3 truck charging hubs are open in the United States: 1 confirmed by its operator or host, 2 reported by others. Federal records list all of them.",
-    );
+  it("handles no hub, one hub and none confirmed, in one sentence that never names federal records", () => {
+    const cases = [
+      [{ total: 0, confirmed: 0, reported: 0 }, "No truck charging hub is open in the United States yet."],
+      [
+        { total: 1, confirmed: 1, reported: 0 },
+        "1 truck charging hub is open in the United States, confirmed by its operator or host.",
+      ],
+      [
+        { total: 1, confirmed: 0, reported: 1 },
+        "1 truck charging hub is open in the United States: none confirmed by an operator or host, 1 reported by others.",
+      ],
+      [
+        { total: 3, confirmed: 1, reported: 2 },
+        "3 truck charging hubs are open in the United States: 1 confirmed by its operator or host, 2 reported by others.",
+      ],
+    ] as const;
+    for (const [count, text] of cases) {
+      expect(openingSentence(count)).toBe(text);
+      expect(text).not.toMatch(/federal/i);
+      expect(text.match(/\./g)).toHaveLength(1);
+    }
   });
 
   it("uses reported only for hubs that rest on the press", () => {
@@ -211,14 +202,14 @@ describe("openingSentence", () => {
       { total: 12, confirmed: 12, reported: 0 },
       { total: 0, confirmed: 0, reported: 0 },
     ]) {
-      const text = openingSentence(count, 3);
+      const text = openingSentence(count);
       expect(text).not.toMatch(/reported open/);
       expect(text.match(/reported/g)?.length ?? 0).toBe(count.reported ? 1 : 0);
     }
   });
 
   it("stays within the 30-word opening", () => {
-    const words = openingSentence({ total: 80, confirmed: 61, reported: 19 }, 33).split(/\s+/).length;
+    const words = openingSentence({ total: 80, confirmed: 61, reported: 19 }).split(/\s+/).length;
     expect(words).toBeLessThanOrEqual(30);
   });
 });

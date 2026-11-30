@@ -1,12 +1,10 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Page, PageHeader, Prose, Section } from "@/components/page";
-import { getSummary } from "@/lib/data/queries";
 import { formatNumber } from "@/lib/format";
-import { FEDERAL_LABEL, POSSIBLE_MATCH_METERS, type FederalLabelKind } from "@/lib/hubs/federal";
-import { BLANKET_RULE, KIND_ORDER, SIGN_WORDS } from "@/lib/hubs/federal-summary";
+import { whyNotFederal } from "@/lib/hubs/federal-summary";
 import { ACCESS_LABEL, STATUS_LABEL } from "@/lib/hubs/labels";
-import { getBlanketNetworks, getHubs } from "@/lib/hubs/queries";
+import { getFederalFigures, getHubs } from "@/lib/hubs/queries";
 import { countHubs, isOpen } from "@/lib/hubs/stats";
 import type { HubAccess, HubStatus } from "@/lib/hubs/types";
 import { SITE } from "@/lib/site";
@@ -14,7 +12,7 @@ import { SITE } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Method",
   description:
-    "What counts as a truck charging hub, what its words mean, how a hub gets on the list and is checked, and how federal station records are used as a cross-check.",
+    "What counts as a truck charging hub, what its words mean, how a hub gets on the list and is checked, and why the list is not built from federal station records.",
   alternates: { canonical: "/method" },
 };
 
@@ -30,17 +28,6 @@ const ACCESS_MEANING: Record<HubAccess, string> = {
   account: "The fleet sets up an account first.",
   "maker-network": "Trucks from one maker only.",
   unknown: "No source says.",
-};
-
-const LABEL_MEANING: Record<FederalLabelKind, string> = {
-  matches:
-    "A reviewed record marked for trucks agrees with the hub's status and, where the hub gives one, its charger count.",
-  differs: "A reviewed record gives another status or port count.",
-  "says-planned": "The hub is open, but every record still says planned.",
-  "no-truck-mark": "No record marks a medium- or heavy-duty vehicle class.",
-  missing: "A reviewer looked and found no record.",
-  "possible-match": `Not reviewed; a record lies within ${POSSIBLE_MATCH_METERS} m.`,
-  "not-checked": "Not reviewed, and no record lies nearby.",
 };
 
 /** A short table of words and what each means. A row with an id is a line other pages link to. */
@@ -80,17 +67,13 @@ function Block({ id, title, children }: { id: string; title: string; children: R
   );
 }
 
-/** "a, b and c" */
-const list = (items: readonly string[]) => new Intl.ListFormat("en-US").format(items);
-
 /** The only page that explains how the list is made. Every number is computed. */
 export default async function MethodPage() {
-  const [hubs, summary, networks] = await Promise.all([getHubs(), getSummary(), getBlanketNetworks()]);
+  const [hubs, figures] = await Promise.all([getHubs(), getFederalFigures()]);
   const open = countHubs(hubs, isOpen);
   const atCity = hubs.filter((hub) => hub.coordsFrom === "city").length;
   const noPoint = hubs.filter((hub) => hub.lat === null || hub.lng === null).length;
-  const blank = summary.open.total ? Math.round((summary.open.none / summary.open.total) * 100) : 0;
-  const signs = Object.values(SIGN_WORDS);
+  const reasons = whyNotFederal(figures);
 
   return (
     <Page>
@@ -110,7 +93,7 @@ export default async function MethodPage() {
               {
                 id: "reported",
                 term: "Reported",
-                meaning: `Open on the word of others (the press, a utility or a public record), not the operator’s or host’s own. ${formatNumber(open.reported)} of the ${formatNumber(open.total)} open hubs are reported.`,
+                meaning: `Open on the word of others (the press, a utility or a public record), not the operator’s or host’s own. ${formatNumber(open.reported)} open ${open.reported === 1 ? "hub is" : "hubs are"} reported.`,
               },
               {
                 id: "ccs",
@@ -169,6 +152,16 @@ export default async function MethodPage() {
           </Prose>
         </Block>
 
+        <Block id="federal-records" title="Why not federal records">
+          <Prose>
+            <p>{reasons.join(" ")}</p>
+            <p>
+              Where an operator gives no chargers or expected date for a hub not yet open, the site shows the
+              figure from the hub&rsquo;s reviewed federal record, marked &ldquo;Federal record&rdquo;.
+            </p>
+          </Prose>
+        </Block>
+
         <Block id="checked" title="Listing and checking">
           <Prose>
             <p>
@@ -190,39 +183,6 @@ export default async function MethodPage() {
               .
             </p>
           </Prose>
-        </Block>
-
-        <Block id="federal" title="Federal labels">
-          <Prose>
-            <p>
-              Federal station records are a cross-check, not the source. Their vehicle-class field is
-              &ldquo;the maximum vehicle size that can physically access the fueling infrastructure&rdquo; (
-              <a href={SITE.source.fieldDocs}>field reference</a>) and is blank on {blank}% of open public
-              records, so a mark for trucks does not show a site was built for them.
-            </p>
-            <p id="federal-figures">
-              Where a hub not open yet has no chargers or expected date from its own sources, the list shows
-              its reviewed federal record&rsquo;s, and the route check its date, each marked &ldquo;Federal
-              record&rdquo;. The downloads keep them in their own federal columns.
-            </p>
-            <p id="signs">
-              A site shows a sign of serving trucks when it has {signs[0]}, sits at {signs[1]}, belongs to{" "}
-              {signs[2]} or has {signs[3]}.
-            </p>
-            {networks.length ? (
-              <p>
-                A network marks nearly all its sites medium-duty when it has{" "}
-                {formatNumber(BLANKET_RULE.minSites)} or more open public sites and at least{" "}
-                {Math.round(BLANKET_RULE.minShare * 100)}% carry the mark: {list(networks)}.
-              </p>
-            ) : null}
-          </Prose>
-          <div className="mt-5">
-            <Terms
-              caption="What each federal label means"
-              items={KIND_ORDER.map((kind) => ({ term: FEDERAL_LABEL[kind], meaning: LABEL_MEANING[kind] }))}
-            />
-          </div>
         </Block>
 
         <Block id="corrections" title="Corrections">

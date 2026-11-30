@@ -1,11 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
-  AFDC_NEW_STATION_URL,
-  afdcChangeUrl,
-  afdcStationUrl,
   article,
   chargerLine,
-  federalRecordLine,
   formatPartialDate,
   hubSentence,
   mapsUrl,
@@ -32,6 +28,19 @@ describe("hubSentence", () => {
     );
     expect(hubSentence(hub({ operator: "WattEV", status: "announced", expected: null }))).toBe(
       "A WattEV hub in Town, California, announced.",
+    );
+  });
+
+  it("gives a planned hub's federal record date, marked, only when the operator gives none", () => {
+    const announced = hub({ operator: "WattEV", city: "Gustine", status: "announced", expected: null });
+    expect(hubSentence(announced, "December 1, 2026")).toBe(
+      "A WattEV hub in Gustine, California, announced. Federal record: expected December 1, 2026.",
+    );
+    expect(hubSentence({ ...announced, expected: "2027" }, "December 1, 2026")).toBe(
+      "A WattEV hub in Gustine, California, announced, expected 2027.",
+    );
+    expect(hubSentence(hub({ operator: "WattEV", opened: "2024-04-15" }), "December 1, 2026")).toBe(
+      "A WattEV hub in Town, California, open since April 15, 2024.",
     );
   });
 
@@ -100,25 +109,5 @@ describe("mapsUrl", () => {
       ),
     ).toBe("Urbandale, IA");
     expect(query(mapsUrl(hub({ street: null, lat: null, lng: null, coordsFrom: null })))).toBe("Town, CA");
-  });
-});
-
-describe("federal links and words", () => {
-  it("links the locator", () => {
-    expect(afdcStationUrl(347227)).toBe("https://afdc.energy.gov/stations/#/station/347227");
-    expect(afdcChangeUrl(347227)).toBe("https://afdc.energy.gov/stations/#/station/347227/edit");
-    expect(AFDC_NEW_STATION_URL).toBe("https://afdc.energy.gov/stations/#/station/new");
-  });
-
-  it("says what a record says besides its chargers, with the date a planned one expects", () => {
-    expect(federalRecordLine({ status: "E", expected: null, vehicleClass: "HD" })).toBe(
-      "Open. Marked for heavy-duty trucks.",
-    );
-    expect(federalRecordLine({ status: "P", expected: "2024-12-01", vehicleClass: "HD" })).toBe(
-      "Planned, expected December 1, 2024. Marked for heavy-duty trucks.",
-    );
-    expect(federalRecordLine({ status: "P", expected: null, vehicleClass: null })).toBe(
-      "Planned. No vehicle class given.",
-    );
   });
 });

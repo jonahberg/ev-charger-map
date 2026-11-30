@@ -4,8 +4,7 @@
  */
 import { STATE_NAMES } from "@/lib/data/labels";
 import { formatNumber, formatPartialDate, formatPower, plural } from "@/lib/format";
-import type { FederalRecord } from "@/lib/hubs/federal";
-import type { FederalDetail } from "@/lib/hubs/federal-detail";
+import { FEDERAL_MARK } from "@/lib/hubs/federal-detail";
 import { STATUS_LABEL } from "@/lib/hubs/labels";
 import type { Hub, HubChargers } from "@/lib/hubs/types";
 
@@ -19,17 +18,23 @@ export function article(word: string): "A" | "An" {
 /**
  * The hub page's sentence: operator, place and status, as in "A WattEV hub in
  * San Bernardino, California, open since April 15, 2024." A hub not open yet
- * says its status and, when the operator gives one, its expected date.
+ * says its status and, when the operator gives one, its expected date; when
+ * the operator gives none, `federalExpected` (the date its reviewed federal
+ * record gives, in words) follows, marked: "A WattEV hub in Gustine,
+ * California, announced. Federal record: expected December 1, 2026."
  */
 export function hubSentence(
   hub: Pick<Hub, "operator" | "city" | "state" | "status" | "opened" | "expected">,
+  federalExpected: string | null = null,
 ): string {
   const lead = `${article(hub.operator)} ${hub.operator} hub in ${hub.city}, ${STATE_NAMES[hub.state] ?? hub.state}`;
   if (hub.status === "open") {
     return hub.opened ? `${lead}, open since ${formatPartialDate(hub.opened)}.` : `${lead}, now open.`;
   }
   const status = STATUS_LABEL[hub.status].toLowerCase();
-  return hub.expected ? `${lead}, ${status}, expected ${hub.expected}.` : `${lead}, ${status}.`;
+  if (hub.expected) return `${lead}, ${status}, expected ${hub.expected}.`;
+  if (federalExpected) return `${lead}, ${status}. ${FEDERAL_MARK}: expected ${federalExpected}.`;
+  return `${lead}, ${status}.`;
 }
 
 export const isMegawatt = (entry: Pick<HubChargers, "connector">) =>
@@ -104,47 +109,3 @@ export function mapsUrl(hub: Pick<Hub, "street" | "city" | "state" | "lat" | "ln
         : `${hub.city}, ${hub.state}`;
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
 }
-
-/** One station on the federal Station Locator. */
-export function afdcStationUrl(id: number): string {
-  return `https://afdc.energy.gov/stations/#/station/${id}`;
-}
-
-/** The locator's form to report a change to one station record. */
-export function afdcChangeUrl(id: number): string {
-  return `https://afdc.energy.gov/stations/#/station/${id}/edit`;
-}
-
-/** The locator's form to add a station it does not list. */
-export const AFDC_NEW_STATION_URL = "https://afdc.energy.gov/stations/#/station/new";
-
-const CLASS_WORDS: Record<"HD" | "MD" | "LD" | "none", string> = {
-  HD: "Marked for heavy-duty trucks",
-  MD: "Marked for medium-duty trucks",
-  LD: "Marked light-duty",
-  none: "No vehicle class given",
-};
-
-const RECORD_STATUS: Record<FederalRecord["status"], string> = {
-  E: "Open",
-  P: "Planned",
-  T: "Temporarily unavailable",
-};
-
-/**
- * What a federal record says besides its chargers: "Open. Marked for
- * heavy-duty trucks." or "Planned, expected December 1, 2024. Marked for
- * heavy-duty trucks."
- */
-export function federalRecordLine(
-  record: Pick<FederalDetail, "status" | "expected" | "vehicleClass">,
-): string {
-  const status =
-    record.status === "P" && record.expected
-      ? `${RECORD_STATUS.P}, expected ${formatPartialDate(record.expected)}`
-      : RECORD_STATUS[record.status];
-  return `${status}. ${CLASS_WORDS[record.vehicleClass ?? "none"]}.`;
-}
-
-/** "1 port", for a record whose ports carry two plugs each. */
-export const portWords = (ports: number) => plural(ports, "port");
