@@ -11,7 +11,8 @@ import type { VehicleClass } from "../data/types";
 import { stationUrl, type FederalFacts } from "./federal-detail";
 import { ACCESS_LABEL, CONNECTOR_LABEL } from "./labels";
 import { isPlaceSlug, type NearPlace } from "./places";
-import { chargerTotal, hasMegawatt, hasPullThrough, topKw, type HubCounts } from "./stats";
+import { hasMegawatt, megawattTeslaOnly, topKw } from "./chargers";
+import { chargerTotal, hasPullThrough, type HubCounts } from "./stats";
 import {
   HUB_ACCESS,
   HUB_STATUSES,
@@ -35,6 +36,11 @@ export interface HubQuery {
   operator?: string;
   /** true keeps hubs with an MCS or Megacharger plug, false those without one. */
   megawatt?: boolean;
+  /**
+   * true keeps hubs whose every megawatt plug is for the Tesla Semi only, false the rest. With
+   * megawatt=true, false keeps megawatt charging a truck of any make may use.
+   */
+  megawattTeslaOnly?: boolean;
   /** true keeps hubs a source says have pull-through chargers or lanes, false the rest. */
   pullThrough?: boolean;
   /** A census place slug, such as "los-angeles-ca": hubs within 50 miles of it, nearest first. */
@@ -47,7 +53,16 @@ export const HUB_QUERY_VALUES = {
 } as const;
 
 /** The other query parameters, for an error message and the docs. */
-export const HUB_QUERY_PARAMS = ["status", "access", "state", "operator", "megawatt", "pull_through", "near"];
+export const HUB_QUERY_PARAMS = [
+  "status",
+  "access",
+  "state",
+  "operator",
+  "megawatt",
+  "megawatt_tesla_only",
+  "pull_through",
+  "near",
+];
 
 export type ParsedHubQuery = { ok: true; query: HubQuery } | { ok: false; error: string };
 
@@ -85,8 +100,8 @@ function pickBoolean(params: URLSearchParams, name: string): boolean | undefined
 /**
  * Reads the list's filters from a URL's query string. status and access take
  * one value or a comma-separated list; state takes a two-letter code and
- * operator a name, each in any case; megawatt and pull_through take true or
- * false; near takes a census place slug. Whether the operator and the place
+ * operator a name, each in any case; megawatt, megawatt_tesla_only and
+ * pull_through take true or false; near takes a census place slug. Whether the operator and the place
  * exist is the route's to check, since it holds the list.
  */
 export function parseHubQuery(params: URLSearchParams): ParsedHubQuery {
@@ -111,6 +126,9 @@ export function parseHubQuery(params: URLSearchParams): ParsedHubQuery {
   const megawatt = pickBoolean(params, "megawatt");
   if (typeof megawatt === "object") return { ok: false, error: megawatt.error };
   if (megawatt !== undefined) query.megawatt = megawatt;
+  const teslaOnly = pickBoolean(params, "megawatt_tesla_only");
+  if (typeof teslaOnly === "object") return { ok: false, error: teslaOnly.error };
+  if (teslaOnly !== undefined) query.megawattTeslaOnly = teslaOnly;
   const pullThrough = pickBoolean(params, "pull_through");
   if (typeof pullThrough === "object") return { ok: false, error: pullThrough.error };
   if (pullThrough !== undefined) query.pullThrough = pullThrough;
@@ -134,6 +152,9 @@ export function matchesHubQuery(hub: Hub, query: HubQuery, place: NearPlace | nu
   if (query.state && hub.state !== query.state) return false;
   if (query.operator && !sameOperator(hub.operator, query.operator)) return false;
   if (query.megawatt !== undefined && hasMegawatt(hub) !== query.megawatt) return false;
+  if (query.megawattTeslaOnly !== undefined && megawattTeslaOnly(hub) !== query.megawattTeslaOnly) {
+    return false;
+  }
   if (query.pullThrough !== undefined && hasPullThrough(hub) !== query.pullThrough) return false;
   if (place && nearMiles(place, pointOf(hub)) === null) return false;
   return true;
@@ -426,7 +447,8 @@ export const HUB_CSV_COLUMNS: readonly HubCsvColumn[] = [
   },
   {
     name: "top_kw",
-    meaning: "The highest rated power of any charger, in kW.",
+    meaning:
+      "The highest power any source states, in kW, for the chargers its access applies to: a Megacharger at a hub open to other trucks is left out.",
     cell: ({ hub }) => number(topKw(hub)),
   },
   {
@@ -502,6 +524,12 @@ export const HUB_CSV_COLUMNS: readonly HubCsvColumn[] = [
     name: "federal_top_kw",
     meaning: "The highest power the reviewed federal records give, in kW.",
     cell: ({ facts }) => number(facts?.topKw ?? null),
+  },
+  {
+    name: "megawatt_tesla_only",
+    meaning:
+      "true when every megawatt plug is for the Tesla Semi only: a Megacharger, or any plug at a hub whose access is maker-network.",
+    cell: ({ hub }) => ({ type: "boolean", value: megawattTeslaOnly(hub) }),
   },
 ];
 

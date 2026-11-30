@@ -28,6 +28,7 @@ ${SITE.name} is a checked list of truck charging hubs in the United States: plac
 - status: ${list(HUB_STATUSES.map((status) => named(status, STATUS_LABEL[status])))}.
 - access: ${list(HUB_ACCESS.map((access) => named(access, ACCESS_LABEL[access])))}.
 - confidence: confirmed when the operator's or host's own page or release supports the hub's status, or reported when its status rests on others' reports (the press, a utility, a public record). Count both when you count hubs. The site uses "reported" for that second group only.
+- chargers: each kind of charger with its plug, power and count, as the sources give them. A Megacharger is Tesla's own plug, for the Tesla Semi only, whatever the hub's access says; every charger at a maker-network hub is too. The CSV's top_kw leaves such a Megacharger out at a hub open to other trucks, and megawatt_tesla_only is true when every megawatt plug is for the Tesla Semi only.
 - coordsFrom: operator (its own page), geocoder (U.S. Census Bureau geocoder on the street address), federal (a reviewed federal record) or city (the city's center, approximate).
 - federalIds: the ${SITE.source.agency}'s ${SITE.source.name} station records a person reviewed and matched to the hub (CSV: federal_ids). federal.records lists them; federal.status, federal.expected, federal.chargers and federal.topKw are what they say, summed (CSV: federal_status, federal_expected, federal_chargers, federal_top_kw). They are the records' figures, never the operator's; the hub's own expected and chargers come from its sources. For a hub not open yet whose sources leave them out, the site shows these, marked "Federal record", but never a date that has passed.
 
@@ -58,7 +59,7 @@ Filters for the three list endpoints, as query parameters; each takes one value 
 - access: ${list(HUB_QUERY_VALUES.access)} (the default).
 - state: a two-letter state code.
 - operator: an operator's name as the list gives it, in any case.
-- megawatt=true: hubs with a megawatt charger. pull_through=true: hubs that state pull-through.
+- megawatt=true: hubs with a megawatt charger of any kind. megawatt_tesla_only=false with megawatt=true: megawatt charging a truck of any make may use (the site's "Megawatt, any make"). pull_through=true: hubs that state pull-through.
 - near: a census place slug such as los-angeles-ca; hubs within 50 miles of it.
 
 Example: ${api}/hubs.csv?status=open&access=any-truck,reservation

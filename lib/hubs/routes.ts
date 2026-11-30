@@ -17,6 +17,7 @@
 import { formatNumber } from "@/lib/format";
 import { gapsAlong, longestGap } from "@/lib/corridors/analysis";
 import { locateOnRoute, ON_ROUTE_MILES, type RouteShape } from "@/lib/corridors/place";
+import { isMegawattConnector, offeredChargers } from "./chargers";
 import type { Hub, HubAccess, HubChargers } from "./types";
 
 export { ON_ROUTE_MILES };
@@ -52,12 +53,25 @@ export const DRIVER_OPEN_TO: Record<Driver, string> = {
  * The access values each driver may use. A hub whose access no source states
  * ("unknown") never counts. "maker-network" is Tesla's Semi network while it
  * is the only truck maker's network on the list (see ACCESS_LABEL in ./labels).
+ * A Tesla Semi counts a hub open to any truck too, Megachargers or not (TA
+ * Ontario has both); its Megachargers only add to what the Semi may use there.
  */
 const DRIVER_ACCESS: Record<Driver, readonly HubAccess[]> = {
   any: ["any-truck"],
   fleet: ["any-truck", "reservation", "account"],
   tesla: ["any-truck", "maker-network"],
 };
+
+/**
+ * The chargers a driver may use at a hub: every one for a Tesla Semi, and for
+ * any other truck those the hub's access applies to (not its Megachargers).
+ */
+export function chargersFor<H extends Pick<Hub, "access" | "chargers">>(
+  hub: H,
+  driver: Driver,
+): HubChargers[] {
+  return driver === "tesla" ? [...hub.chargers] : offeredChargers(hub);
+}
 
 /** Truck ranges a reader can pick, in miles. */
 export const RANGES = [150, 250, 400] as const;
@@ -474,12 +488,11 @@ export function chargerLine(chargers: readonly HubChargers[]): string {
   if (!chargers.length) return "Not stated";
   const kinds = new Map<string, { count: number; partial: boolean }>();
   for (const entry of chargers) {
-    const kind =
-      entry.connector === "MCS" || entry.connector === "Megacharger"
-        ? "megawatt"
-        : entry.connector === null || entry.connector === "other"
-          ? "chargers"
-          : entry.connector;
+    const kind = isMegawattConnector(entry.connector)
+      ? "megawatt"
+      : entry.connector === null || entry.connector === "other"
+        ? "chargers"
+        : entry.connector;
     const total = kinds.get(kind) ?? { count: 0, partial: false };
     if (entry.count === null) total.partial = true;
     else total.count += entry.count;

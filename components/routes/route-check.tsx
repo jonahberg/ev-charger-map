@@ -245,7 +245,7 @@ function RouteCheckView({
 
       <StretchesTable legs={check.legs} longest={longest} range={query.range} from={from} to={to} />
 
-      <StopsTable from={from} to={to} length={check.length} stops={check.stops} />
+      <StopsTable from={from} to={to} length={check.length} stops={check.stops} driver={query.driver} />
     </>
   );
 }

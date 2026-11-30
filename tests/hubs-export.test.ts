@@ -102,7 +102,31 @@ describe("filterHubs", () => {
     expect(kept({ operator: "WATTEV" })).toEqual(["w"]);
     expect(kept({ megawatt: true })).toEqual(["w"]);
     expect(kept({ megawatt: false })).toEqual(["t", "g"]);
+    expect(kept({ megawatt: true, megawattTeslaOnly: false })).toEqual(["w"]);
     expect(kept({ pullThrough: true })).toEqual(["w"]);
+  });
+
+  it("keeps megawatt=true meaning any megawatt plug, and megawatt_tesla_only tells Tesla's apart", () => {
+    const list = [
+      hub({ slug: "mcs", chargers: [{ count: 2, connector: "MCS", kw: 1200 }] }),
+      hub({
+        slug: "ontario",
+        chargers: [
+          { count: 4, connector: "CCS", kw: 400 },
+          { count: 2, connector: "Megacharger", kw: 750 },
+        ],
+      }),
+      hub({ slug: "tesla", access: "maker-network", chargers: [{ count: 4, connector: "MCS", kw: 1200 }] }),
+      hub({ slug: "ccs" }),
+    ];
+    const kept = (search: string) => {
+      const parsed = query(search);
+      return parsed.ok ? filterHubs(list, parsed.query).map((entry) => entry.slug) : parsed.error;
+    };
+    expect(kept("megawatt=true")).toEqual(["mcs", "ontario", "tesla"]);
+    expect(kept("megawatt=true&megawatt_tesla_only=false")).toEqual(["mcs"]);
+    expect(kept("megawatt_tesla_only=true")).toEqual(["ontario", "tesla"]);
+    expect(kept("megawatt_tesla_only=maybe")).toContain("true or false");
   });
 
   it("keeps the hubs within 50 miles of a place, nearest first, a city-center point counting by that point", () => {
@@ -300,14 +324,14 @@ describe("CSV", () => {
       }),
     ];
     const facts = federalFactsBySlug([planned], stations);
-    expect(HUB_CSV_HEADER.slice(-4)).toEqual([
+    expect(HUB_CSV_HEADER.slice(-5, -1)).toEqual([
       "federal_status",
       "federal_expected",
       "federal_chargers",
       "federal_top_kw",
     ]);
     const cells = parse(hubCsvRow(planned, meta, facts[planned.slug]));
-    expect(cells.slice(-4)).toEqual(["planned", "2026-12-01", "48", "240"]);
+    expect(cells.slice(-5, -1)).toEqual(["planned", "2026-12-01", "48", "240"]);
     // The hub's own fields stay as its sources give them.
     expect(row(planned, facts[planned.slug])).toMatchObject({
       expected: "",
@@ -329,7 +353,26 @@ describe("CSV", () => {
     expect(json.hubs[0].federal).toMatchObject({ expected: "2026-12-01", chargers: 48 });
     const geo = JSON.parse(hubsGeoJson([planned], meta, { status: "all", access: "all" }, facts));
     expect(geo.features[0].properties.federal).toMatchObject({ status: "planned", topKw: 240 });
-    expect(hubsCsv([planned], meta, facts)).toContain(",planned,2026-12-01,48,240\r\n");
+    expect(hubsCsv([planned], meta, facts)).toContain(",planned,2026-12-01,48,240,false\r\n");
+  });
+
+  it("keeps megawatt for any megawatt plug, leaves Megachargers out of top_kw, and says when they are Tesla only", () => {
+    const ontario = hub({
+      access: "any-truck",
+      chargers: [
+        { count: 4, connector: "CCS", kw: 400 },
+        { count: 2, connector: "Megacharger", kw: 750 },
+      ],
+    });
+    expect(row(ontario)).toMatchObject({ megawatt: "true", top_kw: "400", megawatt_tesla_only: "true" });
+    const tesla = hub({ access: "maker-network", chargers: [{ count: 4, connector: "MCS", kw: 1200 }] });
+    expect(row(tesla)).toMatchObject({ megawatt: "true", top_kw: "1200", megawatt_tesla_only: "true" });
+    const wattev = hub({ chargers: [{ count: 3, connector: "MCS", kw: 1200 }] });
+    expect(row(wattev)).toMatchObject({ megawatt: "true", top_kw: "1200", megawatt_tesla_only: "false" });
+    expect(row(hub())).toMatchObject({ megawatt: "false", megawatt_tesla_only: "false" });
+    // New columns go at the end, so the old ones keep their places.
+    expect(HUB_CSV_HEADER.indexOf("megawatt_tesla_only")).toBe(HUB_CSV_HEADER.length - 1);
+    expect(HUB_CSV_HEADER.indexOf("top_kw")).toBe(18);
   });
 
   it("leaves empty what no source says", () => {

@@ -109,12 +109,13 @@ export default async function MethodPage() {
               {
                 id: "megacharger",
                 term: "Megacharger",
-                meaning: "Tesla's own megawatt plug and network, for the Tesla Semi.",
+                meaning: "Tesla's own megawatt plug and network, for the Tesla Semi only.",
               },
               {
                 id: "megawatt",
                 term: "Megawatt",
-                meaning: "A thousand kilowatts; on this list, an MCS or Megacharger plug.",
+                meaning:
+                  "A thousand kilowatts; on this list, an MCS or Megacharger plug. Megachargers, and every plug at a Tesla Semi only hub, serve the Tesla Semi alone. “Megawatt, any make” counts the other megawatt plugs.",
               },
               {
                 id: "pull-through",

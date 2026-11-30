@@ -1,14 +1,6 @@
 import { describe, expect, it } from "vitest";
-import {
-  chargerTotal,
-  countHubs,
-  hasMegawatt,
-  hasPullThrough,
-  hubCounts,
-  isAnyTruck,
-  isOpen,
-  topKw,
-} from "@/lib/hubs/stats";
+import { hasMegawatt, topKw } from "@/lib/hubs/chargers";
+import { chargerTotal, countHubs, hasPullThrough, hubCounts, isAnyTruck, isOpen } from "@/lib/hubs/stats";
 import { hub, source } from "./hub-fixtures";
 
 const press = { sources: [source({ kind: "press" })], confidence: "reported" as const };

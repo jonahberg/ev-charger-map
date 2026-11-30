@@ -48,8 +48,7 @@ export function hubSentence(
   return `${lead}, ${status}${unconfirmed}`;
 }
 
-export const isMegawatt = (entry: Pick<HubChargers, "connector">) =>
-  entry.connector === "MCS" || entry.connector === "Megacharger";
+export { isMegawatt } from "@/lib/hubs/chargers";
 
 /** A word the method page defines, by its anchor there (`/method#ccs`). */
 export type Term = "megawatt" | "ccs" | "mcs" | "pull-through" | "reported";

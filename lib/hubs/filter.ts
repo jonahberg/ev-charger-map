@@ -3,11 +3,17 @@
  * cells and its opening sentence. Pure, so the server and the browser share it.
  */
 import { formatNumber, formatPower } from "../format";
-import { CONNECTOR_LABEL } from "./labels";
+import {
+  hasMegawattAnyMake,
+  isMegawattConnector,
+  offeredChargers,
+  statedPower,
+  teslaOnlyChargers,
+} from "./chargers";
+import { ACCESS_LABEL, CONNECTOR_LABEL } from "./labels";
 import {
   chargerTotal,
   countHubs,
-  hasMegawatt,
   hasPullThrough,
   isAnnounced,
   isAnyTruck,
@@ -33,7 +39,8 @@ export interface HubFilter {
 export const HUB_FILTERS: readonly HubFilter[] = [
   { id: "open", label: "All open hubs", keep: isOpen },
   { id: "any-truck", label: "Open to any truck", keep: (hub) => isOpen(hub) && isAnyTruck(hub) },
-  { id: "megawatt", label: "Megawatt charging", keep: (hub) => isOpen(hub) && hasMegawatt(hub) },
+  // Megawatt charging a truck of any make may use: not Tesla's own plugs, which are for the Tesla Semi only.
+  { id: "megawatt", label: "Megawatt, any make", keep: (hub) => isOpen(hub) && hasMegawattAnyMake(hub) },
   { id: "pull-through", label: "Pull-through lanes", keep: (hub) => isOpen(hub) && hasPullThrough(hub) },
   { id: "building", label: "Being built", keep: isBuilding },
   { id: "announced", label: "Announced", keep: isAnnounced },
@@ -98,9 +105,6 @@ export function compareBySize(a: Hub, b: Hub, federal: (hub: Hub) => number = ()
   return first.rank - second.rank || second.count - first.count || a.name.localeCompare(b.name);
 }
 
-const isMegawattConnector = (connector: HubConnector | null) =>
-  connector === "MCS" || connector === "Megacharger";
-
 interface Group {
   key: string;
   entries: HubChargers[];
@@ -152,15 +156,17 @@ function groupWords(group: Group): string {
  * A hub's chargers in a few words for the list: "54 CCS, 6 megawatt, up to
  * 1.2 MW", "18 chargers at 350 kW", "Not stated". The top power follows the
  * chargers when a source states one, and pull-through lanes when a source
- * gives them: "41 CCS, up to 400 kW, 12 pull-through".
+ * gives them: "41 CCS, up to 400 kW, 12 pull-through". It says only the
+ * chargers the hub's access applies to; `teslaOnlyLine` names the rest.
  */
-export function chargerSummary(hub: Pick<Hub, "chargers" | "pullThrough">): string {
-  const parts = groupChargers(hub.chargers).map(groupWords);
+export function chargerSummary(hub: Pick<Hub, "access" | "chargers" | "pullThrough">): string {
+  const offered = offeredChargers(hub);
+  const parts = groupChargers(offered).map(groupWords);
   // The top power is known only when every kind of charger states one: "2 megawatt" with no power
   // beside "44 CCS at 360 kW" is not "up to 360 kW".
-  const powers = hub.chargers.map((entry) => entry.kw);
-  if (powers.length && powers.every((kw) => !!kw)) {
-    const top = formatPower(Math.max(...(powers as number[])));
+  const power = statedPower(offered);
+  if (power?.complete) {
+    const top = formatPower(power.kw);
     // "18 chargers at 350 kW" already says it.
     if (!parts.some((part) => part.endsWith(` at ${top}`))) parts.push(`up to ${top}`);
   }
@@ -169,9 +175,25 @@ export function chargerSummary(hub: Pick<Hub, "chargers" | "pullThrough">): stri
   } else if (hub.pullThrough === true) {
     parts.push("pull-through");
   }
-  if (parts.length === 0) return "Not stated";
+  // A hub whose only stated chargers are for the Tesla Semi says so in `teslaOnlyLine` alone.
+  if (parts.length === 0) return teslaOnlyChargers(hub).length ? "" : "Not stated";
   const text = parts.join(", ");
   return text[0].toUpperCase() + text.slice(1);
+}
+
+/**
+ * The chargers at a hub that only a Tesla Semi may use although the hub's
+ * access says more, in a few words: "2 megawatt chargers for Tesla Semi only".
+ * Null when there are none, as at a hub whose access already says Tesla Semi only.
+ */
+export function teslaOnlyLine(hub: Pick<Hub, "access" | "chargers">): string | null {
+  const entries = teslaOnlyChargers(hub);
+  if (entries.length === 0) return null;
+  const { total, partial } = groupCount(entries);
+  const who = `for ${ACCESS_LABEL["maker-network"]}`;
+  if (total === 0) return `Megawatt chargers ${who}, count not stated`;
+  const noun = total === 1 && !partial ? "megawatt charger" : "megawatt chargers";
+  return `${partial ? "At least " : ""}${formatNumber(total)} ${noun} ${who}`;
 }
 
 /**

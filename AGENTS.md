@@ -135,6 +135,9 @@ Shared pieces: `components/ui/button.tsx` (`Button`, and `buttonClass` for links
   Bernardino", "Tesla Megacharger, Bloomington"; a few lead with the place, as in "Kearny Point (EV Edison)"),
   stays within 40 characters and names no state. Every page, the search index, the API and the downloads show `hub.name` exactly as it is: never
   prepend the operator or strip a state in code. `tests/hubs-data.test.ts` checks the rules.
+- **Tesla-only chargers.** A `Megacharger` entry is Tesla's own plug, for the Tesla Semi only, whatever the
+  hub's `access` says; at a `maker-network` hub every charger is. Read chargers through `lib/hubs/chargers.ts`
+  (what the hub's access applies to, its top power, megawatt "any make"), never straight from `hub.chargers`.
 - `accessNote` holds the source's own words on access, and the hub page sets them in quotation marks. Do not
   put a researcher's words there.
 - `notes` are the researchers' working notes, for maintainers. They stay in `data/hubs/hubs.json` and never

@@ -1,7 +1,9 @@
 import type { ReactNode } from "react";
 import { termsIn, withTerms } from "@/components/shell/term";
 import { LampGrid } from "@/components/ui/lamps";
+import { teslaOnlyChargers } from "@/lib/hubs/chargers";
 import { FEDERAL_MARK } from "@/lib/hubs/federal-detail";
+import { ACCESS_LABEL } from "@/lib/hubs/labels";
 import type { Hub } from "@/lib/hubs/types";
 import { chargerParts, isMegawatt, pullThroughText, type Term } from "./hub-words";
 import { termWord } from "./term";
@@ -59,20 +61,24 @@ export function HubChargers({
   const pullThrough = pullThroughText(hub.pullThrough);
   const linked = new Set<Term>();
 
+  // A Megacharger at a hub open to other trucks is for the Tesla Semi only, and says so.
+  const teslaOnly = new Set(teslaOnlyChargers(hub));
   const lines = hub.chargers.map((entry, index) => {
     const megawatt = isMegawatt(entry);
     const parts = chargerParts(entry);
     const noun = termWord(parts.term, linked, parts.noun);
+    const only = teslaOnly.has(entry) ? `, ${ACCESS_LABEL["maker-network"]}` : "";
     const words =
       parts.count === null ? (
         <>
           {capitalized(noun, parts.noun)}
-          {parts.power}, count not stated
+          {parts.power}, count not stated{only}
         </>
       ) : (
         <>
           {parts.count} {noun}
           {parts.power}
+          {only}
         </>
       );
     return { entry, index, megawatt, words };

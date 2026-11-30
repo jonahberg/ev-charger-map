@@ -200,8 +200,10 @@ export function apiParams(
       params.set("access", "any-truck");
       break;
     case "megawatt":
+      // Megawatt charging a truck of any make may use: not where every megawatt plug is for the Tesla Semi only.
       params.set("status", "open");
       params.set("megawatt", "true");
+      params.set("megawatt_tesla_only", "false");
       break;
     case "pull-through":
       params.set("status", "open");

@@ -3,7 +3,7 @@ import { cacheLife, cacheTag } from "next/cache";
 import { DATASET_TAG } from "@/lib/data/queries";
 import { projectUsa } from "@/lib/geo/usa";
 import { federalFallback } from "@/lib/hubs/federal-detail";
-import { chargerSummary, compareBySize, filtersOf, openingSentence } from "@/lib/hubs/filter";
+import { chargerSummary, compareBySize, filtersOf, openingSentence, teslaOnlyLine } from "@/lib/hubs/filter";
 import { ACCESS_LABEL } from "@/lib/hubs/labels";
 import { cellCenter } from "@/lib/hubs/map";
 import { getCheckedDate, getFederalRecords, getHubs, HUBS_TAG } from "@/lib/hubs/queries";
@@ -42,6 +42,7 @@ export async function getBoard(): Promise<Board> {
         reported: hub.confidence === "reported",
         access: ACCESS_LABEL[hub.access],
         chargers: chargerSummary(hub),
+        teslaOnly: teslaOnlyLine(hub),
         federalChargers: record.chargers,
         expected: hub.expected,
         federalExpected: record.expected,

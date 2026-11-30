@@ -189,6 +189,9 @@ export function HubTable({
                 ) : (
                   <Phrases text={row.chargers} />
                 )}
+                {row.teslaOnly ? (
+                  <span className={cx("text-ink-2", row.chargers && "block")}>{row.teslaOnly}</span>
+                ) : null}
               </td>
               {expected ? (
                 <td

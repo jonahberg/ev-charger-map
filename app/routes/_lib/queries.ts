@@ -4,19 +4,23 @@ import { findRoute, INTERSTATES } from "@/lib/corridors/data";
 import type { PlaceRef, RouteData } from "@/lib/corridors/types";
 import { DATASET_TAG } from "@/lib/data/queries";
 import { formatPower } from "@/lib/format";
+import { offeredChargers, statedPower } from "@/lib/hubs/chargers";
 import { federalFallback, type FederalFacts } from "@/lib/hubs/federal-detail";
+import { teslaOnlyLine } from "@/lib/hubs/filter";
 import { getCheckedDate, getFederalRecords, getHubs, HUBS_TAG } from "@/lib/hubs/queries";
 import {
   chargerLine,
+  chargersFor,
   checkStretch,
+  DRIVERS,
   placeHubs,
   routePlaces,
   routesSentence,
+  type Driver,
   type PlacedHub,
   type RoutePlace,
 } from "@/lib/hubs/routes";
-import { topKw } from "@/lib/hubs/stats";
-import type { Hub } from "@/lib/hubs/types";
+import type { Hub, HubChargers } from "@/lib/hubs/types";
 
 /** What the route page's client needs about one hub: no geometry, no sources. */
 export interface RouteHub {
@@ -28,9 +32,15 @@ export interface RouteHub {
   status: Hub["status"];
   access: Hub["access"];
   confidence: Hub["confidence"];
+  /** The chargers its access applies to, "54 CCS, 6 megawatt". */
   chargers: string;
-  /** The highest power any of its chargers is rated at, e.g. "1.2 MW"; null when no source states one. */
-  power: string | null;
+  /** "2 megawatt chargers for Tesla Semi only": chargers narrower than its access, or null. */
+  teslaOnly: string | null;
+  /**
+   * The highest power a source states for the chargers each driver may use there, e.g. "1.2 MW"; null
+   * when none states one. A Tesla Semi may use its Megachargers too.
+   */
+  power: Record<Driver, string | null>;
   /**
    * For a hub not open yet, when it is expected: the operator's words, or else the date its reviewed
    * planned federal record gives, with `federal` set so the page marks it as the record's. Null for an
@@ -61,8 +71,11 @@ function toRouteHub(hub: Hub, facts: FederalFacts | undefined, checked: string):
     status: hub.status,
     access: hub.access,
     confidence: hub.confidence,
-    chargers: chargerLine(hub.chargers),
-    power: topPower(hub),
+    chargers: chargerLine(offeredChargers(hub)),
+    teslaOnly: teslaOnlyLine(hub),
+    power: Object.fromEntries(
+      DRIVERS.map((driver) => [driver, topPower(chargersFor(hub, driver))]),
+    ) as Record<Driver, string | null>,
     expected:
       hub.status === "open"
         ? null
@@ -74,9 +87,9 @@ function toRouteHub(hub: Hub, facts: FederalFacts | undefined, checked: string):
   };
 }
 
-function topPower(hub: Hub): string | null {
-  const kw = topKw(hub);
-  return kw ? formatPower(kw) : null;
+function topPower(chargers: readonly HubChargers[]): string | null {
+  const power = statedPower(chargers);
+  return power ? formatPower(power.kw) : null;
 }
 
 /** One interstate's stops and the hubs within reach of it, placed by mile. */

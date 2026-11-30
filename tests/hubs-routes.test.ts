@@ -5,6 +5,7 @@ import {
   answerLabel,
   beyondRange,
   chargerLine,
+  chargersFor,
   checkStretch,
   CITY_ROUTE_MILES,
   defaultQuery,
@@ -75,6 +76,31 @@ describe("usableBy", () => {
       expect(usableBy(hub({ status: "announced", access: "unknown" }), driver, true)).toBe(false);
       expect(usableBy(hub({ status: "open", access: "unknown" }), driver, true)).toBe(false);
     }
+  });
+
+  it("counts a hub open to any truck with Megachargers for every driver, a Tesla Semi included", () => {
+    const ontario = hub({
+      access: "any-truck",
+      chargers: [
+        { count: 4, connector: "CCS", kw: 400 },
+        { count: 2, connector: "Megacharger", kw: 750 },
+      ],
+    });
+    for (const driver of DRIVERS) expect(usableBy(ontario, driver)).toBe(true);
+  });
+});
+
+describe("chargersFor", () => {
+  const ccs = { count: 4, connector: "CCS" as const, kw: 400 };
+  const mega = { count: 2, connector: "Megacharger" as const, kw: 750 };
+
+  it("gives a Tesla Semi every charger, and any other truck those the hub's access applies to", () => {
+    const ontario = hub({ access: "any-truck", chargers: [ccs, mega] });
+    expect(chargersFor(ontario, "any")).toEqual([ccs]);
+    expect(chargersFor(ontario, "fleet")).toEqual([ccs]);
+    expect(chargersFor(ontario, "tesla")).toEqual([ccs, mega]);
+    const tesla = hub({ access: "maker-network", chargers: [mega] });
+    expect(chargersFor(tesla, "tesla")).toEqual([mega]);
   });
 });
 

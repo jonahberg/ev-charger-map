@@ -88,6 +88,15 @@ export default async function DownloadPage() {
       ),
     },
     {
+      name: "megawatt_tesla_only",
+      takes: (
+        <>
+          <code className={CODE}>false</code>, with <code className={CODE}>megawatt=true</code>: megawatt
+          charging any make may use, not the Tesla Semi only
+        </>
+      ),
+    },
+    {
       name: "pull_through",
       takes: (
         <>
