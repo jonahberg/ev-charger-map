@@ -2,9 +2,9 @@
 
 A checked list of truck charging hubs in the United States: places built for medium- and heavy-duty trucks
 where trucks from more than one fleet can charge. Each hub is read from its operator's own page or
-announcement, and carries its sources and the date it was checked. Federal station records from the U.S.
-Department of Energy's [Alternative Fuels Data Center](https://afdc.energy.gov/stations) are a cross-check,
-not the source.
+announcement, and carries its sources and the date it was checked. Where an operator gives no chargers or
+expected date for a hub not yet open, a reviewed station record from the U.S. Department of Energy's
+[Alternative Fuels Data Center](https://afdc.energy.gov/stations) fills it in, marked as the record's.
 
 ## How the list is built
 

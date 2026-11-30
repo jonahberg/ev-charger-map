@@ -14,10 +14,10 @@ A checked list of truck charging hubs in the United States: the places where an 
 away from its own depot. Each hub is read from its operator's own page or announcement, and the site shows
 that source and the date it was checked.
 
-Federal station records are a cross-check, not the source. A review on November 28, 2026 found that the
-federal data lists fewer than half of the hubs operators say are open, and that most of the sites it marks
-for trucks are ordinary car chargers. The first version of this site reported that federal field faithfully
-and was not useful. Do not rebuild it.
+Federal station records are not the source. A review on November 28, 2026 found that the federal data lists
+fewer than half of the hubs operators say are open, and that most of the sites it marks for trucks are
+ordinary car chargers. The first version of this site reported that federal field faithfully and was not
+useful; the second compared every hub with it, which served no reader. Do not rebuild either.
 
 Readers plan, fund, build, run or report on truck charging: fleet managers, charging developers, state and
 utility planners, analysts, reporters. They know the field, so one wrong hub costs the site its credibility.
@@ -40,17 +40,16 @@ The site does three jobs for them:
 | Path                      | Job                                                                                                     |
 | ------------------------- | ------------------------------------------------------------------------------------------------------- |
 | `/`                       | Hubs: the map, the list, and filters that carry the counts.                                             |
-| `/hubs/[slug]`            | One hub: who can use it, chargers, pull-through, its source and date checked, the federal record.       |
+| `/hubs/[slug]`            | One hub: who can use it, chargers, pull-through, its sources and the date each was read.                |
 | `/routes`, `/routes/[id]` | An interstate from the federal freight network file, with a start and end along it. No general routing. |
-| `/federal-records`        | What federal records list, mark wrongly or miss, hub by hub.                                            |
 | `/download`               | The list as CSV, JSON and GeoJSON, and the API.                                                         |
 | `/method`                 | How a hub gets on the list and how it is checked. The only place method is explained.                   |
 
-The navigation (`NAV` in `lib/site.ts`) reads Hubs, Routes, Federal records, Download; keep each label short
-enough not to wrap in the sidebar.
+The navigation (`NAV` in `lib/site.ts`) reads Hubs, Routes, Download; keep each label short enough not to
+wrap in the sidebar.
 
 Every page that was removed redirects (see `next.config.ts`). Do not bring back the report, the state
-pages, the corridor phase pages or the 16,000-site finder.
+pages, the corridor phase pages, the 16,000-site finder or the federal records page.
 
 ## Rules for words and numbers
 
@@ -60,10 +59,11 @@ pages, the corridor phase pages or the 16,000-site finder.
   no more.
 - A hub that rests on press reports alone is **reported**, not confirmed. Wherever hubs are counted, the
   count says how many are confirmed by their operators and how many are reported.
-- The federal label for a hub is one of: **Matches**, **Differs** (say how, for example "Lists 24 ports"),
-  **Says planned**, **No truck mark**, **Missing**, **Possible match**, **Not yet checked**. "Missing" and
-  "Matches" are only for hubs whose federal record ids a person has reviewed. An unreviewed record nearby is
-  a possible match; with no review and no record nearby, the hub is not yet checked.
+- No page compares a hub, or the list, with federal station records: no labels, no counts of what the
+  records list or miss. A reviewed federal record is a source like any other. It fills a planned hub's
+  chargers or expected date when the operator states none, marked "Federal record:" wherever that figure is
+  shown, and only then is it a row in that hub's Sources. On every other hub page it does not appear. Why
+  the list is not built from federal records is said once, on `/method`.
 - One word per thing: **hub**, **charger** (one plug a truck uses), **megawatt** (an MCS or Megacharger
   plug), **pull-through**, **open / being built / announced**, **any truck / by reservation / account
   needed / Tesla Semi only**.
@@ -143,10 +143,12 @@ Shared pieces: `components/ui/button.tsx` (`Button`, and `buttonClass` for links
   (the U.S. Census Bureau geocoder, run by `scripts/geocode-hubs.ts` from the street address), `federal`
   (a reviewed federal record) or `city` (the city's center, approximate). Route distances use a `city`
   point only when nothing better exists, and the page says so.
-- **Federal match.** A hub's `federalIds` are AFDC station ids a person has reviewed. The label shown on the
-  site is computed from the daily snapshot with those ids (`lib/hubs/federal.ts`). Proximity alone never
-  decides "Matches" or "Missing"; an unreviewed federal record within 300 m is a possible match.
-- `lib/hubs/` holds the reads and the pure logic (counts, filters, the federal label, placing hubs on a
+- **Federal records.** A hub's `federalIds` are AFDC station ids a person has reviewed and matched to it;
+  `federalReviewed` says a person looked. What those records say is read from the daily snapshot
+  (`lib/hubs/federal-detail.ts`) for the planned-hub fallback above and the downloads' federal columns. The
+  weekly re-check watches them, and lists unreviewed records within 300 m of a hub as leads
+  (`lib/hubs/federal.ts`); nearness is never a match.
+- `lib/hubs/` holds the reads and the pure logic (counts, filters, the federal fallback, placing hubs on a
   route, gaps against a range). Pure logic has a test in `tests/`.
 
 ### Federal station records
@@ -180,9 +182,9 @@ amount of explanation on each page, so the word budget above outranks everything
 - **Lamps carry the data.** Use the parts in `components/ui/lamps.tsx`. Keep the real number as text beside
   the lamps. A lamp chart gets a one-line legend at most; if it needs a rounding note, show the number
   instead. Hubs being built or announced are hollow lamps.
-- **Color has one job each.** Amber `--hd` marks a hub and anything open to any truck. Green `--ok` says a
-  federal record matches or the list is up to date. Blue `--md` is free for a second series when a chart
-  needs one. Everything else is ink or gray.
+- **Color has one job each.** Amber `--hd` marks a hub and anything open to any truck. Green `--ok` says the
+  list is up to date. Blue `--md` is free for a second series when a chart needs one. Everything else is ink
+  or gray.
 - **Cards.** Square corners, a `border-line-strong` hairline, `bg-panel`, 20px padding, 16px gaps. No
   shadows, no gradients. Fill a card with something useful rather than leaving a gap; anchor a closing note
   to the bottom with `mt-auto`.
