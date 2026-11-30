@@ -151,13 +151,31 @@ describe("chargerSummary", () => {
     ).toBe("At least 10 CCS, up to 400 kW");
   });
 
-  it("gives no top power when a kind of charger states none", () => {
+  it("says no 'up to' when a kind of charger states no power, only what is stated", () => {
     expect(
       summary([
         { count: 44, connector: "CCS", kw: 360 },
         { count: 2, connector: "MCS", kw: null },
       ]),
-    ).toBe("44 CCS, 2 megawatt");
+    ).toBe("44 CCS at 360 kW, 2 megawatt");
+    // EV Realty San Bernardino: 72 of 76 chargers state 400 kW.
+    expect(
+      summary(
+        [
+          { count: 72, connector: null, kw: 400 },
+          { count: 4, connector: null, kw: null },
+        ],
+        4,
+      ),
+    ).toBe("76 chargers, 72 at 400 kW, 4 pull-through");
+    expect(
+      summary([
+        { count: 30, connector: "CCS", kw: null },
+        { count: 6, connector: "MCS", kw: null },
+      ]),
+    ).toBe("30 CCS, 6 megawatt");
+    for (const text of ["44 CCS at 360 kW, 2 megawatt", "76 chargers, 72 at 400 kW"])
+      expect(text).not.toMatch(/up to/);
   });
 
   it("says not stated for an empty list", () => {

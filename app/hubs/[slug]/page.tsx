@@ -276,14 +276,21 @@ async function HubContent({ params }: Props) {
                 </tr>
               </thead>
               <tbody className="max-md:block">
-                {nearby.map(({ hub: other, miles, approximate }) => (
+                {nearby.map(({ hub: other, miles, approximate, sameTown }) => (
                   <tr key={other.slug} className={STACK_ROW}>
-                    <th scope="row" className="py-3 pr-3 pl-5 text-left align-top font-medium max-md:p-0">
+                    <th
+                      scope="row"
+                      className="py-3 pr-3 pl-5 text-left align-top font-medium max-md:col-span-2 max-md:p-0"
+                    >
                       <Link href={`/hubs/${other.slug}`} className={LINK}>
                         {other.name}
                       </Link>
                       <span className="note block font-normal">
-                        {other.city}, {other.state}. {STATUS_LABEL[other.status]}.
+                        {other.city}, {other.state}.{" "}
+                        {withTerms(
+                          `${STATUS_LABEL[other.status]}${other.confidence === "reported" ? ", reported" : ""}.`,
+                          linkedAbove,
+                        )}
                       </span>
                     </th>
                     <td data-label="Who can use it" className={cx(CELL, "text-ink-2")}>
@@ -294,7 +301,7 @@ async function HubContent({ params }: Props) {
                       data-label="Straight-line distance"
                       className={cx(CELL, "num text-ink-2 md:pr-5 md:text-right")}
                     >
-                      {distanceText({ miles, approximate })}
+                      {distanceText({ miles, approximate, sameTown })}
                     </td>
                   </tr>
                 ))}

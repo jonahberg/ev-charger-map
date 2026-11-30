@@ -6,10 +6,12 @@ import {
   hasMegawattAnyMake,
   isTeslaOnly,
   megawattTeslaOnly,
+  mergeChargers,
   offeredChargers,
   statedPower,
   teslaOnlyChargers,
   topKw,
+  topPowerWords,
 } from "@/lib/hubs/chargers";
 import type { HubChargers, HubList } from "@/lib/hubs/types";
 import { hub } from "./hub-fixtures";
@@ -81,10 +83,42 @@ describe("power", () => {
     expect(statedPower([])).toBeNull();
   });
 
+  it("in words says the top power only when every kind states one, and what is stated otherwise", () => {
+    expect(topPowerWords([ccs, mcs])).toEqual({ words: "1.2 MW", complete: true });
+    expect(
+      topPowerWords([
+        { count: 72, connector: null, kw: 400 },
+        { count: 4, connector: null, kw: null },
+      ]),
+    ).toEqual({ words: "72 at 400 kW", complete: false });
+    expect(
+      topPowerWords([
+        { count: null, connector: "CCS", kw: 360 },
+        { count: 2, connector: "MCS", kw: null },
+      ]),
+    ).toEqual({ words: "some at 360 kW", complete: false });
+    expect(topPowerWords([{ count: 2, connector: "MCS", kw: null }])).toBeNull();
+  });
+
   it("for the files leaves a Megacharger out at a hub open to other trucks", () => {
     expect(topKw(hub({ access: "any-truck", chargers: [ccs, mega] }))).toBe(400);
     expect(topKw(hub({ access: "maker-network", chargers: [mega] }))).toBe(750);
     expect(topKw(hub({ access: "any-truck", chargers: [mega] }))).toBeNull();
+  });
+});
+
+describe("mergeChargers", () => {
+  it("shows entries with the same plug and power once, their counts added up", () => {
+    const twice = { count: 10, connector: null, kw: 350 };
+    expect(mergeChargers([twice, twice])).toEqual([{ count: 20, connector: null, kw: 350 }]);
+    expect(mergeChargers([ccs, mega, { ...ccs, count: 2 }])).toEqual([{ ...ccs, count: 6 }, mega]);
+  });
+
+  it("keeps different powers and plugs apart, and never invents a count", () => {
+    expect(mergeChargers([ccs, { ...ccs, kw: 240 }])).toEqual([ccs, { ...ccs, kw: 240 }]);
+    const unknown = { count: null, connector: "MCS" as const, kw: null };
+    expect(mergeChargers([unknown, unknown])).toEqual([unknown]);
+    expect(mergeChargers([{ ...unknown, count: 2 }, unknown])).toEqual([{ ...unknown, count: 2 }, unknown]);
   });
 });
 

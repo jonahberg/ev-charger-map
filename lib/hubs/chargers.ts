@@ -7,6 +7,7 @@
  * and the downloads all read a hub's chargers through these functions, so the
  * rule lives here once. Pure, with a test in tests/hubs-chargers.test.ts.
  */
+import { formatNumber, formatPower } from "../format";
 import type { Hub, HubChargers, HubConnector } from "./types";
 
 type Chargers = Pick<Hub, "access" | "chargers">;
@@ -40,6 +41,29 @@ export function offeredChargers(hub: Chargers): HubChargers[] {
 export function teslaOnlyChargers(hub: Chargers): HubChargers[] {
   if (hub.access === "maker-network") return [];
   return hub.chargers.filter((entry) => isTeslaOnly(hub, entry));
+}
+
+/**
+ * Entries with the same plug and power, merged into one for display, so a hub
+ * page never shows one line twice ("10 chargers at 350 kW" twice becomes "20
+ * chargers at 350 kW"). Counts add up when every merged entry gives one, and
+ * stay not stated when none does; entries that mix the two stay apart. Keeps
+ * the order in which each kind first appears.
+ */
+export function mergeChargers(chargers: readonly HubChargers[]): HubChargers[] {
+  const kinds = new Map<string, HubChargers[]>();
+  for (const entry of chargers) {
+    const key = `${entry.connector ?? ""}|${entry.kw ?? ""}`;
+    kinds.set(key, [...(kinds.get(key) ?? []), entry]);
+  }
+  return [...kinds.values()].flatMap((entries) => {
+    if (entries.length === 1) return entries;
+    const counted = entries.filter((entry) => entry.count !== null);
+    if (counted.length === entries.length) {
+      return [{ ...entries[0], count: counted.reduce((sum, entry) => sum + (entry.count ?? 0), 0) }];
+    }
+    return counted.length === 0 ? [{ ...entries[0] }] : entries;
+  });
 }
 
 /** At least one megawatt plug of any kind: an MCS or Megacharger entry. */
@@ -80,6 +104,24 @@ export function statedPower(chargers: readonly HubChargers[]): StatedPower | nul
     ? null
     : at.reduce((sum, entry) => sum + (entry.count ?? 0), 0);
   return { kw, complete: chargers.every((entry) => entry.kw !== null && entry.kw > 0), count };
+}
+
+/**
+ * The top power in words, by one rule for the list, the route table and the
+ * hub page, so none can overstate it: "400 kW" when every kind of charger
+ * states its power, so nothing there is known to be faster; otherwise only
+ * what is stated, "72 at 400 kW", which a page never sets after "up to".
+ * Null when no source states a power.
+ */
+export function topPowerWords(chargers: readonly HubChargers[]): { words: string; complete: boolean } | null {
+  const power = statedPower(chargers);
+  if (!power) return null;
+  const kw = formatPower(power.kw);
+  if (power.complete) return { words: kw, complete: true };
+  return {
+    words: power.count === null ? `some at ${kw}` : `${formatNumber(power.count)} at ${kw}`,
+    complete: false,
+  };
 }
 
 /**

@@ -191,8 +191,9 @@ export function HubBoard({ rows, view = EMPTY_VIEW }: { rows: BoardRow[]; view?:
     () => (placeMissing ? [] : narrow(rows, scope, show)),
     [rows, scope, placeMissing, show],
   );
-  const states = useMemo(() => stateOptions(rows, scope), [rows, scope]);
-  const operators = useMemo(() => operatorOptions(rows, scope), [rows, scope]);
+  // Each state and operator carries the count the page would show with it chosen.
+  const states = useMemo(() => stateOptions(rows, scope, view.show), [rows, scope, view.show]);
+  const operators = useMemo(() => operatorOptions(rows, scope, view.show), [rows, scope, view.show]);
   // The tallies count open hubs in the view's state and place; the years also follow its operator.
   const openHere = placeMissing
     ? []

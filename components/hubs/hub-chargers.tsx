@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { termsIn, withTerms } from "@/components/shell/term";
 import { LampGrid } from "@/components/ui/lamps";
-import { teslaOnlyChargers } from "@/lib/hubs/chargers";
+import { isTeslaOnly, mergeChargers } from "@/lib/hubs/chargers";
 import { FEDERAL_MARK } from "@/lib/hubs/federal-detail";
 import { ACCESS_LABEL } from "@/lib/hubs/labels";
 import type { Hub } from "@/lib/hubs/types";
@@ -61,13 +61,14 @@ export function HubChargers({
   const pullThrough = pullThroughText(hub.pullThrough);
   const linked = new Set<Term>();
 
-  // A Megacharger at a hub open to other trucks is for the Tesla Semi only, and says so.
-  const teslaOnly = new Set(teslaOnlyChargers(hub));
-  const lines = hub.chargers.map((entry, index) => {
+  // A Megacharger at a hub open to other trucks is for the Tesla Semi only, and says so. Entries with the
+  // same plug and power read as one line.
+  const narrower = hub.access !== "maker-network";
+  const lines = mergeChargers(hub.chargers).map((entry, index) => {
     const megawatt = isMegawatt(entry);
     const parts = chargerParts(entry);
     const noun = termWord(parts.term, linked, parts.noun);
-    const only = teslaOnly.has(entry) ? `, ${ACCESS_LABEL["maker-network"]}` : "";
+    const only = narrower && isTeslaOnly(hub, entry) ? `, ${ACCESS_LABEL["maker-network"]}` : "";
     const words =
       parts.count === null ? (
         <>

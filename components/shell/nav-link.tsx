@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, type ReactNode } from "react";
 import { cx } from "@/lib/cx";
 import { navCurrent } from "@/lib/site";
+import { usePageMissing } from "./page-missing";
 
 /**
  * One entry in the main navigation. Marks itself as the current page. On a
@@ -13,7 +14,8 @@ import { navCurrent } from "@/lib/site";
  */
 export function NavLink({ href, children }: { href: string; children: ReactNode }) {
   const pathname = usePathname();
-  const state = navCurrent(href, pathname);
+  // A page that is not there belongs to no section, even under /hubs or /routes.
+  const state = usePageMissing() ? undefined : navCurrent(href, pathname);
   const current = state !== undefined;
   const ref = useRef<HTMLAnchorElement>(null);
 

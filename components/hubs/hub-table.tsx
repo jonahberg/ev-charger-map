@@ -140,10 +140,10 @@ export function HubTable({
                 scope="row"
                 className="py-3 pr-3 pl-5 text-left align-top font-medium @max-2xl:col-span-2 @max-2xl:p-0"
               >
-                {/* In the table the name keeps to one line, and the column takes its width; a badge may wrap under it. */}
+                {/* The name wraps only when the table would otherwise run past its box; a badge may wrap under it. */}
                 <Link
                   href={`/hubs/${row.slug}`}
-                  className="underline decoration-transparent underline-offset-[0.2em] hover:decoration-ink @2xl:whitespace-nowrap"
+                  className="underline decoration-transparent underline-offset-[0.2em] hover:decoration-ink"
                 >
                   {row.name}
                 </Link>
@@ -162,7 +162,13 @@ export function HubTable({
                   data-label={distanceLabel}
                   className={cx(BOARD_CELL, "num whitespace-nowrap @2xl:text-right @max-2xl:col-span-2")}
                 >
-                  {miles === null ? null : distanceText({ miles, approximate: row.cityPoint })}
+                  {miles === null
+                    ? null
+                    : distanceText({
+                        miles,
+                        approximate: row.cityPoint,
+                        sameTown: near === `${row.city}, ${row.state}`,
+                      })}
                 </td>
               ) : null}
               <td

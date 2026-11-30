@@ -7,8 +7,8 @@ import {
   hasMegawattAnyMake,
   isMegawattConnector,
   offeredChargers,
-  statedPower,
   teslaOnlyChargers,
+  topPowerWords,
 } from "./chargers";
 import { ACCESS_LABEL, CONNECTOR_LABEL } from "./labels";
 import {
@@ -134,22 +134,34 @@ function groupCount(entries: readonly HubChargers[]): { total: number; partial: 
   return { total, partial };
 }
 
-function groupWords(group: Group): string {
+/** The one power every entry of a group states, or null. */
+function groupPower(group: Group): number | null {
+  const powers = new Set(group.entries.map((entry) => entry.kw));
+  const kw = powers.size === 1 ? [...powers][0] : null;
+  return kw ? kw : null;
+}
+
+/**
+ * One kind of charger in words. Plugs not named always give their one power
+ * ("18 chargers at 350 kW"); with `withPower`, for a hub where not every kind
+ * states a power and the list says no "up to", every kind does.
+ */
+function groupWords(group: Group, withPower: boolean): string {
   const { total, partial } = groupCount(group.entries);
   const counted = total > 0;
   const prefix = counted && partial ? "At least " : "";
+  const kw = groupPower(group);
+  const at = kw && (withPower || group.key === "none") ? ` at ${formatPower(kw)}` : "";
   if (group.key === "megawatt") {
-    return counted ? `${prefix}${formatNumber(total)} megawatt` : "Megawatt, count not stated";
+    return counted ? `${prefix}${formatNumber(total)} megawatt${at}` : `Megawatt${at}, count not stated`;
   }
   if (group.key === "none") {
     if (!counted) return "Chargers, count not stated";
-    const powers = new Set(group.entries.map((entry) => entry.kw));
-    const kw = powers.size === 1 ? [...powers][0] : null;
     const noun = total === 1 && !partial ? "charger" : "chargers";
-    return `${prefix}${formatNumber(total)} ${noun}${kw ? ` at ${formatPower(kw)}` : ""}`;
+    return `${prefix}${formatNumber(total)} ${noun}${at}`;
   }
   const label = CONNECTOR_LABEL[group.key as HubConnector];
-  return counted ? `${prefix}${formatNumber(total)} ${label}` : `${label}, count not stated`;
+  return counted ? `${prefix}${formatNumber(total)} ${label}${at}` : `${label}${at}, count not stated`;
 }
 
 /**
@@ -158,17 +170,21 @@ function groupWords(group: Group): string {
  * chargers when a source states one, and pull-through lanes when a source
  * gives them: "41 CCS, up to 400 kW, 12 pull-through". It says only the
  * chargers the hub's access applies to; `teslaOnlyLine` names the rest.
+ *
+ * The top power follows one rule with the route table (`topPowerWords`): "up
+ * to" only when every kind of charger states its power. Otherwise it says
+ * what is stated and no more: "44 CCS at 360 kW, 2 megawatt", "76 chargers,
+ * 72 at 400 kW".
  */
 export function chargerSummary(hub: Pick<Hub, "access" | "chargers" | "pullThrough">): string {
   const offered = offeredChargers(hub);
-  const parts = groupChargers(offered).map(groupWords);
-  // The top power is known only when every kind of charger states one: "2 megawatt" with no power
-  // beside "44 CCS at 360 kW" is not "up to 360 kW".
-  const power = statedPower(offered);
-  if (power?.complete) {
-    const top = formatPower(power.kw);
+  const top = topPowerWords(offered);
+  const parts = groupChargers(offered).map((group) => groupWords(group, top !== null && !top.complete));
+  if (top) {
+    const said = top.complete ? top.words : top.words.replace(/^.* at /, "");
     // "18 chargers at 350 kW" already says it.
-    if (!parts.some((part) => part.endsWith(` at ${top}`))) parts.push(`up to ${top}`);
+    if (!parts.some((part) => part.endsWith(` at ${said}`)))
+      parts.push(top.complete ? `up to ${top.words}` : top.words);
   }
   if (typeof hub.pullThrough === "number" && hub.pullThrough > 0) {
     parts.push(`${formatNumber(hub.pullThrough)} pull-through`);

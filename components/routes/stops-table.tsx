@@ -127,7 +127,11 @@ export function StopsTable({
                           {stop.hub.noTrailers ? `, ${NO_TRAILERS_LABEL.toLowerCase()}` : null}. {mark}
                           {folded}
                           {stop.hub.teslaOnly ? `. ${stop.hub.teslaOnly}` : null}
-                          {power ? `. Top power ${power}` : null}
+                          {power
+                            ? power.complete
+                              ? `. Top power ${power.words}`
+                              : `. ${power.words}`
+                            : null}
                           {notOpen && stop.hub.expected
                             ? stop.hub.expected.federal
                               ? `. ${FEDERAL_MARK}: expected ${stop.hub.expected.text}`
@@ -148,7 +152,7 @@ export function StopsTable({
                     {stop.hub.teslaOnly ? <span className="block">{stop.hub.teslaOnly}</span> : null}
                   </td>
                   <td className={`${CELL} num hidden text-right whitespace-nowrap text-ink-2 sm:table-cell`}>
-                    {power ?? "Not stated"}
+                    {power?.words ?? "Not stated"}
                   </td>
                   <td
                     className={cx(
