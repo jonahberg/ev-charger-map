@@ -12,11 +12,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ slu
   const { hubs, facts, meta } = await hubData();
   const hub = hubs.find((candidate) => candidate.slug === match[1]);
   if (!hub) return apiError(404, `No hub with slug ${match[1]}.`, { checked: meta.checked });
-  return apiJson({
-    checked: meta.checked,
-    federalAsOf: meta.federalAsOf,
-    hub: toApiHub(hub, meta.base, facts[hub.slug] ?? null),
-  });
+  return apiJson({ checked: meta.checked, hub: toApiHub(hub, meta, facts[hub.slug] ?? null) });
 }
 
 export function OPTIONS() {

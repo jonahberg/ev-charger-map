@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   chargerSummary,
@@ -8,7 +10,9 @@ import {
   HUB_FILTERS,
   openingSentence,
   parseFilter,
+  teslaOnlyLine,
 } from "@/lib/hubs/filter";
+import type { Hub, HubList } from "@/lib/hubs/types";
 import { hub } from "./hub-fixtures";
 
 describe("filters", () => {
@@ -102,7 +106,8 @@ describe("chargerSummary", () => {
   const summary = (
     chargers: Parameters<typeof chargerSummary>[0]["chargers"],
     pullThrough: number | boolean | null = null,
-  ) => chargerSummary({ chargers, pullThrough });
+    access: Hub["access"] = "any-truck",
+  ) => chargerSummary({ access, chargers, pullThrough });
 
   it("names the plug, puts megawatt last and ends with the top power", () => {
     expect(
@@ -133,7 +138,7 @@ describe("chargerSummary", () => {
   });
 
   it("says when a count is missing", () => {
-    expect(summary([{ count: null, connector: "Megacharger", kw: 750 }])).toBe(
+    expect(summary([{ count: null, connector: "Megacharger", kw: 750 }], null, "maker-network")).toBe(
       "Megawatt, count not stated, up to 750 kW",
     );
     expect(summary([{ count: null, connector: null, kw: null }])).toBe("Chargers, count not stated");
@@ -146,17 +151,102 @@ describe("chargerSummary", () => {
     ).toBe("At least 10 CCS, up to 400 kW");
   });
 
-  it("gives no top power when a kind of charger states none", () => {
+  it("says no 'up to' when a kind of charger states no power, only what is stated", () => {
     expect(
       summary([
         { count: 44, connector: "CCS", kw: 360 },
         { count: 2, connector: "MCS", kw: null },
       ]),
-    ).toBe("44 CCS, 2 megawatt");
+    ).toBe("44 CCS at 360 kW, 2 megawatt");
+    // EV Realty San Bernardino: 72 of 76 chargers state 400 kW.
+    expect(
+      summary(
+        [
+          { count: 72, connector: null, kw: 400 },
+          { count: 4, connector: null, kw: null },
+        ],
+        4,
+      ),
+    ).toBe("76 chargers, 72 at 400 kW, 4 pull-through");
+    expect(
+      summary([
+        { count: 30, connector: "CCS", kw: null },
+        { count: 6, connector: "MCS", kw: null },
+      ]),
+    ).toBe("30 CCS, 6 megawatt");
+    for (const text of ["44 CCS at 360 kW, 2 megawatt", "76 chargers, 72 at 400 kW"])
+      expect(text).not.toMatch(/up to/);
   });
 
   it("says not stated for an empty list", () => {
     expect(summary([])).toBe("Not stated");
+  });
+
+  it("leaves Megachargers at a hub open to other trucks out of the count and the top power", () => {
+    const ontario = {
+      access: "any-truck" as const,
+      pullThrough: 6,
+      chargers: [
+        { count: 4, connector: "CCS" as const, kw: 400 },
+        { count: 2, connector: "Megacharger" as const, kw: 750 },
+      ],
+    };
+    expect(chargerSummary(ontario)).toBe("4 CCS, up to 400 kW, 6 pull-through");
+    expect(teslaOnlyLine(ontario)).toBe("2 megawatt chargers for Tesla Semi only");
+    expect(teslaOnlyLine({ ...ontario, chargers: [{ count: 1, connector: "Megacharger", kw: 750 }] })).toBe(
+      "1 megawatt charger for Tesla Semi only",
+    );
+    expect(
+      teslaOnlyLine({ ...ontario, chargers: [{ count: null, connector: "Megacharger", kw: 750 }] }),
+    ).toBe("Megawatt chargers for Tesla Semi only, count not stated");
+    // Only Tesla-only chargers: the summary leaves the words to teslaOnlyLine.
+    expect(chargerSummary({ ...ontario, pullThrough: null, chargers: ontario.chargers.slice(1) })).toBe("");
+  });
+
+  it("changes nothing at a Tesla Semi only hub, whose access already says so", () => {
+    const tesla = {
+      access: "maker-network" as const,
+      pullThrough: null,
+      chargers: [{ count: 6, connector: "Megacharger" as const, kw: 1200 }],
+    };
+    expect(chargerSummary(tesla)).toBe("6 megawatt, up to 1.2 MW");
+    expect(teslaOnlyLine(tesla)).toBeNull();
+    expect(
+      teslaOnlyLine({ ...tesla, access: "any-truck", chargers: [{ count: 4, connector: "MCS", kw: 1200 }] }),
+    ).toBeNull();
+  });
+});
+
+describe("the megawatt chip on the real list", () => {
+  const list = JSON.parse(
+    readFileSync(path.join(process.cwd(), "data", "hubs", "hubs.json"), "utf8"),
+  ) as HubList;
+  const chip = HUB_FILTERS.find((filter) => filter.id === "megawatt");
+
+  it("is labeled for any make", () => {
+    expect(chip?.label).toBe("Megawatt, any make");
+  });
+
+  it("keeps an open hub only for an MCS plug at a hub that is not Tesla Semi only", () => {
+    for (const entry of list.hubs) {
+      const anyMake =
+        entry.status === "open" &&
+        entry.access !== "maker-network" &&
+        entry.chargers.some((charger) => charger.connector === "MCS");
+      expect(chip?.keep(entry), entry.slug).toBe(anyMake);
+    }
+  });
+
+  it("leaves out TA Ontario, whose only megawatt plugs are Megachargers", () => {
+    const ontario = list.hubs.find((entry) => entry.slug === "bp-pulse-ta-ontario-truck-charging-station");
+    // Pinned by the rule: while its megawatt plugs are Megachargers alone, the chip leaves it out.
+    const megawatt = ontario?.chargers.filter(
+      (charger) => charger.connector === "MCS" || charger.connector === "Megacharger",
+    );
+    if (!ontario || !megawatt?.length || megawatt.some((charger) => charger.connector !== "Megacharger"))
+      return;
+    expect(chip?.keep(ontario)).toBe(false);
+    expect(filtersOf(ontario)).not.toContain("megawatt");
   });
 });
 

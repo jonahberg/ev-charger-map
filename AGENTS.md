@@ -57,7 +57,8 @@ pages, the corridor phase pages, the 16,000-site finder or the federal records p
   Never type a count into copy.
 - Every fact about a hub comes from a source on its record. Say what the source says, in plain words, and
   no more.
-- A hub that rests on press reports alone is **reported**, not confirmed. Wherever hubs are counted, the
+- A hub that is open only on the word of others (the press, a utility, a public record), with no current
+  page from its operator or host confirming it, is **reported**, not confirmed. Wherever hubs are counted, the
   count says how many are confirmed by their operators and how many are reported.
 - No page compares a hub, or the list, with federal station records: no labels, no counts of what the
   records list or miss. A reviewed federal record is a source like any other. It fills a planned hub's
@@ -135,6 +136,9 @@ Shared pieces: `components/ui/button.tsx` (`Button`, and `buttonClass` for links
   Bernardino", "Tesla Megacharger, Bloomington"; a few lead with the place, as in "Kearny Point (EV Edison)"),
   stays within 40 characters and names no state. Every page, the search index, the API and the downloads show `hub.name` exactly as it is: never
   prepend the operator or strip a state in code. `tests/hubs-data.test.ts` checks the rules.
+- **Tesla-only chargers.** A `Megacharger` entry is Tesla's own plug, for the Tesla Semi only, whatever the
+  hub's `access` says; at a `maker-network` hub every charger is. Read chargers through `lib/hubs/chargers.ts`
+  (what the hub's access applies to, its top power, megawatt "any make"), never straight from `hub.chargers`.
 - `accessNote` holds the source's own words on access, and the hub page sets them in quotation marks. Do not
   put a researcher's words there.
 - `notes` are the researchers' working notes, for maintainers. They stay in `data/hubs/hubs.json` and never
@@ -145,7 +149,9 @@ Shared pieces: `components/ui/button.tsx` (`Button`, and `buttonClass` for links
   point only when nothing better exists, and the page says so.
 - **Federal records.** A hub's `federalIds` are AFDC station ids a person has reviewed and matched to it;
   `federalReviewed` says a person looked. What those records say is read from the daily snapshot
-  (`lib/hubs/federal-detail.ts`) for the planned-hub fallback above and the downloads' federal columns. The
+  (`lib/hubs/federal-detail.ts`) for the planned-hub fallback above. The downloads carry `federal_ids`, and
+  `federal_expected` and `federal_chargers` (JSON: `federal.expected`, `federal.chargers`, `federal.records`)
+  only where a page shows that figure, by the same `federalFallback`; no other federal field is published. The
   weekly re-check watches them, and lists unreviewed records within 300 m of a hub as leads
   (`lib/hubs/federal.ts`); nearness is never a match.
 - `lib/hubs/` holds the reads and the pure logic (counts, filters, the federal fallback, placing hubs on a

@@ -35,7 +35,6 @@ import { loadSearchIndex } from "@/lib/search-index";
 import type { BoardRow } from "./board-types";
 import { HubMap } from "./hub-map";
 import { HubTable } from "./hub-table";
-import { OperatorTally, YearTally } from "./hub-tallies";
 
 /**
  * The board with the view the URL asks for. It reads the URL, so the page
@@ -157,7 +156,7 @@ function Picker({
   );
 }
 
-/** The filters, the list, the map and the two tallies, all showing the hubs the view keeps. */
+/** The filters, the list and the map, all showing the hubs the view keeps. */
 export function HubBoard({ rows, view = EMPTY_VIEW }: { rows: BoardRow[]; view?: HubView }) {
   const near = useNearPlace(view.near);
   const place = near.status === "found" ? near.place : null;
@@ -191,14 +190,9 @@ export function HubBoard({ rows, view = EMPTY_VIEW }: { rows: BoardRow[]; view?:
     () => (placeMissing ? [] : narrow(rows, scope, show)),
     [rows, scope, placeMissing, show],
   );
-  const states = useMemo(() => stateOptions(rows, scope), [rows, scope]);
-  const operators = useMemo(() => operatorOptions(rows, scope), [rows, scope]);
-  // The tallies count open hubs in the view's state and place; the years also follow its operator.
-  const openHere = placeMissing
-    ? []
-    : narrow(rows, { ...scope, operator: null }, "open").map((entry) => entry.item);
-  const openShown = operator ? openHere.filter((row) => row.operator === operator) : openHere;
-
+  // Each state and operator carries the count the page would show with it chosen.
+  const states = useMemo(() => stateOptions(rows, scope, view.show), [rows, scope, view.show]);
+  const operators = useMemo(() => operatorOptions(rows, scope, view.show), [rows, scope, view.show]);
   const placeName = place ? `${place.name}, ${place.state}` : null;
   const csv = `/api/v1/hubs.csv?${apiParams(show, { state: view.state, operator, near: view.near }).toString()}`;
   const empty =
@@ -291,8 +285,11 @@ export function HubBoard({ rows, view = EMPTY_VIEW }: { rows: BoardRow[]; view?:
         </div>
       </div>
 
-      {/* The list comes first, so a phone reaches it before the map; from lg up the map sits to its left. */}
-      <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,5fr)_minmax(0,8fr)]">
+      {/*
+        The list comes first, so a phone reaches it before the map. From lg up the map sits to its left,
+        nearly half the width, and stays in view while the list scrolls past it.
+      */}
+      <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,6fr)_minmax(0,7fr)]">
         <div className="min-w-0 lg:col-start-2 lg:row-start-1">
           <HubTable
             rows={shown}
@@ -303,15 +300,8 @@ export function HubBoard({ rows, view = EMPTY_VIEW }: { rows: BoardRow[]; view?:
             withStatus={show === "all"}
           />
         </div>
-        <div className="flex min-w-0 flex-col gap-4 lg:col-start-1 lg:row-start-1">
+        <div className="min-w-0 lg:sticky lg:top-6 lg:col-start-1 lg:row-start-1">
           <HubMap rows={shown.map((entry) => entry.item)} />
-          <OperatorTally
-            rows={openHere}
-            current={operator}
-            hrefFor={(name) => viewHref({ ...view, operator: name })}
-            onPick={(name) => go({ ...view, operator: name })}
-          />
-          <YearTally rows={openShown} />
         </div>
       </div>
     </>

@@ -11,6 +11,8 @@ import {
   apiParams,
   EMPTY_VIEW,
   narrow,
+  openingView,
+  openingWords,
   operatorName,
   operatorOptions,
   parseView,
@@ -82,38 +84,69 @@ describe("narrowing", () => {
     expect(activeShow({ ...EMPTY_VIEW, show: "open" }, counts)).toBe("open");
   });
 
-  it("lists only the states and operators with hubs in the rest of the view, of any status, most first", () => {
-    expect(stateOptions(items, { state: null, operator: "Tesla", place: null })).toEqual([
-      { value: "CA", label: "California", count: 1 },
+  it("lists the states and operators with hubs in the rest of the view, counting what the view shows", () => {
+    // Tesla's California hub is announced: listed, but the open view shows none there.
+    expect(stateOptions(items, { state: null, operator: "Tesla", place: null }, "open")).toEqual([
       { value: "TX", label: "Texas", count: 1 },
+      { value: "CA", label: "California", count: 0 },
     ]);
-    expect(operatorOptions(items, { state: "CA", operator: null, place: null })).toEqual([
+    expect(stateOptions(items, { state: null, operator: "Tesla", place: null }, "announced")).toEqual([
+      { value: "CA", label: "California", count: 1 },
+      { value: "TX", label: "Texas", count: 0 },
+    ]);
+    expect(operatorOptions(items, { state: "CA", operator: null, place: null }, "open")).toEqual([
       { value: "WattEV", label: "WattEV", count: 2 },
-      { value: "Tesla", label: "Tesla", count: 1 },
+      { value: "Tesla", label: "Tesla", count: 0 },
     ]);
-    expect(stateOptions(items, { state: null, operator: "WattEV", place: null })).toEqual([
+    expect(stateOptions(items, { state: null, operator: "WattEV", place: null }, "all")).toEqual([
       { value: "CA", label: "California", count: 2 },
     ]);
     expect(operatorName(items, "wattev")).toBe("WattEV");
   });
 
+  it("with no filter named, counts what the page would fall to for each value", () => {
+    // Tesla in California has no open hub, so picking it opens on its announced hub.
+    expect(operatorOptions(items, { state: "CA", operator: null, place: null }, null)).toEqual([
+      { value: "WattEV", label: "WattEV", count: 2 },
+      { value: "Tesla", label: "Tesla", count: 1 },
+    ]);
+  });
+
   it("keeps the chosen value in its list even with no hub, so the control can show it", () => {
-    expect(stateOptions(items, { state: "NV", operator: null, place: null }).at(-1)).toEqual({
+    expect(stateOptions(items, { state: "NV", operator: null, place: null }, "open").at(-1)).toEqual({
       value: "NV",
       label: "Nevada",
       count: 0,
     });
-    expect(operatorOptions(items, { state: "TX", operator: "wattev", place: null })).toEqual([
+    expect(operatorOptions(items, { state: "TX", operator: "wattev", place: null }, "open")).toEqual([
       { value: "Tesla", label: "Tesla", count: 1 },
       { value: "WattEV", label: "WattEV", count: 0 },
     ]);
   });
 
-  it("gives a picked value the count its status filters add up to", () => {
-    const options = stateOptions(items, { state: null, operator: null, place: null });
-    const ca = options.find((option) => option.value === "CA")?.count;
-    const counts = showCounts(items, { state: "CA", operator: null, place: null });
-    expect(ca).toBe(counts.open + counts.building + counts.announced);
+  it("gives a picked value the count the view then shows", () => {
+    for (const show of HUB_FILTERS.map((filter) => filter.id)) {
+      for (const option of stateOptions(items, { state: null, operator: null, place: null }, show)) {
+        const scope = { state: option.value, operator: null, place: null };
+        expect(option.count, `${show} ${option.value}`).toBe(narrow(items, scope, show).length);
+      }
+    }
+  });
+});
+
+describe("what a search result opens on", () => {
+  it("is open hubs when there are any, else the first status with hubs", () => {
+    expect(openingView(["open", "announced", "open"])).toEqual({ show: "open", count: 2 });
+    expect(openingView(["announced", "building", "announced"])).toEqual({ show: "building", count: 1 });
+    expect(openingView(["announced"])).toEqual({ show: "announced", count: 1 });
+    expect(openingView([])).toEqual({ show: "open", count: 0 });
+  });
+
+  it("says the count in words", () => {
+    expect(openingWords({ show: "open", count: 14 })).toBe("14 open hubs");
+    expect(openingWords({ show: "open", count: 1 })).toBe("1 open hub");
+    expect(openingWords({ show: "building", count: 2 })).toBe("2 hubs being built");
+    expect(openingWords({ show: "announced", count: 3 })).toBe("3 announced hubs");
   });
 });
 
@@ -137,6 +170,27 @@ describe("the download holds exactly the rows the page shows", () => {
     );
     const parsed = parseHubQuery(apiParams("all", { state: null, operator: null, near: null }));
     expect(parsed.ok && filterHubs(hubs, parsed.query)).toHaveLength(hubs.length);
+  });
+
+  it("gives a search result the count of the page it opens, for a place, a state and an operator", () => {
+    const long = findPlace(places, "long-beach-ca");
+    for (const place of [la, fresno, long]) {
+      if (!place) continue;
+      const scope = { state: null, operator: null, place };
+      const statuses = hubs
+        .filter((entry) => narrow([item(entry)], scope).length)
+        .map((entry) => entry.status);
+      const opened = openingView(statuses);
+      const page = narrow(items, scope, activeShow(EMPTY_VIEW, showCounts(items, scope)));
+      expect(opened.count, place.slug).toBe(page.length);
+    }
+    for (const state of states.filter((code): code is string => code !== null)) {
+      const scope = { state, operator: null, place: null };
+      const opened = openingView(hubs.filter((entry) => entry.state === state).map((entry) => entry.status));
+      expect(opened.count, state).toBe(
+        narrow(items, scope, activeShow(EMPTY_VIEW, showCounts(items, scope))).length,
+      );
+    }
   });
 
   it("finds the places it checks", () => {

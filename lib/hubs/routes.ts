@@ -17,6 +17,7 @@
 import { formatNumber } from "@/lib/format";
 import { gapsAlong, longestGap } from "@/lib/corridors/analysis";
 import { locateOnRoute, ON_ROUTE_MILES, type RouteShape } from "@/lib/corridors/place";
+import { isMegawattConnector, offeredChargers } from "./chargers";
 import type { Hub, HubAccess, HubChargers } from "./types";
 
 export { ON_ROUTE_MILES };
@@ -52,6 +53,8 @@ export const DRIVER_OPEN_TO: Record<Driver, string> = {
  * The access values each driver may use. A hub whose access no source states
  * ("unknown") never counts. "maker-network" is Tesla's Semi network while it
  * is the only truck maker's network on the list (see ACCESS_LABEL in ./labels).
+ * A Tesla Semi counts a hub open to any truck too, Megachargers or not (TA
+ * Ontario has both); its Megachargers only add to what the Semi may use there.
  */
 const DRIVER_ACCESS: Record<Driver, readonly HubAccess[]> = {
   any: ["any-truck"],
@@ -59,11 +62,34 @@ const DRIVER_ACCESS: Record<Driver, readonly HubAccess[]> = {
   tesla: ["any-truck", "maker-network"],
 };
 
-/** Truck ranges a reader can pick, in miles. */
+/**
+ * The chargers a driver may use at a hub: every one for a Tesla Semi, and for
+ * any other truck those the hub's access applies to (not its Megachargers).
+ */
+export function chargersFor<H extends Pick<Hub, "access" | "chargers">>(
+  hub: H,
+  driver: Driver,
+): HubChargers[] {
+  return driver === "tesla" ? [...hub.chargers] : offeredChargers(hub);
+}
+
+/** A truck's range in whole miles, from MIN_RANGE to MAX_RANGE. */
+export type Range = number;
+
+/** The ranges offered as one press, in miles; any whole number from MIN_RANGE to MAX_RANGE can be typed. */
 export const RANGES = [150, 250, 400] as const;
-export type Range = (typeof RANGES)[number];
+export const MIN_RANGE = 50;
+export const MAX_RANGE = 1000;
 export const DEFAULT_RANGE: Range = 250;
 export const DEFAULT_DRIVER: Driver = "any";
+
+/** A range as the URL gives it: a whole number of miles from MIN_RANGE to MAX_RANGE, or null for anything else. */
+export function parseRange(raw: string | null | undefined): Range | null {
+  const text = raw?.trim() ?? "";
+  if (!/^\d{1,5}$/.test(text)) return null;
+  const miles = Number(text);
+  return miles >= MIN_RANGE && miles <= MAX_RANGE ? miles : null;
+}
 
 /**
  * Only open hubs count, and only those whose access the driver may use. With
@@ -264,9 +290,10 @@ export function defaultQuery(places: readonly RoutePlace[]): StretchQuery {
 
 /**
  * Reads `from`, `to`, `range`, `driver` and `planned` from a query string.
- * Anything missing or unknown falls back to the default; `planned` is on for
- * "1" or "true". When From and To are the same place, To moves to the
- * interstate's far end, or to its start when From is the far end.
+ * Anything missing or unknown falls back to the default; `range` is any whole
+ * number of miles from MIN_RANGE to MAX_RANGE; `planned` is on for "1" or
+ * "true". When From and To are the same place, To moves to the interstate's
+ * far end, or to its start when From is the far end.
  */
 export function parseQuery(
   params: { get(name: string): string | null },
@@ -277,11 +304,74 @@ export function parseQuery(
   const from = known(params.get("from")) ?? fallback.from;
   let to = known(params.get("to")) ?? fallback.to;
   if (to === from) to = from === fallback.to ? fallback.from : fallback.to;
-  const range = RANGES.find((value) => String(value) === params.get("range")) ?? DEFAULT_RANGE;
+  const range = parseRange(params.get("range")) ?? DEFAULT_RANGE;
   const driver = DRIVERS.find((value) => value === params.get("driver")) ?? DEFAULT_DRIVER;
   const planned = ["1", "true"].includes(params.get(PLANNED_PARAM)?.toLowerCase() ?? "");
   return { from, to, range, driver, planned };
 }
+
+const QUERY_KEYS = ["from", "to", "range", "driver", PLANNED_PARAM] as const;
+
+/**
+ * The query string to put back in the address when it names something the
+ * page did not use, such as `range=20` or an unknown place: each of the
+ * stretch's own parameters the address gives is rewritten to what the page
+ * shows, or dropped where the page fell back to the default. Other parameters
+ * are kept. Null when the address already says what the page shows.
+ */
+export function correctedSearch(
+  search: string,
+  query: StretchQuery,
+  places: readonly RoutePlace[],
+): string | null {
+  const fallback = defaultQuery(places);
+  const shown: Record<QueryKey, string> = {
+    from: query.from,
+    to: query.to,
+    range: String(query.range),
+    driver: query.driver,
+    planned: query.planned ? "1" : "",
+  };
+  const isDefault: Record<QueryKey, boolean> = {
+    from: query.from === fallback.from,
+    to: query.to === fallback.to,
+    range: query.range === fallback.range,
+    driver: query.driver === fallback.driver,
+    planned: !query.planned,
+  };
+  const next = new URLSearchParams();
+  const seen = new Set<QueryKey>();
+  let changed = false;
+  for (const [name, raw] of new URLSearchParams(search)) {
+    if (!isQueryKey(name)) {
+      next.append(name, raw);
+      continue;
+    }
+    // The page reads the first of a repeated parameter; the rest go.
+    if (seen.has(name)) {
+      changed = true;
+      continue;
+    }
+    seen.add(name);
+    const right =
+      name === PLANNED_PARAM
+        ? query.planned && ["1", "true"].includes(raw.toLowerCase())
+        : raw === shown[name];
+    if (right) {
+      next.set(name, raw);
+      continue;
+    }
+    changed = true;
+    if (!isDefault[name]) next.set(name, shown[name]);
+  }
+  if (!changed) return null;
+  const text = next.toString();
+  return text ? `?${text}` : "";
+}
+
+type QueryKey = (typeof QUERY_KEYS)[number];
+
+const isQueryKey = (name: string): name is QueryKey => (QUERY_KEYS as readonly string[]).includes(name);
 
 /** The query string for a stretch, with defaults left out: "" when everything is the default. */
 export function queryString(query: StretchQuery, places: readonly RoutePlace[]): string {
@@ -404,6 +494,61 @@ export function usableCounts(
   ) as Record<Driver, number>;
 }
 
+/**
+ * Whether a hub the driver may use is at a place on the interstate: its mile
+ * within ON_ROUTE_MILES of the miles the place covers, or CITY_ROUTE_MILES for
+ * a hub placed at its city's center, the allowances that put a hub on the
+ * interstate. A hub a few miles past the end of a stretch is still at its end.
+ */
+export function hubAtPlace<H extends Pick<Hub, "status" | "access">>(
+  placed: readonly PlacedHub<H>[],
+  place: Pick<RoutePlace, "span">,
+  driver: Driver,
+  planned = false,
+): boolean {
+  return placed.some((entry) => {
+    const reach = entry.approximate ? Math.max(ON_ROUTE_MILES, CITY_ROUTE_MILES) : ON_ROUTE_MILES;
+    return (
+      usableBy(entry.hub, driver, planned) &&
+      entry.mile >= place.span[0] - reach &&
+      entry.mile <= place.span[1] + reach
+    );
+  });
+}
+
+/**
+ * The sentence the answer adds when the start or the end of a stretch has no
+ * hub the driver may use, so a stretch within range never reads as a pass to
+ * a truck that arrives with nowhere to charge: "There is no hub at Phoenix
+ * open to any truck." Null when both ends have one.
+ */
+export function noHubSentence(ends: readonly Pick<RoutePlace, "name">[], driver: Driver): string | null {
+  const names = [...new Set(ends.map((end) => end.name))];
+  if (names.length === 0) return null;
+  const where = names.length === 1 ? names[0] : `${names.slice(0, -1).join(", ")} or ${names.at(-1)}`;
+  return `There is no hub at ${where} open to ${DRIVER_OPEN_TO[driver]}.`;
+}
+
+/** The ends of a stretch, start first, with no hub the driver may use. */
+export function endsWithoutHub<H extends Pick<Hub, "status" | "access">>(
+  placed: readonly PlacedHub<H>[],
+  from: RoutePlace,
+  to: RoutePlace,
+  driver: Driver,
+  planned = false,
+): RoutePlace[] {
+  return [from, to].filter((end) => !hubAtPlace(placed, end, driver, planned));
+}
+
+/**
+ * The /routes list's longest gap for any truck covers the whole interstate:
+ * no hub open to any truck, or only one at an end of it. Compared in whole
+ * miles, as the list shows them.
+ */
+export function wholeRoute(longest: number | null, miles: number): boolean {
+  return longest === null || Math.round(longest) >= Math.round(miles);
+}
+
 /** The answer's label: at most eight words, whoever is driving. */
 export function answerLabel(driver: Driver): string {
   return `${DRIVER_LABEL[driver]}: longest stretch without a hub`;
@@ -474,12 +619,11 @@ export function chargerLine(chargers: readonly HubChargers[]): string {
   if (!chargers.length) return "Not stated";
   const kinds = new Map<string, { count: number; partial: boolean }>();
   for (const entry of chargers) {
-    const kind =
-      entry.connector === "MCS" || entry.connector === "Megacharger"
-        ? "megawatt"
-        : entry.connector === null || entry.connector === "other"
-          ? "chargers"
-          : entry.connector;
+    const kind = isMegawattConnector(entry.connector)
+      ? "megawatt"
+      : entry.connector === null || entry.connector === "other"
+        ? "chargers"
+        : entry.connector;
     const total = kinds.get(kind) ?? { count: 0, partial: false };
     if (entry.count === null) total.partial = true;
     else total.count += entry.count;

@@ -3,6 +3,7 @@
  * confirmed by their operators and how many rest on press reports alone, since
  * the site says both wherever it counts hubs.
  */
+import { hasMegawatt } from "./chargers";
 import type { Hub } from "./types";
 
 export interface Count {
@@ -30,15 +31,25 @@ export const isAnnounced = (hub: Hub) => hub.status === "announced";
 /** Open to any truck. A hub whose access no source states is not counted. */
 export const isAnyTruck = (hub: Hub) => hub.access === "any-truck";
 
-/** At least one megawatt plug: an MCS or Megacharger entry. */
-export function hasMegawatt(hub: Hub): boolean {
-  return hub.chargers.some((entry) => entry.connector === "MCS" || entry.connector === "Megacharger");
-}
-
 /** A source states the hub has pull-through chargers or lanes. */
 export function hasPullThrough(hub: Hub): boolean {
   return hub.pullThrough === true || (typeof hub.pullThrough === "number" && hub.pullThrough > 0);
 }
+
+/** The words in a source that say trailers may not come in: "Trailers: Not permitted". Nothing looser. */
+const NO_TRAILERS = /\b(not permitted|no trailers)\b/i;
+
+/**
+ * The hub does not permit trailers: its trailer note, a source's own words,
+ * says "not permitted" or "no trailers". A tractor can charge there only
+ * without its trailer. False when no source says so, which is not a yes.
+ */
+export function noTrailers(hub: Pick<Hub, "trailerNote">): boolean {
+  return hub.trailerNote !== null && NO_TRAILERS.test(hub.trailerNote);
+}
+
+/** The flag the pages show beside who can use a hub that does not permit trailers. */
+export const NO_TRAILERS_LABEL = "No trailers";
 
 export interface ChargerTotal {
   /** The sum of the counts a source gives. */
@@ -58,12 +69,6 @@ export function chargerTotal(hub: Hub): ChargerTotal {
     else total += entry.count;
   }
   return { total, partial, stated: hub.chargers.length > 0 };
-}
-
-/** The highest power any charger at the hub is rated at, in kW, or null when none is stated. */
-export function topKw(hub: Hub): number | null {
-  const powers = hub.chargers.map((entry) => entry.kw).filter((kw): kw is number => kw !== null);
-  return powers.length ? Math.max(...powers) : null;
 }
 
 export interface HubCounts {

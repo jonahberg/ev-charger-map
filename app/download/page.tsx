@@ -5,7 +5,13 @@ import { withTerms } from "@/components/shell/term";
 import { Card, CardTitle, Page, PageHeader } from "@/components/page";
 import { DatasetJsonLd } from "@/components/seo/dataset-json-ld";
 import { buttonClass } from "@/components/ui/button";
-import { fileSentence, HUB_CSV_COLUMNS, HUB_QUERY_VALUES } from "@/lib/hubs/export";
+import {
+  fileSentence,
+  HUB_CSV_COLUMNS,
+  HUB_QUERY_PARAMS,
+  HUB_QUERY_VALUES,
+  type HubQueryParam,
+} from "@/lib/hubs/export";
 import { getCheckedDate, getHubs } from "@/lib/hubs/queries";
 import { placeId } from "@/lib/hubs/routes";
 import { hubCounts } from "@/lib/hubs/stats";
@@ -68,42 +74,42 @@ export default async function DownloadPage() {
     ) : null;
   // Terms /method explains link there the first time they appear.
   const seen = new Set<string>();
-  const filters: { name: string; takes: ReactNode }[] = [
-    { name: "status", takes: <Values values={statuses} /> },
-    { name: "access", takes: <Values values={access} /> },
-    {
-      name: "state",
-      takes: <>A two-letter code{such(state)}</>,
-    },
-    {
-      name: "operator",
-      takes: <>The operator&rsquo;s name{such(operator)}</>,
-    },
-    {
-      name: "megawatt",
-      takes: (
-        <>
-          <code className={CODE}>true</code>: {withTerms("hubs with an MCS or Megacharger plug", seen)}
-        </>
-      ),
-    },
-    {
-      name: "pull_through",
-      takes: (
-        <>
-          <code className={CODE}>true</code>: {withTerms("hubs with pull-through chargers", seen)}
-        </>
-      ),
-    },
-    {
-      name: "near",
-      takes: (
-        <>
-          A census place{such(near)}: hubs within {NEAR_MILES} miles
-        </>
-      ),
-    },
-  ];
+  // One line per parameter the list takes, in its order; a parameter added to the API without a line here
+  // fails the typecheck.
+  const takes: Record<HubQueryParam, ReactNode> = {
+    status: <Values values={statuses} />,
+    access: <Values values={access} />,
+    state: <>A two-letter code{such(state)}</>,
+    operator: <>The operator&rsquo;s name{such(operator)}</>,
+    megawatt: (
+      <>
+        <code className={CODE}>true</code>: {withTerms("hubs with an MCS or Megacharger plug", seen)}
+      </>
+    ),
+    megawatt_tesla_only: (
+      <>
+        <code className={CODE}>false</code>, with <code className={CODE}>megawatt=true</code>: megawatt
+        charging any make may use, not the Tesla Semi only
+      </>
+    ),
+    pull_through: (
+      <>
+        <code className={CODE}>true</code>: {withTerms("hubs with pull-through chargers", seen)}
+      </>
+    ),
+    min_kw: (
+      <>
+        A number, such as <code className={CODE}>350</code>: hubs whose <code className={CODE}>top_kw</code>{" "}
+        is at least that; hubs that state no power are left out
+      </>
+    ),
+    near: (
+      <>
+        A census place{such(near)}: hubs within {NEAR_MILES} miles
+      </>
+    ),
+  };
+  const filters = HUB_QUERY_PARAMS.map((name) => ({ name, takes: takes[name] }));
 
   return (
     <Page>
@@ -152,7 +158,10 @@ export default async function DownloadPage() {
             </table>
           </div>
           <p className="note mt-3">
-            JSON and GeoJSON also carry every source with its quote, and each federal record.
+            JSON and GeoJSON name fields in camel case (
+            <code className="font-mono text-[0.875em]">topKw</code>,{" "}
+            <code className="font-mono text-[0.875em]">trailersPermitted</code>) and also carry every source
+            with its quote, and federal records a page shows.
           </p>
         </Card>
 
@@ -168,7 +177,7 @@ export default async function DownloadPage() {
               </Endpoint>
               <Endpoint
                 path="/api/v1/hubs.csv"
-                example={`curl -o hubs.csv "${base}/api/v1/hubs.csv?${state ? `state=${state}&` : ""}access=any-truck,reservation"`}
+                example={`curl -o hubs.csv "${base}/api/v1/hubs.csv?${state ? `state=${state}&` : ""}status=open&min_kw=350"`}
               >
                 The same list as a spreadsheet, with the same filters.
               </Endpoint>
@@ -220,7 +229,14 @@ export default async function DownloadPage() {
             <p className="mt-2 text-ink-2">
               The hub facts come from the public sources linked on each hub&rsquo;s page, and are free to use
               with credit to {SITE.name}. Federal station records are public data from the{" "}
-              {SITE.source.agency}.
+              {SITE.source.agency}&rsquo;s{" "}
+              <a
+                href={SITE.source.url}
+                className="underline decoration-line-strong underline-offset-[0.2em] hover:decoration-ink"
+              >
+                {SITE.source.name}
+              </a>
+              .
             </p>
           </Card>
         </div>

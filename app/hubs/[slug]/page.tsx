@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Fragment, Suspense } from "react";
 import { chargerTerms, HubChargers } from "@/components/hubs/hub-chargers";
+import { NoTrailersFlag } from "@/components/hubs/no-trailers";
 import { CELL, HEAD, STACK_ROW, STACK_TABLE } from "@/components/hubs/hub-table";
 import { hubSentence, mapsUrl } from "@/components/hubs/hub-words";
 import { Card, CardTitle, Page, PageHeader } from "@/components/page";
@@ -13,6 +14,7 @@ import { federalFallback, recordWords, stationUrl } from "@/lib/hubs/federal-det
 import { ACCESS_LABEL, STATUS_LABEL } from "@/lib/hubs/labels";
 import { distanceText, nearbyHubs } from "@/lib/hubs/nearby";
 import { getCheckedDate, getFederalRecords, getHub, getHubs, getHubSlugs } from "@/lib/hubs/queries";
+import { noTrailers } from "@/lib/hubs/stats";
 import { SITE } from "@/lib/site";
 
 /*
@@ -109,6 +111,7 @@ async function HubContent({ params }: Props) {
         <Card className="p-5">
           <CardTitle title="Who can use it" />
           <p className="mt-3 text-lg font-medium">{ACCESS_LABEL[hub.access]}</p>
+          {noTrailers(hub) ? <NoTrailersFlag className="text-sm" /> : null}
           {hub.accessNote ? (
             <p className="mt-1.5 max-w-[60ch] text-ink-2">
               <q>{hub.accessNote}</q>
@@ -264,27 +267,41 @@ async function HubContent({ params }: Props) {
                   <th scope="col" className={cx(HEAD, "pl-5")}>
                     Hub
                   </th>
+                  <th scope="col" className={HEAD}>
+                    Who can use it
+                  </th>
                   <th scope="col" className={cx(HEAD, "pr-5 text-right")}>
                     Straight-line distance
                   </th>
                 </tr>
               </thead>
               <tbody className="max-md:block">
-                {nearby.map(({ hub: other, miles, approximate }) => (
+                {nearby.map(({ hub: other, miles, approximate, sameTown }) => (
                   <tr key={other.slug} className={STACK_ROW}>
-                    <th scope="row" className="py-3 pr-3 pl-5 text-left align-top font-medium max-md:p-0">
+                    <th
+                      scope="row"
+                      className="py-3 pr-3 pl-5 text-left align-top font-medium max-md:col-span-2 max-md:p-0"
+                    >
                       <Link href={`/hubs/${other.slug}`} className={LINK}>
                         {other.name}
                       </Link>
                       <span className="note block font-normal">
-                        {other.city}, {other.state}. {STATUS_LABEL[other.status]}.
+                        {other.city}, {other.state}.{" "}
+                        {withTerms(
+                          `${STATUS_LABEL[other.status]}${other.confidence === "reported" ? ", reported" : ""}.`,
+                          linkedAbove,
+                        )}
                       </span>
                     </th>
+                    <td data-label="Who can use it" className={cx(CELL, "text-ink-2")}>
+                      {ACCESS_LABEL[other.access]}
+                      {noTrailers(other) ? <NoTrailersFlag /> : null}
+                    </td>
                     <td
                       data-label="Straight-line distance"
                       className={cx(CELL, "num text-ink-2 md:pr-5 md:text-right")}
                     >
-                      {distanceText({ miles, approximate })}
+                      {distanceText({ miles, approximate, sameTown })}
                     </td>
                   </tr>
                 ))}

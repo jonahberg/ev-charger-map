@@ -16,6 +16,7 @@ import { LAMP_CELL } from "@/lib/geo/lamps";
 import { USA_HEIGHT, USA_WIDTH } from "@/lib/geo/size";
 import { STATUS_LABEL } from "@/lib/hubs/labels";
 import { groupLamps, lampDiameter, type MapLamp } from "@/lib/hubs/map";
+import { NO_TRAILERS_LABEL } from "@/lib/hubs/stats";
 import type { BoardRow } from "./board-types";
 
 type LampRow = BoardRow & { open: boolean };
@@ -140,7 +141,8 @@ function LampHubs({ lamp }: { lamp: HubLamp }) {
             </Link>
             <span className="note block">
               {row.city}, {row.state}. {STATUS_LABEL[row.status]}
-              {row.reported ? ", reported" : ""}.
+              {row.reported ? ", reported" : ""}. {row.access}
+              {row.noTrailers ? `, ${NO_TRAILERS_LABEL.toLowerCase()}` : ""}.
             </span>
           </li>
         ))}

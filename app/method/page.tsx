@@ -5,7 +5,7 @@ import { formatNumber } from "@/lib/format";
 import { whyNotFederal } from "@/lib/hubs/federal-summary";
 import { ACCESS_LABEL, STATUS_LABEL } from "@/lib/hubs/labels";
 import { getFederalFigures, getHubs } from "@/lib/hubs/queries";
-import { countHubs, isOpen } from "@/lib/hubs/stats";
+import { countHubs, isOpen, NO_TRAILERS_LABEL } from "@/lib/hubs/stats";
 import type { HubAccess, HubStatus } from "@/lib/hubs/types";
 import { SITE } from "@/lib/site";
 
@@ -93,7 +93,7 @@ export default async function MethodPage() {
               {
                 id: "reported",
                 term: "Reported",
-                meaning: `Open on the word of others (the press, a utility or a public record), not the operator’s or host’s own. ${formatNumber(open.reported)} open ${open.reported === 1 ? "hub is" : "hubs are"} reported.`,
+                meaning: `Open on the word of others (the press, a utility or a public record); no current page from its operator or host confirms it. ${formatNumber(open.reported)} open ${open.reported === 1 ? "hub is" : "hubs are"} reported.`,
               },
               {
                 id: "ccs",
@@ -109,12 +109,13 @@ export default async function MethodPage() {
               {
                 id: "megacharger",
                 term: "Megacharger",
-                meaning: "Tesla's own megawatt plug and network, for the Tesla Semi.",
+                meaning: "Tesla's own megawatt plug and network, for the Tesla Semi only.",
               },
               {
                 id: "megawatt",
                 term: "Megawatt",
-                meaning: "A thousand kilowatts; on this list, an MCS or Megacharger plug.",
+                meaning:
+                  "A thousand kilowatts; on this list, an MCS or Megacharger plug. “Megawatt, any make” leaves out the plugs only a Tesla Semi can use.",
               },
               {
                 id: "pull-through",
@@ -137,6 +138,12 @@ export default async function MethodPage() {
                 term: ACCESS_LABEL[access],
                 meaning: ACCESS_MEANING[access],
               })),
+              {
+                id: "no-trailers",
+                term: NO_TRAILERS_LABEL,
+                meaning:
+                  "The operator says trailers are not permitted: a tractor charges without its trailer.",
+              },
             ]}
           />
         </Block>
@@ -145,7 +152,7 @@ export default async function MethodPage() {
           <Prose>
             <p>
               It lists only places where trucks from more than one fleet can charge, each read from its
-              operator or, for a reported hub, the press. Single-fleet depots, hydrogen stations and sites
+              operator or, for a reported hub, from others. Single-fleet depots, hydrogen stations and sites
               with no source this project could open are left out, so its count is smaller than broader maps
               of truck charging.
             </p>

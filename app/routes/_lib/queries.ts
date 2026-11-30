@@ -3,19 +3,23 @@ import { cacheLife, cacheTag } from "next/cache";
 import { findRoute, INTERSTATES } from "@/lib/corridors/data";
 import type { PlaceRef, RouteData } from "@/lib/corridors/types";
 import { DATASET_TAG } from "@/lib/data/queries";
-import { formatPower } from "@/lib/format";
+import { offeredChargers, topPowerWords } from "@/lib/hubs/chargers";
 import { federalFallback, type FederalFacts } from "@/lib/hubs/federal-detail";
+import { teslaOnlyLine } from "@/lib/hubs/filter";
 import { getCheckedDate, getFederalRecords, getHubs, HUBS_TAG } from "@/lib/hubs/queries";
 import {
   chargerLine,
+  chargersFor,
   checkStretch,
+  DRIVERS,
   placeHubs,
   routePlaces,
   routesSentence,
+  type Driver,
   type PlacedHub,
   type RoutePlace,
 } from "@/lib/hubs/routes";
-import { topKw } from "@/lib/hubs/stats";
+import { noTrailers } from "@/lib/hubs/stats";
 import type { Hub } from "@/lib/hubs/types";
 
 /** What the route page's client needs about one hub: no geometry, no sources. */
@@ -27,10 +31,24 @@ export interface RouteHub {
   state: string;
   status: Hub["status"];
   access: Hub["access"];
+  /** Its operator says trailers are not permitted. */
+  noTrailers: boolean;
   confidence: Hub["confidence"];
+  /** The chargers its access applies to, "54 CCS, 6 megawatt". */
   chargers: string;
-  /** The highest power any of its chargers is rated at, e.g. "1.2 MW"; null when no source states one. */
-  power: string | null;
+  /**
+   * For a hub not open yet whose sources state no chargers, what its reviewed federal record lists:
+   * "108 CCS at 240 kW", shown marked as the record's, as the front page does (see federalFallback).
+   */
+  federalChargers: string | null;
+  /** "2 megawatt chargers for Tesla Semi only": chargers narrower than its access, or null. */
+  teslaOnly: string | null;
+  /**
+   * The top power for the chargers each driver may use there, by the list's rule (`topPowerWords`):
+   * "1.2 MW" when every kind states its power, "72 at 400 kW" when only some do; null when none
+   * states one. A Tesla Semi may use its Megachargers too.
+   */
+  power: Record<Driver, { words: string; complete: boolean } | null>;
   /**
    * For a hub not open yet, when it is expected: the operator's words, or else the date its reviewed
    * planned federal record gives, with `federal` set so the page marks it as the record's. Null for an
@@ -60,9 +78,14 @@ function toRouteHub(hub: Hub, facts: FederalFacts | undefined, checked: string):
     state: hub.state,
     status: hub.status,
     access: hub.access,
+    noTrailers: noTrailers(hub),
     confidence: hub.confidence,
-    chargers: chargerLine(hub.chargers),
-    power: topPower(hub),
+    chargers: chargerLine(offeredChargers(hub)),
+    federalChargers: record.chargers,
+    teslaOnly: teslaOnlyLine(hub),
+    power: Object.fromEntries(
+      DRIVERS.map((driver) => [driver, topPowerWords(chargersFor(hub, driver))]),
+    ) as RouteHub["power"],
     expected:
       hub.status === "open"
         ? null
@@ -72,11 +95,6 @@ function toRouteHub(hub: Hub, facts: FederalFacts | undefined, checked: string):
             ? { text: record.expected, federal: true }
             : null,
   };
-}
-
-function topPower(hub: Hub): string | null {
-  const kw = topKw(hub);
-  return kw ? formatPower(kw) : null;
 }
 
 /** One interstate's stops and the hubs within reach of it, placed by mile. */

@@ -3,11 +3,17 @@
  * cells and its opening sentence. Pure, so the server and the browser share it.
  */
 import { formatNumber, formatPower } from "../format";
-import { CONNECTOR_LABEL } from "./labels";
+import {
+  hasMegawattAnyMake,
+  isMegawattConnector,
+  offeredChargers,
+  teslaOnlyChargers,
+  topPowerWords,
+} from "./chargers";
+import { ACCESS_LABEL, CONNECTOR_LABEL } from "./labels";
 import {
   chargerTotal,
   countHubs,
-  hasMegawatt,
   hasPullThrough,
   isAnnounced,
   isAnyTruck,
@@ -33,7 +39,8 @@ export interface HubFilter {
 export const HUB_FILTERS: readonly HubFilter[] = [
   { id: "open", label: "All open hubs", keep: isOpen },
   { id: "any-truck", label: "Open to any truck", keep: (hub) => isOpen(hub) && isAnyTruck(hub) },
-  { id: "megawatt", label: "Megawatt charging", keep: (hub) => isOpen(hub) && hasMegawatt(hub) },
+  // Megawatt charging a truck of any make may use: not Tesla's own plugs, which are for the Tesla Semi only.
+  { id: "megawatt", label: "Megawatt, any make", keep: (hub) => isOpen(hub) && hasMegawattAnyMake(hub) },
   { id: "pull-through", label: "Pull-through lanes", keep: (hub) => isOpen(hub) && hasPullThrough(hub) },
   { id: "building", label: "Being built", keep: isBuilding },
   { id: "announced", label: "Announced", keep: isAnnounced },
@@ -98,9 +105,6 @@ export function compareBySize(a: Hub, b: Hub, federal: (hub: Hub) => number = ()
   return first.rank - second.rank || second.count - first.count || a.name.localeCompare(b.name);
 }
 
-const isMegawattConnector = (connector: HubConnector | null) =>
-  connector === "MCS" || connector === "Megacharger";
-
 interface Group {
   key: string;
   entries: HubChargers[];
@@ -130,56 +134,90 @@ function groupCount(entries: readonly HubChargers[]): { total: number; partial: 
   return { total, partial };
 }
 
-function groupWords(group: Group): string {
+/** The one power every entry of a group states, or null. */
+function groupPower(group: Group): number | null {
+  const powers = new Set(group.entries.map((entry) => entry.kw));
+  const kw = powers.size === 1 ? [...powers][0] : null;
+  return kw ? kw : null;
+}
+
+/**
+ * One kind of charger in words. Plugs not named always give their one power
+ * ("18 chargers at 350 kW"); with `withPower`, for a hub where not every kind
+ * states a power and the list says no "up to", every kind does.
+ */
+function groupWords(group: Group, withPower: boolean): string {
   const { total, partial } = groupCount(group.entries);
   const counted = total > 0;
   const prefix = counted && partial ? "At least " : "";
+  const kw = groupPower(group);
+  const at = kw && (withPower || group.key === "none") ? ` at ${formatPower(kw)}` : "";
   if (group.key === "megawatt") {
-    return counted ? `${prefix}${formatNumber(total)} megawatt` : "Megawatt, count not stated";
+    return counted ? `${prefix}${formatNumber(total)} megawatt${at}` : `Megawatt${at}, count not stated`;
   }
   if (group.key === "none") {
     if (!counted) return "Chargers, count not stated";
-    const powers = new Set(group.entries.map((entry) => entry.kw));
-    const kw = powers.size === 1 ? [...powers][0] : null;
     const noun = total === 1 && !partial ? "charger" : "chargers";
-    return `${prefix}${formatNumber(total)} ${noun}${kw ? ` at ${formatPower(kw)}` : ""}`;
+    return `${prefix}${formatNumber(total)} ${noun}${at}`;
   }
   const label = CONNECTOR_LABEL[group.key as HubConnector];
-  return counted ? `${prefix}${formatNumber(total)} ${label}` : `${label}, count not stated`;
+  return counted ? `${prefix}${formatNumber(total)} ${label}${at}` : `${label}${at}, count not stated`;
 }
 
 /**
  * A hub's chargers in a few words for the list: "54 CCS, 6 megawatt, up to
  * 1.2 MW", "18 chargers at 350 kW", "Not stated". The top power follows the
  * chargers when a source states one, and pull-through lanes when a source
- * gives them: "41 CCS, up to 400 kW, 12 pull-through".
+ * gives them: "41 CCS, up to 400 kW, 12 pull-through". It says only the
+ * chargers the hub's access applies to; `teslaOnlyLine` names the rest.
+ *
+ * The top power follows one rule with the route table (`topPowerWords`): "up
+ * to" only when every kind of charger states its power. Otherwise it says
+ * what is stated and no more: "44 CCS at 360 kW, 2 megawatt", "76 chargers,
+ * 72 at 400 kW".
  */
-export function chargerSummary(hub: Pick<Hub, "chargers" | "pullThrough">): string {
-  const parts = groupChargers(hub.chargers).map(groupWords);
-  // The top power is known only when every kind of charger states one: "2 megawatt" with no power
-  // beside "44 CCS at 360 kW" is not "up to 360 kW".
-  const powers = hub.chargers.map((entry) => entry.kw);
-  if (powers.length && powers.every((kw) => !!kw)) {
-    const top = formatPower(Math.max(...(powers as number[])));
+export function chargerSummary(hub: Pick<Hub, "access" | "chargers" | "pullThrough">): string {
+  const offered = offeredChargers(hub);
+  const top = topPowerWords(offered);
+  const parts = groupChargers(offered).map((group) => groupWords(group, top !== null && !top.complete));
+  if (top) {
+    const said = top.complete ? top.words : top.words.replace(/^.* at /, "");
     // "18 chargers at 350 kW" already says it.
-    if (!parts.some((part) => part.endsWith(` at ${top}`))) parts.push(`up to ${top}`);
+    if (!parts.some((part) => part.endsWith(` at ${said}`)))
+      parts.push(top.complete ? `up to ${top.words}` : top.words);
   }
   if (typeof hub.pullThrough === "number" && hub.pullThrough > 0) {
     parts.push(`${formatNumber(hub.pullThrough)} pull-through`);
   } else if (hub.pullThrough === true) {
     parts.push("pull-through");
   }
-  if (parts.length === 0) return "Not stated";
+  // A hub whose only stated chargers are for the Tesla Semi says so in `teslaOnlyLine` alone.
+  if (parts.length === 0) return teslaOnlyChargers(hub).length ? "" : "Not stated";
   const text = parts.join(", ");
   return text[0].toUpperCase() + text.slice(1);
+}
+
+/**
+ * The chargers at a hub that only a Tesla Semi may use although the hub's
+ * access says more, in a few words: "2 megawatt chargers for Tesla Semi only".
+ * Null when there are none, as at a hub whose access already says Tesla Semi only.
+ */
+export function teslaOnlyLine(hub: Pick<Hub, "access" | "chargers">): string | null {
+  const entries = teslaOnlyChargers(hub);
+  if (entries.length === 0) return null;
+  const { total, partial } = groupCount(entries);
+  const who = `for ${ACCESS_LABEL["maker-network"]}`;
+  if (total === 0) return `Megawatt chargers ${who}, count not stated`;
+  const noun = total === 1 && !partial ? "megawatt charger" : "megawatt chargers";
+  return `${partial ? "At least " : ""}${formatNumber(total)} ${noun} ${who}`;
 }
 
 /**
  * The front page's sentence: how many hubs are open, and how many of them are
  * confirmed by their operators or hosts and how many reported by others.
  * "Reported" means one thing on every page: a hub whose open status rests on
- * others' reports (the press, a utility, a public record), not the operator's
- * or host's own word.
+ * others' reports (the press, a utility, a public record), with nothing
+ * current from its operator or host to confirm it.
  */
 export function openingSentence(open: Count): string {
   const n = open.total;

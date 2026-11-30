@@ -4,8 +4,10 @@ import { withTerms } from "@/components/shell/term";
 import { cx } from "@/lib/cx";
 import { formatNumber } from "@/lib/format";
 import { FEDERAL_MARK } from "@/lib/hubs/federal-detail";
+import { NoTrailersFlag } from "@/components/hubs/no-trailers";
 import { ACCESS_LABEL, CONFIDENCE_LABEL, STATUS_LABEL } from "@/lib/hubs/labels";
-import type { RoutePlace, StretchStop } from "@/lib/hubs/routes";
+import { NO_TRAILERS_LABEL } from "@/lib/hubs/stats";
+import type { Driver, RoutePlace, StretchStop } from "@/lib/hubs/routes";
 import type { RouteHub } from "@/app/routes/_lib/queries";
 import { StopDot, stopMark } from "./stretch-strip";
 
@@ -38,17 +40,22 @@ function Expected({ expected }: { expected: RouteHub["expected"] }): ReactNode {
   );
 }
 
-/** The stretch's hubs in the order a truck meets them, between its two ends. */
+/**
+ * The stretch's hubs in the order a truck meets them, between its two ends.
+ * Top power is for the chargers the driver may use there.
+ */
 export function StopsTable({
   from,
   to,
   length,
   stops,
+  driver,
 }: {
   from: RoutePlace;
   to: RoutePlace;
   length: number;
   stops: StretchStop<RouteHub>[];
+  driver: Driver;
 }) {
   // Terms /method explains link there the first time they appear in the table.
   const seen = new Set<string>();
@@ -92,9 +99,13 @@ export function StopsTable({
             {stops.map((stop) => {
               const notes = withTerms(hubNotes(stop).join(". "), seen);
               // The folded line on a phone and the column on a wider screen are never both shown: link both.
-              const folded = withTerms(stop.hub.chargers, new Set(seen));
-              const chargers = withTerms(stop.hub.chargers, seen);
+              // A hub not open yet whose sources state no chargers shows its federal record's, marked.
+              const words = stop.hub.federalChargers ?? stop.hub.chargers;
+              const mark = stop.hub.federalChargers ? `${FEDERAL_MARK}: ` : "";
+              const folded = withTerms(words, new Set(seen));
+              const chargers = withTerms(words, seen);
               const notOpen = stop.hub.status !== "open";
+              const power = stop.hub.power[driver];
               return (
                 <tr key={stop.hub.slug} className="border-b border-line align-top last:border-b-0">
                   <td className={`${CELL} pl-5 text-right`}>
@@ -112,8 +123,15 @@ export function StopsTable({
                         </Link>
                         {/* On a phone the last columns fold in under the name. */}
                         <span className="block text-sm text-ink-2 sm:hidden">
-                          {ACCESS_LABEL[stop.hub.access]}. {folded}
-                          {stop.hub.power ? `, up to ${stop.hub.power}` : null}
+                          {ACCESS_LABEL[stop.hub.access]}
+                          {stop.hub.noTrailers ? `, ${NO_TRAILERS_LABEL.toLowerCase()}` : null}. {mark}
+                          {folded}
+                          {stop.hub.teslaOnly ? `. ${stop.hub.teslaOnly}` : null}
+                          {power
+                            ? power.complete
+                              ? `. Top power ${power.words}`
+                              : `. ${power.words}`
+                            : null}
                           {notOpen && stop.hub.expected
                             ? stop.hub.expected.federal
                               ? `. ${FEDERAL_MARK}: expected ${stop.hub.expected.text}`
@@ -126,10 +144,15 @@ export function StopsTable({
                   </th>
                   <td className={cx(CELL, "hidden sm:table-cell", stop.usable ? "text-ink" : "text-ink-2")}>
                     {ACCESS_LABEL[stop.hub.access]}
+                    {stop.hub.noTrailers ? <NoTrailersFlag /> : null}
                   </td>
-                  <td className={`${CELL} hidden text-ink-2 sm:table-cell`}>{chargers}</td>
+                  <td className={`${CELL} hidden text-ink-2 sm:table-cell`}>
+                    {mark ? <span className="text-ink-3">{mark}</span> : null}
+                    {chargers}
+                    {stop.hub.teslaOnly ? <span className="block">{stop.hub.teslaOnly}</span> : null}
+                  </td>
                   <td className={`${CELL} num hidden text-right whitespace-nowrap text-ink-2 sm:table-cell`}>
-                    {stop.hub.power ?? "Not stated"}
+                    {power?.words ?? (stop.hub.federalChargers ? null : "Not stated")}
                   </td>
                   <td
                     className={cx(

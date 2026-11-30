@@ -1,7 +1,7 @@
 import { STATE_NAMES } from "@/lib/data/labels";
 import type { PlacesPayload } from "@/lib/finder/places";
 import { ACCESS_LABEL, STATUS_LABEL } from "@/lib/hubs/labels";
-import { hasMegawatt } from "@/lib/hubs/stats";
+import { hasMegawatt } from "@/lib/hubs/chargers";
 import type { Hub, HubAccess, HubStatus } from "@/lib/hubs/types";
 
 /**

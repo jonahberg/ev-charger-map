@@ -6,6 +6,7 @@ import { STATUS_LABEL } from "@/lib/hubs/labels";
 import { distanceText } from "@/lib/hubs/nearby";
 import type { Placed } from "@/lib/hubs/view";
 import type { BoardRow } from "./board-types";
+import { NoTrailersFlag } from "./no-trailers";
 
 /** A column head. */
 export const HEAD = "border-b border-line-strong px-3 py-3 font-normal";
@@ -17,15 +18,52 @@ export const STACK_ROW =
   "border-b border-line last:border-b-0 max-md:grid max-md:grid-cols-2 max-md:gap-x-4 max-md:gap-y-2.5 max-md:px-5 max-md:py-4";
 
 /*
- * The front page's list sits beside the map, so it stacks by its own width, not the screen's: below 42rem
- * (a phone, or the column beside the map up to about 1400px) each row stacks like the tables above do on a
- * phone. Short labels never break inside a phrase.
+ * The front page's list sits beside the map, so it stacks by its own width, not the screen's: each row
+ * stacks like the tables above do on a phone below 36rem with three columns (a phone, or the column beside
+ * the map up to about 1300px), and below 42rem with a fourth, distance or expected (up to about 1550px), so
+ * hub names never squeeze to a word a line. Short labels never break inside a phrase; hub names wrap.
+ * Tailwind reads class names from the source, so each width is spelled out whole.
  */
 const BOARD_HEAD = "border-b border-line-strong px-3 py-3 font-normal whitespace-nowrap";
-const BOARD_CELL =
-  "px-3 py-3 align-top @max-2xl:p-0 @max-2xl:before:block @max-2xl:before:text-[0.8125rem] @max-2xl:before:leading-[1.35] @max-2xl:before:text-ink-2 @max-2xl:before:content-[attr(data-label)]";
-const BOARD_ROW =
-  "border-b border-line last:border-b-0 @max-2xl:grid @max-2xl:grid-cols-2 @max-2xl:gap-x-4 @max-2xl:gap-y-2.5 @max-2xl:px-5 @max-2xl:py-4";
+
+interface Stack {
+  table: string;
+  head: string;
+  body: string;
+  row: string;
+  cell: string;
+  name: string;
+  distance: string;
+  /** The right padding of the last column. */
+  last: string;
+  /** The last cell of a stacked row takes the whole row. */
+  whole: string;
+}
+
+const STACK: Record<"three" | "four", Stack> = {
+  three: {
+    table: "@max-xl:block",
+    head: "@max-xl:sr-only",
+    body: "@max-xl:block",
+    row: "border-b border-line last:border-b-0 @max-xl:grid @max-xl:grid-cols-2 @max-xl:gap-x-4 @max-xl:gap-y-2.5 @max-xl:px-5 @max-xl:py-4",
+    cell: "px-3 py-3 align-top @max-xl:p-0 @max-xl:before:block @max-xl:before:text-[0.8125rem] @max-xl:before:leading-[1.35] @max-xl:before:text-ink-2 @max-xl:before:content-[attr(data-label)]",
+    name: "@max-xl:col-span-2 @max-xl:p-0",
+    distance: "@xl:text-right @max-xl:col-span-2",
+    last: "@xl:pr-5",
+    whole: "@max-xl:col-span-2",
+  },
+  four: {
+    table: "@max-2xl:block",
+    head: "@max-2xl:sr-only",
+    body: "@max-2xl:block",
+    row: "border-b border-line last:border-b-0 @max-2xl:grid @max-2xl:grid-cols-2 @max-2xl:gap-x-4 @max-2xl:gap-y-2.5 @max-2xl:px-5 @max-2xl:py-4",
+    cell: "px-3 py-3 align-top @max-2xl:p-0 @max-2xl:before:block @max-2xl:before:text-[0.8125rem] @max-2xl:before:leading-[1.35] @max-2xl:before:text-ink-2 @max-2xl:before:content-[attr(data-label)]",
+    name: "@max-2xl:col-span-2 @max-2xl:p-0",
+    distance: "@2xl:text-right @max-2xl:col-span-2",
+    last: "@2xl:pr-5",
+    whole: "@max-2xl:col-span-2",
+  },
+};
 
 /** "54 CCS, 6 megawatt", breaking only after a comma. */
 function Phrases({ text }: { text: string }) {
@@ -101,10 +139,11 @@ export function HubTable({
   // The column is short; a stacked row names the place, since it has no column head above it.
   const distanceHead = "Distance";
   const distanceLabel = near ? `From ${near}` : "";
+  const stack = STACK[near || expected ? "four" : "three"];
   return (
     <section aria-label={label} className="@container min-w-0 border border-line-strong bg-panel">
-      <table className="w-full border-collapse text-[0.9375rem] @max-2xl:block">
-        <thead className="@max-2xl:sr-only">
+      <table className={cx("w-full border-collapse text-[0.9375rem]", stack.table)}>
+        <thead className={stack.head}>
           <tr className="note text-left">
             {/* The name is what a reader scans for, so it gets the room. */}
             <th scope="col" className={cx(BOARD_HEAD, "pl-5")}>
@@ -132,17 +171,14 @@ export function HubTable({
             ) : null}
           </tr>
         </thead>
-        <tbody className="@max-2xl:block">
+        <tbody className={stack.body}>
           {rows.map(({ item: row, miles }) => (
-            <tr key={row.slug} className={BOARD_ROW}>
-              <th
-                scope="row"
-                className="py-3 pr-3 pl-5 text-left align-top font-medium @max-2xl:col-span-2 @max-2xl:p-0"
-              >
-                {/* In the table the name keeps to one line, and the column takes its width; a badge may wrap under it. */}
+            <tr key={row.slug} className={stack.row}>
+              <th scope="row" className={cx("py-3 pr-3 pl-5 text-left align-top font-medium", stack.name)}>
+                {/* The name wraps only when the table would otherwise run past its box; a badge may wrap under it. */}
                 <Link
                   href={`/hubs/${row.slug}`}
-                  className="underline decoration-transparent underline-offset-[0.2em] hover:decoration-ink @2xl:whitespace-nowrap"
+                  className="underline decoration-transparent underline-offset-[0.2em] hover:decoration-ink"
                 >
                   {row.name}
                 </Link>
@@ -159,26 +195,33 @@ export function HubTable({
               {near ? (
                 <td
                   data-label={distanceLabel}
-                  className={cx(BOARD_CELL, "num whitespace-nowrap @2xl:text-right @max-2xl:col-span-2")}
+                  className={cx(stack.cell, "num whitespace-nowrap", stack.distance)}
                 >
-                  {miles === null ? null : distanceText({ miles, approximate: row.cityPoint })}
+                  {miles === null
+                    ? null
+                    : distanceText({
+                        miles,
+                        approximate: row.cityPoint,
+                        sameTown: near === `${row.city}, ${row.state}`,
+                      })}
                 </td>
               ) : null}
               <td
                 data-label="Who can use it"
                 className={cx(
-                  BOARD_CELL,
+                  stack.cell,
                   "whitespace-nowrap",
                   row.access === "Access not stated" && "text-ink-3",
                 )}
               >
                 {row.access}
+                {row.noTrailers ? <NoTrailersFlag /> : null}
               </td>
               <td
                 data-label="Chargers"
                 className={cx(
-                  BOARD_CELL,
-                  !expected && "@2xl:pr-5",
+                  stack.cell,
+                  !expected && stack.last,
                   !row.federalChargers && row.chargers === "Not stated" && "text-ink-3",
                 )}
               >
@@ -189,15 +232,14 @@ export function HubTable({
                 ) : (
                   <Phrases text={row.chargers} />
                 )}
+                {row.teslaOnly ? (
+                  <span className={cx("text-ink-2", row.chargers && "block")}>{row.teslaOnly}</span>
+                ) : null}
               </td>
               {expected ? (
                 <td
                   data-label="Expected"
-                  className={cx(
-                    BOARD_CELL,
-                    "@2xl:pr-5 @max-2xl:col-span-2",
-                    !expectedWords(row) && "text-ink-3",
-                  )}
+                  className={cx(stack.cell, stack.last, stack.whole, !expectedWords(row) && "text-ink-3")}
                 >
                   {expectedWords(row) ?? "Not stated"}
                 </td>

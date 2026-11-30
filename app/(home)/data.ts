@@ -3,11 +3,11 @@ import { cacheLife, cacheTag } from "next/cache";
 import { DATASET_TAG } from "@/lib/data/queries";
 import { projectUsa } from "@/lib/geo/usa";
 import { federalFallback } from "@/lib/hubs/federal-detail";
-import { chargerSummary, compareBySize, filtersOf, openingSentence } from "@/lib/hubs/filter";
+import { chargerSummary, compareBySize, filtersOf, openingSentence, teslaOnlyLine } from "@/lib/hubs/filter";
 import { ACCESS_LABEL } from "@/lib/hubs/labels";
 import { cellCenter } from "@/lib/hubs/map";
 import { getCheckedDate, getFederalRecords, getHubs, HUBS_TAG } from "@/lib/hubs/queries";
-import { countHubs, isOpen } from "@/lib/hubs/stats";
+import { countHubs, isOpen, noTrailers } from "@/lib/hubs/stats";
 import type { Hub } from "@/lib/hubs/types";
 import type { BoardRow } from "@/components/hubs/board-types";
 
@@ -41,11 +41,12 @@ export async function getBoard(): Promise<Board> {
         status: hub.status,
         reported: hub.confidence === "reported",
         access: ACCESS_LABEL[hub.access],
+        noTrailers: noTrailers(hub),
         chargers: chargerSummary(hub),
+        teslaOnly: teslaOnlyLine(hub),
         federalChargers: record.chargers,
         expected: hub.expected,
         federalExpected: record.expected,
-        openedYear: hub.opened ? Number(hub.opened.slice(0, 4)) : null,
         filters: filtersOf(hub),
         point: hub.lat !== null && hub.lng !== null ? { lat: hub.lat, lng: hub.lng } : null,
         cityPoint: hub.coordsFrom === "city",

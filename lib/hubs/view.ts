@@ -6,10 +6,11 @@
  * checks the two keep the same hubs).
  */
 import { STATE_NAMES } from "../data/labels";
+import { formatNumber, plural } from "../format";
 import { distanceMiles, type LatLng } from "../geo/distance";
 import { DEFAULT_FILTER, FILTER_PARAM, HUB_FILTERS, isFilterId, type FilterId } from "./filter";
 import { NEAR_MILES, isPlaceSlug, type NearPlace } from "./places";
-import { HUB_STATUSES } from "./types";
+import { HUB_STATUSES, type HubStatus } from "./types";
 
 export const STATE_PARAM = "state";
 export const OPERATOR_PARAM = "operator";
@@ -133,28 +134,39 @@ export function activeShow(view: HubView, counts: Record<FilterId, number>): Fil
 export interface ViewOption {
   value: string;
   label: string;
-  /** How many hubs, of any status, the rest of the view keeps with this value chosen. */
+  /** How many hubs the view shows with this value chosen: the rest of its scope, under its status filter. */
   count: number;
 }
 
 /**
- * The values of one dimension that have hubs within the rest of the scope,
- * each with its hubs of every status, most first. Hubs of every status, so the
- * number reads the same whichever status filter is pressed, and adds up to the
- * status filters' counts once the value is chosen.
+ * The values of one dimension that have hubs, of any status, within the rest
+ * of the scope, each with the number of hubs the view would show once it is
+ * chosen: those the status filter `show` keeps, so "California 25" in the
+ * open view opens on 25 rows. With no filter named (null), the one the view
+ * would fall to for that value (see `activeShow`). Most first; a value with
+ * none in this view reads 0 and stays in the list, so it can still be picked.
  */
 function options(
   items: readonly ViewItem[],
   scope: Scope,
+  show: FilterId | null,
   dimension: Dimension,
   labelOf: (value: string) => string,
 ): ViewOption[] {
-  const counts = new Map<string, number>();
+  const byValue = new Map<string, Record<FilterId, number>>();
   for (const item of items) {
     if (!inScope(item, scope, dimension)) continue;
-    counts.set(item[dimension], (counts.get(item[dimension]) ?? 0) + 1);
+    const counts =
+      byValue.get(item[dimension]) ??
+      (Object.fromEntries(HUB_FILTERS.map((filter) => [filter.id, 0])) as Record<FilterId, number>);
+    for (const id of item.filters) counts[id] += 1;
+    byValue.set(item[dimension], counts);
   }
-  const list = [...counts].map(([value, count]) => ({ value, label: labelOf(value), count }));
+  const list = [...byValue].map(([value, counts]) => ({
+    value,
+    label: labelOf(value),
+    count: counts[activeShow({ ...EMPTY_VIEW, show }, counts)],
+  }));
   // The value the view names stays in the list even with no hub, so the control can show it.
   const chosen = scope[dimension];
   if (chosen && !list.some((option) => option.value.toLowerCase() === chosen.toLowerCase())) {
@@ -165,14 +177,45 @@ function options(
   return list.sort((a, b) => b.count - a.count || a.label.localeCompare(b.label));
 }
 
-/** The states with hubs in the rest of the view, with how many, most first. */
-export function stateOptions(items: readonly ViewItem[], scope: Scope): ViewOption[] {
-  return options(items, scope, "state", (code) => STATE_NAMES[code] ?? code);
+/** The states with hubs in the rest of the view, with how many the view would show, most first. */
+export function stateOptions(items: readonly ViewItem[], scope: Scope, show: FilterId | null): ViewOption[] {
+  return options(items, scope, show, "state", (code) => STATE_NAMES[code] ?? code);
 }
 
-/** The operators with hubs in the rest of the view, with how many, most first. */
-export function operatorOptions(items: readonly ViewItem[], scope: Scope): ViewOption[] {
-  return options(items, scope, "operator", (name) => name);
+/** The operators with hubs in the rest of the view, with how many the view would show, most first. */
+export function operatorOptions(
+  items: readonly ViewItem[],
+  scope: Scope,
+  show: FilterId | null,
+): ViewOption[] {
+  return options(items, scope, show, "operator", (name) => name);
+}
+
+/**
+ * Which status filter a link that names no filter opens on, and how many hubs
+ * it shows: open hubs when there are any, otherwise the first filter with hubs
+ * (see `activeShow`). From the statuses of the hubs in the link's scope.
+ */
+export function openingView(statuses: readonly HubStatus[]): { show: FilterId; count: number } {
+  const counts = Object.fromEntries(HUB_FILTERS.map((filter) => [filter.id, 0])) as Record<FilterId, number>;
+  for (const status of statuses) {
+    counts[status] += 1;
+    counts.all += 1;
+  }
+  // The feature filters are open hubs with one feature, so when no hub is open they keep none either.
+  const show = activeShow(EMPTY_VIEW, counts);
+  return { show, count: counts[show] };
+}
+
+/**
+ * The count a search result gives for the page it opens: "14 open hubs",
+ * "2 hubs being built", "3 announced hubs".
+ */
+export function openingWords({ show, count }: { show: FilterId; count: number }): string {
+  if (show === "building") return `${formatNumber(count)} ${count === 1 ? "hub" : "hubs"} being built`;
+  if (show === "announced") return plural(count, "announced hub");
+  if (show === "open") return plural(count, "open hub");
+  return plural(count, "hub");
 }
 
 /** The operator's name as the list spells it, for a name typed in any case. */
@@ -200,8 +243,10 @@ export function apiParams(
       params.set("access", "any-truck");
       break;
     case "megawatt":
+      // Megawatt charging a truck of any make may use: not where every megawatt plug is for the Tesla Semi only.
       params.set("status", "open");
       params.set("megawatt", "true");
+      params.set("megawatt_tesla_only", "false");
       break;
     case "pull-through":
       params.set("status", "open");

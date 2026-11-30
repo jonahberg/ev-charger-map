@@ -1,8 +1,9 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Field, FieldLabel } from "@/components/ui/field";
+import { NumberInput, NumberInputControl, NumberInputGroup } from "@/components/ui/number-input";
 import { SegmentedControl, SegmentedItem } from "@/components/ui/segmented-control";
 import {
   Select,
@@ -13,14 +14,20 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
+import { cx } from "@/lib/cx";
 import { formatNumber, plural } from "@/lib/format";
 import {
   allowanceNote,
   answerLabel,
   checkStretch,
+  correctedSearch,
   defaultQuery,
   DRIVER_LABEL,
   DRIVERS,
+  endsWithoutHub,
+  MAX_RANGE,
+  MIN_RANGE,
+  noHubSentence,
   parseQuery,
   PLANNED_LABEL,
   PLANNED_NOTE,
@@ -52,6 +59,40 @@ function endName(leg: Leg<RouteHub>, side: "start" | "end", from: RoutePlace, to
   const other = leg[side === "start" ? "end" : "start"];
   // Two hubs in one town would read "from Long Beach to Long Beach"; name the hubs instead.
   return other && other.hub.city === stop.hub.city ? stop.hub.name : stop.hub.city;
+}
+
+/**
+ * Any whole number of miles, typed beside the three presses. The address
+ * changes once the number is committed (Enter or leaving the box), not on
+ * every keystroke; an empty box goes back to the range shown.
+ */
+function RangeInput({ range, onCommit }: { range: Range; onCommit: (range: Range) => void }) {
+  const [draft, setDraft] = useState<number | null>(range);
+  const [shown, setShown] = useState(range);
+  if (shown !== range) {
+    setShown(range);
+    setDraft(range);
+  }
+  return (
+    <NumberInput
+      value={draft}
+      min={MIN_RANGE}
+      max={MAX_RANGE}
+      step={1}
+      largeStep={50}
+      locale="en-US"
+      onValueChange={(next) => setDraft(next)}
+      onValueCommit={(next) => {
+        if (next === null) setDraft(range);
+        else if (next !== range) onCommit(Math.round(next));
+      }}
+    >
+      <NumberInputGroup className="shrink-0">
+        <NumberInputControl aria-label={`Truck range in miles, ${MIN_RANGE} to ${MAX_RANGE}`} />
+        <span aria-hidden>mi</span>
+      </NumberInputGroup>
+    </NumberInput>
+  );
 }
 
 function Controls({
@@ -106,19 +147,24 @@ function Controls({
       </div>
       <Field className="flex w-full flex-col gap-1.5 sm:w-auto">
         <FieldLabel>Truck range</FieldLabel>
-        <SegmentedControl
-          className={WHOLE_ROW}
-          value={String(query.range)}
-          onValueChange={(next) => {
-            if (next) onChange({ ...query, range: Number(next) as Range });
-          }}
-        >
-          {RANGES.map((range) => (
-            <SegmentedItem key={range} value={String(range)} className="min-h-10 num">
-              {range} mi
-            </SegmentedItem>
-          ))}
-        </SegmentedControl>
+        <div className="flex w-full gap-2 sm:w-auto">
+          <SegmentedControl
+            aria-label="Truck range"
+            className={cx(WHOLE_ROW, "max-sm:flex-1")}
+            // A typed range that is not one of the three presses none of them.
+            value={(RANGES as readonly number[]).includes(query.range) ? String(query.range) : null}
+            onValueChange={(next) => {
+              if (next) onChange({ ...query, range: Number(next) });
+            }}
+          >
+            {RANGES.map((range) => (
+              <SegmentedItem key={range} value={String(range)} className="min-h-10 num">
+                {range} mi
+              </SegmentedItem>
+            ))}
+          </SegmentedControl>
+          <RangeInput range={query.range} onCommit={(range) => onChange({ ...query, range })} />
+        </div>
       </Field>
       <Field className="flex w-full flex-col gap-1.5 sm:w-auto">
         <FieldLabel>Who is driving</FieldLabel>
@@ -177,6 +223,8 @@ function RouteCheckView({
   const { longest, longestMiles } = check;
   const startName = endName(longest, "start", from, to);
   const finishName = endName(longest, "end", from, to);
+  // A stretch within range is no pass if the truck arrives where it cannot charge.
+  const noHub = noHubSentence(endsWithoutHub(data.hubs, from, to, query.driver, query.planned), query.driver);
 
   const labels = useMemo<StripLabel[]>(() => {
     const low = Math.min(fromMile, toMile);
@@ -222,8 +270,9 @@ function RouteCheckView({
             ? `It runs from ${startName} to ${finishName}.`
             : `It runs the whole way from ${from.name} to ${to.name}.`}{" "}
           <span className="text-ink-2">
-            That is {check.withinRange ? "within" : "beyond"} a {query.range}-mile range.
+            That is {check.withinRange ? "within" : "beyond"} a {formatNumber(query.range)}-mile range.
           </span>
+          {noHub ? <> {noHub}</> : null}
         </p>
         {query.planned ? <p className="note w-full text-ink-2">{PLANNED_NOTE}</p> : null}
       </section>
@@ -245,7 +294,7 @@ function RouteCheckView({
 
       <StretchesTable legs={check.legs} longest={longest} range={query.range} from={from} to={to} />
 
-      <StopsTable from={from} to={to} length={check.length} stops={check.stops} />
+      <StopsTable from={from} to={to} length={check.length} stops={check.stops} driver={query.driver} />
     </>
   );
 }
@@ -291,5 +340,16 @@ export function RouteCheck({ data }: { data: RouteCheckData }) {
   const change: Change = (next) => {
     window.history.replaceState(null, "", `${window.location.pathname}${queryString(next, data.places)}`);
   };
+  // An address that names what the page could not use (range=20, an unknown town) is put right, so it
+  // never says something the page does not show.
+  const search = params.toString();
+  useEffect(() => {
+    const corrected = correctedSearch(
+      search,
+      parseQuery(new URLSearchParams(search), data.places),
+      data.places,
+    );
+    if (corrected !== null) window.history.replaceState(null, "", `${window.location.pathname}${corrected}`);
+  }, [search, data.places]);
   return <RouteCheckView data={data} query={query} onChange={change} />;
 }

@@ -18,6 +18,21 @@ Node 20.9 or newer. In order:
 5. `npm run hubs`, which must end "Wrote N hubs". Fix every error it prints.
 6. `npm run typecheck && npm run lint && npm test`
 
+## The minimum for every run
+
+A run that ends in a few minutes has skipped the work.
+
+1. Every page flagged `text changed` or `quote lost`: open it and read what it says today about each hub
+   listed under it. Compare status, chargers, who can use it and the expected date with the record, even when
+   every old quote is still found: a page changes when a hub opens or grows. Give each flagged page one line
+   in the pull request, including "no change".
+2. Every hub being built or announced whose expected date has passed or falls within 60 days: open its
+   operator's page and check whether it has opened.
+3. Settle at least 15 leads whose `triaged` is null, each with the URL you opened. A lead you could not
+   settle stays null.
+4. For an operator's site, use the source URLs already in `hubs.json`; do not guess a domain.
+5. Commit `research/leads/latest.json` as the run wrote it: next week's run compares against it.
+
 ## The leads file
 
 Work every entry with `flags`, then as many leads with `triaged` null as time allows, `"new": true` first.
@@ -52,6 +67,10 @@ or port release. Press alone makes a hub "reported". Never fill a gap from memor
   release.
 - Where an operator's page and release disagree, follow the newer dated one and say which in the note.
 - Most depot operators give charger counts without connector types. Leave `connector` null.
+- Record the operator's exact words about trailers in `trailerNote`. The words "not permitted" or "no
+  trailers" put a "No trailers" flag on the hub wherever the site shows who can use it.
+- A `Megacharger` entry is shown as Tesla Semi only, even at a hub open to other trucks. Use it where the
+  source says the bays are for the Tesla Semi; at such a hub never record Semi-only bays as `MCS`.
 
 ## What counts as a hub
 
@@ -92,7 +111,7 @@ The body lists:
 
 1. **Changes**, one line each: what changed; the source; the quoted words.
 2. **Could not read**: pages and leads left unsettled, and why.
-3. **Leads left for next week.**
+3. **Leads settled**, and **leads left for next week.**
 
-If you added no record, decision or triage entry, open no pull request; say so in the run's final message,
-with the could-not-read list.
+Every run opens one, even when no hub changed: it carries `latest.json`, the triage entries and the line
+for each flagged page.

@@ -7,7 +7,7 @@ import {
   mapsUrl,
   pullThroughText,
 } from "@/components/hubs/hub-words";
-import { hub } from "./hub-fixtures";
+import { hub, source } from "./hub-fixtures";
 
 describe("hubSentence", () => {
   it("names the operator, the place and the status in one sentence", () => {
@@ -31,18 +31,35 @@ describe("hubSentence", () => {
     );
   });
 
-  it("says up front that a reported hub is reported and not confirmed by its operator", () => {
+  it("says up front that a reported hub is reported and that nothing current from its operator confirms it", () => {
     const tesla = hub({ operator: "Tesla", city: "Conley", state: "GA", confidence: "reported" });
     expect(hubSentence({ ...tesla, opened: "2026-11" })).toBe(
-      "A Tesla hub in Conley, Georgia, reported open since November 2026; its operator has not confirmed it is open.",
+      "A Tesla hub in Conley, Georgia, reported open since November 2026; no current operator page confirms it is open.",
     );
     expect(hubSentence({ ...tesla, opened: null })).toBe(
-      "A Tesla hub in Conley, Georgia, reported open; its operator has not confirmed it is open.",
+      "A Tesla hub in Conley, Georgia, reported open; no current operator page confirms it is open.",
     );
     expect(hubSentence({ ...tesla, status: "building", expected: "2027" })).toBe(
-      "A Tesla hub in Conley, Georgia, reported as being built, expected 2027; its operator has not confirmed it.",
+      "A Tesla hub in Conley, Georgia, reported as being built, expected 2027; no current operator page confirms it.",
     );
     expect(hubSentence(hub({ confidence: "confirmed", opened: "2024" }))).not.toMatch(/reported|confirmed/);
+  });
+
+  it("stays true for a reported hub whose first source is its operator's old opening release", () => {
+    // Electric Island: the operator announced the opening in 2021; nothing current confirms it is open.
+    const island = hub({
+      operator: "Portland General Electric",
+      city: "Portland",
+      state: "OR",
+      opened: "2021-04-21",
+      confidence: "reported",
+      sources: [source({ kind: "operator-release", published: "2021-04-21" }), source({ kind: "press" })],
+    });
+    const text = hubSentence(island);
+    expect(text).toBe(
+      "A Portland General Electric hub in Portland, Oregon, reported open since April 21, 2021; no current operator page confirms it is open.",
+    );
+    expect(text).not.toMatch(/has not confirmed/);
   });
 
   it("gives a planned hub's federal record date, marked, only when the operator gives none", () => {

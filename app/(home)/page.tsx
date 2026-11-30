@@ -6,7 +6,7 @@ import { withTerms } from "@/components/shell/term";
 import { buttonClass } from "@/components/ui/button";
 import { getBoard } from "./data";
 
-/** Hubs: the sentence that counts them, the filters, the list, the map and two tallies. */
+/** Hubs: the sentence that counts them, the filters, the list and the map. */
 export default async function HubsPage() {
   const { rows, sentence } = await getBoard();
   return (
@@ -16,14 +16,9 @@ export default async function HubsPage() {
         // "Reported" first appears here, so it links to its line on /method here.
         lede={withTerms(sentence, new Set())}
         actions={
-          <>
-            <Link href="/download" className={buttonClass("outline")}>
-              Download the list
-            </Link>
-            <Link href="/routes" className={buttonClass("solid")}>
-              Check a route
-            </Link>
-          </>
+          <Link href="/routes" className={buttonClass("solid")}>
+            Check a route
+          </Link>
         }
       />
       {/* The prerendered page shows the plain view; a linked view takes over in the browser. */}

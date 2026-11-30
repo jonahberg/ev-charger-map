@@ -32,7 +32,8 @@ import { STATE_NAMES } from "@/lib/data/labels";
 import { plural } from "@/lib/format";
 import { ACCESS_LABEL, STATUS_LABEL } from "@/lib/hubs/labels";
 import { NEAR_MILES, searchNearPlaces, type NearPlace } from "@/lib/hubs/places";
-import { EMPTY_VIEW, nearMiles, viewHref } from "@/lib/hubs/view";
+import type { HubStatus } from "@/lib/hubs/types";
+import { EMPTY_VIEW, nearMiles, openingView, openingWords, viewHref } from "@/lib/hubs/view";
 import {
   hubHref,
   hubKeywords,
@@ -73,7 +74,8 @@ type Entry =
 /** How many places a search offers at most. */
 const PLACE_RESULTS = 5;
 
-const count = (map: Map<string, number>, key: string) => map.set(key, (map.get(key) ?? 0) + 1);
+const add = (map: Map<string, HubStatus[]>, key: string, status: HubStatus) =>
+  map.set(key, [...(map.get(key) ?? []), status]);
 
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -147,22 +149,23 @@ export function CommandMenu({ className }: { className?: string }) {
       return { value, label: hub.name, keywords: hubKeywords(hub) };
     });
 
-    // A state or an operator opens the front page with that filter set: "Texas", "TX", "WattEV".
-    const byState = new Map<string, number>();
-    const byOperator = new Map<string, number>();
+    // A state or an operator opens the front page with that filter set: "Texas", "TX", "WattEV". Each says
+    // how many hubs the page opens on: its open hubs, or, with none open, the first status that has some.
+    const byState = new Map<string, HubStatus[]>();
+    const byOperator = new Map<string, HubStatus[]>();
     for (const hub of index?.hubs ?? []) {
-      count(byState, hub.state);
-      count(byOperator, hub.operator);
+      add(byState, hub.state, hub.status);
+      add(byOperator, hub.operator, hub.status);
     }
-    const states: CommandDataItem[] = [...byState].map(([code, total]) => {
+    const states: CommandDataItem[] = [...byState].map(([code, statuses]) => {
       const value = viewHref({ ...EMPTY_VIEW, state: code });
       const label = STATE_NAMES[code] ?? code;
-      entries.set(value, { kind: "filter", label, count: plural(total, "hub") });
+      entries.set(value, { kind: "filter", label, count: openingWords(openingView(statuses)) });
       return { value, label, keywords: [code] };
     });
-    const operators: CommandDataItem[] = [...byOperator].map(([name, total]) => {
+    const operators: CommandDataItem[] = [...byOperator].map(([name, statuses]) => {
       const value = viewHref({ ...EMPTY_VIEW, operator: name });
-      entries.set(value, { kind: "filter", label: name, count: plural(total, "hub") });
+      entries.set(value, { kind: "filter", label: name, count: openingWords(openingView(statuses)) });
       return { value, label: name, keywords: ["operator"] };
     });
 
@@ -170,17 +173,20 @@ export function CommandMenu({ className }: { className?: string }) {
     const places: CommandDataItem[] = index
       ? searchNearPlaces(index.places, query, STATE_NAMES, PLACE_RESULTS).map((place: NearPlace) => {
           const value = viewHref({ ...EMPTY_VIEW, near: place.slug });
-          const near = index.hubs.filter(
-            (hub) =>
-              hub.lat !== null &&
-              hub.lng !== null &&
-              nearMiles(place, { lat: hub.lat, lng: hub.lng }) !== null,
-          ).length;
+          const near = index.hubs
+            .filter(
+              (hub) =>
+                hub.lat !== null &&
+                hub.lng !== null &&
+                nearMiles(place, { lat: hub.lat, lng: hub.lng }) !== null,
+            )
+            .map((hub) => hub.status);
           const label = `${place.name}, ${place.state}`;
+          // The count the page opens on: "14 open hubs within 50 mi".
           entries.set(value, {
             kind: "filter",
             label: `Near ${label}`,
-            count: `${plural(near, "hub")} within ${NEAR_MILES} mi`,
+            count: `${openingWords(openingView(near))} within ${NEAR_MILES} mi`,
           });
           return { value, label, keywords: [STATE_NAMES[place.state] ?? place.state, "near"] };
         })

@@ -3,7 +3,7 @@ import type { FilterId } from "@/lib/hubs/filter";
 import type { MapPoint } from "@/lib/hubs/map";
 import type { HubStatus } from "@/lib/hubs/types";
 
-/** One hub as the front page's map, list and tallies show it. Built on the server. */
+/** One hub as the front page's map and list show it. Built on the server. */
 export interface BoardRow {
   slug: string;
   /** "WattEV San Bernardino", as the list names it. */
@@ -16,8 +16,12 @@ export interface BoardRow {
   reported: boolean;
   /** Who can use it, in the site's words. */
   access: string;
-  /** "54 CCS, 6 megawatt, up to 1.2 MW", from its sources. */
+  /** Its operator says trailers are not permitted. */
+  noTrailers: boolean;
+  /** "54 CCS, 6 megawatt, up to 1.2 MW", from its sources: the chargers its access applies to. */
   chargers: string;
+  /** "2 megawatt chargers for Tesla Semi only": chargers narrower than its access, or null. */
+  teslaOnly: string | null;
   /**
    * For a hub not open yet whose sources state no chargers, what its reviewed federal record lists:
    * "48 CCS at 240 kW". Shown in place of `chargers`, marked as the record's. Null otherwise.
@@ -30,8 +34,6 @@ export interface BoardRow {
    * gives: "December 1, 2026". Shown in place of `expected`, marked as the record's. Null otherwise.
    */
   federalExpected: string | null;
-  /** The year it opened, when a source says. */
-  openedYear: number | null;
   /** The filters that keep it. */
   filters: FilterId[];
   /** Its map point, for distances. */

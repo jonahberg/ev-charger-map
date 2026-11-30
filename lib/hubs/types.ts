@@ -78,7 +78,7 @@ export interface Hub {
   pullThrough: number | boolean | null;
   trailerNote: string | null;
   sources: HubSource[];
-  /** reported: every source is press. */
+  /** reported: no current operator or host page confirms it; always so when every source is press. */
   confidence: "confirmed" | "reported";
   /** AFDC station ids a reviewer matched to this hub. */
   federalIds: number[];
