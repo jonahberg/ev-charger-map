@@ -24,7 +24,7 @@ export function article(word: string): "A" | "An" {
  * California, announced. Federal record: expected December 1, 2026."
  *
  * A reported hub says so up front: "A Tesla hub in Conley, Georgia,
- * reported open since November 2026; its operator has not confirmed it."
+ * reported open since November 2026; its operator has not confirmed it is open."
  */
 export function hubSentence(
   hub: Pick<Hub, "operator" | "city" | "state" | "status" | "opened" | "expected" | "confidence">,
@@ -34,10 +34,11 @@ export function hubSentence(
   const reported = hub.confidence === "reported";
   const unconfirmed = reported ? "; its operator has not confirmed it." : ".";
   if (hub.status === "open") {
+    const notSaid = reported ? "; its operator has not confirmed it is open." : ".";
     const open = reported ? "reported open" : "open";
     return hub.opened
-      ? `${lead}, ${open} since ${formatPartialDate(hub.opened)}${unconfirmed}`
-      : `${lead}, ${reported ? "reported open" : "now open"}${unconfirmed}`;
+      ? `${lead}, ${open} since ${formatPartialDate(hub.opened)}${notSaid}`
+      : `${lead}, ${reported ? "reported open" : "now open"}${notSaid}`;
   }
   const status = `${reported ? "reported as " : ""}${STATUS_LABEL[hub.status].toLowerCase()}`;
   if (hub.expected) return `${lead}, ${status}, expected ${hub.expected}${unconfirmed}`;

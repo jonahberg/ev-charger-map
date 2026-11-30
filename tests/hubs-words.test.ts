@@ -34,10 +34,10 @@ describe("hubSentence", () => {
   it("says up front that a reported hub is reported and not confirmed by its operator", () => {
     const tesla = hub({ operator: "Tesla", city: "Conley", state: "GA", confidence: "reported" });
     expect(hubSentence({ ...tesla, opened: "2026-11" })).toBe(
-      "A Tesla hub in Conley, Georgia, reported open since November 2026; its operator has not confirmed it.",
+      "A Tesla hub in Conley, Georgia, reported open since November 2026; its operator has not confirmed it is open.",
     );
     expect(hubSentence({ ...tesla, opened: null })).toBe(
-      "A Tesla hub in Conley, Georgia, reported open; its operator has not confirmed it.",
+      "A Tesla hub in Conley, Georgia, reported open; its operator has not confirmed it is open.",
     );
     expect(hubSentence({ ...tesla, status: "building", expected: "2027" })).toBe(
       "A Tesla hub in Conley, Georgia, reported as being built, expected 2027; its operator has not confirmed it.",

@@ -133,8 +133,10 @@ const RECORD_STATUS: Record<Status, string> = { E: "Open", P: "Planned", T: "Tem
  * the status, the date a planned record expects, and the chargers, the
  * records with the same status and date added up. "Open: 24 CCS at 360 kW."
  * or "Planned, expected December 1, 2026: 54 CCS at 240 kW." Empty for none.
+ * A date earlier than `asOf` (the list's checked date) has passed and is left
+ * out: "Planned: 36 CCS at 240 kW."
  */
-export function recordWords(details: readonly FederalDetail[]): string {
+export function recordWords(details: readonly FederalDetail[], asOf: string): string {
   const groups = new Map<string, FederalDetail[]>();
   for (const detail of details) {
     const key = `${detail.status}:${detail.expected ?? ""}`;
@@ -143,8 +145,9 @@ export function recordWords(details: readonly FederalDetail[]): string {
   return [...groups.values()]
     .map((records) => {
       const { status, expected } = records[0];
+      const ahead = expected !== null && expected >= asOf.slice(0, expected.length);
       const head =
-        status === "P" && expected
+        status === "P" && expected && ahead
           ? `${RECORD_STATUS.P}, expected ${formatPartialDate(expected)}`
           : RECORD_STATUS[status];
       const chargers = recordChargerText(merged(records));

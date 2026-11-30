@@ -188,7 +188,7 @@ async function HubContent({ params }: Props) {
                 </th>
                 <td
                   data-label={source.published ? "Published" : undefined}
-                  className={cx(CELL, "whitespace-nowrap text-ink-2")}
+                  className={cx(CELL, "whitespace-nowrap text-ink-2", !source.published && "max-md:hidden")}
                 >
                   {source.published ? (
                     <time dateTime={source.published} className="num">
@@ -236,7 +236,7 @@ async function HubContent({ params }: Props) {
                     </>
                   )}
                 </th>
-                <td className={CELL} />
+                <td className={cx(CELL, "max-md:hidden")} />
                 <td data-label="Read" className={cx(CELL, "whitespace-nowrap text-ink-2")}>
                   <time dateTime={federal.date} className="num">
                     {formatDate(federal.date, "long")}
@@ -246,7 +246,7 @@ async function HubContent({ params }: Props) {
                   data-label="What it says"
                   className={cx(CELL, "max-w-[62ch] text-ink-2 md:pr-5 max-md:col-span-2")}
                 >
-                  {withTerms(recordWords(record.records), linkedAbove)}
+                  {withTerms(recordWords(record.records, checked), linkedAbove)}
                 </td>
               </tr>
             ) : null}
