@@ -11,9 +11,11 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "format": "prettier --write .",
-    "predev": "node scripts/copy-map-worker.mjs",
-    "prebuild": "node scripts/copy-map-worker.mjs",
-    "places": "tsx scripts/build-places.ts"
+    "places": "tsx scripts/build-places.ts",
+    "hubs": "tsx scripts/build-hubs.ts",
+    "hubs:geocode": "tsx scripts/geocode-hubs.ts",
+    "hubs:leads": "tsx scripts/find-leads.ts",
+    "hubs:checks": "tsx scripts/apply-checks.ts"
   },
   "dependencies": {
     "@ui-sdk/core": "0.1.0-beta.17",
@@ -21,7 +23,6 @@
     "@vercel/blob": "2.9.0",
     "@vercel/functions": "3.12.0",
     "d3-geo": "3.1.2",
-    "maplibre-gl": "6.20.0",
     "next": "16.4.6",
     "react": "19.3.0",
     "react-dom": "19.3.0",

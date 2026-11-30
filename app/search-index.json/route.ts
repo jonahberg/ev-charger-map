@@ -1,14 +1,19 @@
 import { cacheLife, cacheTag } from "next/cache";
-import { DATASET_TAG, getSummary, getTruckSites } from "@/lib/data/queries";
+import { INTERSTATES } from "@/lib/corridors/data";
+import { placesNearHubs } from "@/lib/hubs/place-index";
+import { getCheckedDate, getHubs, HUBS_TAG } from "@/lib/hubs/queries";
 import { buildSearchIndex, type SearchIndex } from "@/lib/search-index";
 
-/** What the command palette searches. Cached like the page queries, so it prerenders. */
+/**
+ * What the command palette searches: every hub, every interstate and the places within 50 miles of a hub.
+ * The front page reads its places too, for `?near=`. Cached like the page queries, so it prerenders.
+ */
 async function getSearchIndex(): Promise<SearchIndex> {
   "use cache";
   cacheLife("hours");
-  cacheTag(DATASET_TAG);
-  const [summary, sites] = await Promise.all([getSummary(), getTruckSites()]);
-  return buildSearchIndex(sites, summary.date);
+  cacheTag(HUBS_TAG);
+  const [hubs, checked] = await Promise.all([getHubs(), getCheckedDate()]);
+  return buildSearchIndex(hubs, checked, INTERSTATES.routes, placesNearHubs(hubs));
 }
 
 export async function GET() {

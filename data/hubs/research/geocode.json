@@ -1,0 +1,263 @@
+{
+  "11370 trade center dr 3, rancho cordova, ca": {
+    "query": "11370 Trade Center Dr. #3, Rancho Cordova, CA",
+    "lat": 38.607400557491,
+    "lng": -121.261415106617,
+    "matched": "11370 TRADE CENTER DR, RANCHO CORDOVA, CA, 95742",
+    "asked": "2026-11-28"
+  },
+  "121 pier t ln, long beach, ca": {
+    "query": "121 Pier T Lane, Long Beach, CA",
+    "lat": 33.762458643197,
+    "lng": -118.225622789342,
+    "matched": "121 PIER T LN, LONG BEACH, CA, 90802",
+    "asked": "2026-11-28"
+  },
+  "1265 harbor ave, long beach, ca": {
+    "query": "1265 Harbor Ave, Long Beach, CA",
+    "lat": 33.782370659753,
+    "lng": -118.210533700719,
+    "matched": "1265 N HARBOR AVE, LONG BEACH, CA, 90813",
+    "asked": "2026-11-28"
+  },
+  "130 interstate exchange way, ellabell, ga": {
+    "query": "130 Interstate Exchange Way, Ellabell, GA",
+    "lat": null,
+    "lng": null,
+    "matched": null,
+    "asked": "2026-11-28"
+  },
+  "13443 freeway dr, santa fe springs, ca": {
+    "query": "13443 Freeway Dr, Santa Fe Springs, CA",
+    "lat": 33.89367875878,
+    "lng": -118.045739200215,
+    "matched": "13443 FREEWAY DR, SANTA FE SPRINGS, CA, 90670",
+    "asked": "2026-11-28"
+  },
+  "1549 industrial dr, stockton, ca": {
+    "query": "1549 Industrial Dr, Stockton, CA",
+    "lat": 37.910933053629,
+    "lng": -121.258994112713,
+    "matched": "1549 INDUSTRIAL DR, STOCKTON, CA, 95206",
+    "asked": "2026-11-28"
+  },
+  "1707 e pacific coast hwy, wilmington, ca": {
+    "query": "1707 East Pacific Coast Highway, Wilmington, CA",
+    "lat": 33.791258750898,
+    "lng": -118.242599587764,
+    "matched": "1707 PACIFIC COAST HWY, WILMINGTON, CA, 90744",
+    "asked": "2026-11-28"
+  },
+  "1820 rock cut rd, conley, ga": {
+    "query": "1820 Rock Cut Road, Conley, GA",
+    "lat": 33.63996579781,
+    "lng": -84.329682749384,
+    "matched": "1820 ROCK CUT PL, CONLEY, GA, 30288",
+    "asked": "2026-11-28",
+    "rejected": "Matched 1820 Rock Cut Pl, not Rock Cut Road, and no federal record in Conley to check it against."
+  },
+  "1828 n higley rd, mesa, az": {
+    "query": "1828 N. Higley Road, Mesa, AZ",
+    "lat": 33.448910424351,
+    "lng": -111.718905481161,
+    "matched": "1828 N HIGLEY RD, MESA, AZ, 85205",
+    "asked": "2026-11-28"
+  },
+  "18434 valley blvd, bloomington, ca": {
+    "query": "18434 Valley Blvd, Bloomington, CA",
+    "lat": 34.070528204044,
+    "lng": -117.40210435675,
+    "matched": "18434 VALLEY BLVD, BLOOMINGTON, CA, 92316",
+    "asked": "2026-11-28"
+  },
+  "18715 s western ave, torrance, ca": {
+    "query": "18715 S Western Ave, Torrance, CA",
+    "lat": null,
+    "lng": null,
+    "matched": null,
+    "asked": "2026-11-28"
+  },
+  "19th st and tidelands ave intersection, national city, ca": {
+    "query": "19th Street and Tidelands Avenue (intersection), National City, CA",
+    "lat": 32.662971004524,
+    "lng": -117.115358004713,
+    "matched": "W 19TH ST & TIDELANDS AVE, NATIONAL CITY, CA, 91950",
+    "asked": "2026-11-28"
+  },
+  "2151 e philadelphia st, ontario, ca": {
+    "query": "2151 E. Philadelphia Street, Ontario, CA",
+    "lat": 34.034031469261,
+    "lng": -117.605404895526,
+    "matched": "2151 E PHILADELPHIA ST, ONTARIO, CA, 91761",
+    "asked": "2026-11-28"
+  },
+  "2175 s town e blvd, mesquite, tx": {
+    "query": "2175 S Town East Blvd, Mesquite, TX",
+    "lat": 32.788663564711,
+    "lng": -96.654523193901,
+    "matched": "2175 TOWNEAST BLVD, MESQUITE, TX, 75149",
+    "asked": "2026-11-28"
+  },
+  "2571 n front st, fort stockton, tx": {
+    "query": "2571 N Front St, Fort Stockton, TX",
+    "lat": 30.905896720551,
+    "lng": -102.884277523969,
+    "matched": "2571 N FRONT ST, FORT STOCKTON, TX, 79735",
+    "asked": "2026-11-28"
+  },
+  "2576 mercantile dr, rancho cordova, ca": {
+    "query": "2576 Mercantile Dr., Rancho Cordova, CA",
+    "lat": 38.608354295887,
+    "lng": -121.259517842835,
+    "matched": "2576 MERCANTILE DR, RANCHO CORDOVA, CA, 95742",
+    "asked": "2026-11-28"
+  },
+  "260 pico ave, long beach, ca": {
+    "query": "260 Pico Ave, Long Beach, CA",
+    "lat": 33.768177387077,
+    "lng": -118.209327674864,
+    "matched": "260 PICO AVE, LONG BEACH, CA, 90802",
+    "asked": "2026-11-28"
+  },
+  "2612 s 208th st, seatac, wa": {
+    "query": "2612 S. 208th Street, SeaTac, WA",
+    "lat": 47.415546300584,
+    "lng": -122.299677639398,
+    "matched": "2612 S 208TH ST, SEATAC, WA, 98198",
+    "asked": "2026-11-28"
+  },
+  "272 marlin st truck welcome center marlin and kellogg streets, newark, nj": {
+    "query": "272 Marlin Street (truck welcome center, Marlin and Kellogg streets), Newark, NJ",
+    "lat": 40.700433014878,
+    "lng": -74.14559198039,
+    "matched": "MARLIN ST & KELLOGG ST, NEWARK, NJ, 07114",
+    "asked": "2026-11-29"
+  },
+  "3755 industrial blvd, west sacramento, ca": {
+    "query": "3755 Industrial Boulevard, West Sacramento, CA",
+    "lat": 38.572411120892,
+    "lng": -121.568232091578,
+    "matched": "3755 INDUSTRIAL BLVD, WEST SACRAMENTO, CA, 95691",
+    "asked": "2026-11-28"
+  },
+  "3812 e craig rd, north las vegas, nv": {
+    "query": "3812 E. Craig Road, North Las Vegas, NV",
+    "lat": 36.240395629528,
+    "lng": -115.097351200911,
+    "matched": "3812 E CRAIG RD, NORTH LAS VEGAS, NV, 89030",
+    "asked": "2026-11-28"
+  },
+  "4265 e guasti rd, ontario, ca": {
+    "query": "4265 E Guasti Road, Ontario, CA",
+    "lat": 34.064089675087,
+    "lng": -117.55949723341,
+    "matched": "4265 E GUASTI RD, ONTARIO, CA, 91761",
+    "asked": "2026-11-28"
+  },
+  "4515 loma vista ave, vernon, ca": {
+    "query": "4515 Loma Vista Avenue, Vernon, CA",
+    "lat": 34.001440919003,
+    "lng": -118.19717266994,
+    "matched": "4515 LOMA VISTA AVE, VERNON, CA, 90058",
+    "asked": "2026-11-28"
+  },
+  "461 mcgraw ave, livermore, ca": {
+    "query": "461 McGraw Ave, Livermore, CA",
+    "lat": 37.701848459514,
+    "lng": -121.735034518443,
+    "matched": "461 MCGRAW AVE, LIVERMORE, CA, 94551",
+    "asked": "2026-11-28"
+  },
+  "4717 n lagoon ave, portland, or": {
+    "query": "4717 N. Lagoon Ave., Portland, OR",
+    "lat": 45.557121225438,
+    "lng": -122.701886972777,
+    "matched": "4717 N LAGOON AVE, PORTLAND, OR, 97217",
+    "asked": "2026-11-28"
+  },
+  "5712 augusta rd, port wentworth, ga": {
+    "query": "5712 Augusta Road, Port Wentworth, GA",
+    "lat": 32.135496219956,
+    "lng": -81.17336102704,
+    "matched": "5712 AUGUSTA RD, PORT WENTWORTH, GA, 31407",
+    "asked": "2026-11-28"
+  },
+  "580 w mill st, san bernardino, ca": {
+    "query": "580 W Mill Street, San Bernardino, CA",
+    "lat": 34.092205289151,
+    "lng": -117.295081456827,
+    "matched": "580 W MILL ST, SAN BERNARDINO, CA, 92410",
+    "asked": "2026-11-28"
+  },
+  "626 isis ave, inglewood, ca": {
+    "query": "626 Isis Ave, Inglewood, CA",
+    "lat": null,
+    "lng": null,
+    "matched": null,
+    "asked": "2026-11-28"
+  },
+  "626 s isis ave, inglewood, ca": {
+    "query": "626 S Isis Ave, Inglewood, CA",
+    "lat": null,
+    "lng": null,
+    "matched": null,
+    "asked": "2026-11-28"
+  },
+  "78 john miller way ste 427, kearny, nj": {
+    "query": "78 John Miller Way, Ste 427, Kearny, NJ",
+    "lat": 40.754547639911,
+    "lng": -74.159012050627,
+    "matched": "78 JOHN ST, KEARNY, NJ, 07032",
+    "asked": "2026-11-28",
+    "rejected": "Matched 78 John St, not John Miller Way."
+  },
+  "7801 26th st e, fife, wa": {
+    "query": "7801 26th St E, Fife, WA",
+    "lat": null,
+    "lng": null,
+    "matched": null,
+    "asked": "2026-11-28"
+  },
+  "8490 avenida de la fuente, san diego, ca": {
+    "query": "8490 Avenida de la Fuente, San Diego, CA",
+    "lat": 32.557049126005,
+    "lng": -116.960657340448,
+    "matched": "8490 AVE DE LA FUENTE, SAN DIEGO, CA, 92154",
+    "asked": "2026-11-28"
+  },
+  "8831 aviation blvd, inglewood, ca": {
+    "query": "8831 Aviation Blvd, Inglewood, CA",
+    "lat": 33.956934102535,
+    "lng": -118.377102260825,
+    "matched": "8831 AVIATION BLVD, INGLEWOOD, CA, 90301",
+    "asked": "2026-11-28"
+  },
+  "909 n grand ave, santa ana, ca": {
+    "query": "909 N Grand Ave, Santa Ana, CA",
+    "lat": 33.752885517267,
+    "lng": -117.851790187105,
+    "matched": "909 N GRAND AVE, SANTA ANA, CA, 92701",
+    "asked": "2026-11-28"
+  },
+  "979 e paige ave, tulare, ca": {
+    "query": "979 E. Paige Ave., Tulare, CA",
+    "lat": 36.182070442458,
+    "lng": -119.33300530513,
+    "matched": "979 E PAIGE AVE, TULARE, CA, 93274",
+    "asked": "2026-11-28"
+  },
+  "pier b st and carrack ave intersection, long beach, ca": {
+    "query": "Pier B Street and Carrack Avenue (intersection), Long Beach, CA",
+    "lat": null,
+    "lng": null,
+    "matched": null,
+    "asked": "2026-11-28"
+  },
+  "truck welcome center marlin and kellogg streets, newark, nj": {
+    "query": "Truck welcome center, Marlin and Kellogg streets, Newark, NJ",
+    "lat": 40.700433014878,
+    "lng": -74.14559198039,
+    "matched": "MARLIN ST & KELLOGG ST, NEWARK, NJ, 07114",
+    "asked": "2026-11-28"
+  }
+}

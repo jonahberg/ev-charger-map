@@ -1,0 +1,20 @@
+review,signal,name,city,state,network,facility,class_in_record,records,max_kw,dc_ports,afdc_ids,note
+truck-stop location; charger access unknown,truck stop in name,Pioneer Villa Truck Plaza - Halsey,Halsey,OR,EVCS,,blank,1,175,2,73406,own record 2 ports 175 kW; within 150 m of a Tesla car Supercharger (397006)
+truck-stop location; charger access unknown,truck stop in name,YREKA TRUCK STATION #1,Yreka,CA,ChargePoint,,blank,1,31,1,165552,31 kW single port: car charger at a truck stop
+truck-stop location; charger access unknown,truck stop in name,IOWA80TRUCKSTOP DC 1-2,Walcott,IA,ChargePoint,,blank,2,125,2,187862 187871,one record per post; same cluster holds a Tesla Supercharger and an EVgo Pilot car site (212749 404851)
+truck-stop location; charger access unknown,truck stop in name,TRUCK STOP 75 STATION 1-4,Lake City,FL,ChargePoint,,blank,4,63,4,227519 227520 227529 227542,one record per post
+truck-stop location; charger access unknown,truck stop in name,Space Fuel and Jackpot Truck Stop,Houston,TX,Graviti Energy,,blank,1,150,4,298639,
+truck-stop location; charger access unknown,truck stop in name,Hobby Express Exxon Truck Stop,Houston,TX,Graviti Energy,,blank,1,150,4,298640,
+truck-stop location; charger access unknown,truck stop in name,Phillips 66 Express Truck Stop,Houston,TX,Graviti Energy,,blank,1,150,4,298643,
+truck-stop location; charger access unknown,truck stop in name,El Campo Truck Stop,El Campo,TX,Graviti Energy,,blank,1,150,4,396057,
+truck-stop location; charger access unknown,truck stop in name,Shell Gas Truck Stop,Humble,TX,Graviti Energy,,blank,1,150,4,396058,
+truck-stop location; record says LD,TRUCK_STOP facility + name,S & R Truck Plaza,Jamestown,ND,Non-Networked,TRUCK_STOP,LD,1,150,1,320688,"facility says truck stop, class says light-duty"
+truck-stop location; record says LD,truck stop in name,ZIP IN ZIP OUT Truck Stop,El Campo,TX,Non-Networked,TRAVEL_CENTER,LD,1,180,4,333464,
+truck-stop location; charger access unknown,truck stop in name,HWY81TRUCKSTOP POWER LINK 1-3,Harrisonburg,VA,ChargePoint,,blank,3,200,6,391550 395281 395283,one record per post
+truck-stop location; charger access unknown,truck stop in name,Wayne Truck Stop,Wayne,MI,Red E,PUBLIC,blank,1,160,4,451781,
+truck-stop location; record says LD,truck stop in name,Kroozin Truck Stop & Travel Center,Hankamer,TX,Non-Networked,TRAVEL_CENTER,LD,1,180,8,472103,
+"heavy-truck dealer; likely truck-capable, public access unknown",HD truck brand in name,REEFERPETERBILT ABB CHARGER,Huron Charter Township,MI,ChargePoint,,blank,1,120,2,235541,Peterbilt dealer
+"heavy-truck dealer; likely truck-capable, public access unknown",HD truck brand in name,Sioux Falls Kenworth,Sioux Falls,SD,FLIPTURN,,blank,1,120,2,429748,Kenworth dealer
+port truck chargers; likely truck-capable,port + TRUCK in name,PANYNJ PN WC TRUCK 1-4,Newark,NJ,ChargePoint,,blank,4,175,4,450178 450179 450180 450181,"Port Authority, Port Newark; one record per post"
+FALSE POSITIVE (car dealer),truck sales in name,Holzhauer Auto Truck Sales,Nashville,IL,Blink,,blank,1,180,2,374877,car and pickup dealer
+found only via hub lookup (missed by name test),operator site,DTNA E ISLAND PL (Electric Island),Portland,OR,ChargePoint,,blank,1,200,1,302789,Daimler Truck / PGE public MD-HD site; AFDC shows 1 port

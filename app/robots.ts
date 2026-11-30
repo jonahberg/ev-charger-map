@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { absoluteUrl } from "@/lib/seo";
+import { absoluteUrl } from "@/lib/site";
 
 /** The whole site, including the data API and llms.txt, is open to crawlers and agents. */
 export default function robots(): MetadataRoute.Robots {

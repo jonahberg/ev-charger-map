@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { countByClass, hasMegawatt, isTruckSite, summarize } from "@/lib/data/stats";
+import { countByClass, hasMegawatt, summarize } from "@/lib/data/stats";
 import type { Dataset, Station } from "@/lib/data/types";
 
 function station(overrides: Partial<Station>): Station {
@@ -93,11 +93,5 @@ describe("site tests", () => {
     expect(hasMegawatt(station({ connectors: ["MCS"] }))).toBe(true);
     expect(hasMegawatt(station({ maxKw: 1000 }))).toBe(true);
     expect(hasMegawatt(station({ maxKw: 999 }))).toBe(false);
-  });
-
-  it("calls a site a truck site only when the record marks it medium- or heavy-duty", () => {
-    expect(isTruckSite(station({ vehicleClass: "MD" }))).toBe(true);
-    expect(isTruckSite(station({ vehicleClass: "LD" }))).toBe(false);
-    expect(isTruckSite(station({ vehicleClass: null, maxKw: 350 }))).toBe(false);
   });
 });

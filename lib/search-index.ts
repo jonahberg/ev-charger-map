@@ -1,110 +1,121 @@
-import { networkName, STATE_NAMES } from "@/lib/data/labels";
-import { hasMegawatt } from "@/lib/data/stats";
-import type { Station, Status } from "@/lib/data/types";
+import { STATE_NAMES } from "@/lib/data/labels";
+import type { PlacesPayload } from "@/lib/finder/places";
+import { ACCESS_LABEL, STATUS_LABEL } from "@/lib/hubs/labels";
+import { hasMegawatt } from "@/lib/hubs/stats";
+import type { Hub, HubAccess, HubStatus } from "@/lib/hubs/types";
 
 /**
- * The small index the command palette searches: every state, and every
- * public site that federal records mark for medium- or heavy-duty trucks.
- * Built on the server from the dataset, served as JSON, and fetched by the
- * browser only when the palette first opens.
+ * The small index the command palette searches: every hub on the list, every
+ * interstate, and the census places within 50 miles of a hub. Built on the
+ * server, served as JSON, and fetched by the browser only when the palette
+ * first opens or the front page is asked for hubs near a place.
  */
 
-export interface SearchSite {
-  id: number;
+export interface SearchHub {
+  slug: string;
   name: string;
+  operator: string;
   city: string;
   state: string;
-  /** Display name of the network. */
-  network: string;
-  vehicleClass: "HD" | "MD";
-  status: Status;
-  maxKw: number;
-  ports: number;
-  /** A megawatt (MCS) connector or a port rated at 1 MW or more. */
+  status: HubStatus;
+  access: HubAccess;
+  /** An MCS or Megacharger plug. */
   megawatt: boolean;
+  confidence: Hub["confidence"];
+  lat: number | null;
+  lng: number | null;
 }
 
-export interface SearchState {
-  /** Two-letter postal code, upper case. */
-  code: string;
+/** An interstate on the Routes page, found by its number: "I-10", "i10", "interstate 10". */
+export interface SearchRoute {
+  /** URL slug, e.g. "i-10". */
+  id: string;
+  /** "I-10". */
   name: string;
-  /** Open public sites in the state that federal records mark for trucks. */
-  openTruckSites: number;
+  /** Tells apart two interstates that share a number. */
+  qualifier: string | null;
+  /** As the freight network files it, e.g. "I10". */
+  sign: string;
 }
 
 export interface SearchIndex {
-  /** Snapshot date, YYYY-MM-DD. */
-  date: string;
-  states: SearchState[];
-  sites: SearchSite[];
+  /** The list's checked date, YYYY-MM-DD. */
+  checked: string;
+  hubs: SearchHub[];
+  routes: SearchRoute[];
+  /** The places within 50 miles of a hub, in the gazetteer's own compact form. */
+  places: PlacesPayload;
 }
 
-export function stateHref(code: string): string {
-  return `/states/${code.toLowerCase()}`;
+const NO_PLACES: PlacesPayload = { source: "", names: "", states: "", lat: [], lng: [], zoom: "" };
+
+let request: Promise<SearchIndex> | undefined;
+
+/** Fetches the index once per page load, for the palette and the front page alike; a failure can be retried. */
+export function loadSearchIndex(): Promise<SearchIndex> {
+  request ??= fetch("/search-index.json").then((response) => {
+    if (!response.ok) throw new Error(`Search index: ${response.status}`);
+    return response.json() as Promise<SearchIndex>;
+  });
+  request.catch(() => (request = undefined));
+  return request;
 }
 
-export function siteHref(id: number): string {
-  return `/sites/${id}`;
+export function hubHref(slug: string): string {
+  return `/hubs/${slug}`;
 }
 
-/** Builds the index from the truck sites (public, marked MD or HD, any status). */
-export function buildSearchIndex(truckSites: Station[], date: string): SearchIndex {
-  const marked = truckSites.filter((site) => site.vehicleClass === "HD" || site.vehicleClass === "MD");
-
-  const open = new Map<string, number>();
-  for (const site of marked) {
-    if (site.status === "E") open.set(site.state, (open.get(site.state) ?? 0) + 1);
-  }
-
-  const states = Object.entries(STATE_NAMES)
-    .map(([code, name]) => ({ code, name, openTruckSites: open.get(code) ?? 0 }))
-    .sort((a, b) => a.name.localeCompare(b.name));
-
-  const sites = marked
-    .map((site) => ({
-      id: site.id,
-      name: site.name,
-      city: site.city,
-      state: site.state,
-      network: networkName(site.network),
-      vehicleClass: site.vehicleClass as "HD" | "MD",
-      status: site.status,
-      maxKw: site.maxKw,
-      ports: site.ports,
-      megawatt: hasMegawatt(site),
-    }))
-    // Heavy-duty first, then open before planned, then the biggest sites.
-    .sort(
-      (a, b) =>
-        Number(b.vehicleClass === "HD") - Number(a.vehicleClass === "HD") ||
-        Number(a.status !== "E") - Number(b.status !== "E") ||
-        b.ports - a.ports ||
-        a.name.localeCompare(b.name),
-    );
-
-  return { date, states, sites };
+export function routeHref(id: string): string {
+  return `/routes/${id}`;
 }
 
-/**
- * The words a site can be found by, besides its name: where it is, its
- * network, the vehicle class the federal record gives, whether it is
- * planned, and megawatt charging.
- */
-export function siteKeywords(site: SearchSite): string[] {
+/** The words an interstate can be found by besides its name. */
+export function routeKeywords(route: SearchRoute): string[] {
+  const number = route.name.replace(/^I-/i, "");
+  return [route.sign, `interstate ${number}`, ...(route.qualifier ? [route.qualifier] : [])];
+}
+
+/** Open hubs first, then being built, then announced; by name within each. Routes and places keep their order. */
+export function buildSearchIndex(
+  hubs: readonly Hub[],
+  checked: string,
+  routes: readonly SearchRoute[] = [],
+  places: PlacesPayload = NO_PLACES,
+): SearchIndex {
+  const order: Record<HubStatus, number> = { open: 0, building: 1, announced: 2 };
+  return {
+    checked,
+    routes: routes.map(({ id, name, qualifier, sign }) => ({ id, name, qualifier, sign })),
+    places,
+    hubs: hubs
+      .map((hub) => ({
+        slug: hub.slug,
+        name: hub.name,
+        operator: hub.operator,
+        city: hub.city,
+        state: hub.state,
+        status: hub.status,
+        access: hub.access,
+        megawatt: hasMegawatt(hub),
+        confidence: hub.confidence,
+        lat: hub.lat,
+        lng: hub.lng,
+      }))
+      .sort((a, b) => order[a.status] - order[b.status] || a.name.localeCompare(b.name)),
+  };
+}
+
+/** The words a hub can be found by, besides its name: operator, place, status, access and megawatt charging. */
+export function hubKeywords(hub: SearchHub): string[] {
   return [
-    site.city,
-    site.state,
-    STATE_NAMES[site.state] ?? site.state,
-    ...(site.network === "Not reported" ? [] : [site.network]),
-    site.vehicleClass === "HD" ? "heavy-duty" : "medium-duty",
-    ...(site.status === "P" ? ["planned"] : []),
-    ...(site.megawatt ? ["megawatt", "MCS"] : []),
+    hub.operator,
+    hub.city,
+    hub.state,
+    STATE_NAMES[hub.state] ?? hub.state,
+    STATUS_LABEL[hub.status].toLowerCase(),
+    ...(hub.access === "unknown" ? [] : [ACCESS_LABEL[hub.access].toLowerCase()]),
+    ...(hub.megawatt ? ["megawatt"] : []),
   ];
-}
-
-/** The words a state can be found by, besides its name. */
-export function stateKeywords(state: SearchState): string[] {
-  return [state.code];
 }
 
 /** Lower case, without accents or punctuation, split into words. */
@@ -121,10 +132,9 @@ export function words(text: string): string[] {
 /**
  * How well a query matches an entry, 0 for no match. Every word typed has to
  * start a word of the label or of a keyword, so "san ber" finds San
- * Bernardino and "tx" finds Texas and the sites in it, without the scattered
- * letter matches a fuzzy filter allows across 300 site names. Label words
- * count more than keywords, whole words more than prefixes, and a label
- * that starts with the query ranks first.
+ * Bernardino and "tx" finds the hubs in Texas, without the scattered letter
+ * matches a fuzzy filter allows. Label words count more than keywords, whole
+ * words more than prefixes, and a label that starts with the query ranks first.
  */
 export function matchScore(query: string, label: string, keywords: readonly string[] = []): number {
   const typed = words(query);

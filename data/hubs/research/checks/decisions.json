@@ -1,0 +1,523 @@
+{
+  "bp-pulse-ta-ontario-truck-charging-station": {
+    "set": {
+      "name": "TA Ontario (bp pulse)",
+      "operator": "bp pulse"
+    },
+    "note": "Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
+  },
+  "ev-edison-kearny-point-fleet-charging-hub": {
+    "set": {
+      "name": "Kearny Point (EV Edison)",
+      "operator": "EV Edison",
+      "accessNote": "Open 24/7 … No membership or contract needed. Open the EV Edison app, select a stall, and pay"
+    },
+    "note": "Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is. Decision, Nov 29 2026: the access note held the researcher's own words around the source's; the hub page quotes it, so it keeps only the source's words."
+  },
+  "ev-realty-ontario-powered-properties": {
+    "set": {
+      "name": "EV Realty Ontario",
+      "operator": "EV Realty"
+    },
+    "note": "Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
+  },
+  "ev-realty-san-bernardino-powered-properties": {
+    "set": {
+      "name": "EV Realty San Bernardino",
+      "operator": "EV Realty"
+    },
+    "note": "Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
+  },
+  "ev-realty-stockton-powered-properties": {
+    "set": {
+      "name": "EV Realty Stockton",
+      "operator": "EV Realty"
+    },
+    "note": "Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
+  },
+  "ev-realty-torrance-powered-properties": {
+    "set": {
+      "name": "EV Realty Torrance",
+      "operator": "EV Realty"
+    },
+    "note": "Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
+  },
+  "forum-mobility-fm-adeline-oakland": {
+    "set": {
+      "name": "Forum Mobility FM Adeline",
+      "operator": "Forum Mobility"
+    },
+    "note": "Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
+  },
+  "forum-mobility-fm-coliseum-oakland": {
+    "set": {
+      "name": "Forum Mobility FM Coliseum",
+      "operator": "Forum Mobility"
+    },
+    "note": "Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
+  },
+  "forum-mobility-fm-harbor-long-beach": {
+    "set": {
+      "name": "Forum Mobility FM Harbor",
+      "operator": "Forum Mobility"
+    },
+    "note": "Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
+  },
+  "forum-mobility-fm-lathrop": {
+    "set": {
+      "name": "Forum Mobility FM Lathrop",
+      "operator": "Forum Mobility"
+    },
+    "note": "Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
+  },
+  "forum-mobility-fm-ontario-fm-francis": {
+    "set": {
+      "name": "Forum Mobility FM Ontario",
+      "operator": "Forum Mobility"
+    },
+    "note": "Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
+  },
+  "forum-mobility-fm-phoenix": {
+    "set": {
+      "name": "Forum Mobility FM Phoenix",
+      "operator": "Forum Mobility"
+    },
+    "note": "Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
+  },
+  "forum-mobility-fm-santa-fe-compton": {
+    "set": {
+      "name": "Forum Mobility FM Santa Fe",
+      "operator": "Forum Mobility"
+    },
+    "note": "Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
+  },
+  "forum-mobility-north-las-vegas": {
+    "set": {
+      "name": "Forum Mobility North Las Vegas",
+      "operator": "Forum Mobility"
+    },
+    "note": "Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
+  },
+  "greenlane-baker-ca": {
+    "set": {
+      "name": "Greenlane Baker",
+      "operator": "Greenlane"
+    },
+    "note": "Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
+  },
+  "greenlane-barstow-ca": {
+    "set": {
+      "name": "Greenlane Barstow",
+      "operator": "Greenlane"
+    },
+    "note": "Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
+  },
+  "greenlane-blythe-ca": {
+    "set": {
+      "name": "Greenlane Blythe",
+      "operator": "Greenlane"
+    },
+    "note": "Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
+  },
+  "greenlane-colton-ca-greenlane-center": {
+    "set": {
+      "name": "Greenlane Colton",
+      "operator": "Greenlane"
+    },
+    "note": "Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
+  },
+  "greenlane-dallas-tx": {
+    "set": {
+      "name": "Greenlane Dallas",
+      "operator": "Greenlane"
+    },
+    "note": "Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
+  },
+  "greenlane-greater-phoenix-az": {
+    "set": {
+      "name": "Greenlane Phoenix",
+      "operator": "Greenlane"
+    },
+    "note": "Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
+  },
+  "greenlane-houston-tx": {
+    "set": {
+      "name": "Greenlane Houston",
+      "operator": "Greenlane"
+    },
+    "note": "Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
+  },
+  "greenlane-las-vegas-nv": {
+    "set": {
+      "name": "Greenlane Las Vegas",
+      "operator": "Greenlane"
+    },
+    "note": "Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
+  },
+  "greenlane-long-beach-ca": {
+    "set": {
+      "name": "Greenlane Long Beach",
+      "operator": "Greenlane"
+    },
+    "note": "Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
+  },
+  "greenlane-palm-springs-ca-greenlane-center": {
+    "set": {
+      "name": "Greenlane Palm Springs",
+      "operator": "Greenlane"
+    },
+    "note": "Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
+  },
+  "mn8-energy-gateway-to-hunts-point-fdc-bronx": {
+    "set": {
+      "lat": 40.81,
+      "lng": -73.88,
+      "coordsFrom": "city",
+      "name": "MN8 Energy Hunts Point",
+      "operator": "MN8 Energy"
+    },
+    "note": "Decision, Nov 29 2026: the Bronx is a borough, not a census place, so the point is the Hunts Point peninsula to two decimals, marked approximate. Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
+  },
+  "port-authority-of-new-york-and-new-jersey-port-newark-electric-truck-charging-station": {
+    "set": {
+      "name": "Port Newark truck charging",
+      "operator": "Port Authority of NY and NJ",
+      "accessNote": "The chargers will be available for use from 6 p.m. to 5 a.m. daily initially ... Hours will be expanded to around-the-clock availability in late 2025. Charging cost is $0.45/kilowatt per hour plus tax."
+    },
+    "note": "Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is. Decision, Nov 29 2026: the access note held the researcher's own words around the source's; the hub page quotes it, so it keeps only the source's words."
+  },
+  "portland-general-electric-and-daimler-truck-north-america-electric-island": {
+    "set": {
+      "name": "Electric Island",
+      "operator": "PGE and Daimler Truck",
+      "accessNote": "will be open to public for all levels of EV charging … a majority of which are available for public use"
+    },
+    "note": "Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is. Decision, Nov 29 2026: the access note held the researcher's own words around the source's; the hub page quotes it, so it keeps only the source's words."
+  },
+  "prologis-mobility-prologis-vernon-hub-vernon-public-charging-hub": {
+    "set": {
+      "name": "Prologis Vernon Hub",
+      "operator": "Prologis"
+    },
+    "note": "Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
+  },
+  "skycharger-ehub-national-city-tidelands-avenue-electric-truck-hub": {
+    "set": {
+      "name": "Skycharger National City",
+      "operator": "Skycharger",
+      "accessNote": "Support small fleets and independent truckers"
+    },
+    "note": "Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is. Decision, Nov 29 2026: the access note held the researcher's own words around the source's; the hub page quotes it, so it keeps only the source's words."
+  },
+  "terawatt-infrastructure-commerce": {
+    "set": {
+      "name": "Terawatt Commerce",
+      "operator": "Terawatt"
+    },
+    "note": "Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
+  },
+  "terawatt-infrastructure-lordsburg-charging-center-i-10-electric-corridor": {
+    "set": {
+      "name": "Terawatt Lordsburg",
+      "operator": "Terawatt"
+    },
+    "note": "Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
+  },
+  "terawatt-infrastructure-rancho-dominguez": {
+    "set": {
+      "lat": 33.9,
+      "lng": -118.27,
+      "coordsFrom": "city",
+      "name": "Terawatt Rancho Dominguez",
+      "operator": "Terawatt"
+    },
+    "note": "Decision, Nov 29 2026: Terawatt publishes no address and Rancho Dominguez is not a census place, so the point is the center of West Rancho Dominguez, marked approximate. Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
+  },
+  "terawatt-infrastructure-rialto-inland-empire-hub": {
+    "set": {
+      "name": "Terawatt Rialto",
+      "operator": "Terawatt"
+    },
+    "note": "Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
+  },
+  "terawatt-infrastructure-vado-charging-center-i-10-electric-corridor": {
+    "set": {
+      "name": "Terawatt Vado",
+      "operator": "Terawatt"
+    },
+    "note": "Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
+  },
+  "tesla-bloomington-ca-megacharger": {
+    "set": {
+      "name": "Tesla Megacharger, Bloomington",
+      "operator": "Tesla"
+    },
+    "note": "Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
+  },
+  "tesla-conley-ga-megacharger": {
+    "set": {
+      "name": "Tesla Megacharger, Conley",
+      "operator": "Tesla"
+    },
+    "note": "Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
+  },
+  "tesla-flying-j-1071-tulare": {
+    "set": {
+      "name": "Tesla Megacharger at Flying J, Tulare",
+      "operator": "Tesla"
+    },
+    "note": "Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
+  },
+  "tesla-flying-j-553-fort-stockton": {
+    "set": {
+      "name": "Tesla Megacharger, Fort Stockton",
+      "operator": "Tesla"
+    },
+    "note": "Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
+  },
+  "tesla-hodgkins-il-megacharger": {
+    "set": {
+      "name": "Tesla Megacharger, Hodgkins",
+      "operator": "Tesla"
+    },
+    "note": "Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
+  },
+  "tesla-mesquite-tx-megacharger": {
+    "set": {
+      "name": "Tesla Megacharger, Mesquite",
+      "operator": "Tesla"
+    },
+    "note": "Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
+  },
+  "tesla-pilot-1390-ellabell": {
+    "set": {
+      "name": "Tesla Megacharger at Pilot, Ellabell",
+      "operator": "Tesla"
+    },
+    "note": "Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
+  },
+  "tesla-pilot-341-north-las-vegas": {
+    "set": {
+      "name": "Tesla Megacharger, North Las Vegas",
+      "operator": "Tesla"
+    },
+    "note": "Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
+  },
+  "tesla-vernon-ca-megacharger": {
+    "set": {
+      "name": "Tesla Megacharger, Vernon",
+      "operator": "Tesla"
+    },
+    "note": "Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
+  },
+  "toms-truck-center-charging-corridor-santa-ana": {
+    "set": {
+      "name": "Tom's Truck Center, Santa Ana",
+      "operator": "Tom's Truck Center",
+      "accessNote": "Fleet customers only (RFID account required) … Mon–Fri 7am–5pm, Sat 8am–1pm"
+    },
+    "note": "Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is. Decision, Nov 29 2026: the access note held the researcher's own words around the source's; the hub page quotes it, so it keeps only the source's words."
+  },
+  "toms-truck-center-charging-corridor-santa-fe-springs": {
+    "set": {
+      "name": "Tom's Truck Center, Santa Fe Springs",
+      "operator": "Tom's Truck Center",
+      "accessNote": "Fleet customers only (RFID account required) … Mon–Fri 7am–5pm, Sat 8am–1pm"
+    },
+    "note": "Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is. Decision, Nov 29 2026: the access note held the researcher's own words around the source's; the hub page quotes it, so it keeps only the source's words."
+  },
+  "trellis-properties-trellis-fife-charging-commons": {
+    "set": {
+      "name": "Trellis Fife Charging Commons",
+      "operator": "Trellis",
+      "accessNote": "Pull in, plug in, tap to pay. No membership required."
+    },
+    "note": "Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is. Decision, Nov 29 2026: the access note held the researcher's own words around the source's; the hub page quotes it, so it keeps only the source's words."
+  },
+  "truck-net-llc-truck-net-truck-stop-otay-mesa-public-dc-fast-chargers-san-diego": {
+    "set": {
+      "name": "Truck Net, Otay Mesa",
+      "operator": "Truck Net"
+    },
+    "note": "Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
+  },
+  "wattev-baker": {
+    "set": {
+      "name": "WattEV Baker",
+      "operator": "WattEV"
+    },
+    "note": "Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
+  },
+  "wattev-bakersfield": {
+    "set": {
+      "access": "any-truck",
+      "accessNote": "Access 24/7 … Charge without a contract at your convenience. Simply use your credit card at one of our public-facing sites.",
+      "name": "WattEV Bakersfield",
+      "operator": "WattEV"
+    },
+    "note": "Decision, Nov 29 2026: WattEV's card for this site says \"Access 24/7\" where its Gardena, Vernon and Oxnard cards say \"Reservation Only\", and WattEV says its public-facing sites take walk-up card payment. No WattEV page names this site as public-facing, so this is a reading of the access field, not a quote about the site. Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
+  },
+  "wattev-blythe": {
+    "set": {
+      "name": "WattEV Blythe",
+      "operator": "WattEV",
+      "chargers": [
+        {
+          "count": 30,
+          "connector": "CCS",
+          "kw": null
+        },
+        {
+          "count": 6,
+          "connector": "MCS",
+          "kw": null
+        }
+      ]
+    },
+    "note": "Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is. | Decision, Nov 29 2026: chargers are the planned full build from WattEV's Jan 26, 2024 release (\"30 CCS chargers ... six MCS chargers\"), already among the record's sources."
+  },
+  "wattev-fresno": {
+    "set": {
+      "name": "WattEV Fresno",
+      "operator": "WattEV"
+    },
+    "note": "Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
+  },
+  "wattev-gardena": {
+    "set": {
+      "name": "WattEV Gardena",
+      "operator": "WattEV"
+    },
+    "note": "Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
+  },
+  "wattev-gustine": {
+    "set": {
+      "name": "WattEV Gustine",
+      "operator": "WattEV"
+    },
+    "note": "Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
+  },
+  "wattev-otay-mesa": {
+    "set": {
+      "name": "WattEV Otay Mesa",
+      "operator": "WattEV"
+    },
+    "note": "Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
+  },
+  "wattev-oxnard": {
+    "set": {
+      "name": "WattEV Oxnard",
+      "operator": "WattEV"
+    },
+    "note": "Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
+  },
+  "wattev-perris": {
+    "set": {
+      "name": "WattEV Perris",
+      "operator": "WattEV"
+    },
+    "note": "Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
+  },
+  "wattev-port-of-long-beach": {
+    "set": {
+      "access": "any-truck",
+      "accessNote": "Access 24/7 … Charge without a contract at your convenience. Simply use your credit card at one of our public-facing sites.",
+      "name": "WattEV Port of Long Beach",
+      "operator": "WattEV"
+    },
+    "note": "Decision, Nov 29 2026: WattEV's card for this site says \"Access 24/7\" where its Gardena, Vernon and Oxnard cards say \"Reservation Only\", and WattEV says its public-facing sites take walk-up card payment. No WattEV page names this site as public-facing, so this is a reading of the access field, not a quote about the site. Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
+  },
+  "wattev-port-of-oakland": {
+    "set": {
+      "name": "WattEV Port of Oakland",
+      "operator": "WattEV"
+    },
+    "note": "Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
+  },
+  "wattev-sacramento": {
+    "set": {
+      "name": "WattEV Sacramento",
+      "operator": "WattEV"
+    },
+    "note": "Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
+  },
+  "wattev-salem": {
+    "set": {
+      "name": "WattEV Salem",
+      "operator": "WattEV"
+    },
+    "note": "Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
+  },
+  "wattev-san-bernardino": {
+    "set": {
+      "access": "any-truck",
+      "accessNote": "Access 24/7 … Charge without a contract at your convenience. Simply use your credit card at one of our public-facing sites.",
+      "name": "WattEV San Bernardino",
+      "operator": "WattEV"
+    },
+    "note": "Decision, Nov 29 2026: WattEV's card for this site says \"Access 24/7\" where its Gardena, Vernon and Oxnard cards say \"Reservation Only\", and WattEV says its public-facing sites take walk-up card payment. No WattEV page names this site as public-facing, so this is a reading of the access field, not a quote about the site. Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
+  },
+  "wattev-stockton": {
+    "set": {
+      "name": "WattEV Stockton",
+      "operator": "WattEV"
+    },
+    "note": "Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
+  },
+  "wattev-taft": {
+    "set": {
+      "name": "WattEV Taft",
+      "operator": "WattEV"
+    },
+    "note": "Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
+  },
+  "wattev-vernon": {
+    "set": {
+      "name": "WattEV Vernon",
+      "operator": "WattEV"
+    },
+    "note": "Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
+  },
+  "zeem-solutions-zeem-long-beach-terminal-island": {
+    "set": {
+      "name": "Zeem Long Beach, Terminal Island",
+      "operator": "Zeem"
+    },
+    "note": "Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
+  },
+  "zeem-solutions-zeem-los-angeles-lax-aviation-blvd-yard-inglewood": {
+    "set": {
+      "chargers": [
+        {
+          "count": 52,
+          "connector": null,
+          "kw": null
+        }
+      ],
+      "name": "Zeem LAX, Aviation Blvd",
+      "operator": "Zeem"
+    },
+    "note": "Decision, Nov 29 2026: the list counts fast chargers. Zeem's Level 2 ports stay in the record's notes and out of the charger count. Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
+  },
+  "zeem-solutions-zeem-los-angeles-lax-isis-ave-yard-inglewood": {
+    "set": {
+      "chargers": [
+        {
+          "count": 26,
+          "connector": null,
+          "kw": null
+        }
+      ],
+      "name": "Zeem LAX, Isis Ave",
+      "operator": "Zeem"
+    },
+    "note": "Decision, Nov 29 2026: the list counts fast chargers. Zeem's Level 2 ports stay in the record's notes and out of the charger count. Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
+  },
+  "zeem-solutions-zeem-seatac": {
+    "set": {
+      "name": "Zeem SeaTac",
+      "operator": "Zeem"
+    },
+    "note": "Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
+  }
+}

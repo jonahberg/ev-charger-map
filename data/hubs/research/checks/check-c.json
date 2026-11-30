@@ -1,0 +1,1228 @@
+[
+  {
+    "file": "c-rest-of-country.json",
+    "index": 0,
+    "operator": "bp pulse",
+    "name": "TA Ontario truck charging station",
+    "city": "Ontario",
+    "state": "CA",
+    "decision": "keep",
+    "reason": "Open per dated press (HDT Nov 24 2026; Not a Tesla App Mar 9 2026, citing bp pulse), nothing later contradicts. No bp pulse/TA opening page found, so reported. MCS bays Semi-only for now.",
+    "status": "open",
+    "access": "any-truck",
+    "accessWords": "one of the nation’s first publicly accessible medium-and heavy-duty (MHD) truck charging stations (bp pulse, 2024); press citing bp pulse: four 400 kW CCS pull-through bays \"designed to service other electric heavy-duty trucks\"",
+    "confidence": "reported",
+    "sourceChecks": [
+      {
+        "url": "https://www.bppulse.com/en-us/going-electric/travelcenters-of-america-to-build-publicly-accessible-truck-charging-station",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; quote present."
+      },
+      {
+        "url": "https://www.truckinginfo.com/articles/where-electric-trucks-can-charge-now",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; quote present."
+      },
+      {
+        "url": "https://www.notateslaapp.com/news/3758/first-tesla-semi-charging-station-opens-to-the-public",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; quote present."
+      },
+      {
+        "url": "https://evinfo.net/2026/01/one-of-nations-first-publicly-accessible-ev-truck-charging-stations-opening-soon-in-ca/",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; quote present."
+      },
+      {
+        "url": "https://www.ta-petro.com/location/ca/ta-ontario/",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; quote present."
+      }
+    ],
+    "addedSources": [],
+    "corrections": {},
+    "correctionWords": null,
+    "coords": "none",
+    "federalIds": [],
+    "federalNote": "None. Searched street 'Guasti' in Ontario, a 1.5 km radius around Guasti Rd/Milliken Ave (nearest: Tesla Supercharger 391767, 641 m, light-duty), and BP_PULSE/TA names statewide. bp pulse's other TA truck stops are listed (448296 Livingston, 450976 Redding, 452318 Corning, 472094 Santa Nella) but Ontario is not."
+  },
+  {
+    "file": "c-rest-of-country.json",
+    "index": 1,
+    "operator": "Portland General Electric and Daimler Truck North America",
+    "name": "Electric Island",
+    "city": "Portland",
+    "state": "OR",
+    "decision": "keep",
+    "reason": "Operator release says it opened in 2021; DTNA said in Nov 2023 it uses the site; federal record 302789 shows a public DC charger at the address, confirmed 2026-11-28. Nothing since 2023 from the operators, so reported; the eight-charger count is unconfirmed.",
+    "status": "open",
+    "access": "any-truck",
+    "accessWords": "will be open to public for all levels of EV charging (PGE, 2021)",
+    "confidence": "reported",
+    "sourceChecks": [
+      {
+        "url": "https://portlandgeneral.com/news/2021-04-21-daimler-portland-general-electric-open-electric-charging-site",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; quote present."
+      },
+      {
+        "url": "https://portlandgeneral.com/news/2020-12-01-daimler-trucks-north-america-portland-general-electric-announce",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; quote present."
+      },
+      {
+        "url": "https://portlandtribune.com/2021/04/22/daimler-trucks-and-pge-open-fast-ev-charging-on-swan-island/",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; quote present."
+      },
+      {
+        "url": "https://www.truckinginfo.com/news/megawatt-ev-charging-system-tested-at-electric-island",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; quote present."
+      },
+      {
+        "url": "https://northamerica.daimlertruck.com/news-stories/2023/daimler-truck-north-america-logistics-network-starts-operating-electric-vehicles-in-the-pacific-northwest",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; quote present."
+      }
+    ],
+    "addedSources": [
+      {
+        "url": "data/seed/stations.json.gz",
+        "publisher": "U.S. DOE Alternative Fuels Data Center (local snapshot dated 2026-11-27), station id 302789",
+        "kind": "government",
+        "published": "2026-11-27",
+        "read": "2026-11-28",
+        "supports": "a public DC charger is operating at 4717 N Lagoon Ave in 2026",
+        "quote": "DTNA E ISLAND PL | 4717 North Lagoon Avenue | Portland OR | ChargePoint Network | status E | public | CCS 200 kW x1, NACS 200 kW x1 | 24 hours daily | opened 2023-07-19 | confirmed 2026-11-28"
+      }
+    ],
+    "corrections": {
+      "chargers": [
+        {
+          "count": 1,
+          "connector": "CCS",
+          "kw": 200
+        }
+      ],
+      "lat": 45.55729,
+      "lng": -122.70322,
+      "coordsFrom": "federal station locator id 302789"
+    },
+    "correctionWords": "The only charger any source shows today is federal id 302789 (one public unit, CCS + NACS, 200 kW, 24 hours). The eight stations are from the April 2021 release and no later source repeats them; if the orchestrator keeps 8, label it as the 2021 count.",
+    "coords": "none",
+    "federalIds": [
+      302789
+    ],
+    "federalNote": "Street match '4717 North Lagoon Avenue': 302789 only. No other record at the address; other PGE-named records in Portland are elsewhere (e.g. 260399 NE Airport Way)."
+  },
+  {
+    "file": "c-rest-of-country.json",
+    "index": 2,
+    "operator": "EV Edison",
+    "name": "Kearny Point Fleet Charging Hub",
+    "city": "Kearny",
+    "state": "NJ",
+    "decision": "keep",
+    "reason": "Operator page live (open 24/7, walk-up public, fleet accounts); 2025 opening release; federal record matches.",
+    "status": "open",
+    "access": "any-truck",
+    "accessWords": "No membership or contract needed. Open the EV Edison app, select a stall, and pay",
+    "confidence": "confirmed",
+    "sourceChecks": [
+      {
+        "url": "https://ev-edison.com/solutions/kearny-hub",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "JavaScript page; read in a browser. All quoted text present (the heading is split over two lines)."
+      },
+      {
+        "url": "https://markets.financialcontent.com/stocks/article/bizwire-2025-6-24-ev-edison-inaugurates-largest-multi-class-ev-charging-hub-on-the-east-coast",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; quote present."
+      },
+      {
+        "url": "https://developer.nlr.gov/api/alt-fuel-stations/v1.json?fuel_type=ELEC&maximum_vehicle_class=HD&status=all&access=all&limit=all",
+        "loaded": false,
+        "quoteFound": false,
+        "note": "URL returns 403 API_KEY_MISSING. Fields checked against snapshot id 450926 instead: name, street, CCS, 30 ports, HD and open date all match."
+      }
+    ],
+    "addedSources": [
+      {
+        "url": "data/seed/stations.json.gz",
+        "publisher": "U.S. DOE Alternative Fuels Data Center (local snapshot dated 2026-11-27), station id 450926",
+        "kind": "government",
+        "published": "2026-11-27",
+        "read": "2026-11-28",
+        "supports": "connector, port count, HD class, hours, open date",
+        "quote": "EV Edison Charging Hub | 78 John Miller Way | Kearny NJ | public | HD | CCS 180 kW x30 | 24 hours daily | opened 2025-06-24 | confirmed 2026-04-14"
+      }
+    ],
+    "corrections": {
+      "lat": 40.72448,
+      "lng": -74.10953,
+      "coordsFrom": "federal station locator id 450926"
+    },
+    "correctionWords": "Federal id 450926 places the hub at 40.72448, -74.10953.",
+    "coords": "none",
+    "federalIds": [
+      450926
+    ],
+    "federalNote": "Street match 78 John Miller Way: 450926 (30 CCS, 180 kW, HD, public). Other Kearny records are Tesla/Electrify America car sites on Harrison and Passaic Ave."
+  },
+  {
+    "file": "c-rest-of-country.json",
+    "index": 3,
+    "operator": "Port Authority of New York and New Jersey",
+    "name": "Port Newark electric truck charging station",
+    "city": "Newark",
+    "state": "NJ",
+    "decision": "keep",
+    "reason": "Operator release dated July 6 2025 announces opening; federal records show four public units, 24 hours, confirmed 2026-11-28.",
+    "status": "open",
+    "access": "any-truck",
+    "accessWords": "Drivers are able to give their trucks an opportunity to charge at the station, topping off their vehicles before returning to their primary charging location. ... Charging cost is $0.45/kilowatt per hour plus tax.",
+    "confidence": "confirmed",
+    "sourceChecks": [
+      {
+        "url": "https://www.panynj.gov/port-authority/en/press-room/press-release-archives/2025-press-releases/port-authority-opens-electric-truck-charging-station-at-port-new.html",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Needs a browser (curl gets a shell page). Dated July 6, 2025; quotes present."
+      }
+    ],
+    "addedSources": [
+      {
+        "url": "data/seed/stations.json.gz",
+        "publisher": "U.S. DOE Alternative Fuels Data Center (local snapshot dated 2026-11-27), station id 450178, 450179, 450180, 450181",
+        "kind": "government",
+        "published": "2026-11-27",
+        "read": "2026-11-28",
+        "supports": "street address, connector, current hours, still operating",
+        "quote": "PANYNJ PN WC TRUCK 1-4 | 272 Marlin Street | Newark NJ | ChargePoint Network | status E | public | each CCS 175 kW + CHAdeMO 100 kW | 24 hours daily | opened 2026-01-28 | confirmed 2026-11-28"
+      }
+    ],
+    "corrections": {
+      "street": "272 Marlin Street (truck welcome center, Marlin and Kellogg streets)",
+      "chargers": [
+        {
+          "count": 4,
+          "connector": "CCS",
+          "kw": 350
+        }
+      ],
+      "accessNote": "Opportunity top-off for drayage trucks; $0.45/kWh plus tax. Opened with 6 p.m.-5 a.m. hours; the federal locator now lists 24 hours daily.",
+      "lat": 40.70118,
+      "lng": -74.1462,
+      "coordsFrom": "federal station locator ids 450178-450181 (mean)"
+    },
+    "correctionWords": "Federal ids 450178-450181: '272 Marlin Street', 'CCS' (plus CHAdeMO), '24 hours daily'. The release says four 350 kW chargers; the federal records list 175 kW per CCS port, so kW is left at the operator's 350 with this note.",
+    "coords": "none",
+    "federalIds": [
+      450178,
+      450179,
+      450180,
+      450181
+    ],
+    "federalNote": "Name/street search in Newark: four 'PANYNJ PN WC TRUCK' records at 272 Marlin St, one per charger."
+  },
+  {
+    "file": "c-rest-of-country.json",
+    "index": 4,
+    "operator": "Miller EV Solutions (Miller Electric Company)",
+    "name": "Electric Vehicle Innovation Design Center (EVIDC)",
+    "city": "Jacksonville",
+    "state": "FL",
+    "decision": "drop",
+    "reason": "Demonstration and training centre on Miller's campus; operator never says outside fleets' trucks may charge at the four heavy-duty stalls; only release is from Nov 2023.",
+    "status": "open",
+    "access": "unknown",
+    "accessWords": "the EVIDC is a public facility designed to provide an immersive experience for EV users",
+    "confidence": "confirmed",
+    "sourceChecks": [
+      {
+        "url": "https://millerev.com/evidc",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; quote present."
+      },
+      {
+        "url": "https://millerev.com/resources/inergency-miller-ev-solutions-and-cbre-announce-electric-vehicle-innovation-design-center-grand-opening",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; quote present."
+      }
+    ],
+    "addedSources": [
+      {
+        "url": "data/seed/stations.json.gz",
+        "publisher": "U.S. DOE Alternative Fuels Data Center (local snapshot dated 2026-11-27), station id 460095, 329761",
+        "kind": "government",
+        "published": "2026-11-27",
+        "read": "2026-11-28",
+        "supports": "chargers on Miller's campus are public and operating; no vehicle class stated",
+        "quote": "460095 Miller EVIDC | 6811 Southpoint Pkwy | ChargeLab | public | 8 DC ports 60-180 kW CCS/NACS | class not stated | confirmed 2026-11-27; 329761 Miller Electric Company | 6805 Southpoint Parkway | eVgo | public | 2 x 350 kW CCS"
+      }
+    ],
+    "corrections": {
+      "street": "6805 Southpoint Parkway"
+    },
+    "correctionWords": "Operator release: \"Miller EV Solutions, 6805 Southpoint Pkwy, Jacksonville, FL 32216\".",
+    "coords": "none",
+    "federalIds": [
+      460095,
+      329761
+    ],
+    "federalNote": "Name search 'Miller' in Jacksonville: 460095 and 329761 on the campus, both public, neither classed MD or HD. No MD/HD record anywhere in Jacksonville."
+  },
+  {
+    "file": "c-rest-of-country.json",
+    "index": 5,
+    "operator": "Mitra EV",
+    "name": "Mitra EV shared fleet charging hub at Sierra Pacific",
+    "city": "Rancho Cordova",
+    "state": "CA",
+    "decision": "drop",
+    "reason": "Not shown to serve medium or heavy trucks: Mitra names no vehicle class, the hosts are HVAC/solar contractors charging their \"install trucks\", and no charger count or power is published.",
+    "status": "open",
+    "access": "reservation",
+    "accessWords": "serving multiple fleet operators with reservation-based access",
+    "confidence": "confirmed",
+    "sourceChecks": [
+      {
+        "url": "https://www.prnewswire.com/news-releases/mitra-ev-launches-nations-first-network-of-shared-fast-charging-hubs-for-small-urban-fleets-302440153.html",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; quote present."
+      },
+      {
+        "url": "https://www.mitra-ev.com/sacramento-case-study",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; quote present."
+      },
+      {
+        "url": "https://kfbk.iheart.com/content/2025-05-15-rancho-cordova-is-now-home-to-first-in-the-nation-ev-charging-hub",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; quote present."
+      }
+    ],
+    "addedSources": [],
+    "corrections": {},
+    "correctionWords": null,
+    "coords": "none",
+    "federalIds": [],
+    "federalNote": "None at 2576 Mercantile Dr. Near miss: 371466 at 2550 Mercantile Dr (EV Connect, 2 x 200 kW CCS, public, temporarily unavailable, opened 2024-11-16, before the May 2025 ribbon-cutting); nothing ties it to Mitra."
+  },
+  {
+    "file": "c-rest-of-country.json",
+    "index": 6,
+    "operator": "Mitra EV",
+    "name": "Mitra EV shared fleet charging hub at Aztec Solar",
+    "city": "Rancho Cordova",
+    "state": "CA",
+    "decision": "drop",
+    "reason": "Not shown to serve medium or heavy trucks: Mitra names no vehicle class, the hosts are HVAC/solar contractors charging their \"install trucks\", and no charger count or power is published. Mitra's case study describes one shared hub, so this second address may only be a host depot.",
+    "status": "open",
+    "access": "reservation",
+    "accessWords": "serving multiple fleet operators with reservation-based access",
+    "confidence": "confirmed",
+    "sourceChecks": [
+      {
+        "url": "https://www.prnewswire.com/news-releases/mitra-ev-launches-nations-first-network-of-shared-fast-charging-hubs-for-small-urban-fleets-302440153.html",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; quote present."
+      },
+      {
+        "url": "https://www.mitra-ev.com/sacramento-case-study",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; quote present."
+      }
+    ],
+    "addedSources": [],
+    "corrections": {},
+    "correctionWords": null,
+    "coords": "none",
+    "federalIds": [],
+    "federalNote": "None at 11370 Trade Center Dr or under Mitra/Aztec names; no MD/HD record in Rancho Cordova."
+  },
+  {
+    "file": "c-rest-of-country.json",
+    "index": 7,
+    "operator": "Trellis Properties",
+    "name": "Trellis Fife Charging Commons",
+    "city": "Fife",
+    "state": "WA",
+    "decision": "keep",
+    "reason": "Developer's own pages name the site and a projected Q1 2027 opening; a valid announced hub. The developer says the date is \"subject to permitting, construction, and utility interconnection\"; I found no press or permit record.",
+    "status": "announced",
+    "access": "any-truck",
+    "accessWords": "Pull in, plug in, tap to pay. No membership required.",
+    "confidence": "confirmed",
+    "sourceChecks": [
+      {
+        "url": "https://www.fifecharging.com/",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; quote present."
+      },
+      {
+        "url": "https://www.fifecharging.com/truck-charging.html",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; quote present."
+      }
+    ],
+    "addedSources": [],
+    "corrections": {},
+    "correctionWords": null,
+    "coords": "none",
+    "federalIds": [],
+    "federalNote": "None at 7801 26th St E. The only Fife DC record is 361045 Tahoma Market, 6006 Pacific Hwy E (EVCS car chargers)."
+  },
+  {
+    "file": "c-rest-of-country.json",
+    "index": 8,
+    "operator": "Duke Energy and Electrada",
+    "name": "Duke Energy + Electrada Fleet Mobility Microgrid",
+    "city": "Mount Holly",
+    "state": "NC",
+    "decision": "drop",
+    "reason": "Research and demonstration depot; Duke never says outside fleets may charge (press: \"used by Duke Energy fleet customers\"). Only evidence is the Nov 21 2024 release, over two years old with nothing since; no federal record.",
+    "status": "open",
+    "access": "account",
+    "accessWords": "an active charging site for light-, medium- and heavy-duty electric fleet vehicles",
+    "confidence": "confirmed",
+    "sourceChecks": [
+      {
+        "url": "https://news.duke-energy.com/releases/duke-energys-first-of-its-kind-microgrid-solution-offers-carbon-free-charging-option-for-commercial-vehicle-fleets",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; quote present."
+      },
+      {
+        "url": "https://kempower.com/america/stories/electrada-fleet-microgrid-site/",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; quote present."
+      },
+      {
+        "url": "https://www.fleetowner.com/emissions-efficiency/article/55250396/duke-energy-and-electradas-new-ev-depot-offers-multiple-fleet-charging-solutions",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; quote present."
+      }
+    ],
+    "addedSources": [],
+    "corrections": {},
+    "correctionWords": null,
+    "coords": "none",
+    "federalIds": [],
+    "federalNote": "None in Mount Holly or under Duke/Electrada/microgrid names in NC."
+  },
+  {
+    "file": "c-rest-of-country.json",
+    "index": 9,
+    "operator": "Gage Zero",
+    "name": "AllianceTexas EV fleet charging hub",
+    "city": "Fort Worth",
+    "state": "TX",
+    "decision": "drop",
+    "reason": "Only the April 2024 announcement. Gage Zero sold its projects (Texas included) to EV Realty in March 2025, and EV Realty's project list does not name Fort Worth.",
+    "status": "announced",
+    "access": "any-truck",
+    "accessWords": "Texas' first public commercial EV charging facility, catering to trucks and last-mile fleets",
+    "confidence": "reported",
+    "sourceChecks": [
+      {
+        "url": "https://www.prnewswire.com/news-releases/gage-zero-and-hillwood-announce-plans-to-develop-states-first-ev-fleet-charging-hub-in-texas-302105420.html",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; quote present."
+      },
+      {
+        "url": "https://www.truckinginfo.com/news/gage-zero-announces-two-new-fleet-charging-hubs",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; quote present."
+      }
+    ],
+    "addedSources": [
+      {
+        "url": "https://www.fleetmaintenance.com/industry-news/article/55274503/ev-realty-ev-realty-acquires-gage-zeros-ev-charging-projects",
+        "publisher": "Fleet Maintenance",
+        "kind": "press",
+        "published": "2025-03-14",
+        "read": "2026-11-28",
+        "supports": "Gage Zero's projects (California, Illinois, Texas) sold to EV Realty",
+        "quote": "EV Realty acquiring some of Gage Zero's active development projects both in California and Illinois and Texas (read through a fetch tool; wording as returned)"
+      },
+      {
+        "url": "https://evrealtyus.com/",
+        "publisher": "EV Realty",
+        "kind": "operator-page",
+        "published": null,
+        "read": "2026-11-28",
+        "supports": "buyer's current project list has no Fort Worth or Fontana site",
+        "quote": "project links: /projects/livermore-ca/, /projects/san-bernardino-ca/, /projects/stockton-ca/, /projects/torrance-ca/ (plus /projects/ontario-ca/ on /find-charging/)"
+      }
+    ],
+    "corrections": {
+      "operator": "EV Realty (bought Gage Zero's assets, March 2025); site absent from its project list"
+    },
+    "correctionWords": "Fleet Maintenance, Mar 14 2025: EV Realty acquired Gage Zero's development projects in California, Illinois and Texas.",
+    "coords": "none",
+    "federalIds": [],
+    "federalNote": "None under Gage/Alliance/Hillwood names. Near miss: 372075 Pilot Travel Center 434, 2400 Alliance Gateway Fwy (eVgo car chargers, unrelated). No MD/HD record in Fort Worth except 259975 7Charge on McPherson Blvd."
+  },
+  {
+    "file": "c-rest-of-country.json",
+    "index": 10,
+    "operator": "Gage Zero",
+    "name": "Gage Zero Fontana fleet charging hub",
+    "city": "Fontana",
+    "state": "CA",
+    "decision": "drop",
+    "reason": "Press only (April 2024), no address. Gage Zero sold its California projects to EV Realty in March 2025, and EV Realty's project list does not name Fontana.",
+    "status": "announced",
+    "access": "account",
+    "accessWords": "allowing fleets to sign up as customers (HDT, 2024)",
+    "confidence": "reported",
+    "sourceChecks": [
+      {
+        "url": "https://www.truckinginfo.com/news/gage-zero-announces-two-new-fleet-charging-hubs",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; quote present."
+      }
+    ],
+    "addedSources": [
+      {
+        "url": "https://www.fleetmaintenance.com/industry-news/article/55274503/ev-realty-ev-realty-acquires-gage-zeros-ev-charging-projects",
+        "publisher": "Fleet Maintenance",
+        "kind": "press",
+        "published": "2025-03-14",
+        "read": "2026-11-28",
+        "supports": "Gage Zero's projects (California, Illinois, Texas) sold to EV Realty",
+        "quote": "EV Realty acquiring some of Gage Zero's active development projects both in California and Illinois and Texas (read through a fetch tool; wording as returned)"
+      },
+      {
+        "url": "https://evrealtyus.com/",
+        "publisher": "EV Realty",
+        "kind": "operator-page",
+        "published": null,
+        "read": "2026-11-28",
+        "supports": "buyer's current project list has no Fort Worth or Fontana site",
+        "quote": "project links: /projects/livermore-ca/, /projects/san-bernardino-ca/, /projects/stockton-ca/, /projects/torrance-ca/ (plus /projects/ontario-ca/ on /find-charging/)"
+      }
+    ],
+    "corrections": {
+      "operator": "EV Realty (bought Gage Zero's assets, March 2025); site absent from its project list"
+    },
+    "correctionWords": "Fleet Maintenance, Mar 14 2025: EV Realty acquired Gage Zero's California portfolio, including in-progress charging hub projects.",
+    "coords": "none",
+    "federalIds": [],
+    "federalNote": "None: no MD/HD record in Fontana and nothing under Gage/Kam-Way names."
+  },
+  {
+    "file": "c-rest-of-country.json",
+    "index": 11,
+    "operator": "MN8 Energy",
+    "name": "Gateway to Hunts Point",
+    "city": "Bronx",
+    "state": "NY",
+    "decision": "drop",
+    "reason": "Duplicate of b-shared-depots #31, which rests on MN8's own release. Keep that record.",
+    "status": "announced",
+    "access": "reservation",
+    "accessWords": "The facility will be accessible 24/7 and include advanced reservation systems, mobile app integration, and comprehensive customer support.",
+    "confidence": "confirmed",
+    "sourceChecks": [
+      {
+        "url": "https://www.ttnews.com/articles/nyc-freight-ev-charging-depot",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Quote present, but its 'break ground in 2026' is contradicted by MN8's own release (construction 2027, operations by 2029)."
+      },
+      {
+        "url": "https://chargedevs.com/newswire/mn8-energy-to-build-freight-ev-charging-hub-in-the-south-bronx/",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Quote present; page dated 2025-08-08, not 2025-08-07."
+      },
+      {
+        "url": "https://www.fhwa.dot.gov/environment/cfi/grant_recipients/cfi-awardees-project-description-table.pdf",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "PDF; text extracted and matches (line-wrapped)."
+      }
+    ],
+    "addedSources": [
+      {
+        "url": "https://mn8.com/mn8-energy-announces-groundbreaking-gateway-to-hunts-point-project-first-of-its-kind-freight-ev-charging-hub-and-workforce-development-center/",
+        "publisher": "MN8 Energy",
+        "kind": "operator-release",
+        "published": "2025-07-23",
+        "read": "2026-11-28",
+        "supports": "announced, access, charger plan, timeline",
+        "quote": "32 DCFC EV charging plugs ranging from 180 – 360 kW ... 10 Level 2 EV charging plugs ... The project is expected to begin construction in 2027, with operations planned to commence by 2029. The facility will be accessible 24/7 and include advanced reservation systems"
+      }
+    ],
+    "corrections": {
+      "access": "reservation",
+      "confidence": "confirmed",
+      "expected": "construction 2027; operations by 2029 (MN8)"
+    },
+    "correctionWords": "MN8: \"expected to begin construction in 2027, with operations planned to commence by 2029. The facility will be accessible 24/7 and include advanced reservation systems\".",
+    "coords": "none",
+    "federalIds": [],
+    "federalNote": "None for the depot. Near misses: 463467 Hunts Point Municipal Parking Field, 930 Faile St (EV Connect, 4 x 180 kW); 468267 298 Halleck St (EVOKE, 2 x 120 kW). Neither is MN8's depot."
+  },
+  {
+    "file": "c-rest-of-country.json",
+    "index": 12,
+    "operator": "Go-Station",
+    "name": "Savannah Port Fueling Center EV charging site",
+    "city": "Port Wentworth",
+    "state": "GA",
+    "decision": "drop",
+    "reason": "Car-grade site: three 150 kW units at a truck stop, the federal record classes it light-duty, the only truck use reported is one May 2024 demo, and the operator's 2022 release is a pre-construction notice.",
+    "status": "open",
+    "access": "any-truck",
+    "accessWords": "a new DC fast electric vehicle (EV) charging site for passenger cars and heavy-duty trucks (Go-Station, 2022, before construction)",
+    "confidence": "reported",
+    "sourceChecks": [
+      {
+        "url": "https://www.newswire.com/news/go-station-announces-a-new-electric-vehicle-car-and-heavy-duty-truck-21595366",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; quote present."
+      },
+      {
+        "url": "https://thecurrentga.org/2024/05/14/an-ev-semi-flexes-its-muscle-in-port-wentworth/",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; quote present."
+      }
+    ],
+    "addedSources": [
+      {
+        "url": "data/seed/stations.json.gz",
+        "publisher": "U.S. DOE Alternative Fuels Data Center (local snapshot dated 2026-11-27), station id 390422",
+        "kind": "government",
+        "published": "2026-11-27",
+        "read": "2026-11-28",
+        "supports": "site operating; vehicle class light-duty",
+        "quote": "Port Fuel Center | 5712 GA 21 | Port Wentworth GA | Non-Networked | public | LD | CCS 150 kW x7 + CHAdeMO 100 kW | 24 hours daily | opened 2024-09-25 | confirmed 2025-05-12"
+      }
+    ],
+    "corrections": {
+      "chargers": [
+        {
+          "count": 7,
+          "connector": "CCS",
+          "kw": 150
+        }
+      ]
+    },
+    "correctionWords": "Federal id 390422: 7 ports, CCS 150 kW (plus CHAdeMO), vehicle class LD. The press says three of the seven are placed for trucks.",
+    "coords": "none",
+    "federalIds": [
+      390422
+    ],
+    "federalNote": "Name match 'Port Fuel Center' at 5712 GA 21: 390422. Also 445747 Empire Plug and Go, 7308 GA-21 (RED_E, 2 x 240 kW), a different site."
+  },
+  {
+    "file": "c-rest-of-country.json",
+    "index": 13,
+    "operator": "San Diego Gas & Electric",
+    "name": "Truck Net Otay Mesa public DC fast chargers",
+    "city": "San Diego",
+    "state": "CA",
+    "decision": "drop",
+    "reason": "Duplicate of b-shared-depots #32, which cites SDG&E's own release. Keep that record, with the kW correction below applied to it.",
+    "status": "open",
+    "access": "any-truck",
+    "accessWords": "four public, direct current (DC) fast chargers ... to serve medium and heavy-duty vehicles (SDG&E)",
+    "confidence": "reported",
+    "sourceChecks": [
+      {
+        "url": "https://timesofsandiego.com/tech/2023/03/27/sdge-unveils-direct-current-chargers-near-otay-mesa-port-of-entry-truck-stop/",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Quote present. '250-kilowatt' conflicts with the federal records (40 to 62 kW per port); see corrections."
+      }
+    ],
+    "addedSources": [
+      {
+        "url": "https://www.sdgetoday.com/news/cas-first-public-dc-fast-chargers-electric-medium-and-heavy-duty-vehicles-truck-stop-open-0",
+        "publisher": "San Diego Gas & Electric",
+        "kind": "operator-release",
+        "published": "2023-03-27",
+        "read": "2026-11-28",
+        "supports": "host name, public use, charge time",
+        "quote": "Installed at Truck Net LLC, 8490 Avenida de la Fuente, near the U.S./Mexico border, the 250-kilowatt (kW) chargers can provide up to 250 miles per hour of charging for a passenger car. They can charge a typical medium-duty box truck from 20%-80% in about an hour"
+      },
+      {
+        "url": "data/seed/stations.json.gz",
+        "publisher": "U.S. DOE Alternative Fuels Data Center (local snapshot dated 2026-11-27), station id 250470, 250554, 250559, 250560",
+        "kind": "government",
+        "published": "2026-11-27",
+        "read": "2026-11-28",
+        "supports": "chargers operating in 2026 and their real power",
+        "quote": "TRUCK.NET #1-#4 | 8490 Avenida de la Fuente | ChargePoint Network | status E | public | #1 and #3: CCS 62 kW + CHAdeMO 63 kW; #2 and #4: CCS 40 kW + CHAdeMO 40 kW | 24 hours daily | opened 2023-01 | confirmed 2026-11-28"
+      }
+    ],
+    "corrections": {
+      "chargers": [
+        {
+          "count": 2,
+          "connector": "CCS",
+          "kw": 62
+        },
+        {
+          "count": 2,
+          "connector": "CCS",
+          "kw": 40
+        }
+      ],
+      "operator": "Truck Net LLC (host); chargers on ChargePoint; SDG&E built the grid connection",
+      "lat": 32.55875,
+      "lng": -116.9612,
+      "coordsFrom": "federal station locator ids 250470-250560"
+    },
+    "correctionWords": "The federal records show 40 to 62 kW per port. \"250\" is almost certainly ChargePoint's Express 250 model name (62.5 kW), not kW: SDG&E itself says a box truck takes \"about an hour\" for 20-80%, and the four chargers cost a $200,000 grant.",
+    "coords": "none",
+    "federalIds": [
+      250470,
+      250554,
+      250559,
+      250560
+    ],
+    "federalNote": "Street match 8490 Avenida de la Fuente: four ChargePoint records, one per charger."
+  },
+  {
+    "file": "c-rest-of-country.json",
+    "index": 14,
+    "operator": "DTE Energy",
+    "name": "Mobility Charging Hub",
+    "city": "Redford",
+    "state": "MI",
+    "decision": "drop",
+    "reason": "Only the June 2023 state announcement; no operator release, no later report, no charger plan, no federal record.",
+    "status": "announced",
+    "access": "unknown",
+    "accessWords": null,
+    "confidence": "reported",
+    "sourceChecks": [
+      {
+        "url": "https://www.michiganbusiness.org/press-releases/2023/06/daimler-dte/",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; quote present."
+      }
+    ],
+    "addedSources": [],
+    "corrections": {},
+    "correctionWords": null,
+    "coords": "none",
+    "federalIds": [],
+    "federalNote": "None. Redford has only 400247 Pat Milliken Ford (a car dealer); nothing under DTE/Daimler names in MI."
+  },
+  {
+    "file": "c-rest-of-country.json",
+    "index": 15,
+    "operator": "Nxu Inc.",
+    "name": "Nxu One charging site (Mesa field trial)",
+    "city": "Mesa",
+    "state": "AZ",
+    "decision": "drop",
+    "reason": "Closed: Nxu's charging stations at this address were auctioned Sept 23-25, 2025, and nxu.com is parked. It was also a CCS field trial for any vehicle, not a truck hub.",
+    "status": "open",
+    "access": "any-truck",
+    "accessWords": "EV users can charge their vehicles, of any make or model that supports CCS, 24 hours a day (2023)",
+    "confidence": "reported",
+    "sourceChecks": [
+      {
+        "url": "https://www.thetechoutlook.com/press-release/nxu-launches-revenue-generating-ev-charging-field-trials-in-celebration-of-national-drive-electric-week/",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; quote present."
+      },
+      {
+        "url": "https://svdisposition.com/auction-detail/770",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; auction of Nxu equipment at this address Sept 23-25, 2025 confirmed."
+      }
+    ],
+    "addedSources": [],
+    "corrections": {
+      "status": "closed (no schema value; status 'open' here is as last reported)"
+    },
+    "correctionWords": "Auction page: \"Nxu Energy #3 Online Auction ... Auction Dates: Sep 23–25, 2025 ... Address: 1828 North Higley Road, Mesa, AZ, 85205 ... (3) NXU Energy ... 400 kW Charging Stations\".",
+    "coords": "none",
+    "federalIds": [],
+    "federalNote": "None at Higley Rd in Mesa or under Nxu names; no MD/HD record in Mesa."
+  },
+  {
+    "file": "c-rest-of-country.json",
+    "index": 16,
+    "operator": "Tom's Truck Center",
+    "name": "Tom's Truck Center Charging Corridor (Santa Ana)",
+    "city": "Santa Ana",
+    "state": "CA",
+    "decision": "keep",
+    "reason": "Dealer's own page lists the site 'Now Live' as a charging-as-a-service depot for fleets with an RFID account. This meets the dealer rule.",
+    "status": "open",
+    "access": "account",
+    "accessWords": "Fleet customers only (RFID account required)",
+    "confidence": "confirmed",
+    "sourceChecks": [
+      {
+        "url": "https://developer.nlr.gov/api/alt-fuel-stations/v1.json?fuel_type=ELEC&maximum_vehicle_class=HD&status=all&access=all&limit=all",
+        "loaded": false,
+        "quoteFound": false,
+        "note": "URL returns 403 API_KEY_MISSING. Snapshot id 429833 matches the quoted fields (hours text, private, HD, 12 CCS, opened 2025-07-01)."
+      }
+    ],
+    "addedSources": [
+      {
+        "url": "https://www.ttruck.com/on-site-charging/",
+        "publisher": "Tom's Truck Center",
+        "kind": "operator-page",
+        "published": null,
+        "read": "2026-11-28",
+        "supports": "status live, multi-fleet charging-as-a-service by RFID account, hours, 150 kW, pull-through",
+        "quote": "Santa Ana: 909 North Grand Ave, Santa Ana, CA 92701 – \"Now Live\" ... \"Fleet customers only (RFID account required)\" ... \"Mon–Fri 7am–5pm, Sat 8am–1pm\" ... \"DC fast charging: 14 CCS ports, 2 Chadmo ports, up to 150 kW\" ... \"Pull-through, trailer friendly, no height restrictions\" (site blocks curl and headless browsers; read through a fetch tool, so the wording is as that tool returned it)"
+      },
+      {
+        "url": "data/seed/stations.json.gz",
+        "publisher": "U.S. DOE Alternative Fuels Data Center (local snapshot dated 2026-11-27), station id 429833",
+        "kind": "government",
+        "published": "2026-11-27",
+        "read": "2026-11-28",
+        "supports": "port count, kW, private fleet access, hours",
+        "quote": "Tom's Truck Center Charging Corridor | 909 N Grand Ave | EV Connect | private | HD | CCS 150 kW x12 | car dealer | confirmed 2026-08-11"
+      }
+    ],
+    "corrections": {
+      "confidence": "confirmed",
+      "chargers": [
+        {
+          "count": 12,
+          "connector": "CCS",
+          "kw": 150
+        }
+      ],
+      "pullThrough": true,
+      "trailerNote": "Pull-through, trailer friendly, no height restrictions",
+      "lat": 33.7531,
+      "lng": -117.8511,
+      "coordsFrom": "federal station locator id 429833"
+    },
+    "correctionWords": "Tom's: \"up to 150 kW\" and \"Pull-through, trailer friendly, no height restrictions\". Federal 429833: maxKw 150, 12 CCS. Tom's page gives one shared spec (14 CCS, 2 CHAdeMO) for both sites, so the per-site count comes from the federal record.",
+    "coords": "none",
+    "federalIds": [
+      429833
+    ],
+    "federalNote": "Street match 909 N Grand Ave: 429833."
+  },
+  {
+    "file": "c-rest-of-country.json",
+    "index": 17,
+    "operator": "Tom's Truck Center",
+    "name": "Tom's Truck Center Charging Corridor (Santa Fe Springs)",
+    "city": "Santa Fe Springs",
+    "state": "CA",
+    "decision": "keep",
+    "reason": "Dealer's own page lists the site 'Now Live' as a charging-as-a-service depot for fleets with an RFID account. This meets the dealer rule.",
+    "status": "open",
+    "access": "account",
+    "accessWords": "Fleet customers only (RFID account required)",
+    "confidence": "confirmed",
+    "sourceChecks": [
+      {
+        "url": "https://developer.nlr.gov/api/alt-fuel-stations/v1.json?fuel_type=ELEC&maximum_vehicle_class=HD&status=all&access=all&limit=all",
+        "loaded": false,
+        "quoteFound": false,
+        "note": "URL returns 403 API_KEY_MISSING. Snapshot id 445974 matches the quoted fields (hours text incl. '462' typo, private, HD, 14 CCS, opened 2025-07-01)."
+      }
+    ],
+    "addedSources": [
+      {
+        "url": "https://www.ttruck.com/on-site-charging/",
+        "publisher": "Tom's Truck Center",
+        "kind": "operator-page",
+        "published": null,
+        "read": "2026-11-28",
+        "supports": "status live, multi-fleet charging-as-a-service by RFID account, hours, 150 kW, pull-through",
+        "quote": "Santa Fe Springs: 13443 Freeway Drive, Santa Fe Springs, CA 90670 ... Call us: 562-977-2243 – \"Now Live\" ... \"Fleet customers only (RFID account required)\" ... \"Mon–Fri 7am–5pm, Sat 8am–1pm\" ... \"DC fast charging: 14 CCS ports, 2 Chadmo ports, up to 150 kW\" ... \"Pull-through, trailer friendly, no height restrictions\" (site blocks curl and headless browsers; read through a fetch tool, so the wording is as that tool returned it)"
+      },
+      {
+        "url": "data/seed/stations.json.gz",
+        "publisher": "U.S. DOE Alternative Fuels Data Center (local snapshot dated 2026-11-27), station id 445974",
+        "kind": "government",
+        "published": "2026-11-27",
+        "read": "2026-11-28",
+        "supports": "port count, kW, private fleet access, hours",
+        "quote": "Tom's Truck Center Charging Corridor | 13443 Freeway Dr | EV Connect | private | HD | CCS 150 kW x14 | car dealer | confirmed 2026-08-11"
+      }
+    ],
+    "corrections": {
+      "confidence": "confirmed",
+      "chargers": [
+        {
+          "count": 14,
+          "connector": "CCS",
+          "kw": 150
+        }
+      ],
+      "pullThrough": true,
+      "trailerNote": "Pull-through, trailer friendly, no height restrictions",
+      "accessNote": "Charging as a service for fleets with an RFID account; Mon-Fri 7am-5pm, Sat 8am-1pm; call 562-977-2243 for access; $0.50/kWh.",
+      "lat": 33.8931,
+      "lng": -118.0445,
+      "coordsFrom": "federal station locator id 445974"
+    },
+    "correctionWords": "Tom's: \"Call us: 562-977-2243\" (the federal '462' is a typo), \"up to 150 kW\", \"Pull-through, trailer friendly, no height restrictions\".",
+    "coords": "none",
+    "federalIds": [
+      445974
+    ],
+    "federalNote": "Street match 13443 Freeway Dr: 445974."
+  },
+  {
+    "file": "c-rest-of-country.json",
+    "index": 18,
+    "operator": "Volvo Trucks North America (Electrified Charging Corridor Project, with Shell Recharge Solutions)",
+    "name": "TEC Equipment Oakland (Volvo Electrified Charging Corridor)",
+    "city": "Oakland",
+    "state": "CA",
+    "decision": "drop",
+    "reason": "Only Volvo's July 2022 plan (online by end-2023). No completion report, no dealer page offering public charging, and no federal record at the CEC-listed address. Drop rather than list as announced.",
+    "status": "announced",
+    "access": "any-truck",
+    "accessWords": "a publicly accessible medium- and heavy-duty electric vehicle (MHD EV) charging network (Volvo, 2022)",
+    "confidence": "reported",
+    "sourceChecks": [
+      {
+        "url": "https://volvogroup.com/en/news-and-media/news/2022/jul/volvo-trucks-constructing-california-electrified-charging-corridor-for-medium-and-heavy-duty-electric-vehicles.html",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; quote present. It is a July 2022 plan with an end-2023 target."
+      }
+    ],
+    "addedSources": [
+      {
+        "url": "https://ceqanet.lci.ca.gov/2022070238",
+        "publisher": "California Energy Commission notice of exemption (CEQAnet)",
+        "kind": "government",
+        "published": "2022-07-14",
+        "read": "2026-11-28",
+        "supports": "site street address; two CCS DC fast chargers planned per dealer",
+        "quote": "Under grant agreement ZVI-22-XXX, the California Energy Commission will provide a $2,000,000 grant to Volvo Technology of America, LLC to deploy two direct current fast chargers (DCFC) each at five Volvo Truck dealership locations. ... 8099 S Coliseum Way, Oakland, CA 94621"
+      }
+    ],
+    "corrections": {
+      "street": "8099 S Coliseum Way, Oakland, CA 94621"
+    },
+    "correctionWords": "CEC notice of exemption lists the dealership as \"8099 S Coliseum Way, Oakland, CA 94621\".",
+    "coords": "none",
+    "federalIds": [],
+    "federalNote": "None at Coliseum Way (WattEV 347222 at 8407 Edgewater Dr is nearby but a different site; FM Coliseum is at 5051 Coliseum Way, about 3 km away). Name searches for TEC/Affinity/Western/Volvo/Shell found nothing at a Volvo dealer."
+  },
+  {
+    "file": "c-rest-of-country.json",
+    "index": 19,
+    "operator": "Volvo Trucks North America (Electrified Charging Corridor Project, with Shell Recharge Solutions)",
+    "name": "TEC Equipment Dixon (Volvo Electrified Charging Corridor)",
+    "city": "Dixon",
+    "state": "CA",
+    "decision": "drop",
+    "reason": "Only Volvo's July 2022 plan (online by end-2023). No completion report, no dealer page offering public charging, and no federal record at the CEC-listed address. Drop rather than list as announced.",
+    "status": "announced",
+    "access": "any-truck",
+    "accessWords": "a publicly accessible medium- and heavy-duty electric vehicle (MHD EV) charging network (Volvo, 2022)",
+    "confidence": "reported",
+    "sourceChecks": [
+      {
+        "url": "https://volvogroup.com/en/news-and-media/news/2022/jul/volvo-trucks-constructing-california-electrified-charging-corridor-for-medium-and-heavy-duty-electric-vehicles.html",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; quote present. It is a July 2022 plan with an end-2023 target."
+      }
+    ],
+    "addedSources": [
+      {
+        "url": "https://ceqanet.lci.ca.gov/2022070238",
+        "publisher": "California Energy Commission notice of exemption (CEQAnet)",
+        "kind": "government",
+        "published": "2022-07-14",
+        "read": "2026-11-28",
+        "supports": "site street address; two CCS DC fast chargers planned per dealer",
+        "quote": "Under grant agreement ZVI-22-XXX, the California Energy Commission will provide a $2,000,000 grant to Volvo Technology of America, LLC to deploy two direct current fast chargers (DCFC) each at five Volvo Truck dealership locations. ... 8555 Pedrick Rd, Dixon, CA 95620"
+      }
+    ],
+    "corrections": {
+      "street": "8555 Pedrick Rd, Dixon, CA 95620"
+    },
+    "correctionWords": "CEC notice of exemption lists the dealership as \"8555 Pedrick Rd, Dixon, CA 95620\".",
+    "coords": "none",
+    "federalIds": [],
+    "federalNote": "None at Pedrick Rd; Dixon has only Tesla and ChargePoint car sites. Name searches for TEC/Affinity/Western/Volvo/Shell found nothing at a Volvo dealer."
+  },
+  {
+    "file": "c-rest-of-country.json",
+    "index": 20,
+    "operator": "Volvo Trucks North America (Electrified Charging Corridor Project, with Shell Recharge Solutions)",
+    "name": "Western Truck Center Stockton (Volvo Electrified Charging Corridor)",
+    "city": "Stockton",
+    "state": "CA",
+    "decision": "drop",
+    "reason": "Only Volvo's July 2022 plan (online by end-2023). No completion report, no dealer page offering public charging, and no federal record at the CEC-listed address. Drop rather than list as announced.",
+    "status": "announced",
+    "access": "any-truck",
+    "accessWords": "a publicly accessible medium- and heavy-duty electric vehicle (MHD EV) charging network (Volvo, 2022)",
+    "confidence": "reported",
+    "sourceChecks": [
+      {
+        "url": "https://volvogroup.com/en/news-and-media/news/2022/jul/volvo-trucks-constructing-california-electrified-charging-corridor-for-medium-and-heavy-duty-electric-vehicles.html",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; quote present. It is a July 2022 plan with an end-2023 target."
+      }
+    ],
+    "addedSources": [
+      {
+        "url": "https://ceqanet.lci.ca.gov/2022070238",
+        "publisher": "California Energy Commission notice of exemption (CEQAnet)",
+        "kind": "government",
+        "published": "2022-07-14",
+        "read": "2026-11-28",
+        "supports": "site street address; two CCS DC fast chargers planned per dealer",
+        "quote": "Under grant agreement ZVI-22-XXX, the California Energy Commission will provide a $2,000,000 grant to Volvo Technology of America, LLC to deploy two direct current fast chargers (DCFC) each at five Volvo Truck dealership locations. ... 3333 S Highway 99, West Frontage Road, Stockton, CA 95215"
+      }
+    ],
+    "corrections": {
+      "street": "3333 S Highway 99, West Frontage Road, Stockton, CA 95215"
+    },
+    "correctionWords": "CEC notice of exemption lists the dealership as \"3333 S Highway 99, West Frontage Road, Stockton, CA 95215\".",
+    "coords": "none",
+    "federalIds": [],
+    "federalNote": "None at S Highway 99. Near miss: 367940 Shell Recharge, 1145 W Charter Way (HD, private refuse fleet), a different address. Name searches for TEC/Affinity/Western/Volvo/Shell found nothing at a Volvo dealer."
+  },
+  {
+    "file": "c-rest-of-country.json",
+    "index": 21,
+    "operator": "Volvo Trucks North America (Electrified Charging Corridor Project, with Shell Recharge Solutions)",
+    "name": "Affinity Truck Center Fresno (Volvo Electrified Charging Corridor)",
+    "city": "Fresno",
+    "state": "CA",
+    "decision": "drop",
+    "reason": "Only Volvo's July 2022 plan (online by end-2023). No completion report, no dealer page offering public charging, and no federal record at the CEC-listed address. Drop rather than list as announced.",
+    "status": "announced",
+    "access": "any-truck",
+    "accessWords": "a publicly accessible medium- and heavy-duty electric vehicle (MHD EV) charging network (Volvo, 2022)",
+    "confidence": "reported",
+    "sourceChecks": [
+      {
+        "url": "https://volvogroup.com/en/news-and-media/news/2022/jul/volvo-trucks-constructing-california-electrified-charging-corridor-for-medium-and-heavy-duty-electric-vehicles.html",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; quote present. It is a July 2022 plan with an end-2023 target."
+      }
+    ],
+    "addedSources": [
+      {
+        "url": "https://ceqanet.lci.ca.gov/2022070238",
+        "publisher": "California Energy Commission notice of exemption (CEQAnet)",
+        "kind": "government",
+        "published": "2022-07-14",
+        "read": "2026-11-28",
+        "supports": "site street address; two CCS DC fast chargers planned per dealer",
+        "quote": "Under grant agreement ZVI-22-XXX, the California Energy Commission will provide a $2,000,000 grant to Volvo Technology of America, LLC to deploy two direct current fast chargers (DCFC) each at five Volvo Truck dealership locations. ... 2707 S East Ave, Fresno, CA 93725"
+      }
+    ],
+    "corrections": {
+      "street": "2707 S East Ave, Fresno, CA 93725"
+    },
+    "correctionWords": "CEC notice of exemption lists the dealership as \"2707 S East Ave, Fresno, CA 93725\".",
+    "coords": "none",
+    "federalIds": [],
+    "federalNote": "None at S East Ave; no Volvo/Affinity names; the only Fresno MD record is a Circle K. Name searches for TEC/Affinity/Western/Volvo/Shell found nothing at a Volvo dealer."
+  },
+  {
+    "file": "c-rest-of-country.json",
+    "index": 22,
+    "operator": "Volvo Trucks North America (Electrified Charging Corridor Project, with Shell Recharge Solutions)",
+    "name": "Affinity Truck Center Bakersfield (Volvo Electrified Charging Corridor)",
+    "city": "Bakersfield",
+    "state": "CA",
+    "decision": "drop",
+    "reason": "Only Volvo's July 2022 plan (online by end-2023). No completion report, no dealer page offering public charging, and no federal record at the CEC-listed address. Drop rather than list as announced.",
+    "status": "announced",
+    "access": "any-truck",
+    "accessWords": "a publicly accessible medium- and heavy-duty electric vehicle (MHD EV) charging network (Volvo, 2022)",
+    "confidence": "reported",
+    "sourceChecks": [
+      {
+        "url": "https://volvogroup.com/en/news-and-media/news/2022/jul/volvo-trucks-constructing-california-electrified-charging-corridor-for-medium-and-heavy-duty-electric-vehicles.html",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; quote present. It is a July 2022 plan with an end-2023 target."
+      }
+    ],
+    "addedSources": [
+      {
+        "url": "https://ceqanet.lci.ca.gov/2022070238",
+        "publisher": "California Energy Commission notice of exemption (CEQAnet)",
+        "kind": "government",
+        "published": "2022-07-14",
+        "read": "2026-11-28",
+        "supports": "site street address; two CCS DC fast chargers planned per dealer",
+        "quote": "Under grant agreement ZVI-22-XXX, the California Energy Commission will provide a $2,000,000 grant to Volvo Technology of America, LLC to deploy two direct current fast chargers (DCFC) each at five Volvo Truck dealership locations. ... 8730 Golden State Hwy, Bakersfield, CA 93308"
+      }
+    ],
+    "corrections": {
+      "street": "8730 Golden State Hwy, Bakersfield, CA 93308"
+    },
+    "correctionWords": "CEC notice of exemption lists the dealership as \"8730 Golden State Hwy, Bakersfield, CA 93308\".",
+    "coords": "none",
+    "federalIds": [],
+    "federalNote": "None at Golden State Hwy; Bakersfield HD records are WattEV and a private Frito-Lay depot. Name searches for TEC/Affinity/Western/Volvo/Shell found nothing at a Volvo dealer."
+  },
+  {
+    "file": "c-rest-of-country.json",
+    "index": 23,
+    "operator": "Volvo Trucks North America (Electrified Charging Corridor Project, with Shell Recharge Solutions)",
+    "name": "TEC Equipment Fontana (Volvo Electrified Charging Corridor)",
+    "city": "Fontana",
+    "state": "CA",
+    "decision": "drop",
+    "reason": "Only evidence is Volvo's 2022 line that chargers were \"already available\". Nothing since: TEC's current pages offer EV sales and service, not public charging, and there is no federal record at the dealer address. Too thin to list as open.",
+    "status": "announced",
+    "access": "any-truck",
+    "accessWords": "a publicly accessible medium- and heavy-duty electric vehicle (MHD EV) charging network (Volvo, 2022)",
+    "confidence": "reported",
+    "sourceChecks": [
+      {
+        "url": "https://volvogroup.com/en/news-and-media/news/2022/jul/volvo-trucks-constructing-california-electrified-charging-corridor-for-medium-and-heavy-duty-electric-vehicles.html",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; quote present. It is a July 2022 plan with an end-2023 target."
+      }
+    ],
+    "addedSources": [
+      {
+        "url": "https://www.tecequipment.com/fontana/",
+        "publisher": "TEC Equipment",
+        "kind": "operator-page",
+        "published": null,
+        "read": "2026-11-28",
+        "supports": "dealer address; page offers EV sales/service, says nothing of public charging",
+        "quote": "TEC Equipment- Fontana is a Mack and Volvo Trucks Certified EV Dealership. ... 14400 Randall Ave, Fontana"
+      }
+    ],
+    "corrections": {
+      "street": "14400 Randall Ave, Fontana, CA 92335"
+    },
+    "correctionWords": "TEC location page lists 14400 Randall Ave, Fontana, CA 92335.",
+    "coords": "none",
+    "federalIds": [],
+    "federalNote": "None at Randall Ave; no MD/HD record in Fontana."
+  },
+  {
+    "file": "c-rest-of-country.json",
+    "index": 24,
+    "operator": "Volvo Trucks North America (Electrified Charging Corridor Project, with Shell Recharge Solutions)",
+    "name": "TEC Equipment La Mirada (Volvo Electrified Charging Corridor)",
+    "city": "La Mirada",
+    "state": "CA",
+    "decision": "drop",
+    "reason": "Only evidence is Volvo's 2022 line that chargers were \"already available\". Nothing since: TEC's current pages offer EV sales and service, not public charging, and there is no federal record at the dealer address. Too thin to list as open.",
+    "status": "announced",
+    "access": "any-truck",
+    "accessWords": "a publicly accessible medium- and heavy-duty electric vehicle (MHD EV) charging network (Volvo, 2022)",
+    "confidence": "reported",
+    "sourceChecks": [
+      {
+        "url": "https://volvogroup.com/en/news-and-media/news/2022/jul/volvo-trucks-constructing-california-electrified-charging-corridor-for-medium-and-heavy-duty-electric-vehicles.html",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; quote present. It is a July 2022 plan with an end-2023 target."
+      }
+    ],
+    "addedSources": [
+      {
+        "url": "https://www.tecequipment.com/location/la-mirada",
+        "publisher": "TEC Equipment",
+        "kind": "operator-page",
+        "published": null,
+        "read": "2026-11-28",
+        "supports": "dealer address; page offers EV sales/service, says nothing of public charging",
+        "quote": "Certified Electric Vehicle Dealership ... 15000 Firestone Blvd, La Mirada"
+      }
+    ],
+    "corrections": {
+      "street": "15000 Firestone Blvd, La Mirada, CA 90638"
+    },
+    "correctionWords": "TEC location page lists 15000 Firestone Blvd, La Mirada, CA 90638.",
+    "coords": "none",
+    "federalIds": [],
+    "federalNote": "None at Firestone Blvd (closest is 227979 IQAir at 14351 Firestone, eVgo car charger); no MD/HD record in La Mirada."
+  },
+  {
+    "file": "c-rest-of-country.json",
+    "index": 25,
+    "operator": "One Energy",
+    "name": "Findlay Megawatt Hub",
+    "city": "Findlay",
+    "state": "OH",
+    "decision": "drop",
+    "reason": "One Energy's power site was \"waiting for its first fleet customers\" in Oct 2023, with no chargers named, and nothing has been reported since. It is also marketed for data centres and crypto mining.",
+    "status": "announced",
+    "access": "account",
+    "accessWords": "to support multiple trucking fleet operators (One Energy via HDT, 2023)",
+    "confidence": "reported",
+    "sourceChecks": [
+      {
+        "url": "https://www.truckinginfo.com/news/megawatt-truck-charging-hub-opens-in-ohio",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; quote present."
+      }
+    ],
+    "addedSources": [
+      {
+        "url": "https://www.bricker.com/DevelopOhio/Findlay-Megawatt-Hub-will-provide-emerging-industries-with-high-volume-power",
+        "publisher": "Bricker Graydon (summarising The Courier)",
+        "kind": "press",
+        "published": "2023-09-13",
+        "read": "2026-11-28",
+        "supports": "general-purpose power site; truck charging pad planned",
+        "quote": "a “breakthrough” for emerging energy-intensive industries such as digital currency mining, mobile data centers, cathode and anode manufacturing, hydrogen production, electric fleet charging and indoor farming"
+      }
+    ],
+    "corrections": {},
+    "correctionWords": null,
+    "coords": "none",
+    "federalIds": [],
+    "federalNote": "None in Findlay beyond Tesla, a Ford dealer, a Cadillac dealer and Pilot 360 (eVgo car chargers)."
+  }
+]

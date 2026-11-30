@@ -1,42 +1,33 @@
 import { ImageResponse } from "next/og";
-import { OG_COLORS, OG_SIZE, OgFact, OgFrame, OgMark, ogFonts } from "@/components/seo/og";
-import { getSummary } from "@/lib/data/queries";
-import { formatNumber } from "@/lib/format";
+import { OG_COLORS, OG_SIZE, OgFrame, ogFonts } from "@/components/seo/og";
+import { formatDate } from "@/lib/format";
+import { getCheckedDate } from "@/lib/hubs/queries";
+import { SITE } from "@/lib/site";
 
-export const alt =
-  "ChargeFleet: how many US public fast-charging sites federal records say medium- and heavy-duty trucks can reach";
+export const alt = `${SITE.name}: ${SITE.tagline}`;
 export const size = OG_SIZE;
 export const contentType = "image/png";
 
+/** The share image for every page without its own. */
 export default async function Image() {
-  const summary = await getSummary();
-  const open = summary.open;
+  const checked = await getCheckedDate();
   return new ImageResponse(
-    <OgFrame topRight={`As of ${summary.date}`}>
+    <OgFrame topRight={`Checked ${formatDate(checked, "long")}`}>
       <div
         style={{
           display: "flex",
           marginTop: "auto",
-          fontSize: 56,
+          fontSize: 64,
           fontWeight: 500,
           letterSpacing: "-0.045em",
           lineHeight: 1.02,
           maxWidth: 1060,
         }}
       >
-        {`The United States has ${formatNumber(open.total)} public fast-charging sites. Federal records say a heavy-duty truck can pull into ${formatNumber(open.HD)}.`}
+        Truck charging hubs in the United States
       </div>
-      <div style={{ display: "flex", marginTop: 44 }}>
-        <OgFact
-          label="Medium-duty or larger"
-          value={formatNumber(open.MD + open.HD)}
-          mark={<OgMark vehicleClass="MD" />}
-        />
-        <OgFact label="Heavy-duty" value={formatNumber(open.HD)} mark={<OgMark vehicleClass="HD" />} />
-        <OgFact label="Class not reported" value={`${Math.round((open.none / open.total) * 100)}%`} />
-      </div>
-      <div style={{ display: "flex", marginTop: 20, fontSize: 22, color: OG_COLORS.ink3 }}>
-        From the U.S. Department of Energy&apos;s Alternative Fuels Data Center station records.
+      <div style={{ display: "flex", marginTop: 28, fontSize: 28, color: OG_COLORS.ink3 }}>
+        Each hub read from its operator, with its source and the date it was checked.
       </div>
     </OgFrame>,
     { ...OG_SIZE, fonts: await ogFonts() },

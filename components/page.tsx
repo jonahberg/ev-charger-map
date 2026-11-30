@@ -94,54 +94,6 @@ export function CardTitle({
 }
 
 /**
- * A headline number in the dot-matrix face, with what it counts above and a
- * short caption under it. A value with no digits, such as "None", is set in
- * plain type, since the dot-matrix face is for figures only.
- */
-export function Stat({
-  label,
-  value,
-  unit,
-  caption,
-  tone,
-  compact = false,
-  className,
-}: {
-  label: string;
-  value: string;
-  /** A smaller figure on wide screens, for a row of five. */
-  compact?: boolean;
-  /** A unit set beside the figure in plain type, such as "mi". */
-  unit?: string;
-  caption?: ReactNode;
-  tone?: "hd" | "md";
-  className?: string;
-}) {
-  return (
-    <Card className={cx("p-5", className)}>
-      <h2 className="text-sm font-medium text-ink-2">{label}</h2>
-      <p className="mt-3 flex flex-wrap items-baseline gap-x-2 gap-y-1">
-        <span
-          className={cx(
-            /\d/.test(value)
-              ? compact
-                ? "readout text-[3rem] xl:text-[2.75rem]"
-                : "readout text-[3rem] sm:text-[3.5rem]"
-              : "text-[2rem] leading-[1.15] font-semibold tracking-[-0.02em]",
-            tone === "hd" && "text-hd [text-shadow:0_0_22px_color-mix(in_oklab,var(--hd)_45%,transparent)]",
-            tone === "md" && "text-md",
-          )}
-        >
-          {value}
-        </span>
-        {unit ? <span className="text-lg font-medium text-ink-2">{unit}</span> : null}
-      </p>
-      {caption ? <p className="mt-2 text-ink-2">{caption}</p> : null}
-    </Card>
-  );
-}
-
-/**
  * A titled part of a reading page, with an anchor link beside its heading so
  * a reader can link straight to it.
  */

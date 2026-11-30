@@ -28,26 +28,34 @@ import {
 } from "@/components/ui/dialog";
 import { usePreference } from "@/components/ui/preferences";
 import { cx } from "@/lib/cx";
-import { formatPower, plural } from "@/lib/format";
+import { STATE_NAMES } from "@/lib/data/labels";
+import { plural } from "@/lib/format";
+import { ACCESS_LABEL, STATUS_LABEL } from "@/lib/hubs/labels";
+import { NEAR_MILES, searchNearPlaces, type NearPlace } from "@/lib/hubs/places";
+import { EMPTY_VIEW, nearMiles, viewHref } from "@/lib/hubs/view";
 import {
+  hubHref,
+  hubKeywords,
+  loadSearchIndex,
   matchScore,
-  siteHref,
-  siteKeywords,
-  stateHref,
-  stateKeywords,
+  routeHref,
+  routeKeywords,
+  type SearchHub,
   type SearchIndex,
-  type SearchSite,
-  type SearchState,
+  type SearchRoute,
 } from "@/lib/search-index";
 import { NAV, SITE } from "@/lib/site";
 
+/** Pages besides the main navigation that search should find. */
+const EXTRA_PAGES = [{ href: "/method", label: "Method" }] as const;
+
 /** Words a page can be found by besides its name. */
 const PAGE_KEYWORDS: Record<string, string[]> = {
-  "/": ["home", "front page", "summary", "counts"],
-  "/map": ["interactive", "find", "nearby", "list of sites"],
-  "/states": ["by state", "ranking", "compare"],
-  "/methodology": ["method", "how", "definitions", "sources", "afdc", "vehicle class"],
-  "/data": ["download", "csv", "json", "api", "export", "snapshot"],
+  "/": ["home", "front page", "list", "map", "find a hub"],
+  "/routes": ["interstate", "corridor", "gaps", "range"],
+  "/federal-records": ["afdc", "federal", "station records", "compare"],
+  "/download": ["csv", "json", "geojson", "api", "export", "data"],
+  "/method": ["methodology", "how", "sources", "definitions"],
 };
 
 const COPY_LINK = "action:copy-link";
@@ -58,20 +66,15 @@ const THEMES_ENABLED = false;
 type Entry =
   | { kind: "page"; label: string }
   | { kind: "action"; label: string }
-  | { kind: "state"; state: SearchState }
-  | { kind: "site"; site: SearchSite };
+  | { kind: "route"; route: SearchRoute }
+  | { kind: "hub"; hub: SearchHub }
+  /** A filter on the front page: a state, an operator, or hubs near a place. */
+  | { kind: "filter"; label: string; count: string };
 
-let request: Promise<SearchIndex> | undefined;
+/** How many places a search offers at most. */
+const PLACE_RESULTS = 5;
 
-/** Fetches the palette's index once per page load; a failure can be retried by reopening. */
-function loadIndex(): Promise<SearchIndex> {
-  request ??= fetch("/search-index.json").then((response) => {
-    if (!response.ok) throw new Error(`Search index: ${response.status}`);
-    return response.json() as Promise<SearchIndex>;
-  });
-  request.catch(() => (request = undefined));
-  return request;
-}
+const count = (map: Map<string, number>, key: string) => map.set(key, (map.get(key) ?? 0) + 1);
 
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -82,9 +85,9 @@ function themeLabel(value: string): string {
 
 /**
  * The site's command palette: a Dialog holding a Command. Opens with
- * Cmd/Ctrl+K or the header's Search button, and jumps to any page, any
- * state or any site federal records mark for trucks, or runs an action.
- * States and sites load from /search-index.json the first time it opens.
+ * Cmd/Ctrl+K or the header's Search button, and jumps to any page or any
+ * hub, or runs an action. Hubs load from /search-index.json the first time
+ * it opens.
  */
 export function CommandMenu({ className }: { className?: string }) {
   // "mod" means Command on Apple devices and Control elsewhere. The server cannot
@@ -99,12 +102,13 @@ export function CommandMenu({ className }: { className?: string }) {
   const [index, setIndex] = useState<SearchIndex | null>(null);
   const [status, setStatus] = useState<"idle" | "loading" | "error">("idle");
   const [notice, setNotice] = useState("");
+  const [query, setQuery] = useState("");
   const scheme = usePreference(colorScheme).value;
 
   function load() {
     if (index) return;
     setStatus("loading");
-    loadIndex().then(
+    loadSearchIndex().then(
       (next) => {
         setIndex(next);
         setStatus("idle");
@@ -115,7 +119,7 @@ export function CommandMenu({ className }: { className?: string }) {
 
   const { items, emptyItems, entries } = useMemo(() => {
     const entries = new Map<string, Entry>();
-    const pages: CommandDataItem[] = NAV.map((item) => {
+    const pages: CommandDataItem[] = [...NAV, ...EXTRA_PAGES].map((item) => {
       entries.set(item.href, { kind: "page", label: item.label });
       return { value: item.href, label: item.label, keywords: PAGE_KEYWORDS[item.href] };
     });
@@ -130,28 +134,75 @@ export function CommandMenu({ className }: { className?: string }) {
     ];
     for (const action of actions) entries.set(action.value, { kind: "action", label: action.label });
 
-    const states: CommandDataItem[] = (index?.states ?? []).map((state) => {
-      const value = stateHref(state.code);
-      entries.set(value, { kind: "state", state });
-      return { value, label: state.name, keywords: stateKeywords(state) };
+    // An interstate by its number: "I-10" goes to /routes/i-10.
+    const routes: CommandDataItem[] = (index?.routes ?? []).map((route) => {
+      const value = routeHref(route.id);
+      entries.set(value, { kind: "route", route });
+      return { value, label: route.name, keywords: routeKeywords(route) };
     });
-    const sites: CommandDataItem[] = (index?.sites ?? []).map((site) => {
-      const value = siteHref(site.id);
-      entries.set(value, { kind: "site", site });
-      return { value, label: site.name, keywords: siteKeywords(site) };
+
+    // A hub by its name, operator, city or state.
+    const hubs: CommandDataItem[] = (index?.hubs ?? []).map((hub) => {
+      const value = hubHref(hub.slug);
+      entries.set(value, { kind: "hub", hub });
+      return { value, label: hub.name, keywords: hubKeywords(hub) };
     });
+
+    // A state or an operator opens the front page with that filter set: "Texas", "TX", "WattEV".
+    const byState = new Map<string, number>();
+    const byOperator = new Map<string, number>();
+    for (const hub of index?.hubs ?? []) {
+      count(byState, hub.state);
+      count(byOperator, hub.operator);
+    }
+    const states: CommandDataItem[] = [...byState].map(([code, total]) => {
+      const value = viewHref({ ...EMPTY_VIEW, state: code });
+      const label = STATE_NAMES[code] ?? code;
+      entries.set(value, { kind: "filter", label, count: plural(total, "hub") });
+      return { value, label, keywords: [code] };
+    });
+    const operators: CommandDataItem[] = [...byOperator].map(([name, total]) => {
+      const value = viewHref({ ...EMPTY_VIEW, operator: name });
+      entries.set(value, { kind: "filter", label: name, count: plural(total, "hub") });
+      return { value, label: name, keywords: ["operator"] };
+    });
+
+    // A city or town within 50 miles of a hub, from the few places that match what is typed: "Fresno".
+    const places: CommandDataItem[] = index
+      ? searchNearPlaces(index.places, query, STATE_NAMES, PLACE_RESULTS).map((place: NearPlace) => {
+          const value = viewHref({ ...EMPTY_VIEW, near: place.slug });
+          const near = index.hubs.filter(
+            (hub) =>
+              hub.lat !== null &&
+              hub.lng !== null &&
+              nearMiles(place, { lat: hub.lat, lng: hub.lng }) !== null,
+          ).length;
+          const label = `${place.name}, ${place.state}`;
+          entries.set(value, {
+            kind: "filter",
+            label: `Near ${label}`,
+            count: `${plural(near, "hub")} within ${NEAR_MILES} mi`,
+          });
+          return { value, label, keywords: [STATE_NAMES[place.state] ?? place.state, "near"] };
+        })
+      : [];
 
     const base: CommandData = [
       { type: "group", label: "Pages", items: pages },
       { type: "group", label: "Actions", items: actions },
     ];
+    const group = (label: string, list: CommandDataItem[]): CommandData =>
+      list.length ? [{ type: "group", label, items: list }] : [];
     const all: CommandData = [
       ...base,
-      ...(states.length ? [{ type: "group" as const, label: "States", items: states }] : []),
-      ...(sites.length ? [{ type: "group" as const, label: "Sites marked for trucks", items: sites }] : []),
+      ...group("States", states),
+      ...group("Operators", operators),
+      ...group("Places", places),
+      ...group("Routes", routes),
+      ...group("Hubs", hubs),
     ];
     return { items: all, emptyItems: base, entries };
-  }, [index]);
+  }, [index, query]);
 
   async function run(value: string) {
     if (value === COPY_LINK) {
@@ -171,7 +222,7 @@ export function CommandMenu({ className }: { className?: string }) {
       setOpen(false);
       return;
     }
-    // Pages, states and sites render as links, which navigate on their own.
+    // Pages and hubs render as links, which navigate on their own.
     setOpen(false);
   }
 
@@ -213,56 +264,60 @@ export function CommandMenu({ className }: { className?: string }) {
           </CommandItem>
         );
       }
-      if (meta.kind === "state") {
-        const { state } = meta;
+      if (meta.kind === "filter") {
         return (
           <CommandItem key={entry.value} {...common} render={link}>
-            <CommandItemIcon className="w-6">
-              <span className="note grid h-[1.125rem] w-6 place-items-center border border-line-strong font-medium text-ink-2">
-                {state.code}
-              </span>
+            <CommandItemIcon>
+              <FilterIcon />
             </CommandItemIcon>
-            <span className="min-w-0 flex-1">{state.name}</span>
-            <span className="num shrink-0 text-right text-sm text-ink-3 max-sm:hidden">
-              {state.openTruckSites
-                ? `${plural(state.openTruckSites, "open site")} marked for trucks`
-                : "No open sites marked for trucks"}
+            <span className="min-w-0 flex-1">
+              <span className="block truncate font-medium">{meta.label}</span>
+              <span className="block truncate text-sm text-ink-2">{meta.count}</span>
             </span>
           </CommandItem>
         );
       }
-      const { site } = meta;
-      const heavy = site.vehicleClass === "HD";
-      const planned = site.status !== "E";
+      if (meta.kind === "route") {
+        return (
+          <CommandItem key={entry.value} {...common} render={link}>
+            <CommandItemIcon>
+              <RouteIcon />
+            </CommandItemIcon>
+            <span className="min-w-0 flex-1">
+              <span className="block truncate font-medium">{meta.route.name}</span>
+              {meta.route.qualifier ? (
+                <span className="block truncate text-sm text-ink-2">{meta.route.qualifier}</span>
+              ) : null}
+            </span>
+          </CommandItem>
+        );
+      }
+      const { hub } = meta;
+      const open = hub.status === "open";
       return (
         <CommandItem key={entry.value} {...common} render={link}>
           <CommandItemIcon>
+            {/* Hubs being built or announced are hollow lamps. */}
             <span
               aria-hidden
               className={cx(
-                "block",
-                heavy ? "size-2.5" : "size-[5px]",
-                planned
-                  ? cx("border-[1.5px]", heavy ? "border-hd" : "border-md")
-                  : heavy
-                    ? "bg-hd shadow-[0_0_10px_1px_color-mix(in_oklab,var(--hd)_45%,transparent)]"
-                    : "bg-md",
+                "block size-2.5",
+                open
+                  ? "bg-hd shadow-[0_0_10px_1px_color-mix(in_oklab,var(--hd)_45%,transparent)]"
+                  : "border-[1.5px] border-hd",
               )}
             />
           </CommandItemIcon>
           <span className="min-w-0 flex-1">
-            <span className="block truncate font-medium">{site.name}</span>
-            <span className="num block truncate text-sm text-ink-2">
-              {site.city}, {site.state}.{" "}
-              {site.name.toLowerCase().includes(site.network.toLowerCase()) ? "" : `${site.network}. `}
-              {formatPower(site.maxKw)}, {plural(site.ports, "fast port")}.
+            <span className="block truncate font-medium">{entry.label}</span>
+            <span className="block truncate text-sm text-ink-2">
+              {hub.city}, {hub.state}
             </span>
           </span>
           <span className="note shrink-0 text-right leading-relaxed text-ink-3 max-sm:hidden">
-            {heavy ? "Heavy-duty" : "Medium-duty"}
-            <span className="block">
-              {site.status === "E" ? "Open" : site.status === "P" ? "Planned" : "Temporarily unavailable"}
-            </span>
+            {STATUS_LABEL[hub.status]}
+            {hub.confidence === "reported" ? ", reported" : ""}
+            <span className="block">{ACCESS_LABEL[hub.access]}</span>
           </span>
         </CommandItem>
       );
@@ -276,6 +331,7 @@ export function CommandMenu({ className }: { className?: string }) {
         setOpen(next);
         if (next) {
           setNotice("");
+          setQuery("");
           load();
         }
       }}
@@ -289,7 +345,7 @@ export function CommandMenu({ className }: { className?: string }) {
       >
         <SearchIcon />
         <span className="text-left whitespace-nowrap max-sm:sr-only">
-          Search<span className="sr-only"> sites and states</span>
+          Search<span className="sr-only"> hubs, places and interstates</span>
         </span>
         {hydrated ? <DialogShortcut className="ml-auto max-lg:hidden" /> : null}
       </DialogTrigger>
@@ -297,12 +353,16 @@ export function CommandMenu({ className }: { className?: string }) {
       <DialogContent className="mt-[min(12vh,7rem)] mb-auto [--dialog-height:38rem] [--dialog-width:42rem]">
         <DialogTitle className="sr-only">Search {SITE.name}</DialogTitle>
         <DialogDescription className="sr-only">
-          Jump to a page, a state or a site that federal records mark for trucks, or run an action.
+          Jump to a hub, an interstate or a page, list the hubs in a state, run by an operator or near a
+          place, or run an action.
         </DialogDescription>
         <Command
           items={items}
           emptyItems={emptyItems}
-          filter={(item, query) => matchScore(query, item.label, item.keywords)}
+          filter={(item, typed) => matchScore(typed, item.label, item.keywords)}
+          // Controlled, so the places that match a query arrive with it and can take the highlight.
+          query={query}
+          onQueryChange={(next) => setQuery(next)}
           status={status}
           onAction={run}
           className="flex min-h-0 flex-1 flex-col"
@@ -314,16 +374,16 @@ export function CommandMenu({ className }: { className?: string }) {
               <div className="flex items-center gap-3 border-b border-line-strong px-4">
                 <SearchIcon className="text-ink-3" />
                 <CommandInput
-                  aria-label="Search pages, states and sites"
-                  placeholder="Search pages, states and sites"
+                  aria-label="Search hubs, places and interstates"
+                  placeholder="Hub, operator, city, state or I-10"
                 />
               </div>
               <CommandStatus className={(state) => (state.status === "idle" ? "sr-only" : undefined)}>
                 {(state) =>
                   state.loading
-                    ? "Loading states and sites."
+                    ? "Loading hubs."
                     : state.status === "error"
-                      ? "Could not load states and sites. Pages and actions still work; close and reopen to try again."
+                      ? "Could not load the hubs. Pages and actions still work; close and reopen to try again."
                       : plural(state.count, "result")
                 }
               </CommandStatus>
@@ -360,6 +420,31 @@ function SearchIcon({ className }: { className?: string }) {
     >
       <circle cx="7" cy="7" r="4.75" />
       <path d="M10.5 10.5 14 14" />
+    </svg>
+  );
+}
+
+/** A pin: the front page with a filter set. */
+function FilterIcon() {
+  return (
+    <svg aria-hidden viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5">
+      <path d="M8 14.5s4.5-4.2 4.5-7.75a4.5 4.5 0 0 0-9 0C3.5 10.3 8 14.5 8 14.5z" />
+      <circle cx="8" cy="6.75" r="1.6" />
+    </svg>
+  );
+}
+
+function RouteIcon() {
+  return (
+    <svg
+      aria-hidden
+      viewBox="0 0 16 16"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+    >
+      <path d="M5.5 14 7 2M10.5 14 9 2M8 3.5V5M8 7v2M8 11v2" />
     </svg>
   );
 }

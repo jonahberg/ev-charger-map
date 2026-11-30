@@ -14,14 +14,14 @@ export const OG_SIZE = { width: 1200, height: 630 };
 
 export const OG_COLORS = {
   paper: "#0a0a0a",
-  panel: "#111111",
-  ink: "#ededed",
-  ink2: "#a1a1a1",
-  ink3: "#7c7c7c",
-  line: "#242424",
-  lineStrong: "#3d3d3d",
-  hd: "#d98a0b",
-  md: "#4c8dff",
+  panel: "#050505",
+  ink: "#f4f1ea",
+  ink2: "#b9b6ae",
+  ink3: "#8e8b84",
+  line: "#222222",
+  lineStrong: "#353535",
+  hd: "#ffb000",
+  md: "#5aa2ff",
   dust: "#8f8f8f",
   grid: "rgba(255, 255, 255, 0.035)",
 } as const;
@@ -43,17 +43,15 @@ export function ogFonts() {
   return fonts;
 }
 
-/** Monospaced uppercase lettering, as the `note` utility. */
-export function OgNote({ children, color = OG_COLORS.ink3 }: { children: ReactNode; color?: string }) {
+/** A quiet label in plain sentence case, as the `note` utility. */
+export function OgNote({ children, color = OG_COLORS.ink2 }: { children: ReactNode; color?: string }) {
   return (
     <div
       style={{
         display: "flex",
-        fontFamily: "Geist Mono",
-        fontWeight: 500,
-        fontSize: 19,
-        letterSpacing: "0.08em",
-        textTransform: "uppercase",
+        fontFamily: "Geist",
+        fontWeight: 400,
+        fontSize: 22,
         color,
       }}
     >
@@ -109,61 +107,5 @@ export function OgFrame({ topRight, children }: { topRight: string; children: Re
         {children}
       </div>
     </div>
-  );
-}
-
-/** One labelled figure in a card's bottom row. */
-export function OgFact({ label, value, mark }: { label: string; value: string; mark?: ReactNode }) {
-  return (
-    <div
-      style={{
-        display: "flex",
-        flexDirection: "column",
-        flex: 1,
-        borderTop: `1px solid ${OG_COLORS.lineStrong}`,
-        paddingTop: 16,
-        marginRight: 28,
-      }}
-    >
-      <OgNote>{label}</OgNote>
-      <div
-        style={{
-          display: "flex",
-          alignItems: "center",
-          gap: 16,
-          marginTop: 12,
-          fontSize: 46,
-          fontWeight: 500,
-          letterSpacing: "-0.03em",
-        }}
-      >
-        {mark}
-        {value}
-      </div>
-    </div>
-  );
-}
-
-/** A square class mark at card scale. */
-export function OgMark({
-  vehicleClass,
-  planned,
-}: {
-  vehicleClass: "HD" | "MD" | "LD" | null;
-  planned?: boolean;
-}) {
-  const color = vehicleClass === "HD" ? OG_COLORS.hd : vehicleClass === "MD" ? OG_COLORS.md : OG_COLORS.dust;
-  const size = vehicleClass === "HD" ? 26 : vehicleClass === "MD" ? 18 : 12;
-  return (
-    <div
-      style={{
-        width: size,
-        height: size,
-        borderRadius: vehicleClass === "HD" || vehicleClass === "MD" ? 0 : size,
-        background: planned ? "transparent" : color,
-        border: planned ? `3px solid ${color}` : "none",
-        boxShadow: vehicleClass === "HD" && !planned ? `0 0 28px 4px rgba(217, 138, 11, 0.45)` : "none",
-      }}
-    />
   );
 }

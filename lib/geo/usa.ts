@@ -1,5 +1,5 @@
-import { geoAlbersUsa, geoPath } from "d3-geo";
-import { feature, mesh } from "topojson-client";
+import { geoAlbersUsa } from "d3-geo";
+import { feature } from "topojson-client";
 import type { GeometryCollection, Topology } from "topojson-specification";
 import albers from "us-atlas/states-albers-10m.json";
 
@@ -18,14 +18,6 @@ export function projectUsa(lng: number, lat: number): [number, number] | null {
 }
 
 const topology = albers as unknown as Topology<{ states: GeometryCollection; nation: GeometryCollection }>;
-const path = geoPath().digits(1);
-
-/** SVG path data for the national outline and the borders between states. */
-export function usaOutline(): { nation: string; borders: string } {
-  const nation = feature(topology, topology.objects.nation);
-  const borders = mesh(topology, topology.objects.states, (a, b) => a !== b);
-  return { nation: path(nation) ?? "", borders: path(borders) ?? "" };
-}
 
 const nationRings: number[][][] = (() => {
   const nation = feature(topology, topology.objects.nation);

@@ -1,0 +1,1426 @@
+[
+  {
+    "file": "b-shared-depots.json",
+    "index": 0,
+    "operator": "Terawatt Infrastructure",
+    "name": "Rancho Dominguez",
+    "city": "Rancho Dominguez",
+    "state": "CA",
+    "decision": "keep",
+    "reason": "Operator release says fully operational and shared among multiple fleets; operator says live today (2026).",
+    "status": "open",
+    "access": "account",
+    "accessWords": "\"The private site, shared among multiple fleets [...] Terawatt's straightforward reservation system\" (release); \"Commit contract [...] No-commit contract\" (trucking page); \"private and reserved for the fleets that use them\" (2026 blog)",
+    "confidence": "confirmed",
+    "sourceChecks": [
+      {
+        "url": "https://terawattinfrastructure.com/solutions/trucking-fleets",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; every quoted excerpt found."
+      },
+      {
+        "url": "https://terawattinfrastructure.com/blog/terawatt-opens-its-first-medium--and-heavy-duty-ev-charging-site-in-california",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; every quoted excerpt found."
+      }
+    ],
+    "addedSources": [
+      {
+        "url": "https://terawattinfrastructure.com/blog/tesla-semi-save-money-diesel",
+        "publisher": "Terawatt Infrastructure",
+        "kind": "operator-page",
+        "published": null,
+        "read": "2026-11-28",
+        "supports": "Rancho Dominguez, Rialto and Commerce live today; I-10 corridor next; access model (post is undated but cites diesel prices for the week ending 24 Aug 2026)",
+        "quote": "Our sites across the LA Basin, live today in Rancho Dominguez, Rialto, and Commerce, with the I-10 corridor coming online next, are private and reserved for the fleets that use them, with pull-through access so trucks are not queuing or drop-and-hooking."
+      }
+    ],
+    "corrections": {},
+    "correctionWords": null,
+    "coords": "none",
+    "federalIds": [],
+    "federalNote": "No address published, so no radius search. No record names Terawatt. City search Rancho Dominguez/Compton/Carson: only light-duty/public sites (Tesla, eVgo, EA, CHAEVI Mainfreight 1450 Glenn Curtiss St). None match.",
+    "duplicates": []
+  },
+  {
+    "file": "b-shared-depots.json",
+    "index": 1,
+    "operator": "Terawatt Infrastructure",
+    "name": "Rialto (Inland Empire Hub)",
+    "city": "Rialto",
+    "state": "CA",
+    "decision": "keep",
+    "reason": "Operator release (PR Newswire, Nov 2025) says operational; 2026 Terawatt post says live today.",
+    "status": "open",
+    "access": "account",
+    "accessWords": "\"Commit contract [...] No-commit contract\"; LPR gate entry \"directing them to their assigned stall\"; \"private and reserved for the fleets that use them\" (2026 blog)",
+    "confidence": "confirmed",
+    "sourceChecks": [
+      {
+        "url": "https://terawattinfrastructure.com/solutions/trucking-fleets",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; every quoted excerpt found."
+      },
+      {
+        "url": "https://www.prnewswire.com/news-releases/terawatt-infrastructure-opens-heavy-duty-charging-site-on-i-10-in-rialto-302615041.html",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; every quoted excerpt found."
+      }
+    ],
+    "addedSources": [
+      {
+        "url": "https://terawattinfrastructure.com/blog/tesla-semi-save-money-diesel",
+        "publisher": "Terawatt Infrastructure",
+        "kind": "operator-page",
+        "published": null,
+        "read": "2026-11-28",
+        "supports": "Rancho Dominguez, Rialto and Commerce live today; I-10 corridor next; access model (post is undated but cites diesel prices for the week ending 24 Aug 2026)",
+        "quote": "Our sites across the LA Basin, live today in Rancho Dominguez, Rialto, and Commerce, with the I-10 corridor coming online next, are private and reserved for the fleets that use them, with pull-through access so trucks are not queuing or drop-and-hooking."
+      }
+    ],
+    "corrections": {},
+    "correctionWords": null,
+    "coords": "none",
+    "federalIds": [],
+    "federalNote": "No address published. No record names Terawatt. Rialto city records: eVgo 1310 W Baseline Rd, eVgo 1530 S Riverside Ave, ChargeLab 1135 W Renaissance Pkwy (all light-duty public). None match.",
+    "duplicates": []
+  },
+  {
+    "file": "b-shared-depots.json",
+    "index": 2,
+    "operator": "Terawatt Infrastructure",
+    "name": "Commerce",
+    "city": "Commerce",
+    "state": "CA",
+    "decision": "keep",
+    "reason": "Researcher's doubt resolved: Terawatt's own 2026 post lists Commerce as live today, and the trucking page lists its 20 units.",
+    "status": "open",
+    "access": "account",
+    "accessWords": "\"Commit contract [...] No-commit contract\"; \"private and reserved for the fleets that use them\" (2026 blog)",
+    "confidence": "confirmed",
+    "sourceChecks": [
+      {
+        "url": "https://terawattinfrastructure.com/solutions/trucking-fleets",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; every quoted excerpt found."
+      },
+      {
+        "url": "https://terawattinfrastructure.com/blog/terawatt-launches-immediate-charging-opportunities-at-commerce-ca-site",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; superseded on status by Terawatt's 2026 post saying Commerce is live."
+      },
+      {
+        "url": "https://www.prnewswire.com/news-releases/terawatt-infrastructure-opens-heavy-duty-charging-site-on-i-10-in-rialto-302615041.html",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; every quoted excerpt found."
+      }
+    ],
+    "addedSources": [
+      {
+        "url": "https://terawattinfrastructure.com/blog/tesla-semi-save-money-diesel",
+        "publisher": "Terawatt Infrastructure",
+        "kind": "operator-page",
+        "published": null,
+        "read": "2026-11-28",
+        "supports": "Rancho Dominguez, Rialto and Commerce live today; I-10 corridor next; access model (post is undated but cites diesel prices for the week ending 24 Aug 2026)",
+        "quote": "Our sites across the LA Basin, live today in Rancho Dominguez, Rialto, and Commerce, with the I-10 corridor coming online next, are private and reserved for the fleets that use them, with pull-through access so trucks are not queuing or drop-and-hooking."
+      }
+    ],
+    "corrections": {},
+    "correctionWords": null,
+    "coords": "none",
+    "federalIds": [],
+    "federalNote": "No address published. Commerce city records are two Tesla Superchargers (100 Citadel Dr, 6131 Telegraph Rd). None match. Note: 'opened' 2024-02 is the temporary 450 kW pilot; the full-build reopening date is not published.",
+    "duplicates": []
+  },
+  {
+    "file": "b-shared-depots.json",
+    "index": 3,
+    "operator": "Terawatt Infrastructure",
+    "name": "Lordsburg charging center (I-10 Electric Corridor)",
+    "city": "Lordsburg",
+    "state": "NM",
+    "decision": "keep",
+    "reason": "Operator/NMDOT release names the town and 9 pull-through stalls; Terawatt (2026) still says the I-10 corridor is coming online next. No construction reported.",
+    "status": "announced",
+    "access": "account",
+    "accessWords": "\"heavy-duty shared EV charging infrastructure along the I-10 corridor\" (2024 release); \"with the I-10 corridor coming online next, are private and reserved for the fleets that use them\" (2026 blog)",
+    "confidence": "confirmed",
+    "sourceChecks": [
+      {
+        "url": "https://terawattinfrastructure.com/blog/terawatt-infrastructure-awarded-63-8-million-federal-ev-charging-grant",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; every quoted excerpt found."
+      }
+    ],
+    "addedSources": [
+      {
+        "url": "https://terawattinfrastructure.com/blog/tesla-semi-save-money-diesel",
+        "publisher": "Terawatt Infrastructure",
+        "kind": "operator-page",
+        "published": null,
+        "read": "2026-11-28",
+        "supports": "Rancho Dominguez, Rialto and Commerce live today; I-10 corridor next; access model (post is undated but cites diesel prices for the week ending 24 Aug 2026)",
+        "quote": "Our sites across the LA Basin, live today in Rancho Dominguez, Rialto, and Commerce, with the I-10 corridor coming online next, are private and reserved for the fleets that use them, with pull-through access so trucks are not queuing or drop-and-hooking."
+      }
+    ],
+    "corrections": {
+      "access": "account"
+    },
+    "correctionWords": "\"heavy-duty shared EV charging infrastructure\"; Terawatt's network is contract-based and its 2026 post groups the I-10 corridor with sites \"private and reserved for the fleets that use them\". Location is town-level only; the 2025 first-phase target (press) has passed.",
+    "coords": "none",
+    "federalIds": [],
+    "federalNote": "No street site. No record names Terawatt. Lordsburg records: EA at Maverik 1882 Stagecoach Rd, Tesla 1316 Main St, eVgo at Flying J 11 Old Hwy 70 (all light-duty public). None match.",
+    "duplicates": []
+  },
+  {
+    "file": "b-shared-depots.json",
+    "index": 4,
+    "operator": "Terawatt Infrastructure",
+    "name": "Vado charging center (I-10 Electric Corridor)",
+    "city": "Vado",
+    "state": "NM",
+    "decision": "keep",
+    "reason": "Same evidence as Lordsburg: named town, operator/NMDOT release, still described as coming next in 2026.",
+    "status": "announced",
+    "access": "account",
+    "accessWords": "\"heavy-duty shared EV charging infrastructure along the I-10 corridor\" (2024 release); \"with the I-10 corridor coming online next, are private and reserved for the fleets that use them\" (2026 blog)",
+    "confidence": "confirmed",
+    "sourceChecks": [
+      {
+        "url": "https://terawattinfrastructure.com/blog/terawatt-infrastructure-awarded-63-8-million-federal-ev-charging-grant",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; every quoted excerpt found."
+      }
+    ],
+    "addedSources": [
+      {
+        "url": "https://terawattinfrastructure.com/blog/tesla-semi-save-money-diesel",
+        "publisher": "Terawatt Infrastructure",
+        "kind": "operator-page",
+        "published": null,
+        "read": "2026-11-28",
+        "supports": "Rancho Dominguez, Rialto and Commerce live today; I-10 corridor next; access model (post is undated but cites diesel prices for the week ending 24 Aug 2026)",
+        "quote": "Our sites across the LA Basin, live today in Rancho Dominguez, Rialto, and Commerce, with the I-10 corridor coming online next, are private and reserved for the fleets that use them, with pull-through access so trucks are not queuing or drop-and-hooking."
+      }
+    ],
+    "corrections": {
+      "access": "account"
+    },
+    "correctionWords": "\"heavy-duty shared EV charging infrastructure\"; Terawatt's network is contract-based and its 2026 post groups the I-10 corridor with sites \"private and reserved for the fleets that use them\". Location is town-level only; the 2025 first-phase target (press) has passed.",
+    "coords": "none",
+    "federalIds": [],
+    "federalNote": "No street site. No record names Terawatt. No records in Vado; nearest are ChargePoint in Anthony (855 Anthony Dr) and Las Cruces light-duty sites. None match.",
+    "duplicates": []
+  },
+  {
+    "file": "b-shared-depots.json",
+    "index": 5,
+    "operator": "Forum Mobility",
+    "name": "FM Harbor",
+    "city": "Long Beach",
+    "state": "CA",
+    "decision": "keep",
+    "reason": "Operator map and releases: operational since Dec 2024, MCS added Nov 2026.",
+    "status": "open",
+    "access": "account",
+    "accessWords": "We offer flexible charging subscriptions [...] Pay a nominal monthly access fee per truck to use entire Forum network [...] Pay a monthly fixed fee to reserve a stall / lane for your fleet; map: \"Site is operational; accepting new reservations now\"",
+    "confidence": "confirmed",
+    "sourceChecks": [
+      {
+        "url": "https://forummobility.com/network-map/",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; marker data embedded in page script."
+      },
+      {
+        "url": "https://forummobility.com/news/forum-mobility-will-bring-additional-30-mw-of-heavy-duty-ev-truck-charging-online-with-four-new-california-depots-cementing-its-position-as-one-of-the-largest-hd-infrastructure-providers-in-the-u-s/",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; says Forum 'will break ground' on the four depots (Sept 2026); the Nov 5 release later says under construction."
+      },
+      {
+        "url": "https://forummobility.com/news/forum-mobility-announces-first-ultra-fast-mcs-chargers-in-socal-port-gateway-at-fm-harbor/",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; every quoted excerpt found."
+      },
+      {
+        "url": "https://www.prnewswire.com/news-releases/forum-mobility-hosts-ribbon-cutting-ceremony-for-fm-harbor-electric-truck-charging-depot-at-the-port-of-long-beach-302358937.html",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; every quoted excerpt found."
+      },
+      {
+        "url": "https://forummobility.com/charging-offering/",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; every quoted excerpt found."
+      }
+    ],
+    "addedSources": [],
+    "corrections": {},
+    "correctionWords": null,
+    "coords": "ok",
+    "federalIds": [],
+    "federalNote": "Operator pin is ~170 m from the Census geocode of 260 Pico Ave (33.768177, -118.209328). No record within 800 m of either point; none names Forum or sits on Pico Ave.",
+    "duplicates": []
+  },
+  {
+    "file": "b-shared-depots.json",
+    "index": 6,
+    "operator": "Forum Mobility",
+    "name": "FM Santa Fe",
+    "city": "Compton",
+    "state": "CA",
+    "decision": "keep",
+    "reason": "Nov 5 2026 operator release says under construction; online Q1 2027.",
+    "status": "building",
+    "access": "account",
+    "accessWords": "\"contracted fleet offtake for over 330 Tesla Semis, while maintaining open public access for the broader commercial drayage community\"; We offer flexible charging subscriptions [...] Pay a nominal monthly access fee per truck to use entire Forum network [...] Pay a monthly fixed fee to reserve a stall / lane for your fleet",
+    "confidence": "confirmed",
+    "sourceChecks": [
+      {
+        "url": "https://forummobility.com/network-map/",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; marker data embedded in page script."
+      },
+      {
+        "url": "https://forummobility.com/news/forum-mobility-announces-first-ultra-fast-mcs-chargers-in-socal-port-gateway-at-fm-harbor/",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; every quoted excerpt found."
+      },
+      {
+        "url": "https://forummobility.com/news/forum-mobility-will-bring-additional-30-mw-of-heavy-duty-ev-truck-charging-online-with-four-new-california-depots-cementing-its-position-as-one-of-the-largest-hd-infrastructure-providers-in-the-u-s/",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; says Forum 'will break ground' on the four depots (Sept 2026); the Nov 5 release later says under construction."
+      },
+      {
+        "url": "https://forummobility.com/news/introducing-fm-santa-fe/",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; every quoted excerpt found."
+      },
+      {
+        "url": "https://forummobility.com/charging-offering/",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; every quoted excerpt found."
+      }
+    ],
+    "addedSources": [],
+    "corrections": {},
+    "correctionWords": null,
+    "coords": "ok",
+    "federalIds": [],
+    "federalNote": "Operator pin is ~500 m from the Census geocode of 18601 S Santa Fe Ave (33.862200, -118.214134; unincorporated Rancho Dominguez, postal city Compton). No record within 500 m of either. Not the same site as Terawatt Rancho Dominguez (index 0).",
+    "duplicates": []
+  },
+  {
+    "file": "b-shared-depots.json",
+    "index": 7,
+    "operator": "Forum Mobility",
+    "name": "FM Ontario (FM Francis)",
+    "city": "Ontario",
+    "state": "CA",
+    "decision": "keep",
+    "reason": "Nov 5 2026 operator release lists an Ontario depot under construction. Forum says Tesla will operate public Megacharging here; this site is not in the Tesla list (a-wattev-greenlane-tesla.json). Press in that file says Megachargers serve Tesla Semi only, so the MCS lanes may end up maker-network.",
+    "status": "building",
+    "access": "account",
+    "accessWords": "We offer flexible charging subscriptions [...] Pay a nominal monthly access fee per truck to use entire Forum network [...] Pay a monthly fixed fee to reserve a stall / lane for your fleet; \"Tesla will operate public Megacharging sites at three locations—FM Francis in Ontario, CA and FM Adeline and FM Coliseum in Oakland, CA.\"",
+    "confidence": "confirmed",
+    "sourceChecks": [
+      {
+        "url": "https://forummobility.com/network-map/",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; marker data embedded in page script."
+      },
+      {
+        "url": "https://forummobility.com/news/forum-mobility-announces-first-ultra-fast-mcs-chargers-in-socal-port-gateway-at-fm-harbor/",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; every quoted excerpt found."
+      },
+      {
+        "url": "https://forummobility.com/news/forum-mobility-will-bring-additional-30-mw-of-heavy-duty-ev-truck-charging-online-with-four-new-california-depots-cementing-its-position-as-one-of-the-largest-hd-infrastructure-providers-in-the-u-s/",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; says Forum 'will break ground' on the four depots (Sept 2026); the Nov 5 release later says under construction."
+      }
+    ],
+    "addedSources": [],
+    "corrections": {},
+    "correctionWords": null,
+    "coords": "placeholder",
+    "federalIds": [],
+    "federalNote": "Pin 34.063344, -117.650887 is the standard geocode for 'Ontario, CA' (downtown, Holt Blvd); map location field says only 'Ontario, CA'. Within 1.5 km only a Tesla Supercharger (155 E C St) and Ontario City Hall ChargePoint units. No Francis St record. None match.",
+    "duplicates": []
+  },
+  {
+    "file": "b-shared-depots.json",
+    "index": 8,
+    "operator": "Forum Mobility",
+    "name": "FM Adeline",
+    "city": "Oakland",
+    "state": "CA",
+    "decision": "keep",
+    "reason": "Under construction per Nov 5 2026 release; CEQA NOD (Port of Oakland) matches 4 MCS + 4 CCS. Forum says Tesla will operate public Megacharging here; this site is not in the Tesla list (a-wattev-greenlane-tesla.json). Press in that file says Megachargers serve Tesla Semi only, so the MCS lanes may end up maker-network.",
+    "status": "building",
+    "access": "account",
+    "accessWords": "We offer flexible charging subscriptions [...] Pay a nominal monthly access fee per truck to use entire Forum network [...] Pay a monthly fixed fee to reserve a stall / lane for your fleet; \"Tesla will operate public Megacharging sites at three locations—FM Francis in Ontario, CA and FM Adeline and FM Coliseum in Oakland, CA.\"; \"Both will be open 24-7 to serve carrier needs.\"",
+    "confidence": "confirmed",
+    "sourceChecks": [
+      {
+        "url": "https://forummobility.com/network-map/",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; marker data embedded in page script."
+      },
+      {
+        "url": "https://forummobility.com/news/zero-emission-freight-is-coming-to-the-bay-area/",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; every quoted excerpt found."
+      },
+      {
+        "url": "https://forummobility.com/news/forum-mobility-announces-first-ultra-fast-mcs-chargers-in-socal-port-gateway-at-fm-harbor/",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; every quoted excerpt found."
+      },
+      {
+        "url": "https://forummobility.com/news/forum-mobility-will-bring-additional-30-mw-of-heavy-duty-ev-truck-charging-online-with-four-new-california-depots-cementing-its-position-as-one-of-the-largest-hd-infrastructure-providers-in-the-u-s/",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; says Forum 'will break ground' on the four depots (Sept 2026); the Nov 5 release later says under construction."
+      },
+      {
+        "url": "https://ceqanet.lci.ca.gov/2023040309/3",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; every quoted excerpt found."
+      },
+      {
+        "url": "https://forummobility.com/charging-offering/",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; every quoted excerpt found."
+      }
+    ],
+    "addedSources": [],
+    "corrections": {},
+    "correctionWords": null,
+    "coords": "ok",
+    "federalIds": [],
+    "federalNote": "Address conflict stands: map 1401 Middle Harbor Rd, Forum blog 1407 Middle Harbor Rd; CEQA location field 'Water Street and Adeline Street' (530 Water St is the Port's own address). Operator pin is on Middle Harbor Rd but ~1.4 km from the Census geocode of 1401 (37.797329, -122.300754). No record within 500 m of either point.",
+    "duplicates": []
+  },
+  {
+    "file": "b-shared-depots.json",
+    "index": 9,
+    "operator": "Forum Mobility",
+    "name": "FM Coliseum",
+    "city": "Oakland",
+    "state": "CA",
+    "decision": "keep",
+    "reason": "Under construction per Nov 5 2026 release; address and 16 MCS lanes on operator pages. Forum says Tesla will operate public Megacharging here; this site is not in the Tesla list (a-wattev-greenlane-tesla.json). Press in that file says Megachargers serve Tesla Semi only, so the MCS lanes may end up maker-network.",
+    "status": "building",
+    "access": "account",
+    "accessWords": "We offer flexible charging subscriptions [...] Pay a nominal monthly access fee per truck to use entire Forum network [...] Pay a monthly fixed fee to reserve a stall / lane for your fleet; \"Tesla will operate public Megacharging sites at three locations—FM Francis in Ontario, CA and FM Adeline and FM Coliseum in Oakland, CA.\"",
+    "confidence": "confirmed",
+    "sourceChecks": [
+      {
+        "url": "https://forummobility.com/network-map/",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; marker data embedded in page script."
+      },
+      {
+        "url": "https://forummobility.com/news/zero-emission-freight-is-coming-to-the-bay-area/",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; every quoted excerpt found."
+      },
+      {
+        "url": "https://forummobility.com/news/forum-mobility-announces-first-ultra-fast-mcs-chargers-in-socal-port-gateway-at-fm-harbor/",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; every quoted excerpt found."
+      },
+      {
+        "url": "https://forummobility.com/news/forum-mobility-will-bring-additional-30-mw-of-heavy-duty-ev-truck-charging-online-with-four-new-california-depots-cementing-its-position-as-one-of-the-largest-hd-infrastructure-providers-in-the-u-s/",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; says Forum 'will break ground' on the four depots (Sept 2026); the Nov 5 release later says under construction."
+      },
+      {
+        "url": "https://forummobility.com/charging-offering/",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; every quoted excerpt found."
+      }
+    ],
+    "addedSources": [],
+    "corrections": {},
+    "correctionWords": null,
+    "coords": "ok",
+    "federalIds": [],
+    "federalNote": "Pin falls on Coliseum Way lots; Census could not match 5051 Coliseum Way. Within 800 m only a 24 kW ChargePoint at 7273 Oakport St (434845). WattEV Oakland 8407 Edgewater Dr is a different site. None match.",
+    "duplicates": []
+  },
+  {
+    "file": "b-shared-depots.json",
+    "index": 10,
+    "operator": "Forum Mobility",
+    "name": "FM Lathrop",
+    "city": "Lathrop",
+    "state": "CA",
+    "decision": "keep",
+    "reason": "Operator's current map lists it in development; Forum's 2026 releases name the Central Valley for its next tranche. Thin: city only, no size or date.",
+    "status": "announced",
+    "access": "account",
+    "accessWords": "We offer flexible charging subscriptions [...] Pay a nominal monthly access fee per truck to use entire Forum network [...] Pay a monthly fixed fee to reserve a stall / lane for your fleet; map: \"In development, contact Forum for details\"",
+    "confidence": "confirmed",
+    "sourceChecks": [
+      {
+        "url": "https://forummobility.com/network-map/",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; marker data embedded in page script."
+      },
+      {
+        "url": "https://forummobility.com/charging-offering/",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; every quoted excerpt found."
+      }
+    ],
+    "addedSources": [],
+    "corrections": {},
+    "correctionWords": null,
+    "coords": "ok",
+    "federalIds": [],
+    "federalNote": "Operator pin is on S Howland Rd (industrial), 2.4 km from the town centre, but the map gives only 'Lathrop, CA', so the pin is unverified. No record within 800 m. Lathrop records are light-duty (Flying J eVgo 345 Roth Rd, Chevron/Walmart Golden Valley Pkwy, Tesla 192 Lathrop Rd). None match.",
+    "duplicates": []
+  },
+  {
+    "file": "b-shared-depots.json",
+    "index": 11,
+    "operator": "Forum Mobility",
+    "name": "North Las Vegas",
+    "city": "North Las Vegas",
+    "state": "NV",
+    "decision": "keep",
+    "reason": "Operator map: in development, taking reservations, two MCS pull-through lanes; 2026 releases name Las Vegas in the next tranche.",
+    "status": "announced",
+    "access": "account",
+    "accessWords": "We offer flexible charging subscriptions [...] Pay a nominal monthly access fee per truck to use entire Forum network [...] Pay a monthly fixed fee to reserve a stall / lane for your fleet; map: \"In development, taking reservations now\"",
+    "confidence": "confirmed",
+    "sourceChecks": [
+      {
+        "url": "https://forummobility.com/network-map/",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; marker data embedded in page script."
+      },
+      {
+        "url": "https://forummobility.com/charging-offering/",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; every quoted excerpt found."
+      }
+    ],
+    "addedSources": [],
+    "corrections": {},
+    "correctionWords": null,
+    "coords": "placeholder",
+    "federalIds": [],
+    "federalNote": "Pin 36.198859, -115.117501 is the standard geocode for 'North Las Vegas, NV' (2158 Civic Center Dr, downtown). No record within 300 m of it. Tesla's Pilot #341 at 3812 E Craig Rd (sibling file) is a different operator; nothing ties them.",
+    "duplicates": []
+  },
+  {
+    "file": "b-shared-depots.json",
+    "index": 12,
+    "operator": "Forum Mobility",
+    "name": "FM Phoenix",
+    "city": "Phoenix",
+    "state": "AZ",
+    "decision": "keep",
+    "reason": "Operator's current map lists it in development; 2026 releases name Phoenix in the next tranche. Thin: city only.",
+    "status": "announced",
+    "access": "account",
+    "accessWords": "We offer flexible charging subscriptions [...] Pay a nominal monthly access fee per truck to use entire Forum network [...] Pay a monthly fixed fee to reserve a stall / lane for your fleet; map: \"In development, contact Forum for details\"",
+    "confidence": "confirmed",
+    "sourceChecks": [
+      {
+        "url": "https://forummobility.com/network-map/",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; marker data embedded in page script."
+      },
+      {
+        "url": "https://forummobility.com/charging-offering/",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; every quoted excerpt found."
+      }
+    ],
+    "addedSources": [],
+    "corrections": {},
+    "correctionWords": null,
+    "coords": "ok",
+    "federalIds": [],
+    "federalNote": "Operator pin is at N 75th Ave, Estrella (industrial), not the city centre, but the map gives only 'Phoenix, AZ', so unverified. No record within 800 m. Greenlane Greater Phoenix (sibling file) is a different operator.",
+    "duplicates": []
+  },
+  {
+    "file": "b-shared-depots.json",
+    "index": 13,
+    "operator": "Zeem Solutions",
+    "name": "Zeem Los Angeles (LAX) – Aviation Blvd yard",
+    "city": "Inglewood",
+    "state": "CA",
+    "decision": "keep",
+    "reason": "Operator pages: live since April 2022, nine fleets, Class 1-8. Mixed-class depot: \"from rideshare sedans to Class 8 tractors\", nine fleets across two yards run \"as one operation\". Kept as two pins because the yards have separate addresses; orchestrator may merge.",
+    "status": "open",
+    "access": "account",
+    "accessWords": "\"Commercial fleets of any size [...] The depot is for fleet customers under agreement, not public drop-in charging.\"; \"Open to all [...] shared depots, open to every fleet under contract\"",
+    "confidence": "confirmed",
+    "sourceChecks": [
+      {
+        "url": "https://zeemsolutions.com/lax/",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; every quoted excerpt found."
+      },
+      {
+        "url": "https://zeemsolutions.com/where-to-charge/",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; every quoted excerpt found."
+      }
+    ],
+    "addedSources": [],
+    "corrections": {
+      "lat": 33.956934,
+      "lng": -118.377102,
+      "coordsFrom": "US Census geocoder from the street address (interpolated)"
+    },
+    "correctionWords": "Census geocoder matched 8831 AVIATION BLVD, INGLEWOOD, CA, 90301.",
+    "coords": "none",
+    "federalIds": [],
+    "federalNote": "No record names Zeem or sits on Aviation Blvd at 8831. Nearest: bp pulse Gigahub LAX, 9150 Aviation Blvd (398301), 433 m, a different site.",
+    "duplicates": []
+  },
+  {
+    "file": "b-shared-depots.json",
+    "index": 14,
+    "operator": "Zeem Solutions",
+    "name": "Zeem Los Angeles (LAX) – Isis Ave yard",
+    "city": "Inglewood",
+    "state": "CA",
+    "decision": "keep",
+    "reason": "Operator pages: live since Dec 2021; \"at full capacity\" (no room for new fleets). Mixed-class depot: \"from rideshare sedans to Class 8 tractors\", nine fleets across two yards run \"as one operation\". Kept as two pins because the yards have separate addresses; orchestrator may merge.",
+    "status": "open",
+    "access": "account",
+    "accessWords": "\"Commercial fleets of any size [...] The depot is for fleet customers under agreement, not public drop-in charging.\"; \"Open to all [...] shared depots, open to every fleet under contract\"",
+    "confidence": "confirmed",
+    "sourceChecks": [
+      {
+        "url": "https://zeemsolutions.com/lax/",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; every quoted excerpt found."
+      },
+      {
+        "url": "https://zeemsolutions.com/where-to-charge/",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; every quoted excerpt found."
+      }
+    ],
+    "addedSources": [],
+    "corrections": {},
+    "correctionWords": null,
+    "coords": "none",
+    "federalIds": [],
+    "federalNote": "Census could not geocode 626 S Isis Ave. No record names Zeem or Isis Ave; Inglewood records are Tesla, eVgo, EA and bp pulse sites elsewhere. None match.",
+    "duplicates": []
+  },
+  {
+    "file": "b-shared-depots.json",
+    "index": 15,
+    "operator": "Zeem Solutions",
+    "name": "Zeem Long Beach (Terminal Island)",
+    "city": "Long Beach",
+    "state": "CA",
+    "decision": "keep",
+    "reason": "Operator page: chargers installed Aug 2025, phase 1 energized, opening early 2027.",
+    "status": "building",
+    "access": "account",
+    "accessWords": "\"One fixed monthly fee per truck\"; \"Quick in-and-out charging by Zeem staff, billed per kWh\"; \"Open to all [...] shared depots, open to every fleet under contract\"",
+    "confidence": "confirmed",
+    "sourceChecks": [
+      {
+        "url": "https://zeemsolutions.com/polb/",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; every quoted excerpt found."
+      },
+      {
+        "url": "https://zeemsolutions.com/where-to-charge/",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; every quoted excerpt found."
+      }
+    ],
+    "addedSources": [],
+    "corrections": {
+      "lat": 33.762459,
+      "lng": -118.225623,
+      "coordsFrom": "US Census geocoder from the street address (interpolated)"
+    },
+    "correctionWords": "Census geocoder matched 121 PIER T LN, LONG BEACH, CA, 90802.",
+    "coords": "none",
+    "federalIds": [],
+    "federalNote": "No record within 700 m of the geocode; none names Zeem or Pier T.",
+    "duplicates": []
+  },
+  {
+    "file": "b-shared-depots.json",
+    "index": 16,
+    "operator": "Zeem Solutions",
+    "name": "Zeem SeaTac",
+    "city": "SeaTac",
+    "state": "WA",
+    "decision": "keep",
+    "reason": "Operator pages: in development, now enrolling fleets, Class 1-8, address stated.",
+    "status": "announced",
+    "access": "account",
+    "accessWords": "\"Enroll each truck on its own and pay for what you use\"; \"Open to every commercial fleet, not only drayage\"; \"Open to all [...] shared depots, open to every fleet under contract\"",
+    "confidence": "confirmed",
+    "sourceChecks": [
+      {
+        "url": "https://zeemsolutions.com/seatac/",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; every quoted excerpt found."
+      },
+      {
+        "url": "https://zeemsolutions.com/where-to-charge/",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; every quoted excerpt found."
+      }
+    ],
+    "addedSources": [],
+    "corrections": {
+      "chargers": [
+        {
+          "count": 42,
+          "connector": null,
+          "kw": null
+        }
+      ],
+      "lat": 47.415546,
+      "lng": -122.299678,
+      "coordsFrom": "US Census geocoder from the street address (interpolated)"
+    },
+    "correctionWords": "Where-to-charge page: \"SeaTac [...] DC fast charging 42 ports Megawatt charging Yes Power 7.5 MW\" (MCS count not stated). Census matched 2612 S 208TH ST, SEATAC, WA, 98198.",
+    "coords": "none",
+    "federalIds": [],
+    "federalNote": "No record within 600 m. SeaTac/Kent records are light-duty public sites (WallyPark, Denny's, Kent IONNA etc.). None match.",
+    "duplicates": []
+  },
+  {
+    "file": "b-shared-depots.json",
+    "index": 17,
+    "operator": "Einride",
+    "name": "Einride Smartcharger Station Lynwood (Voltera Lynwood EV Charging Facility)",
+    "city": "Lynwood",
+    "state": "CA",
+    "decision": "drop",
+    "reason": "Single-fleet in practice: at opening it served only Einride's own network (Maersk the only user); no operator ever names a second fleet using it. Einride's network page now lists only Sweden and Voltera has pivoted; 2026 status unknown. Needs a 2025-26 Einride or Voltera statement that it operates and another fleet charges there.",
+    "status": "open",
+    "access": "account",
+    "accessWords": "\"The charging station currently serves Einride's connected electric fleets [...] Einride will make the station available for future customers\"",
+    "confidence": "reported",
+    "sourceChecks": [
+      {
+        "url": "https://www.volterapower.com/post/einride-smartcharger-station-unveiled-in-los-angeles-north-americas-largest-operational-charging-site-for-electric-heavy-duty-freight",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; every quoted excerpt found."
+      },
+      {
+        "url": "https://www.volterapower.com/post/how-voltera-built-the-lynwood-ev-charging-facility-in-just-18-months",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; every quoted excerpt found."
+      },
+      {
+        "url": "https://labusinessjournal.com/featured/einride/",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; every quoted excerpt found."
+      },
+      {
+        "url": "https://einride.tech/charging",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; lists only Swedish stations."
+      }
+    ],
+    "addedSources": [
+      {
+        "url": "https://www.volterapower.com/about",
+        "publisher": "Voltera",
+        "kind": "operator-page",
+        "published": null,
+        "read": "2026-11-28",
+        "supports": "operator has refocused on autonomous ride-hail hubs (context for dropping its 2024-25 truck sites)",
+        "quote": "we realized the part of the market where we could provide the best solutions to some of the world's most demanding fleet customers: hubs for autonomous ride-hail providers. In 2026, Voltera and Revel came together to form North America's leading autonomous infrastructure provider"
+      }
+    ],
+    "corrections": {},
+    "correctionWords": null,
+    "coords": "none",
+    "federalIds": [],
+    "federalNote": "No address. No record names Einride or Voltera; Lynwood/South Gate/Paramount records are light-duty (Walmart South Gate EA etc.). None match.",
+    "duplicates": []
+  },
+  {
+    "file": "b-shared-depots.json",
+    "index": 18,
+    "operator": "Voltera",
+    "name": "Voltera Wilmington",
+    "city": "Wilmington",
+    "state": "CA",
+    "decision": "drop",
+    "reason": "Stale announcement (Oct 2024). Voltera has since refocused on autonomous ride-hail hubs (2026 About page; Revel combination May 2026) and no Voltera statement after Feb 2025 mentions this truck site. Needs a 2026 statement from Voltera or the grant agency that it is still planned.",
+    "status": "announced",
+    "access": "account",
+    "accessWords": "\"EV charging will be offered to customers via multiple contracting models\"",
+    "confidence": "confirmed",
+    "sourceChecks": [
+      {
+        "url": "https://www.volterapower.com/post/voltera-expands-electric-truck-charging-infrastructure-with-two-new-strategic-sites-in-california-2",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; every quoted excerpt found."
+      },
+      {
+        "url": "https://www.volterapower.com/post/voltera-secures-9-6m-federal-grant-to-electrify-major-us-ports-savannah-los-angeles-and-long-beach",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; every quoted excerpt found."
+      }
+    ],
+    "addedSources": [
+      {
+        "url": "https://www.volterapower.com/about",
+        "publisher": "Voltera",
+        "kind": "operator-page",
+        "published": null,
+        "read": "2026-11-28",
+        "supports": "operator has refocused on autonomous ride-hail hubs (context for dropping its 2024-25 truck sites)",
+        "quote": "we realized the part of the market where we could provide the best solutions to some of the world's most demanding fleet customers: hubs for autonomous ride-hail providers. In 2026, Voltera and Revel came together to form North America's leading autonomous infrastructure provider"
+      }
+    ],
+    "corrections": {},
+    "correctionWords": null,
+    "coords": "none",
+    "federalIds": [],
+    "federalNote": "Census geocode of 1707 E PCH: 33.791259, -118.242600. No record within 600 m. 4Gen Fleet, 2400 E PCH (334141, light-duty, ~1.4 km) is a different site.",
+    "duplicates": []
+  },
+  {
+    "file": "b-shared-depots.json",
+    "index": 19,
+    "operator": "Voltera",
+    "name": "Voltera West Sacramento",
+    "city": "West Sacramento",
+    "state": "CA",
+    "decision": "drop",
+    "reason": "Site paragraph never says trucks or sharing (\"up to 100 electrified charging stalls\" on 1 MW reads like light-duty); stale (Oct 2024). Voltera has since refocused on autonomous ride-hail hubs (2026 About page; Revel combination May 2026) and no Voltera statement after Feb 2025 mentions this truck site. Needs a 2026 statement from Voltera or the grant agency that it is still planned.",
+    "status": "announced",
+    "access": "unknown",
+    "accessWords": null,
+    "confidence": "confirmed",
+    "sourceChecks": [
+      {
+        "url": "https://www.volterapower.com/post/voltera-expands-electric-truck-charging-infrastructure-with-two-new-strategic-sites-in-california-2",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; every quoted excerpt found."
+      }
+    ],
+    "addedSources": [
+      {
+        "url": "https://www.volterapower.com/about",
+        "publisher": "Voltera",
+        "kind": "operator-page",
+        "published": null,
+        "read": "2026-11-28",
+        "supports": "operator has refocused on autonomous ride-hail hubs (context for dropping its 2024-25 truck sites)",
+        "quote": "we realized the part of the market where we could provide the best solutions to some of the world's most demanding fleet customers: hubs for autonomous ride-hail providers. In 2026, Voltera and Revel came together to form North America's leading autonomous infrastructure provider"
+      }
+    ],
+    "corrections": {},
+    "correctionWords": null,
+    "coords": "none",
+    "federalIds": [],
+    "federalNote": "Census geocode of 3755 Industrial Blvd: 38.572411, -121.568232. No record within 800 m.",
+    "duplicates": []
+  },
+  {
+    "file": "b-shared-depots.json",
+    "index": 20,
+    "operator": "Voltera",
+    "name": "Voltera Savannah (Garden City)",
+    "city": "Garden City",
+    "state": "GA",
+    "decision": "drop",
+    "reason": "No street address, city from press; CEO's 'a year or two' (May 2024) has passed. Voltera has since refocused on autonomous ride-hail hubs (2026 About page; Revel combination May 2026) and no Voltera statement after Feb 2025 mentions this truck site. Needs a 2026 statement from Voltera or the grant agency that it is still planned.",
+    "status": "announced",
+    "access": "account",
+    "accessWords": "\"EV charging will be offered to customers via multiple contracting models\"",
+    "confidence": "reported",
+    "sourceChecks": [
+      {
+        "url": "https://www.volterapower.com/post/voltera-secures-9-6m-federal-grant-to-electrify-major-us-ports-savannah-los-angeles-and-long-beach",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; every quoted excerpt found."
+      },
+      {
+        "url": "https://www.yahoo.com/news/federal-highway-chief-praises-port-100236005.html",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; every quoted excerpt found."
+      }
+    ],
+    "addedSources": [
+      {
+        "url": "https://www.volterapower.com/about",
+        "publisher": "Voltera",
+        "kind": "operator-page",
+        "published": null,
+        "read": "2026-11-28",
+        "supports": "operator has refocused on autonomous ride-hail hubs (context for dropping its 2024-25 truck sites)",
+        "quote": "we realized the part of the market where we could provide the best solutions to some of the world's most demanding fleet customers: hubs for autonomous ride-hail providers. In 2026, Voltera and Revel came together to form North America's leading autonomous infrastructure provider"
+      }
+    ],
+    "corrections": {},
+    "correctionWords": null,
+    "coords": "none",
+    "federalIds": [],
+    "federalNote": "No address. Garden City/Savannah/Port Wentworth records are light-duty; Port Fuel Center, 5712 GA-21 (390422) is the Go-Station site in c-rest-of-country.json, not Voltera.",
+    "duplicates": []
+  },
+  {
+    "file": "b-shared-depots.json",
+    "index": 21,
+    "operator": "Voltera",
+    "name": "SUPERCHARGE hub (Salt Lake City)",
+    "city": "Salt Lake City",
+    "state": "UT",
+    "decision": "drop",
+    "reason": "Location only 'Salt Lake City' in a photo caption (press says an inland-port site in the Salt Lake Valley); no address or date. Voltera has since refocused on autonomous ride-hail hubs (2026 About page; Revel combination May 2026) and no Voltera statement after Feb 2025 mentions this truck site. Needs a 2026 statement from Voltera or the grant agency that it is still planned. ASPIRE (Utah State) leads the project, so it may proceed under another operator.",
+    "status": "announced",
+    "access": "account",
+    "accessWords": "\"charging infrastructure-as-a-service, providing fleets with access to reliable infrastructure\"",
+    "confidence": "confirmed",
+    "sourceChecks": [
+      {
+        "url": "https://www.volterapower.com/post/voltera-wins-doe-supertruck-charge-award-to-advance-mhdv-electrification",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; every quoted excerpt found."
+      },
+      {
+        "url": "https://aspire.usu.edu/doe-announces-22m-award-to-aspire-partners-to-supercharge-utahs-status-as-regional-electrification-hub/",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; every quoted excerpt found."
+      }
+    ],
+    "addedSources": [
+      {
+        "url": "https://www.volterapower.com/about",
+        "publisher": "Voltera",
+        "kind": "operator-page",
+        "published": null,
+        "read": "2026-11-28",
+        "supports": "operator has refocused on autonomous ride-hail hubs (context for dropping its 2024-25 truck sites)",
+        "quote": "we realized the part of the market where we could provide the best solutions to some of the world's most demanding fleet customers: hubs for autonomous ride-hail providers. In 2026, Voltera and Revel came together to form North America's leading autonomous infrastructure provider"
+      }
+    ],
+    "corrections": {},
+    "correctionWords": null,
+    "coords": "none",
+    "federalIds": [],
+    "federalNote": "No address. Salt Lake City records are light-duty EVPower sites and a private PowerPump site at Applied Excavation (349793). None match.",
+    "duplicates": []
+  },
+  {
+    "file": "b-shared-depots.json",
+    "index": 22,
+    "operator": "EV Realty",
+    "name": "EV Realty San Bernardino (Powered Properties)",
+    "city": "San Bernardino",
+    "state": "CA",
+    "decision": "keep",
+    "reason": "Operator page 'NOW OPEN' and operator release: multi-fleet hub opened Apr 9 2026.",
+    "status": "open",
+    "access": "account",
+    "accessWords": "\"Dedicated Stall: Private stalls fully dedicated to your EV fleet [...] Pricing: stall rental fee + zero markup energy passthrough [...] On Route [...] Pricing: $/kWh\"; \"By serving multiple fleets on shared infrastructure\"",
+    "confidence": "confirmed",
+    "sourceChecks": [
+      {
+        "url": "https://evrealtyus.com/projects/san-bernardino-ca/",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; every quoted excerpt found."
+      },
+      {
+        "url": "https://energydigital.com/globenewswire/3271033",
+        "loaded": false,
+        "quoteFound": false,
+        "note": "403 to curl and Cloudflare in the browser; GlobeNewswire original also 403. Opening, multi-fleet, 76 ports and CCS/MCS are confirmed on EV Realty's own copy; the Kempower kW line is unverified."
+      },
+      {
+        "url": "https://evrealtyus.com/find-charging/",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; lists San Bernardino open and Torrance, Ontario, Stockton in development; Livermore absent."
+      }
+    ],
+    "addedSources": [
+      {
+        "url": "https://evrealtyus.com/2026/04/ev-realty-opens-major-truck-charging-hub-in-californias-inland-empire-with-76-ports-and-9-mw-of-capacity/",
+        "publisher": "EV Realty",
+        "kind": "operator-release",
+        "published": "2026-04-09",
+        "read": "2026-11-28",
+        "supports": "opening, multi-fleet, 76 ports, CCS and MCS (replaces the Energy Digital copy, which returns 403)",
+        "quote": "EV Realty today announced the opening of its flagship multi-fleet truck charging hub in San Bernardino with 76 high-power charging ports and 9 MW of capacity [...] with both CCS charging ports that are standard today and MCS charging ports for next-generation big rigs. [...] By serving multiple fleets on shared infrastructure"
+      }
+    ],
+    "corrections": {
+      "lat": 34.092205,
+      "lng": -117.295081,
+      "coordsFrom": "US Census geocoder from the street address (interpolated)"
+    },
+    "correctionWords": "Census matched 580 W MILL ST, SAN BERNARDINO, CA, 92410. The Kempower '1.2 MW for MCS and 500kW for CCS' line could not be verified (Energy Digital and GlobeNewswire both 403); keep kW at the page's 400 kW or cite only the EV Realty post.",
+    "coords": "none",
+    "federalIds": [],
+    "federalNote": "No record within 500 m; none names EV Realty or W Mill St. WattEV San Bernardino, 1388 S E St (347227), ~2 km away, is a different site.",
+    "duplicates": []
+  },
+  {
+    "file": "b-shared-depots.json",
+    "index": 23,
+    "operator": "EV Realty",
+    "name": "EV Realty Torrance (Powered Properties)",
+    "city": "Torrance",
+    "state": "CA",
+    "decision": "keep",
+    "reason": "Operator release Nov 17 2026: broke ground, opening mid-2027.",
+    "status": "building",
+    "access": "account",
+    "accessWords": "\"Dedicated Stall: Private stalls fully dedicated to your EV fleet [...] Pricing: stall rental fee + zero markup energy passthrough [...] On Route [...] Pricing: $/kWh\"",
+    "confidence": "confirmed",
+    "sourceChecks": [
+      {
+        "url": "https://evrealtyus.com/projects/torrance-ca/",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; every quoted excerpt found."
+      },
+      {
+        "url": "https://evrealtyus.com/2026/11/ev-realty-breaks-ground-on-9-mw-truck-charging-hub-in-torrance/",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; every quoted excerpt found."
+      },
+      {
+        "url": "https://evrealtyus.com/find-charging/",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; lists San Bernardino open and Torrance, Ontario, Stockton in development; Livermore absent."
+      }
+    ],
+    "addedSources": [],
+    "corrections": {
+      "lat": 33.860973,
+      "lng": -118.309218,
+      "coordsFrom": "US Census geocoder from the street address (interpolated; Census returns postal city Gardena 90248)"
+    },
+    "correctionWords": "Census matched 18715 S WESTERN AVE, GARDENA, CA, 90248; operator calls it Torrance.",
+    "coords": "none",
+    "federalIds": [],
+    "federalNote": "No record within 600 m; only a US Bank EVCS at 15800 S Western Ave, Gardena (348762), far north. None match.",
+    "duplicates": []
+  },
+  {
+    "file": "b-shared-depots.json",
+    "index": 24,
+    "operator": "EV Realty",
+    "name": "EV Realty Ontario (Powered Properties)",
+    "city": "Ontario",
+    "state": "CA",
+    "decision": "keep",
+    "reason": "Operator release (Sept 2026, property acquired, construction 2027) and Find Charging page list it in development.",
+    "status": "announced",
+    "access": "account",
+    "accessWords": "\"Dedicated Stall: Private stalls fully dedicated to your EV fleet [...] Pricing: stall rental fee + zero markup energy passthrough [...] On Route [...] Pricing: $/kWh\" (network terms)",
+    "confidence": "confirmed",
+    "sourceChecks": [
+      {
+        "url": "https://evrealtyus.com/2026/09/ev-realty-announces-acquisition-of-industrial-property-for-truck-charging-in-ontario-california/",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; every quoted excerpt found."
+      },
+      {
+        "url": "https://evrealtyus.com/find-charging/",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; lists San Bernardino open and Torrance, Ontario, Stockton in development; Livermore absent."
+      }
+    ],
+    "addedSources": [],
+    "corrections": {
+      "lat": 34.034031,
+      "lng": -117.605405,
+      "coordsFrom": "US Census geocoder from the street address (interpolated)"
+    },
+    "correctionWords": "Census matched 2151 E PHILADELPHIA ST, ONTARIO, CA, 91761.",
+    "coords": "none",
+    "federalIds": [],
+    "federalNote": "No record within 500 m; no Philadelphia St record in CA. Not the TA/bp Ontario site at 4265 E Guasti Rd (sibling file).",
+    "duplicates": []
+  },
+  {
+    "file": "b-shared-depots.json",
+    "index": 25,
+    "operator": "EV Realty",
+    "name": "EV Realty Stockton (Powered Properties)",
+    "city": "Stockton",
+    "state": "CA",
+    "decision": "keep",
+    "reason": "Operator page 'UNDER DEVELOPMENT', Find Charging list, Nov 2025 acquisition release.",
+    "status": "announced",
+    "access": "account",
+    "accessWords": "\"Dedicated Stall: Private stalls fully dedicated to your EV fleet [...] Pricing: stall rental fee + zero markup energy passthrough [...] On Route [...] Pricing: $/kWh\" (network terms)",
+    "confidence": "confirmed",
+    "sourceChecks": [
+      {
+        "url": "https://evrealtyus.com/projects/stockton-ca/",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; every quoted excerpt found."
+      },
+      {
+        "url": "https://evrealtyus.com/find-charging/",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; lists San Bernardino open and Torrance, Ontario, Stockton in development; Livermore absent."
+      }
+    ],
+    "addedSources": [],
+    "corrections": {
+      "lat": 37.910933,
+      "lng": -121.258994,
+      "coordsFrom": "US Census geocoder from the street address (interpolated)"
+    },
+    "correctionWords": "Census matched 1549 INDUSTRIAL DR, STOCKTON, CA, 95206.",
+    "coords": "none",
+    "federalIds": [],
+    "federalNote": "No record within 800 m. Stockton (SJVAPCD), 1145 W Charter Way (367940) is a private HD fleet site, different.",
+    "duplicates": []
+  },
+  {
+    "file": "b-shared-depots.json",
+    "index": 26,
+    "operator": "EV Realty",
+    "name": "EV Realty Livermore (Powered Properties)",
+    "city": "Livermore",
+    "state": "CA",
+    "decision": "drop",
+    "reason": "Operator's current Find Charging list omits Livermore while listing San Bernardino, Torrance, Ontario and Stockton; no EV Realty release ever announced it; only a project page dated Aug 2025. Needs a current EV Realty statement that Livermore is still in development.",
+    "status": "announced",
+    "access": "account",
+    "accessWords": "\"Dedicated Stall: Private stalls fully dedicated to your EV fleet [...] Pricing: stall rental fee + zero markup energy passthrough [...] On Route [...] Pricing: $/kWh\"",
+    "confidence": "confirmed",
+    "sourceChecks": [
+      {
+        "url": "https://evrealtyus.com/projects/livermore-ca/",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; every quoted excerpt found."
+      }
+    ],
+    "addedSources": [],
+    "corrections": {},
+    "correctionWords": null,
+    "coords": "none",
+    "federalIds": [],
+    "federalNote": "Census geocode of 461 McGraw Ave: 37.701848, -121.735035. Only a DoubleTree EVgateway site at 720 Las Flores Rd (395581), 370 m, different.",
+    "duplicates": []
+  },
+  {
+    "file": "b-shared-depots.json",
+    "index": 27,
+    "operator": "Prologis Mobility",
+    "name": "Prologis Vernon Hub (Vernon Public Charging Hub)",
+    "city": "Vernon",
+    "state": "CA",
+    "decision": "keep",
+    "reason": "Joint LACI/Prologis release: commercial opening June 8 2026, open to all fleets.",
+    "status": "open",
+    "access": "any-truck",
+    "accessWords": "\"the Vernon Hub is open to all fleets, including the ability to reserve chargers through a subscription-based model\"; \"new public charging hub\"",
+    "confidence": "confirmed",
+    "sourceChecks": [
+      {
+        "url": "https://laincubator.org/laci-partners-with-prologis/",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; every quoted excerpt found."
+      }
+    ],
+    "addedSources": [],
+    "corrections": {
+      "lat": 34.001441,
+      "lng": -118.197173,
+      "coordsFrom": "US Census geocoder from the street address (interpolated)"
+    },
+    "correctionWords": "Census matched 4515 LOMA VISTA AVE, VERNON, CA, 90058. Release names the operator 'Prologis Energy Solutions'.",
+    "coords": "none",
+    "federalIds": [],
+    "federalNote": "No record within 500 m; none on Loma Vista Ave. WattEV Vernon, 4199 Bandini Blvd (347229), ~0.9 km, is a different site. Open question: the sibling file's Tesla Vernon Megacharger (6 stalls, opened Aug 2026, no address) could be here or at WattEV; nothing settles it.",
+    "duplicates": []
+  },
+  {
+    "file": "b-shared-depots.json",
+    "index": 28,
+    "operator": "Port of Long Beach",
+    "name": "Clean Truck Program Terminal Access Center charging station",
+    "city": "Long Beach",
+    "state": "CA",
+    "decision": "drop",
+    "reason": "Current status unverifiable: newest evidence is April 2024; polb.com blocks automated reads. The Port has since licensed 1265 Harbor Ave to Greenlane to build and operate 8 new public pull-through lanes (CEQA notices Jan/Feb 2026), and Greenlane lists it 'Coming Soon' (sibling file). The site is covered by that Greenlane record. Keeping this needs a current Port or EV Connect statement that the two old units still run.",
+    "status": "open",
+    "access": "account",
+    "accessWords": "\"Those registered in the Ports Drayage Truck Registry can use the chargers for free, with a limit of two hours.\" (Port release, republished)",
+    "confidence": "reported",
+    "sourceChecks": [
+      {
+        "url": "https://www.hellenicshippingnews.com/port-of-long-beach-partners-power-ahead-with-truck-charging-stations/",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; republished Port release credited 'Source: The Port of Long Beach'. polb.com itself returned Access Denied to curl and to the browser."
+      },
+      {
+        "url": "https://labusinessjournal.com/featured/einride/",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; every quoted excerpt found."
+      }
+    ],
+    "addedSources": [
+      {
+        "url": "https://ceqanet.lci.ca.gov/2025120309/2",
+        "publisher": "CEQAnet (State of California); lead agency Port of Long Beach",
+        "kind": "government",
+        "published": "2026-01-27",
+        "read": "2026-11-28",
+        "supports": "Greenlane to install 8 public HD lanes at the same address",
+        "quote": "Install eight (8) pull-through heavy-duty public charging lanes (8 chargers) at the Clean Trucks Center. [...] Greenlane Infrastructure, LLC [...] 1265 Harbor Avenue; Harbor Planning District 1 – North Harbor"
+      },
+      {
+        "url": "https://ceqanet.lci.ca.gov/2025120309/3",
+        "publisher": "CEQAnet (State of California); lead agency Port of Long Beach",
+        "kind": "government",
+        "published": "2026-02-24",
+        "read": "2026-11-28",
+        "supports": "Port contract with Greenlane to design, construct and operate HD charging at 1265 Harbor Ave",
+        "quote": "Contract agreement between Greenlane Infrastructure, LLC and the Port of Long Beach (Port), in the amount not to exceed $2,000,000 from the Port's Clean Truck Fund (CTF) to design, construct, and operate zero-emission heavy-duty charging infrastructure at 1265 Harbor Avenue"
+      }
+    ],
+    "corrections": {},
+    "correctionWords": null,
+    "coords": "none",
+    "federalIds": [],
+    "federalNote": "Census geocode 33.782371, -118.210534. Near miss, not counted: 'POLB Maintenance', EV Connect, 1108 Caspian Ave (323547), 188 m away, 3 CCS ports at 200 kW, public, status T (temporarily unavailable, expected back 2026-09-02, date passed). Same network and Port owner, but a different address and name; could be the TAC chargers. Orchestrator should decide.",
+    "duplicates": []
+  },
+  {
+    "file": "b-shared-depots.json",
+    "index": 29,
+    "operator": "Port of Long Beach",
+    "name": "Port of Long Beach depot at Pier B Street and Carrack Avenue",
+    "city": "Long Beach",
+    "state": "CA",
+    "decision": "drop",
+    "reason": "Rests on one sentence in a Jan 2024 Port release (\"a second depot at Pier B Street and Carrack Avenue\"): no operator, size, access or date, and nothing since. Needs a Port board item, CEQA notice or operator release.",
+    "status": "announced",
+    "access": "unknown",
+    "accessWords": null,
+    "confidence": "reported",
+    "sourceChecks": [
+      {
+        "url": "https://www.hellenicshippingnews.com/port-of-long-beach-partners-power-ahead-with-truck-charging-stations/",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; republished Port release credited 'Source: The Port of Long Beach'. polb.com itself returned Access Denied to curl and to the browser."
+      }
+    ],
+    "addedSources": [],
+    "corrections": {},
+    "correctionWords": null,
+    "coords": "none",
+    "federalIds": [],
+    "federalNote": "No record on Pier B St or Carrack Ave; searched Long Beach records and 'pier' streets.",
+    "duplicates": []
+  },
+  {
+    "file": "b-shared-depots.json",
+    "index": 30,
+    "operator": "Skycharger",
+    "name": "Skycharger eHub National City (Tidelands Avenue Electric Truck Hub)",
+    "city": "National City",
+    "state": "CA",
+    "decision": "keep",
+    "reason": "Host (Port of San Diego) certified the EIR and authorized the CDP Aug 2026; lease still being negotiated and construction cannot start until it is signed.",
+    "status": "announced",
+    "access": "unknown",
+    "accessWords": "Operator: \"Support small fleets and independent truckers\"; host: \"intended to primarily serve trucks visiting the Port's two marine cargo terminals\" (no terms)",
+    "confidence": "confirmed",
+    "sourceChecks": [
+      {
+        "url": "https://www.skycharger.com/customer-stories/port-of-san-diego",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; every quoted excerpt found."
+      },
+      {
+        "url": "https://us6.campaign-archive.com/?u=1669be70d79c53a5eea73a27a&id=f5afe00830",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; every quoted excerpt found."
+      }
+    ],
+    "addedSources": [
+      {
+        "url": "https://www.portofsandiego.org/press-releases/general-press-releases/port-san-diego-certifies-eir-and-authorizes-cdp-proposed",
+        "publisher": "Port of San Diego",
+        "kind": "government",
+        "published": "2026-08-18",
+        "read": "2026-11-28",
+        "supports": "host approval, location, 70 ports, lease pending",
+        "quote": "The Port of San Diego Board of Port Commissioners has certified the Environmental Impact Report (EIR) and has authorized issuance of a Coastal Development Permit (CDP) for the Tidelands Avenue Electric Truck Hub proposed by Skychargers, LLC (Skycharger). [...] the facility would have 70 charging ports of varying levels to support opportunity and overnight charging. [...] The proposed project site is at 19th Street and Tidelands Avenue near the National City Marine Terminal [...] Construction cannot begin until a lease is executed and other building permits are secured."
+      }
+    ],
+    "corrections": {},
+    "correctionWords": "Expected '2027' is the operator's target ('Charging ports by 2027'); the host says construction cannot begin until a lease is executed, so treat it as at risk.",
+    "coords": "none",
+    "federalIds": [],
+    "federalNote": "No record on Tidelands Ave; National City records are light-duty (Walmart EA, ChargePoint parks, Navy base). None match.",
+    "duplicates": []
+  },
+  {
+    "file": "b-shared-depots.json",
+    "index": 31,
+    "operator": "MN8 Energy",
+    "name": "Gateway to Hunts Point FDC",
+    "city": "Bronx",
+    "state": "NY",
+    "decision": "keep",
+    "reason": "Operator release (July 2025): 42 MD/HD plugs, construction 2027, operations by 2029.",
+    "status": "announced",
+    "access": "reservation",
+    "accessWords": "\"The facility will be accessible 24/7 and include advanced reservation systems, mobile app integration\"; \"Discounted charging rates for Food Distribution Center tenants\"",
+    "confidence": "confirmed",
+    "sourceChecks": [
+      {
+        "url": "https://mn8.com/mn8-energy-announces-groundbreaking-gateway-to-hunts-point-project-first-of-its-kind-freight-ev-charging-hub-and-workforce-development-center/",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; every quoted excerpt found."
+      }
+    ],
+    "addedSources": [],
+    "corrections": {},
+    "correctionWords": "Access is a judgment call: the release does not say booking is required. The sibling file c-rest-of-country.json records the same site as any-truck. Location lead (not opened, NY DEC page blocks automated reads): a July 22 2026 DEC notice reportedly places it at Food Center Drive, Bronx Block 2778 Lot 100.",
+    "coords": "none",
+    "federalIds": [],
+    "federalNote": "No address. Near miss: EVOKE 'Parking Lot', 298 Halleck St (468267), 2 × 120 kW, opened Sept 2026, not the MN8 hub (operations 2029). Hunts Point Municipal Parking Field EV Connect (463467) is also different.",
+    "duplicates": []
+  },
+  {
+    "file": "b-shared-depots.json",
+    "index": 32,
+    "operator": "Truck Net LLC",
+    "name": "Truck Net truck stop (Otay Mesa) public DC fast chargers",
+    "city": "San Diego",
+    "state": "CA",
+    "decision": "keep",
+    "reason": "Public truck-stop DC chargers, opened Mar 2023; federal data lists all four as available (confirmed 2026-11-28). Small and low-power; orchestrator may judge it below the bar.",
+    "status": "open",
+    "access": "any-truck",
+    "accessWords": "SDG&E (utility, not operator): \"four public, direct current (DC) fast chargers [...] Open for Public Use\"; federal records: public, 24 hours daily",
+    "confidence": "reported",
+    "sourceChecks": [
+      {
+        "url": "https://www.sdgetoday.com/news/cas-first-public-dc-fast-chargers-electric-medium-and-heavy-duty-vehicles-truck-stop-open-0",
+        "loaded": true,
+        "quoteFound": true,
+        "note": "Loads; every quoted excerpt found."
+      }
+    ],
+    "addedSources": [],
+    "corrections": {
+      "chargers": [
+        {
+          "count": 2,
+          "connector": "CCS",
+          "kw": 63
+        },
+        {
+          "count": 2,
+          "connector": "CCS",
+          "kw": 40
+        }
+      ],
+      "lat": 32.55875,
+      "lng": -116.9612,
+      "coordsFrom": "federal station records 250554/250560/250559/250470"
+    },
+    "correctionWords": "Federal records at 8490 Avenida de la Fuente, ChargePoint network, station names 'TRUCK.NET #1-#4': maxKw 63, 40, 63, 40, each one port with CCS and CHAdeMO. SDG&E's '250-kilowatt' looks like the ChargePoint Express 250 model name (62.5 kW); I believe the federal figures.",
+    "coords": "none",
+    "federalIds": [
+      250554,
+      250560,
+      250559,
+      250470
+    ],
+    "federalNote": "Address match: four ChargePoint records at 8490 Avenida de la Fuente, San Diego 92154, ~195 m from the Census geocode, status E, opened Jan 2023.",
+    "duplicates": []
+  }
+]

@@ -1,5 +1,5 @@
 /**
- * One-time build of the freight corridor files in data/corridors/.
+ * One-time build of data/corridors/interstates.json, the interstates the Routes pages use.
  *
  *   PATH=/opt/homebrew/bin:$PATH npx tsx scripts/build-corridors.ts [--cache <dir>] [--refresh]
  *
@@ -15,28 +15,9 @@ import os from "node:os";
 import path from "node:path";
 import { gzipSync } from "node:zlib";
 import { assembleRoute, signLabel, type Piece, type Segment } from "../lib/corridors/build/assemble";
-import { equidistantConic } from "../lib/corridors/build/conic";
-import { readDbf, readShp } from "../lib/corridors/build/shapefile";
-import {
-  haversineMiles,
-  insideRings,
-  lineMiles,
-  ringArea,
-  simplifyIndices,
-  type LngLat,
-} from "../lib/corridors/geo";
+import { haversineMiles, lineMiles, simplifyIndices, type LngLat } from "../lib/corridors/geo";
 import { locateOnRoute } from "../lib/corridors/place";
-import type {
-  CorridorsFile,
-  HubArea,
-  HubsFile,
-  InterstatesFile,
-  Phase,
-  PhaseInfo,
-  PortsFile,
-  RouteData,
-  Stretch,
-} from "../lib/corridors/types";
+import type { InterstatesFile, RouteData, Stretch } from "../lib/corridors/types";
 import { STATE_NAMES } from "../lib/data/labels";
 
 // ---------------------------------------------------------------------------
@@ -44,7 +25,6 @@ import { STATE_NAMES } from "../lib/data/labels";
 
 const NHFN_LAYER =
   "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_National_Highway_Freight_Network/FeatureServer/0";
-const ZEF_ZIP = "https://driveelectric.gov/files/zef-gis-files.zip";
 const FHWA_TABLE =
   "https://www.fhwa.dot.gov/planning/national_highway_system/interstate_highway_system/routefinder/table01.cfm";
 const CENSUS_POPULATION =
@@ -58,14 +38,6 @@ const SOURCE_OFFSET = 0.0002;
 const TOLERANCE = 0.002;
 /** Coordinate decimals in committed files (4 = about 11 m). */
 const DECIMALS = 4;
-
-/** Table 1 of the strategy (verified against the PDF, March 2024 edition). */
-const STRATEGY: Omit<PhaseInfo, "miles" | "newMiles">[] = [
-  { phase: 1, years: "2024–2027", outcome: "Establish hubs", strategyMiles: 12000, strategyShare: 23 },
-  { phase: 2, years: "2027–2030", outcome: "Connect hubs", strategyMiles: 19000, strategyShare: 36 },
-  { phase: 3, years: "2030–2035", outcome: "Expand corridors", strategyMiles: 37000, strategyShare: 72 },
-  { phase: 4, years: "2035–2040", outcome: "Complete network", strategyMiles: 49000, strategyShare: 94 },
-];
 
 interface RouteConfig {
   id: string;
@@ -98,7 +70,12 @@ const ROUTES: RouteConfig[] = [
   { id: "i-80", sign: "I80" },
   { id: "i-81", sign: "I81" },
   { id: "i-84-west", sign: "I84", states: ["OR", "ID", "UT"], qualifier: "Oregon to Utah" },
-  { id: "i-84-east", sign: "I84", states: ["PA", "NY", "CT", "MA"], qualifier: "Pennsylvania to Massachusetts" },
+  {
+    id: "i-84-east",
+    sign: "I84",
+    states: ["PA", "NY", "CT", "MA"],
+    qualifier: "Pennsylvania to Massachusetts",
+  },
   { id: "i-85", sign: "I85" },
   { id: "i-90", sign: "I90" },
   { id: "i-94", sign: "I94" },
@@ -110,7 +87,9 @@ const ROUTES: RouteConfig[] = [
 
 const args = process.argv.slice(2);
 const cacheDir = path.resolve(
-  args.includes("--cache") ? args[args.indexOf("--cache") + 1] : path.join(os.tmpdir(), "chargefleet-corridors"),
+  args.includes("--cache")
+    ? args[args.indexOf("--cache") + 1]
+    : path.join(os.tmpdir(), "chargefleet-corridors"),
 );
 const refresh = args.includes("--refresh");
 const outDir = path.join(process.cwd(), "data", "corridors");
@@ -186,7 +165,10 @@ interface NhfnFeature {
 
 async function loadNhfn() {
   const meta = JSON.parse((await download(`${NHFN_LAYER}?f=json`, "nhfn/meta.json")).toString("utf8"));
-  const countBody = await download(`${NHFN_LAYER}/query?where=1%3D1&returnCountOnly=true&f=json`, "nhfn/count.json");
+  const countBody = await download(
+    `${NHFN_LAYER}/query?where=1%3D1&returnCountOnly=true&f=json`,
+    "nhfn/count.json",
+  );
   const count: number = JSON.parse(countBody.toString("utf8")).count;
   const pageSize = 2000;
   const features: NhfnFeature[] = [];
@@ -207,7 +189,8 @@ async function loadNhfn() {
       try {
         const page = JSON.parse(buffer.toString("utf8"));
         if (!Array.isArray(page.features)) return "no features array";
-        if (page.features.length !== expected) return `expected ${expected} features, got ${page.features.length}`;
+        if (page.features.length !== expected)
+          return `expected ${expected} features, got ${page.features.length}`;
         return null;
       } catch {
         return "not JSON";
@@ -217,7 +200,9 @@ async function loadNhfn() {
   }
   const ids = new Set(features.map((feature) => feature.properties.OBJECTID));
   if (ids.size !== count || features.length !== count) {
-    throw new Error(`Freight network: ${features.length} features, ${ids.size} unique ids, expected ${count}`);
+    throw new Error(
+      `Freight network: ${features.length} features, ${ids.size} unique ids, expected ${count}`,
+    );
   }
   const versions = [...new Set(features.map((feature) => feature.properties.VERSION))];
   const edited = new Date(meta.editingInfo?.dataLastEditDate ?? 0).toISOString().slice(0, 10);
@@ -236,11 +221,57 @@ const stateCode = (name: string) => {
 };
 /** State FIPS codes. The freight network's ST_NAME has typos ("Hwaii"), so states are read from STATE_CODE. */
 const FIPS: Record<number, string> = {
-  1: "AL", 2: "AK", 4: "AZ", 5: "AR", 6: "CA", 8: "CO", 9: "CT", 10: "DE", 11: "DC", 12: "FL", 13: "GA",
-  15: "HI", 16: "ID", 17: "IL", 18: "IN", 19: "IA", 20: "KS", 21: "KY", 22: "LA", 23: "ME", 24: "MD",
-  25: "MA", 26: "MI", 27: "MN", 28: "MS", 29: "MO", 30: "MT", 31: "NE", 32: "NV", 33: "NH", 34: "NJ",
-  35: "NM", 36: "NY", 37: "NC", 38: "ND", 39: "OH", 40: "OK", 41: "OR", 42: "PA", 44: "RI", 45: "SC",
-  46: "SD", 47: "TN", 48: "TX", 49: "UT", 50: "VT", 51: "VA", 53: "WA", 54: "WV", 55: "WI", 56: "WY",
+  1: "AL",
+  2: "AK",
+  4: "AZ",
+  5: "AR",
+  6: "CA",
+  8: "CO",
+  9: "CT",
+  10: "DE",
+  11: "DC",
+  12: "FL",
+  13: "GA",
+  15: "HI",
+  16: "ID",
+  17: "IL",
+  18: "IN",
+  19: "IA",
+  20: "KS",
+  21: "KY",
+  22: "LA",
+  23: "ME",
+  24: "MD",
+  25: "MA",
+  26: "MI",
+  27: "MN",
+  28: "MS",
+  29: "MO",
+  30: "MT",
+  31: "NE",
+  32: "NV",
+  33: "NH",
+  34: "NJ",
+  35: "NM",
+  36: "NY",
+  37: "NC",
+  38: "ND",
+  39: "OH",
+  40: "OK",
+  41: "OR",
+  42: "PA",
+  44: "RI",
+  45: "SC",
+  46: "SD",
+  47: "TN",
+  48: "TX",
+  49: "UT",
+  50: "VT",
+  51: "VA",
+  53: "WA",
+  54: "WV",
+  55: "WI",
+  56: "WY",
   72: "PR",
 };
 function editDistance(a: string, b: string): number {
@@ -311,7 +342,10 @@ async function loadPlaces(): Promise<Place[]> {
   for (const row of rows.slice(1)) {
     const cells = row.split(",");
     if (cells[head.indexOf("SUMLEV")] !== "162") continue;
-    people.set(cells[head.indexOf("STATE")] + cells[head.indexOf("PLACE")], Number(cells[head.indexOf("POPESTIMATE2024")]));
+    people.set(
+      cells[head.indexOf("STATE")] + cells[head.indexOf("PLACE")],
+      Number(cells[head.indexOf("POPESTIMATE2024")]),
+    );
   }
   const [gazetteerFile] = findFiles(dir, /\.txt$/);
   const lines = readFileSync(gazetteerFile, "utf8").split(/\r?\n/);
@@ -331,7 +365,9 @@ async function loadPlaces(): Promise<Place[]> {
       radiusMiles: Math.sqrt(Number(cells[col("ALAND_SQMI")]) / Math.PI),
     });
   }
-  log(`Census places: ${places.length}, ${places.filter((place) => place.population > 0).length} with a population estimate`);
+  log(
+    `Census places: ${places.length}, ${places.filter((place) => place.population > 0).length} with a population estimate`,
+  );
   return places;
 }
 
@@ -349,7 +385,11 @@ interface FhwaRoute {
  */
 function parseFhwa(html: string): { asOf: string | null; routes: FhwaRoute[] } {
   const asOf = html.match(/Main Routes[^<]*as of ([A-Za-z]+ \d{4})/)?.[1] ?? null;
-  const strip = (s: string) => s.replace(/<[^>]+>/g, "").replace(/&nbsp;/g, " ").trim();
+  const strip = (s: string) =>
+    s
+      .replace(/<[^>]+>/g, "")
+      .replace(/&nbsp;/g, " ")
+      .trim();
   const routes: FhwaRoute[] = [];
   let current: FhwaRoute | null = null;
   for (const [, row] of html.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/gi)) {
@@ -366,7 +406,10 @@ function parseFhwa(html: string): { asOf: string | null; routes: FhwaRoute[] } {
     if (/^TOTAL$/i.test(label ?? "")) current.total = miles;
     else if (label && STATE_CODES.has(label)) {
       const overlap = cells[offset + 5] ?? "";
-      const shared = [...overlap.matchAll(/([\d.]+)\s*Mi/gi)].reduce((sum, match) => sum + Number(match[1]), 0);
+      const shared = [...overlap.matchAll(/([\d.]+)\s*Mi/gi)].reduce(
+        (sum, match) => sum + Number(match[1]),
+        0,
+      );
       const sharedWith = [...overlap.matchAll(/on I-(\d+[A-Z]?)/g)].map((match) => `I${match[1]}`);
       current.states.push({ state: stateCode(label), miles, sharedMiles: shared, sharedWith });
     }
@@ -375,7 +418,8 @@ function parseFhwa(html: string): { asOf: string | null; routes: FhwaRoute[] } {
 }
 
 async function loadFhwa() {
-  const isTable = (body: Buffer) => (/Table 1/.test(body.toString("utf8")) ? null : "not the route log table");
+  const isTable = (body: Buffer) =>
+    /Table 1/.test(body.toString("utf8")) ? null : "not the route log table";
   let source = FHWA_TABLE;
   let body: Buffer;
   try {
@@ -451,7 +495,9 @@ function buildRoute(
   // FHWA's route log says which routes' roads this one runs on; bridge along those first.
   const name = signLabel(config.sign);
   const ownStates = new Set(own.map((segment) => segment.state));
-  const group = fhwa.find((entry) => entry.route === name && entry.states.some((row) => ownStates.has(row.state)));
+  const group = fhwa.find(
+    (entry) => entry.route === name && entry.states.some((row) => ownStates.has(row.state)),
+  );
   const rows = group?.states.filter((row) => !config.states || config.states.includes(row.state)) ?? [];
   const prefer = [...new Set([...(config.prefer ?? []), ...rows.flatMap((row) => row.sharedWith)])];
   const assembled = assembleRoute(own, segments, {
@@ -476,7 +522,8 @@ function buildRoute(
     boundaries.add(coords.length - 1);
   });
   const miles = [0];
-  for (let i = 1; i < coords.length; i += 1) miles.push(miles[i - 1] + haversineMiles(coords[i - 1], coords[i]));
+  for (let i = 1; i < coords.length; i += 1)
+    miles.push(miles[i - 1] + haversineMiles(coords[i - 1], coords[i]));
   const total = miles[miles.length - 1];
 
   // Stretches that are not the route's own road, by mile.
@@ -555,8 +602,14 @@ function buildRoute(
     .reduce((sum, piece) => sum + lineMiles(piece.coords), 0);
   const published = group
     ? {
-        miles: round(rows.reduce((sum, row) => sum + row.miles, 0), 2),
-        sharedMiles: round(rows.reduce((sum, row) => sum + row.sharedMiles, 0), 2),
+        miles: round(
+          rows.reduce((sum, row) => sum + row.miles, 0),
+          2,
+        ),
+        sharedMiles: round(
+          rows.reduce((sum, row) => sum + row.sharedMiles, 0),
+          2,
+        ),
       }
     : null;
   const pct = (value: number, base: number) => `${(((value - base) / base) * 100).toFixed(1)}%`;
@@ -604,169 +657,16 @@ function buildRoute(
 }
 
 // ---------------------------------------------------------------------------
-// Zero-emission freight corridors
-
-interface ZefSegment {
-  coords: LngLat[];
-  flags: [boolean, boolean, boolean, boolean];
-  first: Phase;
-  miles: number;
-  key: string;
-}
-
-function loadZefCorridors(dir: string): ZefSegment[] {
-  const [shpFile] = findFiles(dir, /Phase4_Corridors\.shp$/);
-  const dbfFile = shpFile.replace(/\.shp$/, ".dbf");
-  const prj = readFileSync(shpFile.replace(/\.shp$/, ".prj"), "utf8");
-  if (!/USA_Contiguous_Equidistant_Conic/.test(prj) || !/Standard_Parallel_1",33/.test(prj)) {
-    throw new Error("Phase 4 corridors are not in the expected projection");
-  }
-  const shapes = readShp(readFileSync(shpFile));
-  const { records } = readDbf(readFileSync(dbfFile));
-  if (shapes.length !== records.length) throw new Error("Phase 4 .shp and .dbf disagree");
-  const projection = equidistantConic();
-  const segments: ZefSegment[] = [];
-  shapes.forEach((shape, i) => {
-    if (shape.type !== "polyline") return;
-    const record = records[i];
-    const flags = [1, 2, 3, 4].map((p) => String(record[`Phase${p}`]) === "1") as ZefSegment["flags"];
-    const firstIndex = flags.indexOf(true);
-    if (firstIndex < 0) return;
-    for (const part of shape.parts) {
-      const coords = part.map(([x, y]) => projection.inverse(x, y));
-      if (coords.length < 2) continue;
-      segments.push({
-        coords,
-        flags,
-        first: (firstIndex + 1) as Phase,
-        miles: lineMiles(coords),
-        key: `${record.ROUTEID}|${record.ST_NAME}`,
-      });
-    }
-  });
-  return segments;
-}
-
-/** Joins segments that meet end to end into longer lines (only through nodes where exactly two meet). */
-function mergeLines(lines: LngLat[][]): LngLat[][] {
-  const key = (p: LngLat) => `${p[0].toFixed(5)},${p[1].toFixed(5)}`;
-  const byNode = new Map<string, number[]>();
-  lines.forEach((line, i) => {
-    for (const end of [line[0], line[line.length - 1]]) {
-      const k = key(end);
-      const list = byNode.get(k);
-      if (list) list.push(i);
-      else byNode.set(k, [i]);
-    }
-  });
-  const used = new Uint8Array(lines.length);
-  const merged: LngLat[][] = [];
-  const extend = (chain: LngLat[]) => {
-    for (;;) {
-      const tail = chain[chain.length - 1];
-      const next = (byNode.get(key(tail)) ?? []).filter((i) => !used[i]);
-      if (next.length !== 1 || (byNode.get(key(tail)) ?? []).length !== 2) return;
-      const i = next[0];
-      used[i] = 1;
-      const line = key(lines[i][0]) === key(tail) ? lines[i] : [...lines[i]].reverse();
-      chain.push(...line.slice(1));
-    }
-  };
-  lines.forEach((line, i) => {
-    if (used[i]) return;
-    used[i] = 1;
-    const chain = [...line];
-    extend(chain);
-    chain.reverse();
-    extend(chain);
-    merged.push(chain);
-  });
-  return merged;
-}
-
-function loadHubs(dir: string, places: Place[]): HubsFile["sets"] {
-  const files: { pattern: RegExp; phases: Phase[] }[] = [
-    { pattern: /Phase1_Phase2_Hubs\.shp$/, phases: [1, 2] },
-    { pattern: /Phase3_Hubs\.shp$/, phases: [3] },
-    { pattern: /Phase4_Hubs\.shp$/, phases: [4] },
-  ];
-  return files.map(({ pattern, phases }) => {
-    const [file] = findFiles(dir, pattern);
-    const prj = readFileSync(file.replace(/\.shp$/, ".prj"), "utf8");
-    if (!/GCS_WGS_1984/.test(prj) || /PROJCS/.test(prj)) throw new Error(`${file} is not in WGS84`);
-    const rings = readShp(readFileSync(file)).flatMap((shape) => (shape.type === "polygon" ? shape.rings : []));
-    // Shapefile outer rings run clockwise (negative area); holes run the other way.
-    const outers = rings.filter((ring) => ringArea(ring) < 0);
-    const holes = rings.filter((ring) => ringArea(ring) > 0);
-    const areas: HubArea[] = outers.map((outer) => {
-      const own = holes.filter((hole) => insideRings(hole[0], [outer]));
-      const all = [outer, ...own];
-      const within = places.filter((place) => insideRings(place.point, all));
-      const inside = within
-        .filter((place) => place.population > 0)
-        .sort((a, b) => b.population - a.population)
-        .slice(0, 2);
-      // Puerto Rico has no incorporated places with estimates here; name the area by its state.
-      const states = [...new Set(within.map((place) => place.state))];
-      const name =
-        inside.length === 2
-          ? `${inside[0].name} and ${inside[1].name}`
-          : inside.length === 1
-            ? inside[0].name
-            : states.length === 1
-              ? STATE_NAMES[states[0]]
-              : "Unnamed area";
-      return { name, rings: all.map((ring) => ring.map(roundPoint)) };
-    });
-    const assigned = areas.reduce((n, area) => n + area.rings.length - 1, 0);
-    if (assigned !== holes.length) throw new Error(`${file}: ${holes.length - assigned} holes without an outer ring`);
-    log(`Hubs for phase ${phases.join(" and ")}: ${areas.length} areas (${holes.length} holes)`);
-    return { phases, areas };
-  });
-}
-
-function loadPorts(dir: string): PortsFile["ports"] {
-  const [file] = findFiles(dir, /Phase1_Phase2_Facilities\.shp$/);
-  const shapes = readShp(readFileSync(file));
-  const { records } = readDbf(readFileSync(file.replace(/\.shp$/, ".dbf")));
-  const ports: PortsFile["ports"] = [];
-  records.forEach((record, i) => {
-    if (record.TYPE !== "Principal_Ports") return;
-    const shape = shapes[i];
-    if (shape.type !== "point") return;
-    // Three of the 23 rows repeat a port with no geometry; they are skipped here.
-    const [lng, lat] = roundPoint(shape.point);
-    ports.push({
-      name: String(record.PORT ?? record.FACILITY_C ?? "Port").replace(/,\s*[A-Z]{2}$/, ""),
-      city: String(record.CITY ?? ""),
-      state: String(record.STATE ?? ""),
-      lng,
-      lat,
-    });
-  });
-  return ports.sort((a, b) => a.name.localeCompare(b.name));
-}
-
-// ---------------------------------------------------------------------------
 
 async function main() {
   log(`Cache: ${cacheDir}`);
   const built = new Date().toISOString().slice(0, 10);
   const [nhfn, places, fhwa] = await Promise.all([loadNhfn(), loadPlaces(), loadFhwa()]);
 
-  await download(ZEF_ZIP, "zef/zef-gis-files.zip", (body) =>
-    body.length > 30_000_000 && body[0] === 0x50 && body[1] === 0x4b ? null : "not the 40 MB zip",
-  );
-  const zefDir = path.join(cacheDir, "zef", "files");
-  if (refresh || !existsSync(zefDir)) {
-    const outer = path.join(cacheDir, "zef", "outer");
-    unzip(path.join(cacheDir, "zef", "zef-gis-files.zip"), outer);
-    for (const inner of findFiles(outer, /\.zip$/)) unzip(inner, path.join(zefDir, path.basename(inner, ".zip")));
-  }
-
   // Interstates.
   const segments = toSegments(nhfn.features);
-  if (misspelt.size) log(`State names read as the nearest spelling: ${[...misspelt].map(([k, v]) => `${k}=${v}`).join(", ")}`);
+  if (misspelt.size)
+    log(`State names read as the nearest spelling: ${[...misspelt].map(([k, v]) => `${k}=${v}`).join(", ")}`);
   const routes: RouteData[] = [];
   log("\nInterstates (miles)");
   for (const config of ROUTES) {
@@ -775,85 +675,7 @@ async function main() {
     for (const line of report) log(line);
   }
 
-  // Corridors by phase.
-  const zef = loadZefCorridors(zefDir);
-  // Cross-check: pair each corridor segment with the freight network record of the
-  // same route and state whose two ends lie within 50 m of its own.
-  const nhfnByKey = new Map<string, NhfnFeature[]>();
-  for (const feature of nhfn.features) {
-    if (feature.geometry?.type !== "LineString") continue;
-    const key = `${feature.properties.ROUTEID}|${feature.properties.ST_NAME}`;
-    const list = nhfnByKey.get(key);
-    if (list) list.push(feature);
-    else nhfnByKey.set(key, [feature]);
-  }
-  const endsMatch = (a: LngLat[], b: LngLat[]) => {
-    const [a0, a1] = [a[0], a[a.length - 1]];
-    const [b0, b1] = [b[0], b[b.length - 1]];
-    const tolerance = 0.03;
-    return (
-      (haversineMiles(a0, b0) < tolerance && haversineMiles(a1, b1) < tolerance) ||
-      (haversineMiles(a0, b1) < tolerance && haversineMiles(a1, b0) < tolerance)
-    );
-  };
-  const phases: PhaseInfo[] = STRATEGY.map((entry) => ({ ...entry, miles: 0, newMiles: 0 }));
-  let matched = 0;
-  const matchedIds = new Set<number>();
-  const combos = new Map<string, number>();
-  for (const segment of zef) {
-    const combo = segment.flags.map(Number).join("");
-    combos.set(combo, (combos.get(combo) ?? 0) + 1);
-    const feature = (nhfnByKey.get(segment.key) ?? []).find(
-      (candidate) =>
-        !matchedIds.has(candidate.properties.OBJECTID) &&
-        endsMatch(segment.coords, candidate.geometry!.coordinates as LngLat[]),
-    );
-    if (feature) {
-      matched += 1;
-      matchedIds.add(feature.properties.OBJECTID);
-    }
-    segment.flags.forEach((on, i) => {
-      if (!on) return;
-      phases[i].miles += segment.miles;
-    });
-    phases[segment.first - 1].newMiles += segment.miles;
-  }
-  const unmatched = nhfn.features.filter((feature) => !matchedIds.has(feature.properties.OBJECTID));
-  const nhfnTotalMiles = nhfn.features.reduce((sum, feature) => sum + feature.properties.LENGTH, 0);
-  log(`\nCorridor segments: ${zef.length}; matched to a freight network record by route, state and both ends: ${matched}`);
-  log(`Phase flag combinations (P1 P2 P3 P4 -> segments): ${[...combos].map(([k, v]) => `${k}:${v}`).join(" ")}`);
-  log("  The corridor file is not cut at the same places as the freight network, so phase miles are measured on its own geometry.");
-  for (const phase of phases) {
-    log(
-      `Phase ${phase.phase}: ${phase.miles.toFixed(0)} mi measured (${phase.newMiles.toFixed(0)} first in this phase); Table 1 says ${phase.strategyMiles} (${phase.strategyShare}% of the network); ${((phase.miles / nhfnTotalMiles) * 100).toFixed(1)}% of the network's LENGTH total`,
-    );
-  }
-  log(`Freight network LENGTH total ${nhfnTotalMiles.toFixed(0)} mi; records with no corridor match: ${unmatched.length}`);
-
-  const lines: CorridorsFile["lines"] = [];
-  for (const phase of [1, 2, 3, 4] as Phase[]) {
-    const merged = mergeLines(zef.filter((segment) => segment.first === phase).map((segment) => segment.coords));
-    for (const coords of merged) {
-      const kept = simplifyIndices(coords, TOLERANCE);
-      const out = kept.map((i) => roundPoint(coords[i]));
-      if (out.length >= 2) lines.push({ phase, coords: out });
-    }
-  }
-  for (const phase of phases) {
-    phase.miles = Math.round(phase.miles);
-    phase.newMiles = Math.round(phase.newMiles);
-  }
-
-  const hubs = loadHubs(zefDir, places);
-  const ports = loadPorts(zefDir);
-  log(`Principal ports (phases 1 and 2): ${ports.length}`);
-
-  const files: [string, unknown][] = [
-    ["interstates.json", { built, routes } satisfies InterstatesFile],
-    ["zef-corridors.json", { built, phases, lines } satisfies CorridorsFile],
-    ["zef-hubs.json", { built, sets: hubs } satisfies HubsFile],
-    ["zef-ports.json", { built, ports } satisfies PortsFile],
-  ];
+  const files: [string, unknown][] = [["interstates.json", { built, routes } satisfies InterstatesFile]];
   log("\nFiles");
   let gzipTotal = 0;
   for (const [name, value] of files) {
@@ -861,10 +683,14 @@ async function main() {
     writeFileSync(path.join(outDir, name), text);
     const gz = gzipSync(text).length;
     gzipTotal += gz;
-    log(`  ${name.padEnd(20)} ${(text.length / 1024).toFixed(0).padStart(5)} KB, ${(gz / 1024).toFixed(0).padStart(4)} KB gzipped`);
+    log(
+      `  ${name.padEnd(20)} ${(text.length / 1024).toFixed(0).padStart(5)} KB, ${(gz / 1024).toFixed(0).padStart(4)} KB gzipped`,
+    );
   }
   log(`  total ${(gzipTotal / 1024).toFixed(0)} KB gzipped`);
-  log(`\nSources: NHFN VERSION ${nhfn.versions.join(", ")}, edited ${nhfn.edited}; FHWA as of ${fhwa.asOf} from ${fhwa.source}`);
+  log(
+    `\nSources: NHFN VERSION ${nhfn.versions.join(", ")}, edited ${nhfn.edited}; FHWA as of ${fhwa.asOf} from ${fhwa.source}`,
+  );
 }
 
 main().catch((error) => {

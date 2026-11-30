@@ -29,10 +29,6 @@ export function hasMegawatt(station: Station): boolean {
 }
 
 /** True when the federal record says a medium- or heavy-duty truck can use the site. */
-export function isTruckSite(station: Station): boolean {
-  return station.vehicleClass === "HD" || station.vehicleClass === "MD";
-}
-
 export interface Summary {
   /** Snapshot date, YYYY-MM-DD. */
   date: string;

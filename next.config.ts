@@ -5,6 +5,21 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: { "/**": ["./data/seed/**"] },
   cacheComponents: true,
   partialPrefetching: true,
+  // The first version's pages, gone since the site became a list of hubs. Do not bring them back.
+  async redirects() {
+    return [
+      { source: "/report", destination: "/", permanent: true },
+      { source: "/map", destination: "/", permanent: true },
+      { source: "/states", destination: "/", permanent: true },
+      // A state page showed every hub in the state, whatever its status, so it lands on "Every hub".
+      { source: "/states/:code", destination: "/?show=all&state=:code", permanent: true },
+      { source: "/sites/:id", destination: "/", permanent: true },
+      { source: "/corridors", destination: "/routes", permanent: true },
+      { source: "/corridors/:route", destination: "/routes/:route", permanent: true },
+      { source: "/methodology", destination: "/method", permanent: true },
+      { source: "/data", destination: "/download", permanent: true },
+    ];
+  },
   turbopack: {
     rules: {
       "*.css": {
