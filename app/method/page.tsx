@@ -93,7 +93,7 @@ export default async function MethodPage() {
               {
                 id: "reported",
                 term: "Reported",
-                meaning: `Open on the word of others (the press, a utility or a public record), not the operator’s or host’s own. ${formatNumber(open.reported)} open ${open.reported === 1 ? "hub is" : "hubs are"} reported.`,
+                meaning: `Open on the word of others (the press, a utility or a public record); no current page from its operator or host confirms it. ${formatNumber(open.reported)} open ${open.reported === 1 ? "hub is" : "hubs are"} reported.`,
               },
               {
                 id: "ccs",

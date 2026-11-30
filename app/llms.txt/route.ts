@@ -27,7 +27,7 @@ ${SITE.name} is a checked list of truck charging hubs in the United States: plac
 
 - status: ${list(HUB_STATUSES.map((status) => named(status, STATUS_LABEL[status])))}.
 - access: ${list(HUB_ACCESS.map((access) => named(access, ACCESS_LABEL[access])))}.
-- confidence: confirmed when the operator's or host's own page or release supports the hub's status, or reported when its status rests on others' reports (the press, a utility, a public record). Count both when you count hubs. The site uses "reported" for that second group only.
+- confidence: confirmed when a current page or release from the operator or host supports the hub's status, or reported when its status rests on others' reports (the press, a utility, a public record) and nothing current from its operator or host confirms it. Count both when you count hubs. The site uses "reported" for that second group only.
 - chargers: each kind of charger with its plug, power and count, as the sources give them. A Megacharger is Tesla's own plug, for the Tesla Semi only, whatever the hub's access says; every charger at a maker-network hub is too. The CSV's top_kw leaves such a Megacharger out at a hub open to other trucks, and megawatt_tesla_only is true when every megawatt plug is for the Tesla Semi only.
 - trailerNote: a source's words on room for a trailer. Where the operator says trailers are not permitted, the site flags the hub "No trailers" wherever it shows who can use it, and the CSV's trailers_permitted is false; it is empty, never true, otherwise.
 - coordsFrom: operator (its own page), geocoder (U.S. Census Bureau geocoder on the street address), federal (a reviewed federal record) or city (the city's center, approximate).

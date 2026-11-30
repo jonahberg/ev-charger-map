@@ -200,8 +200,8 @@ export function teslaOnlyLine(hub: Pick<Hub, "access" | "chargers">): string | n
  * The front page's sentence: how many hubs are open, and how many of them are
  * confirmed by their operators or hosts and how many reported by others.
  * "Reported" means one thing on every page: a hub whose open status rests on
- * others' reports (the press, a utility, a public record), not the operator's
- * or host's own word.
+ * others' reports (the press, a utility, a public record), with nothing
+ * current from its operator or host to confirm it.
  */
 export function openingSentence(open: Count): string {
   const n = open.total;

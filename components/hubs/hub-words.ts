@@ -24,7 +24,10 @@ export function article(word: string): "A" | "An" {
  * California, announced. Federal record: expected December 1, 2026."
  *
  * A reported hub says so up front: "A Tesla hub in Conley, Georgia,
- * reported open since November 2026; its operator has not confirmed it is open."
+ * reported open since November 2026; no current operator page confirms it is
+ * open." The words hold whether its sources are the press alone or include
+ * an old word from the operator, as at Electric Island, whose 2021 opening
+ * release nothing current repeats.
  */
 export function hubSentence(
   hub: Pick<Hub, "operator" | "city" | "state" | "status" | "opened" | "expected" | "confidence">,
@@ -32,9 +35,9 @@ export function hubSentence(
 ): string {
   const lead = `${article(hub.operator)} ${hub.operator} hub in ${hub.city}, ${STATE_NAMES[hub.state] ?? hub.state}`;
   const reported = hub.confidence === "reported";
-  const unconfirmed = reported ? "; its operator has not confirmed it." : ".";
+  const unconfirmed = reported ? "; no current operator page confirms it." : ".";
   if (hub.status === "open") {
-    const notSaid = reported ? "; its operator has not confirmed it is open." : ".";
+    const notSaid = reported ? "; no current operator page confirms it is open." : ".";
     const open = reported ? "reported open" : "open";
     return hub.opened
       ? `${lead}, ${open} since ${formatPartialDate(hub.opened)}${notSaid}`
