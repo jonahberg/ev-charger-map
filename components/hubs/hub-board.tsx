@@ -297,7 +297,7 @@ export function HubBoard({ rows, view = EMPTY_VIEW }: { rows: BoardRow[]; view?:
           <HubTable
             rows={shown}
             label={active.label}
-            last={show === "building" || show === "announced" ? "expected" : "federal"}
+            expected={show === "building" || show === "announced"}
             near={placeName}
             empty={empty}
             withStatus={show === "all"}

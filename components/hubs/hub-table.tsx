@@ -2,19 +2,10 @@ import Link from "next/link";
 import { Fragment, type ReactNode } from "react";
 import { cx } from "@/lib/cx";
 import { FEDERAL_MARK } from "@/lib/hubs/federal-detail";
-import type { FederalTone } from "@/lib/hubs/filter";
 import { STATUS_LABEL } from "@/lib/hubs/labels";
 import { distanceText } from "@/lib/hubs/nearby";
 import type { Placed } from "@/lib/hubs/view";
 import type { BoardRow } from "./board-types";
-
-/** The color of a federal label says what it means; see federalTone. */
-export const FEDERAL_TONE_CLASS: Record<FederalTone, string> = {
-  ok: "text-ok",
-  differs: "text-ink",
-  missing: "text-ink-3",
-  unsure: "text-ink-2",
-};
 
 /** A column head. */
 export const HEAD = "border-b border-line-strong px-3 py-3 font-normal";
@@ -45,9 +36,6 @@ function Phrases({ text }: { text: string }) {
     </Fragment>
   ));
 }
-
-/** What the last column holds: the federal label for open hubs, the operator's expected date for the rest. */
-export type LastColumn = "federal" | "expected";
 
 /** A figure from the hub's federal record, standing in for one its sources leave out, marked as the record's. */
 function FromRecord({ children }: { children: ReactNode }) {
@@ -86,20 +74,23 @@ function statusWords(row: BoardRow): ReactNode {
 
 /**
  * The hubs a view keeps, largest first, or nearest first with a distance when
- * the view names a place. The whole list is on the page. With `withStatus`,
- * for a view of every status, each hub says its status under its name.
+ * the view names a place. The whole list is on the page. With `expected`, for
+ * a view of hubs not open yet, a last column says when each is expected. With
+ * `withStatus`, for a view of every status, each hub says its status under
+ * its name.
  */
 export function HubTable({
   rows,
   label,
-  last,
+  expected = false,
   near,
   empty,
   withStatus = false,
 }: {
   rows: Placed<BoardRow>[];
   label: string;
-  last: LastColumn;
+  /** Add a column for when each hub is expected to open. */
+  expected?: boolean;
   /** The place the distances are from, when the view names one. */
   near: string | null;
   /** What to say when no hub fits. */
@@ -107,7 +98,6 @@ export function HubTable({
   /** Say each hub's status, and when one not open yet is expected, under its name. */
   withStatus?: boolean;
 }) {
-  const lastHead = last === "federal" ? "Federal record" : "Expected";
   // The column is short; a stacked row names the place, since it has no column head above it.
   const distanceHead = "Distance";
   const distanceLabel = near ? `From ${near}` : "";
@@ -116,8 +106,8 @@ export function HubTable({
       <table className="w-full border-collapse text-[0.9375rem] @max-2xl:block">
         <thead className="@max-2xl:sr-only">
           <tr className="note text-left">
-            {/* The name is what a reader scans for, so it gets the room; the other columns wrap. */}
-            <th scope="col" className={cx(BOARD_HEAD, "pl-5 @2xl:w-[38%]")}>
+            {/* The name is what a reader scans for, so it gets the room. */}
+            <th scope="col" className={cx(BOARD_HEAD, "pl-5")}>
               Hub
             </th>
             {near ? (
@@ -128,12 +118,18 @@ export function HubTable({
             <th scope="col" className={BOARD_HEAD}>
               Who can use it
             </th>
-            <th scope="col" aria-sort={near ? undefined : "descending"} className={BOARD_HEAD}>
+            <th
+              scope="col"
+              aria-sort={near ? undefined : "descending"}
+              className={cx(BOARD_HEAD, !expected && "pr-5")}
+            >
               Chargers
             </th>
-            <th scope="col" className={cx(BOARD_HEAD, "pr-5")}>
-              {lastHead}
-            </th>
+            {expected ? (
+              <th scope="col" className={cx(BOARD_HEAD, "pr-5")}>
+                Expected
+              </th>
+            ) : null}
           </tr>
         </thead>
         <tbody className="@max-2xl:block">
@@ -143,9 +139,10 @@ export function HubTable({
                 scope="row"
                 className="py-3 pr-3 pl-5 text-left align-top font-medium @max-2xl:col-span-2 @max-2xl:p-0"
               >
+                {/* In the table the name keeps to one line, and the column takes its width; a badge may wrap under it. */}
                 <Link
                   href={`/hubs/${row.slug}`}
-                  className="underline decoration-transparent underline-offset-[0.2em] hover:decoration-ink"
+                  className="underline decoration-transparent underline-offset-[0.2em] hover:decoration-ink @2xl:whitespace-nowrap"
                 >
                   {row.name}
                 </Link>
@@ -171,37 +168,31 @@ export function HubTable({
                 data-label="Who can use it"
                 className={cx(
                   BOARD_CELL,
-                  // With a distance column there is room for one fewer unbroken phrase.
-                  !near && "whitespace-nowrap",
+                  "whitespace-nowrap",
                   row.access === "Access not stated" && "text-ink-3",
                 )}
               >
                 {row.access}
               </td>
-              {row.federalChargers ? (
-                <td data-label="Chargers" className={BOARD_CELL}>
+              <td
+                data-label="Chargers"
+                className={cx(
+                  BOARD_CELL,
+                  !expected && "@2xl:pr-5",
+                  !row.federalChargers && row.chargers === "Not stated" && "text-ink-3",
+                )}
+              >
+                {row.federalChargers ? (
                   <FromRecord>
                     <Phrases text={row.federalChargers} />
                   </FromRecord>
-                </td>
-              ) : (
-                <td
-                  data-label="Chargers"
-                  className={cx(BOARD_CELL, row.chargers === "Not stated" && "text-ink-3")}
-                >
+                ) : (
                   <Phrases text={row.chargers} />
-                </td>
-              )}
-              {last === "federal" ? (
-                <td data-label={lastHead} className={cx(BOARD_CELL, "@2xl:pr-5 @max-2xl:col-span-2")}>
-                  <span className={cx("whitespace-nowrap", FEDERAL_TONE_CLASS[row.federal.tone])}>
-                    {row.federal.label}
-                  </span>
-                  {row.federal.detail ? <span className="note block">{row.federal.detail}</span> : null}
-                </td>
-              ) : (
+                )}
+              </td>
+              {expected ? (
                 <td
-                  data-label={lastHead}
+                  data-label="Expected"
                   className={cx(
                     BOARD_CELL,
                     "@2xl:pr-5 @max-2xl:col-span-2",
@@ -210,7 +201,7 @@ export function HubTable({
                 >
                   {expectedWords(row) ?? "Not stated"}
                 </td>
-              )}
+              ) : null}
             </tr>
           ))}
         </tbody>

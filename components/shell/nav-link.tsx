@@ -8,7 +8,7 @@ import { navCurrent } from "@/lib/site";
 
 /**
  * One entry in the main navigation. Marks itself as the current page. On a
- * phone the four entries fit one row; on a screen too narrow even for that,
+ * phone the three entries fit one row; on a screen too narrow even for that,
  * the row scrolls, and the current entry scrolls itself into view.
  */
 export function NavLink({ href, children }: { href: string; children: ReactNode }) {

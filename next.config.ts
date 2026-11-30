@@ -18,6 +18,8 @@ const nextConfig: NextConfig = {
       { source: "/corridors/:route", destination: "/routes/:route", permanent: true },
       { source: "/methodology", destination: "/method", permanent: true },
       { source: "/data", destination: "/download", permanent: true },
+      // The second version compared every hub with federal records; /method now says once why it does not.
+      { source: "/federal-records", destination: "/method#federal-records", permanent: true },
     ];
   },
   turbopack: {

@@ -3,7 +3,6 @@
  * cells and its opening sentence. Pure, so the server and the browser share it.
  */
 import { formatNumber, formatPower } from "../format";
-import type { FederalLabel, FederalLabelKind } from "./federal";
 import { CONNECTOR_LABEL } from "./labels";
 import {
   chargerTotal,
@@ -175,38 +174,14 @@ export function chargerSummary(hub: Pick<Hub, "chargers" | "pullThrough">): stri
   return text[0].toUpperCase() + text.slice(1);
 }
 
-/** Federal records list the hub: a reviewer matched it to records that are in the snapshot. */
-export function federalListed(label: Pick<FederalLabel, "federalPorts">): boolean {
-  return label.federalPorts !== null;
-}
-
-/** What each label means for the color it is shown in. */
-export type FederalTone = "ok" | "differs" | "missing" | "unsure";
-
-export function federalTone(kind: FederalLabelKind): FederalTone {
-  switch (kind) {
-    case "matches":
-      return "ok";
-    case "differs":
-    case "says-planned":
-    case "no-truck-mark":
-      return "differs";
-    case "missing":
-      return "missing";
-    default:
-      return "unsure";
-  }
-}
-
 /**
- * The front page's sentence: how many hubs are open, how many of them are
- * confirmed by their operators or hosts and how many reported by others, and
- * how many federal records list. "Reported" means one thing on every page: a
- * hub whose open status rests on others' reports (the press, a utility, a
- * public record), not the operator's or host's own word. `open` counts open hubs; `listed` is how
- * many of those records list.
+ * The front page's sentence: how many hubs are open, and how many of them are
+ * confirmed by their operators or hosts and how many reported by others.
+ * "Reported" means one thing on every page: a hub whose open status rests on
+ * others' reports (the press, a utility, a public record), not the operator's
+ * or host's own word.
  */
-export function openingSentence(open: Count, listed: number): string {
+export function openingSentence(open: Count): string {
   const n = open.total;
   if (n === 0) return "No truck charging hub is open in the United States yet.";
   const hubs = n === 1 ? "truck charging hub is" : "truck charging hubs are";
@@ -214,19 +189,7 @@ export function openingSentence(open: Count, listed: number): string {
     open.confirmed === 0
       ? "none confirmed by an operator or host"
       : `${formatNumber(open.confirmed)} confirmed by ${open.confirmed === 1 ? "its operator or host" : "their operators or hosts"}`;
-  const first =
-    open.reported === 0
-      ? `${formatNumber(n)} ${hubs} open in the United States, ${n === 1 ? "confirmed by its operator or host" : "each confirmed by its operator or host"}.`
-      : `${formatNumber(n)} ${hubs} open in the United States: ${confirmed}, ${formatNumber(open.reported)} reported by others.`;
-  const second =
-    listed === 0
-      ? n === 1
-        ? "Federal records do not list it."
-        : "Federal records list none of them."
-      : listed >= n
-        ? n === 1
-          ? "Federal records list it."
-          : "Federal records list all of them."
-        : `Federal records list ${formatNumber(listed)} of them.`;
-  return `${first} ${second}`;
+  return open.reported === 0
+    ? `${formatNumber(n)} ${hubs} open in the United States, ${n === 1 ? "confirmed by its operator or host" : "each confirmed by its operator or host"}.`
+    : `${formatNumber(n)} ${hubs} open in the United States: ${confirmed}, ${formatNumber(open.reported)} reported by others.`;
 }

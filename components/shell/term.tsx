@@ -24,6 +24,11 @@ export function Term({ id, children }: { id: string; children: ReactNode }) {
   );
 }
 
+/** The terms /method explains that appear in a text, by their anchors. */
+export function termsIn(text: string): Set<string> {
+  return new Set(TERMS.filter((term) => term.pattern.test(text)).map((term) => term.id));
+}
+
 /**
  * The text with each term /method explains linked to its line there, the
  * first time it appears: `seen` carries the terms already linked on the page,
