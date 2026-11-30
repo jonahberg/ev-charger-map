@@ -334,7 +334,7 @@
     "set": {
       "name": "Prologis Vernon Hub",
       "operator": "Prologis",
-      "access": "account",
+      "access": "unknown",
       "accessNote": "While some of Prologis’ charging facilities are dedicated to specific customers, the Vernon Hub is open to all fleets, including the ability to reserve chargers through a subscription-based model.",
       "sources": [
         {
@@ -347,9 +347,9 @@
           "quote": "The Los Angeles Cleantech Incubator (LACI) and Prologis Energy Solutions today announced the commercial opening of Prologis’ Vernon Hub, a new medium and heavy-duty truck charging facility at 4515 Loma Vista Avenue in the City of Vernon [...] The site features 32 charging ports and over 4 megawatts (MW) of available power [...] While some of Prologis’ charging facilities are dedicated to specific customers, the Vernon Hub is open to all fleets, including the ability to reserve chargers through a subscription-based model. [...] Prologis will host an open house for its new public charging hub"
         }
       ],
-      "notes": "Recheck 2026-11-30: access changed from any-truck to account. The joint release says the hub 'is open to all fleets, including the ability to reserve chargers through a subscription-based model' and calls it a 'new public charging hub', but no source opened says a truck can charge and pay on arrival without an account or subscription. prologis.com (its Vernon open-house page, node 90531) refused a plain fetch (403) and a headless browser (Cloudflare check never cleared), so the operator's own page was not read; the joint LACI/Prologis Energy Solutions release is the source. kW and connectors not stated in the release. Release names the operator 'Prologis Energy Solutions'; recorded under Prologis."
+      "notes": "Recheck 2026-11-30: access changed from any-truck to unknown. The joint release says the hub 'is open to all fleets, including the ability to reserve chargers through a subscription-based model' and calls it a 'new public charging hub', but no source opened says whether a truck can charge and pay on arrival or must first set up an account or subscription, so neither \"any truck\" nor \"account needed\" is stated. prologis.com (its Vernon open-house page, node 90531) refused a plain fetch (403) and a headless browser (Cloudflare check never cleared), so the operator's own page was not read; the joint LACI/Prologis Energy Solutions release is the source. kW and connectors not stated in the release. Release names the operator 'Prologis Energy Solutions'; recorded under Prologis."
     },
-    "note": "Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is. | Recheck 2026-11-30: access any-truck -> account. LACI/Prologis release (re-read today): \"the Vernon Hub is open to all fleets, including the ability to reserve chargers through a subscription-based model\"; no source opened says a truck can pay on arrival without one. prologis.com could not be opened (403 and Cloudflare)."
+    "note": "Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is. | Recheck 2026-11-30: access any-truck -> unknown. LACI/Prologis release (re-read today): \"the Vernon Hub is open to all fleets, including the ability to reserve chargers through a subscription-based model\"; no source opened says whether a truck can pay on arrival or needs an account first. prologis.com could not be opened (403 and Cloudflare)."
   },
   "skycharger-ehub-national-city-tidelands-avenue-electric-truck-hub": {
     "set": {
