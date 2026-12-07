@@ -1,7 +1,7 @@
 {
-  "generated": "2026-11-30T18:01:33.513Z",
-  "date": "2026-11-30",
-  "comparedWith": "2026-11-29",
+  "generated": "2026-12-07T14:09:25.630Z",
+  "date": "2026-12-07",
+  "comparedWith": "2026-11-30",
   "note": "Written by npm run hubs:leads; read by people, never by the hub build. Every entry is a lead to follow to the operator's own page (data/hubs/RECHECK.md). CALSTART's sites are leads only: none of their facts goes on the list, and this file holds only an id for each (the details are in other-lists.local.json, which git ignores).",
   "sources": {
     "pages": [
@@ -13,7 +13,7 @@
         "finalUrl": null,
         "textHash": "b410fa5077b8e045",
         "textChars": 2410,
-        "hashDate": "2026-11-30",
+        "hashDate": "2026-12-07",
         "flags": [],
         "quotes": [
           {
@@ -32,7 +32,7 @@
               "status": "found",
               "found": 4,
               "wordsFound": 12,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           },
@@ -52,7 +52,7 @@
               "status": "found",
               "found": 5,
               "wordsFound": 24,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           },
@@ -72,7 +72,7 @@
               "status": "found",
               "found": 4,
               "wordsFound": 12,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           },
@@ -92,7 +92,7 @@
               "status": "found",
               "found": 6,
               "wordsFound": 31,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           },
@@ -112,7 +112,7 @@
               "status": "found",
               "found": 5,
               "wordsFound": 34,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           },
@@ -132,7 +132,7 @@
               "status": "found",
               "found": 5,
               "wordsFound": 21,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           },
@@ -152,7 +152,7 @@
               "status": "found",
               "found": 5,
               "wordsFound": 17,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           },
@@ -172,7 +172,7 @@
               "status": "found",
               "found": 5,
               "wordsFound": 22,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           }
@@ -186,7 +186,7 @@
         "finalUrl": null,
         "textHash": "d68246503fab63e3",
         "textChars": 3920,
-        "hashDate": "2026-11-30",
+        "hashDate": "2026-12-07",
         "flags": [],
         "quotes": [
           {
@@ -205,7 +205,7 @@
               "status": "found",
               "found": 2,
               "wordsFound": 35,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           },
@@ -225,7 +225,7 @@
               "status": "found",
               "found": 2,
               "wordsFound": 35,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           },
@@ -245,7 +245,7 @@
               "status": "found",
               "found": 2,
               "wordsFound": 35,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           },
@@ -265,7 +265,7 @@
               "status": "found",
               "found": 2,
               "wordsFound": 35,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           },
@@ -285,7 +285,7 @@
               "status": "found",
               "found": 2,
               "wordsFound": 35,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           },
@@ -305,7 +305,27 @@
               "status": "found",
               "found": 2,
               "wordsFound": 35,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
+            },
+            "flags": []
+          },
+          {
+            "hub": "forum-mobility-fm-ontario-fm-francis",
+            "source": 3,
+            "quoteHash": "7b554ee55ad0cde4",
+            "status": "found",
+            "pieces": 4,
+            "found": 4,
+            "inSourceOnly": 0,
+            "assembled": 0,
+            "words": 66,
+            "wordsFound": 66,
+            "missing": [],
+            "last": {
+              "status": "found",
+              "found": 4,
+              "wordsFound": 66,
+              "date": "2026-12-07"
             },
             "flags": []
           },
@@ -325,7 +345,7 @@
               "status": "found",
               "found": 2,
               "wordsFound": 35,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           }
@@ -339,7 +359,7 @@
         "finalUrl": null,
         "textHash": "46b4a24eb4c0ccd0",
         "textChars": 9830,
-        "hashDate": "2026-11-30",
+        "hashDate": "2026-12-07",
         "flags": [],
         "quotes": [
           {
@@ -358,7 +378,7 @@
               "status": "found",
               "found": 1,
               "wordsFound": 35,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           },
@@ -378,7 +398,7 @@
               "status": "found",
               "found": 1,
               "wordsFound": 15,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           }
@@ -392,7 +412,7 @@
         "finalUrl": null,
         "textHash": "7693a5a19ff11fc0",
         "textChars": 8296,
-        "hashDate": "2026-11-30",
+        "hashDate": "2026-12-07",
         "flags": [],
         "quotes": [
           {
@@ -411,7 +431,7 @@
               "status": "found",
               "found": 1,
               "wordsFound": 24,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           },
@@ -431,7 +451,7 @@
               "status": "found",
               "found": 1,
               "wordsFound": 24,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           }
@@ -445,7 +465,7 @@
         "finalUrl": null,
         "textHash": "098b09bb6590d6f8",
         "textChars": 7323,
-        "hashDate": "2026-11-30",
+        "hashDate": "2026-12-07",
         "flags": [],
         "quotes": [
           {
@@ -464,7 +484,7 @@
               "status": "found",
               "found": 1,
               "wordsFound": 16,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           },
@@ -484,7 +504,7 @@
               "status": "found",
               "found": 1,
               "wordsFound": 19,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           },
@@ -504,7 +524,7 @@
               "status": "found",
               "found": 1,
               "wordsFound": 16,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           },
@@ -524,7 +544,7 @@
               "status": "found",
               "found": 1,
               "wordsFound": 19,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           },
@@ -544,7 +564,7 @@
               "status": "found",
               "found": 1,
               "wordsFound": 16,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           },
@@ -564,7 +584,7 @@
               "status": "found",
               "found": 1,
               "wordsFound": 16,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           },
@@ -584,7 +604,7 @@
               "status": "found",
               "found": 1,
               "wordsFound": 21,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           },
@@ -604,7 +624,7 @@
               "status": "found",
               "found": 1,
               "wordsFound": 16,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           },
@@ -624,7 +644,7 @@
               "status": "found",
               "found": 1,
               "wordsFound": 7,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           },
@@ -644,7 +664,7 @@
               "status": "found",
               "found": 1,
               "wordsFound": 16,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           },
@@ -664,7 +684,7 @@
               "status": "found",
               "found": 1,
               "wordsFound": 19,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           },
@@ -684,7 +704,7 @@
               "status": "found",
               "found": 1,
               "wordsFound": 19,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           }
@@ -698,7 +718,7 @@
         "finalUrl": null,
         "textHash": "ad55a7230634e58f",
         "textChars": 9123,
-        "hashDate": "2026-11-30",
+        "hashDate": "2026-12-07",
         "flags": [],
         "quotes": [
           {
@@ -717,7 +737,7 @@
               "status": "found",
               "found": 1,
               "wordsFound": 30,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           },
@@ -737,7 +757,7 @@
               "status": "found",
               "found": 1,
               "wordsFound": 30,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           },
@@ -757,7 +777,7 @@
               "status": "found",
               "found": 2,
               "wordsFound": 62,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           }
@@ -769,10 +789,12 @@
         "reason": null,
         "httpStatus": 200,
         "finalUrl": null,
-        "textHash": "a66ef6c20ddf7e3a",
-        "textChars": 3579,
-        "hashDate": "2026-11-30",
-        "flags": [],
+        "textHash": "c2b3db03e9400fd0",
+        "textChars": 3587,
+        "hashDate": "2026-12-07",
+        "flags": [
+          "text changed"
+        ],
         "quotes": [
           {
             "hub": "wattev-baker",
@@ -792,7 +814,7 @@
               "status": "missing",
               "found": 0,
               "wordsFound": 18,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           },
@@ -812,7 +834,7 @@
               "status": "found",
               "found": 3,
               "wordsFound": 40,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           },
@@ -834,7 +856,7 @@
               "status": "missing",
               "found": 0,
               "wordsFound": 18,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           },
@@ -854,7 +876,7 @@
               "status": "found",
               "found": 2,
               "wordsFound": 39,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           },
@@ -874,7 +896,7 @@
               "status": "found",
               "found": 2,
               "wordsFound": 34,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           },
@@ -896,7 +918,7 @@
               "status": "missing",
               "found": 0,
               "wordsFound": 18,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           },
@@ -916,7 +938,7 @@
               "status": "found",
               "found": 2,
               "wordsFound": 42,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           },
@@ -936,7 +958,7 @@
               "status": "found",
               "found": 2,
               "wordsFound": 42,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           },
@@ -958,7 +980,7 @@
               "status": "missing",
               "found": 0,
               "wordsFound": 19,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           },
@@ -978,7 +1000,7 @@
               "status": "found",
               "found": 2,
               "wordsFound": 38,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           },
@@ -1000,7 +1022,7 @@
               "status": "missing",
               "found": 0,
               "wordsFound": 18,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           },
@@ -1022,7 +1044,7 @@
               "status": "missing",
               "found": 0,
               "wordsFound": 15,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           },
@@ -1042,7 +1064,7 @@
               "status": "found",
               "found": 2,
               "wordsFound": 39,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           },
@@ -1064,7 +1086,7 @@
               "status": "missing",
               "found": 0,
               "wordsFound": 15,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           },
@@ -1086,7 +1108,7 @@
               "status": "missing",
               "found": 0,
               "wordsFound": 16,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           },
@@ -1106,7 +1128,7 @@
               "status": "found",
               "found": 2,
               "wordsFound": 43,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           },
@@ -1128,7 +1150,7 @@
               "status": "missing",
               "found": 0,
               "wordsFound": 15,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           }
@@ -1140,10 +1162,12 @@
         "reason": null,
         "httpStatus": 200,
         "finalUrl": "https://www.wattsystems.com/news/wattev-opens-worlds-largest-solar-powered-truck-charging-depot-boasting-megawatt-charging-fourth-station-to-open-in-one-year?brand=wattev",
-        "textHash": "96e622b0b5100778",
-        "textChars": 7655,
-        "hashDate": "2026-11-30",
-        "flags": [],
+        "textHash": "c279f8768a16f855",
+        "textChars": 7804,
+        "hashDate": "2026-12-07",
+        "flags": [
+          "text changed"
+        ],
         "quotes": [
           {
             "hub": "wattev-bakersfield",
@@ -1161,7 +1185,7 @@
               "status": "found",
               "found": 2,
               "wordsFound": 38,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           },
@@ -1181,7 +1205,7 @@
               "status": "found",
               "found": 1,
               "wordsFound": 8,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           },
@@ -1201,7 +1225,7 @@
               "status": "found",
               "found": 1,
               "wordsFound": 16,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           },
@@ -1221,7 +1245,7 @@
               "status": "found",
               "found": 1,
               "wordsFound": 36,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           }
@@ -1233,10 +1257,12 @@
         "reason": null,
         "httpStatus": 200,
         "finalUrl": null,
-        "textHash": "1100774d4708903d",
-        "textChars": 2831,
-        "hashDate": "2026-11-30",
-        "flags": [],
+        "textHash": "10449e3484d149f1",
+        "textChars": 2839,
+        "hashDate": "2026-12-07",
+        "flags": [
+          "text changed"
+        ],
         "quotes": [
           {
             "hub": "wattev-bakersfield",
@@ -1254,7 +1280,7 @@
               "status": "found",
               "found": 1,
               "wordsFound": 20,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           },
@@ -1274,7 +1300,7 @@
               "status": "found",
               "found": 1,
               "wordsFound": 20,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           },
@@ -1294,7 +1320,7 @@
               "status": "found",
               "found": 1,
               "wordsFound": 20,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           },
@@ -1314,7 +1340,7 @@
               "status": "found",
               "found": 1,
               "wordsFound": 20,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           }
@@ -1326,9 +1352,9 @@
         "reason": null,
         "httpStatus": 200,
         "finalUrl": null,
-        "textHash": "2e7ab4842e8956ed",
-        "textChars": 4743,
-        "hashDate": "2026-11-30",
+        "textHash": "2595819e5d7b6240",
+        "textChars": 4723,
+        "hashDate": "2026-12-07",
         "flags": [
           "text changed"
         ],
@@ -1349,7 +1375,7 @@
               "status": "found",
               "found": 3,
               "wordsFound": 51,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           }
@@ -1361,9 +1387,9 @@
         "reason": null,
         "httpStatus": 200,
         "finalUrl": null,
-        "textHash": "6cbd2f259eaca2a7",
-        "textChars": 6722,
-        "hashDate": "2026-11-30",
+        "textHash": "fc1b881225b9df59",
+        "textChars": 6657,
+        "hashDate": "2026-12-07",
         "flags": [
           "text changed"
         ],
@@ -1384,7 +1410,7 @@
               "status": "found",
               "found": 1,
               "wordsFound": 4,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           },
@@ -1404,7 +1430,7 @@
               "status": "found",
               "found": 1,
               "wordsFound": 6,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           },
@@ -1424,7 +1450,7 @@
               "status": "found",
               "found": 1,
               "wordsFound": 4,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           },
@@ -1444,7 +1470,7 @@
               "status": "found",
               "found": 1,
               "wordsFound": 7,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           },
@@ -1464,7 +1490,7 @@
               "status": "found",
               "found": 1,
               "wordsFound": 7,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           },
@@ -1484,7 +1510,7 @@
               "status": "found",
               "found": 2,
               "wordsFound": 43,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           }
@@ -1498,26 +1524,26 @@
         "finalUrl": null,
         "textHash": "bfdbbf5d86c90ac7",
         "textChars": 2292,
-        "hashDate": "2026-11-30",
+        "hashDate": "2026-12-07",
         "flags": [],
         "quotes": [
           {
             "hub": "greenlane-blythe-ca",
             "source": 0,
-            "quoteHash": "35782d403d6d0a48",
+            "quoteHash": "115bcd4f82ffe5ad",
             "status": "found",
             "pieces": 2,
             "found": 2,
             "inSourceOnly": 0,
             "assembled": 0,
-            "words": 35,
-            "wordsFound": 35,
+            "words": 47,
+            "wordsFound": 47,
             "missing": [],
             "last": {
               "status": "found",
               "found": 2,
-              "wordsFound": 35,
-              "date": "2026-11-30"
+              "wordsFound": 47,
+              "date": "2026-12-07"
             },
             "flags": []
           }
@@ -1531,7 +1557,7 @@
         "finalUrl": null,
         "textHash": "7cab1c5db516de60",
         "textChars": 7979,
-        "hashDate": "2026-11-30",
+        "hashDate": "2026-12-07",
         "flags": [],
         "quotes": [
           {
@@ -1550,7 +1576,7 @@
               "status": "found",
               "found": 1,
               "wordsFound": 25,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           },
@@ -1570,7 +1596,7 @@
               "status": "found",
               "found": 1,
               "wordsFound": 18,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           },
@@ -1590,7 +1616,7 @@
               "status": "found",
               "found": 2,
               "wordsFound": 57,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           },
@@ -1610,7 +1636,7 @@
               "status": "found",
               "found": 2,
               "wordsFound": 57,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           }
@@ -1622,10 +1648,12 @@
         "reason": null,
         "httpStatus": 200,
         "finalUrl": null,
-        "textHash": "e375bfb16701438b",
-        "textChars": 3431,
-        "hashDate": "2026-11-30",
-        "flags": [],
+        "textHash": "505fe607d2856066",
+        "textChars": 3416,
+        "hashDate": "2026-12-07",
+        "flags": [
+          "text changed"
+        ],
         "quotes": [
           {
             "hub": "greenlane-blythe-ca",
@@ -1643,7 +1671,7 @@
               "status": "found",
               "found": 3,
               "wordsFound": 32,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           }
@@ -1655,10 +1683,12 @@
         "reason": null,
         "httpStatus": 200,
         "finalUrl": "https://www.wattsystems.com/news/wattev-secures-record-breaking-75-6-million-in-federal-grants-to-expand-west-coast-electric-truck-charging-corridor?brand=wattev",
-        "textHash": "71090fabb3893dcb",
-        "textChars": 8761,
-        "hashDate": "2026-11-30",
-        "flags": [],
+        "textHash": "d6794fb208d2acdb",
+        "textChars": 8952,
+        "hashDate": "2026-12-07",
+        "flags": [
+          "text changed"
+        ],
         "quotes": [
           {
             "hub": "wattev-blythe",
@@ -1676,7 +1706,7 @@
               "status": "found",
               "found": 2,
               "wordsFound": 47,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           },
@@ -1696,7 +1726,7 @@
               "status": "found",
               "found": 2,
               "wordsFound": 56,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           },
@@ -1716,7 +1746,7 @@
               "status": "found",
               "found": 1,
               "wordsFound": 18,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           }
@@ -1730,7 +1760,7 @@
         "finalUrl": null,
         "textHash": "7dc8cf35a7334844",
         "textChars": 2578,
-        "hashDate": "2026-11-30",
+        "hashDate": "2026-12-07",
         "flags": [],
         "quotes": [
           {
@@ -1749,7 +1779,7 @@
               "status": "found",
               "found": 4,
               "wordsFound": 46,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           }
@@ -1763,7 +1793,7 @@
         "finalUrl": null,
         "textHash": "4cba3df079de23e0",
         "textChars": 3545,
-        "hashDate": "2026-11-30",
+        "hashDate": "2026-12-07",
         "flags": [],
         "quotes": [
           {
@@ -1782,7 +1812,7 @@
               "status": "found",
               "found": 3,
               "wordsFound": 43,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           }
@@ -1796,66 +1826,66 @@
         "finalUrl": "https://www.terawattinfrastructure.com/solutions/trucking-fleets",
         "textHash": "a32b91b5245552f8",
         "textChars": 2844,
-        "hashDate": "2026-11-30",
+        "hashDate": "2026-12-07",
         "flags": [],
         "quotes": [
           {
             "hub": "terawatt-infrastructure-commerce",
             "source": 0,
-            "quoteHash": "b8d21e0c866e2d24",
+            "quoteHash": "ac8b906a2bb5c1ec",
             "status": "found",
-            "pieces": 5,
-            "found": 5,
+            "pieces": 6,
+            "found": 6,
             "inSourceOnly": 0,
             "assembled": 0,
-            "words": 26,
-            "wordsFound": 26,
+            "words": 58,
+            "wordsFound": 58,
             "missing": [],
             "last": {
               "status": "found",
-              "found": 5,
-              "wordsFound": 26,
-              "date": "2026-11-30"
+              "found": 6,
+              "wordsFound": 58,
+              "date": "2026-12-07"
             },
             "flags": []
           },
           {
             "hub": "terawatt-infrastructure-rancho-dominguez",
             "source": 0,
-            "quoteHash": "8b49443e046ebbc4",
+            "quoteHash": "d31a79ac502bcde0",
             "status": "found",
-            "pieces": 7,
-            "found": 7,
+            "pieces": 8,
+            "found": 8,
             "inSourceOnly": 0,
             "assembled": 0,
-            "words": 56,
-            "wordsFound": 56,
+            "words": 88,
+            "wordsFound": 88,
             "missing": [],
             "last": {
               "status": "found",
-              "found": 7,
-              "wordsFound": 56,
-              "date": "2026-11-30"
+              "found": 8,
+              "wordsFound": 88,
+              "date": "2026-12-07"
             },
             "flags": []
           },
           {
             "hub": "terawatt-infrastructure-rialto-inland-empire-hub",
             "source": 0,
-            "quoteHash": "bfb5b40151fc099b",
+            "quoteHash": "299befb7bb04269f",
             "status": "found",
-            "pieces": 7,
-            "found": 7,
+            "pieces": 9,
+            "found": 9,
             "inSourceOnly": 0,
             "assembled": 0,
-            "words": 51,
-            "wordsFound": 51,
+            "words": 109,
+            "wordsFound": 109,
             "missing": [],
             "last": {
               "status": "found",
-              "found": 7,
-              "wordsFound": 51,
-              "date": "2026-11-30"
+              "found": 9,
+              "wordsFound": 109,
+              "date": "2026-12-07"
             },
             "flags": []
           }
@@ -1869,7 +1899,7 @@
         "finalUrl": "https://www.terawattinfrastructure.com/blog/terawatt-launches-immediate-charging-opportunities-at-commerce-ca-site",
         "textHash": "5bfdbaf23f26cd80",
         "textChars": 6195,
-        "hashDate": "2026-11-30",
+        "hashDate": "2026-12-07",
         "flags": [],
         "quotes": [
           {
@@ -1888,7 +1918,7 @@
               "status": "found",
               "found": 2,
               "wordsFound": 57,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           }
@@ -1902,7 +1932,7 @@
         "finalUrl": null,
         "textHash": "56da0972c327f012",
         "textChars": 12923,
-        "hashDate": "2026-11-30",
+        "hashDate": "2026-12-07",
         "flags": [],
         "quotes": [
           {
@@ -1921,7 +1951,7 @@
               "status": "found",
               "found": 1,
               "wordsFound": 21,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           },
@@ -1941,7 +1971,7 @@
               "status": "found",
               "found": 3,
               "wordsFound": 40,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           }
@@ -1955,7 +1985,7 @@
         "finalUrl": "https://www.terawattinfrastructure.com/blog/tesla-semi-save-money-diesel",
         "textHash": "614741a193c326e3",
         "textChars": 8828,
-        "hashDate": "2026-11-30",
+        "hashDate": "2026-12-07",
         "flags": [],
         "quotes": [
           {
@@ -1974,7 +2004,7 @@
               "status": "found",
               "found": 1,
               "wordsFound": 41,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           },
@@ -1994,7 +2024,7 @@
               "status": "found",
               "found": 1,
               "wordsFound": 41,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           },
@@ -2014,7 +2044,7 @@
               "status": "found",
               "found": 1,
               "wordsFound": 41,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           },
@@ -2034,7 +2064,7 @@
               "status": "found",
               "found": 1,
               "wordsFound": 41,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           },
@@ -2054,7 +2084,7 @@
               "status": "found",
               "found": 1,
               "wordsFound": 41,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           }
@@ -2068,7 +2098,7 @@
         "finalUrl": null,
         "textHash": "f7570a1bdc59d2e5",
         "textChars": 3712,
-        "hashDate": "2026-11-30",
+        "hashDate": "2026-12-07",
         "flags": [],
         "quotes": [
           {
@@ -2087,7 +2117,7 @@
               "status": "found",
               "found": 1,
               "wordsFound": 30,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           },
@@ -2107,7 +2137,7 @@
               "status": "found",
               "found": 1,
               "wordsFound": 34,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           },
@@ -2127,7 +2157,7 @@
               "status": "found",
               "found": 1,
               "wordsFound": 30,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           },
@@ -2147,7 +2177,7 @@
               "status": "found",
               "found": 1,
               "wordsFound": 30,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           },
@@ -2167,7 +2197,7 @@
               "status": "found",
               "found": 1,
               "wordsFound": 30,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           }
@@ -2181,7 +2211,7 @@
         "finalUrl": null,
         "textHash": "a22db7023cbab83d",
         "textChars": 5276,
-        "hashDate": "2026-11-30",
+        "hashDate": "2026-12-07",
         "flags": [],
         "quotes": [
           {
@@ -2200,7 +2230,7 @@
               "status": "found",
               "found": 2,
               "wordsFound": 41,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           },
@@ -2220,7 +2250,7 @@
               "status": "found",
               "found": 1,
               "wordsFound": 36,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           },
@@ -2240,7 +2270,7 @@
               "status": "found",
               "found": 1,
               "wordsFound": 22,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           },
@@ -2260,27 +2290,27 @@
               "status": "found",
               "found": 1,
               "wordsFound": 22,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           },
           {
             "hub": "forum-mobility-fm-ontario-fm-francis",
             "source": 2,
-            "quoteHash": "54b21151aac8bd44",
+            "quoteHash": "b3741fe2b2fced85",
             "status": "found",
-            "pieces": 1,
-            "found": 1,
+            "pieces": 2,
+            "found": 2,
             "inSourceOnly": 0,
             "assembled": 0,
-            "words": 22,
-            "wordsFound": 22,
+            "words": 62,
+            "wordsFound": 62,
             "missing": [],
             "last": {
               "status": "found",
-              "found": 1,
-              "wordsFound": 22,
-              "date": "2026-11-30"
+              "found": 2,
+              "wordsFound": 62,
+              "date": "2026-12-07"
             },
             "flags": []
           }
@@ -2294,7 +2324,7 @@
         "finalUrl": null,
         "textHash": "73d8284490cfff0d",
         "textChars": 2289,
-        "hashDate": "2026-11-30",
+        "hashDate": "2026-12-07",
         "flags": [],
         "quotes": [
           {
@@ -2313,7 +2343,7 @@
               "status": "found",
               "found": 3,
               "wordsFound": 28,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           }
@@ -2325,10 +2355,12 @@
         "reason": null,
         "httpStatus": 200,
         "finalUrl": "https://www.wattsystems.com/news/wattev-opens-heavy-duty-electric-truck-charging-depot-in-fresno-ca?brand=wattev",
-        "textHash": "8c7af52ad57d99f9",
-        "textChars": 6718,
-        "hashDate": "2026-11-30",
-        "flags": [],
+        "textHash": "97fba155b83d79ca",
+        "textChars": 6924,
+        "hashDate": "2026-12-07",
+        "flags": [
+          "text changed"
+        ],
         "quotes": [
           {
             "hub": "wattev-fresno",
@@ -2346,7 +2378,7 @@
               "status": "found",
               "found": 2,
               "wordsFound": 48,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           },
@@ -2366,7 +2398,7 @@
               "status": "found",
               "found": 1,
               "wordsFound": 21,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           },
@@ -2386,7 +2418,7 @@
               "status": "found",
               "found": 1,
               "wordsFound": 22,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           },
@@ -2406,7 +2438,7 @@
               "status": "found",
               "found": 1,
               "wordsFound": 21,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           }
@@ -2418,10 +2450,12 @@
         "reason": null,
         "httpStatus": 200,
         "finalUrl": "https://www.wattsystems.com/news/wattev-opens-electric-commercial-truck-charging-depot-in-san-bernardino-second-in-socal-in-the-last-year?brand=wattev",
-        "textHash": "1b81c5eac767d2cb",
-        "textChars": 5130,
-        "hashDate": "2026-11-30",
-        "flags": [],
+        "textHash": "4103a1c45995eaec",
+        "textChars": 5249,
+        "hashDate": "2026-12-07",
+        "flags": [
+          "text changed"
+        ],
         "quotes": [
           {
             "hub": "wattev-gardena",
@@ -2439,7 +2473,7 @@
               "status": "found",
               "found": 1,
               "wordsFound": 24,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           },
@@ -2459,7 +2493,7 @@
               "status": "found",
               "found": 1,
               "wordsFound": 20,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           },
@@ -2479,7 +2513,7 @@
               "status": "found",
               "found": 1,
               "wordsFound": 17,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           }
@@ -2493,7 +2527,7 @@
         "finalUrl": null,
         "textHash": "da29882c089bdb75",
         "textChars": 5215,
-        "hashDate": "2026-11-30",
+        "hashDate": "2026-12-07",
         "flags": [],
         "quotes": [
           {
@@ -2512,7 +2546,7 @@
               "status": "found",
               "found": 5,
               "wordsFound": 38,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           },
@@ -2532,7 +2566,7 @@
               "status": "found",
               "found": 5,
               "wordsFound": 46,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           }
@@ -2546,7 +2580,7 @@
         "finalUrl": null,
         "textHash": "74004e0cb38c5b99",
         "textChars": 5672,
-        "hashDate": "2026-11-30",
+        "hashDate": "2026-12-07",
         "flags": [],
         "quotes": [
           {
@@ -2565,7 +2599,7 @@
               "status": "found",
               "found": 5,
               "wordsFound": 35,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           },
@@ -2585,7 +2619,7 @@
               "status": "found",
               "found": 5,
               "wordsFound": 35,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           },
@@ -2605,7 +2639,7 @@
               "status": "found",
               "found": 4,
               "wordsFound": 18,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           },
@@ -2625,7 +2659,7 @@
               "status": "found",
               "found": 3,
               "wordsFound": 7,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           }
@@ -2639,7 +2673,7 @@
         "finalUrl": null,
         "textHash": "bc250713d1964f4d",
         "textChars": 16825,
-        "hashDate": "2026-11-30",
+        "hashDate": "2026-12-07",
         "flags": [],
         "quotes": [
           {
@@ -2658,7 +2692,7 @@
               "status": "found",
               "found": 1,
               "wordsFound": 26,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           }
@@ -2672,7 +2706,7 @@
         "finalUrl": null,
         "textHash": "1fc97cabb7da7d32",
         "textChars": 2265,
-        "hashDate": "2026-11-30",
+        "hashDate": "2026-12-07",
         "flags": [],
         "quotes": [
           {
@@ -2691,7 +2725,7 @@
               "status": "found",
               "found": 1,
               "wordsFound": 18,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           }
@@ -2703,10 +2737,12 @@
         "reason": null,
         "httpStatus": 200,
         "finalUrl": "https://www.wattsystems.com/news/port-of-long-beach-truck-charging-station-open?brand=wattev",
-        "textHash": "079c970bef495b46",
-        "textChars": 1959,
-        "hashDate": "2026-11-30",
-        "flags": [],
+        "textHash": "d94e1c61f8463ff7",
+        "textChars": 2108,
+        "hashDate": "2026-12-07",
+        "flags": [
+          "text changed"
+        ],
         "quotes": [
           {
             "hub": "wattev-port-of-long-beach",
@@ -2724,7 +2760,7 @@
               "status": "found",
               "found": 1,
               "wordsFound": 14,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           }
@@ -2736,30 +2772,37 @@
         "reason": null,
         "httpStatus": 200,
         "finalUrl": null,
-        "textHash": "e256ef0a8baf975f",
-        "textChars": 9505,
-        "hashDate": "2026-11-30",
-        "flags": [],
+        "textHash": "2e7f2ebb1d55eb95",
+        "textChars": 9597,
+        "hashDate": "2026-12-07",
+        "flags": [
+          "text changed",
+          "quote lost"
+        ],
         "quotes": [
           {
             "hub": "zeem-solutions-zeem-long-beach-terminal-island",
             "source": 0,
             "quoteHash": "868cc15c6cf3dd97",
-            "status": "found",
+            "status": "partial",
             "pieces": 8,
-            "found": 8,
+            "found": 7,
             "inSourceOnly": 0,
             "assembled": 0,
             "words": 47,
-            "wordsFound": 47,
-            "missing": [],
+            "wordsFound": 44,
+            "missing": [
+              "Chargers installed, August 2025."
+            ],
             "last": {
-              "status": "found",
-              "found": 8,
-              "wordsFound": 47,
-              "date": "2026-11-30"
+              "status": "partial",
+              "found": 7,
+              "wordsFound": 44,
+              "date": "2026-12-07"
             },
-            "flags": []
+            "flags": [
+              "quote lost"
+            ]
           }
         ]
       },
@@ -2771,7 +2814,7 @@
         "finalUrl": null,
         "textHash": "b78a0940edcbd68e",
         "textChars": 3100,
-        "hashDate": "2026-11-30",
+        "hashDate": "2026-12-07",
         "flags": [],
         "quotes": [
           {
@@ -2790,7 +2833,7 @@
               "status": "found",
               "found": 4,
               "wordsFound": 40,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           }
@@ -2804,7 +2847,7 @@
         "finalUrl": null,
         "textHash": "0d48e0e1d3dd5c5a",
         "textChars": 5112,
-        "hashDate": "2026-11-30",
+        "hashDate": "2026-12-07",
         "flags": [],
         "quotes": [
           {
@@ -2823,7 +2866,7 @@
               "status": "found",
               "found": 2,
               "wordsFound": 30,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           }
@@ -2837,7 +2880,7 @@
         "finalUrl": null,
         "textHash": "b9cf15992362aff7",
         "textChars": 13718,
-        "hashDate": "2026-11-30",
+        "hashDate": "2026-12-07",
         "flags": [],
         "quotes": [
           {
@@ -2856,7 +2899,7 @@
               "status": "found",
               "found": 4,
               "wordsFound": 85,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           }
@@ -2870,7 +2913,7 @@
         "finalUrl": null,
         "textHash": "5ba73445bf0c56dd",
         "textChars": 2058,
-        "hashDate": "2026-11-30",
+        "hashDate": "2026-12-07",
         "flags": [],
         "quotes": [
           {
@@ -2889,7 +2932,7 @@
               "status": "found",
               "found": 2,
               "wordsFound": 34,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           },
@@ -2909,7 +2952,7 @@
               "status": "found",
               "found": 2,
               "wordsFound": 23,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           }
@@ -2921,10 +2964,12 @@
         "reason": null,
         "httpStatus": 200,
         "finalUrl": null,
-        "textHash": "97ef2fb1f6eed181",
-        "textChars": 3427,
-        "hashDate": "2026-11-30",
-        "flags": [],
+        "textHash": "3e1176353ed0e48f",
+        "textChars": 3400,
+        "hashDate": "2026-12-07",
+        "flags": [
+          "text changed"
+        ],
         "quotes": [
           {
             "hub": "forum-mobility-fm-adeline-oakland",
@@ -2942,7 +2987,7 @@
               "status": "found",
               "found": 2,
               "wordsFound": 32,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           }
@@ -2954,10 +2999,12 @@
         "reason": null,
         "httpStatus": 200,
         "finalUrl": "https://www.wattsystems.com/news/wattev-breaks-ground-at-port-of-oakland?brand=wattev",
-        "textHash": "c0d46e1425ffd095",
-        "textChars": 4494,
-        "hashDate": "2026-11-30",
-        "flags": [],
+        "textHash": "6f69ebb056218319",
+        "textChars": 4666,
+        "hashDate": "2026-12-07",
+        "flags": [
+          "text changed"
+        ],
         "quotes": [
           {
             "hub": "wattev-port-of-oakland",
@@ -2975,7 +3022,7 @@
               "status": "found",
               "found": 1,
               "wordsFound": 19,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           },
@@ -2995,7 +3042,7 @@
               "status": "found",
               "found": 1,
               "wordsFound": 26,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           }
@@ -3009,10 +3056,8 @@
         "finalUrl": null,
         "textHash": "92f378fd47b4ec9d",
         "textChars": 10329,
-        "hashDate": "2026-11-30",
-        "flags": [
-          "text changed"
-        ],
+        "hashDate": "2026-12-07",
+        "flags": [],
         "quotes": [
           {
             "hub": "wattev-port-of-oakland",
@@ -3030,7 +3075,7 @@
               "status": "found",
               "found": 4,
               "wordsFound": 67,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           }
@@ -3044,7 +3089,7 @@
         "finalUrl": null,
         "textHash": "dc4d2bf1e7cfef42",
         "textChars": 3905,
-        "hashDate": "2026-11-30",
+        "hashDate": "2026-12-07",
         "flags": [],
         "quotes": [
           {
@@ -3063,7 +3108,7 @@
               "status": "found",
               "found": 3,
               "wordsFound": 39,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           }
@@ -3077,7 +3122,7 @@
         "finalUrl": null,
         "textHash": "235bca052f09fadb",
         "textChars": 701,
-        "hashDate": "2026-11-30",
+        "hashDate": "2026-12-07",
         "flags": [],
         "quotes": [
           {
@@ -3096,7 +3141,7 @@
               "status": "found",
               "found": 3,
               "wordsFound": 6,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           },
@@ -3116,7 +3161,7 @@
               "status": "found",
               "found": 4,
               "wordsFound": 33,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           },
@@ -3136,7 +3181,7 @@
               "status": "found",
               "found": 3,
               "wordsFound": 6,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           },
@@ -3156,7 +3201,7 @@
               "status": "found",
               "found": 3,
               "wordsFound": 6,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           }
@@ -3170,7 +3215,7 @@
         "finalUrl": null,
         "textHash": "907c06b5269cf2ea",
         "textChars": 6634,
-        "hashDate": "2026-11-30",
+        "hashDate": "2026-12-07",
         "flags": [],
         "quotes": [
           {
@@ -3189,7 +3234,7 @@
               "status": "found",
               "found": 2,
               "wordsFound": 58,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           }
@@ -3201,10 +3246,12 @@
         "reason": null,
         "httpStatus": 200,
         "finalUrl": null,
-        "textHash": "5127abcf9b5a6cf6",
-        "textChars": 14172,
-        "hashDate": "2026-11-30",
-        "flags": [],
+        "textHash": "4b399a298441fc32",
+        "textChars": 14165,
+        "hashDate": "2026-12-07",
+        "flags": [
+          "text changed"
+        ],
         "quotes": [
           {
             "hub": "bp-pulse-ta-ontario-truck-charging-station",
@@ -3222,7 +3269,7 @@
               "status": "found",
               "found": 1,
               "wordsFound": 48,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           }
@@ -3234,10 +3281,12 @@
         "reason": null,
         "httpStatus": 200,
         "finalUrl": null,
-        "textHash": "fb790492398ed4a8",
-        "textChars": 4785,
-        "hashDate": "2026-11-30",
-        "flags": [],
+        "textHash": "8b8385b942c9ae53",
+        "textChars": 4741,
+        "hashDate": "2026-12-07",
+        "flags": [
+          "text changed"
+        ],
         "quotes": [
           {
             "hub": "bp-pulse-ta-ontario-truck-charging-station",
@@ -3255,7 +3304,7 @@
               "status": "found",
               "found": 1,
               "wordsFound": 52,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           }
@@ -3267,9 +3316,9 @@
         "reason": null,
         "httpStatus": 200,
         "finalUrl": null,
-        "textHash": "e6e03c85b59a2d49",
-        "textChars": 6960,
-        "hashDate": "2026-11-30",
+        "textHash": "c3e593489e946f40",
+        "textChars": 6959,
+        "hashDate": "2026-12-07",
         "flags": [
           "text changed"
         ],
@@ -3290,7 +3339,7 @@
               "status": "found",
               "found": 2,
               "wordsFound": 61,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           }
@@ -3302,9 +3351,9 @@
         "reason": null,
         "httpStatus": 200,
         "finalUrl": null,
-        "textHash": "e51c061d2cdebdaf",
-        "textChars": 5734,
-        "hashDate": "2026-11-30",
+        "textHash": "6b985ee3d0e740ca",
+        "textChars": 5747,
+        "hashDate": "2026-12-07",
         "flags": [
           "text changed"
         ],
@@ -3325,7 +3374,7 @@
               "status": "found",
               "found": 1,
               "wordsFound": 13,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           }
@@ -3337,10 +3386,12 @@
         "reason": null,
         "httpStatus": 200,
         "finalUrl": "https://www.wattsystems.com/news/wattev-to-deploy-370-tesla-semis?brand=wattev",
-        "textHash": "1b6a174087b3e977",
-        "textChars": 4861,
-        "hashDate": "2026-11-30",
-        "flags": [],
+        "textHash": "be79e000ad62e84a",
+        "textChars": 5047,
+        "hashDate": "2026-12-07",
+        "flags": [
+          "text changed"
+        ],
         "quotes": [
           {
             "hub": "wattev-oxnard",
@@ -3358,7 +3409,7 @@
               "status": "found",
               "found": 1,
               "wordsFound": 26,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           },
@@ -3378,7 +3429,7 @@
               "status": "found",
               "found": 1,
               "wordsFound": 17,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           }
@@ -3392,7 +3443,7 @@
         "finalUrl": "https://www.terawattinfrastructure.com/blog/terawatt-opens-its-first-medium--and-heavy-duty-ev-charging-site-in-california",
         "textHash": "79c80758c54b0cff",
         "textChars": 5743,
-        "hashDate": "2026-11-30",
+        "hashDate": "2026-12-07",
         "flags": [],
         "quotes": [
           {
@@ -3411,7 +3462,7 @@
               "status": "found",
               "found": 3,
               "wordsFound": 47,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           }
@@ -3423,10 +3474,12 @@
         "reason": null,
         "httpStatus": 200,
         "finalUrl": "https://www.wattsystems.com/news/wattev-announces-sacramento-electric-truck-stop?brand=wattev",
-        "textHash": "eb75ec03717cd00c",
-        "textChars": 2042,
-        "hashDate": "2026-11-30",
-        "flags": [],
+        "textHash": "20bf02036aac2cac",
+        "textChars": 2145,
+        "hashDate": "2026-12-07",
+        "flags": [
+          "text changed"
+        ],
         "quotes": [
           {
             "hub": "wattev-sacramento",
@@ -3444,7 +3497,7 @@
               "status": "found",
               "found": 1,
               "wordsFound": 20,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           }
@@ -3456,10 +3509,12 @@
         "reason": null,
         "httpStatus": 200,
         "finalUrl": null,
-        "textHash": "7e3f86e828545d8c",
-        "textChars": 1553,
-        "hashDate": "2026-11-30",
-        "flags": [],
+        "textHash": "cd6c9df314248d10",
+        "textChars": 1543,
+        "hashDate": "2026-12-07",
+        "flags": [
+          "text changed"
+        ],
         "quotes": [
           {
             "hub": "ev-realty-san-bernardino-powered-properties",
@@ -3477,7 +3532,7 @@
               "status": "found",
               "found": 8,
               "wordsFound": 39,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           }
@@ -3492,9 +3547,7 @@
         "textHash": "76b7dadd4e7b2116",
         "textChars": 6395,
         "hashDate": "2026-11-29",
-        "flags": [
-          "stopped loading"
-        ],
+        "flags": [],
         "quotes": [
           {
             "hub": "ev-realty-san-bernardino-powered-properties",
@@ -3526,7 +3579,7 @@
         "finalUrl": null,
         "textHash": "e3ac50e3e2ad80cf",
         "textChars": 1268,
-        "hashDate": "2026-11-30",
+        "hashDate": "2026-12-07",
         "flags": [],
         "quotes": [
           {
@@ -3545,7 +3598,7 @@
               "status": "found",
               "found": 3,
               "wordsFound": 50,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           }
@@ -3557,10 +3610,12 @@
         "reason": null,
         "httpStatus": 200,
         "finalUrl": "https://www.wattsystems.com/news/san-bernardino-electric-truck-charging-depot-expansion?brand=wattev",
-        "textHash": "b788f18c26943a80",
-        "textChars": 5347,
-        "hashDate": "2026-11-30",
-        "flags": [],
+        "textHash": "b058e5d528248346",
+        "textChars": 5638,
+        "hashDate": "2026-12-07",
+        "flags": [
+          "text changed"
+        ],
         "quotes": [
           {
             "hub": "wattev-san-bernardino",
@@ -3578,7 +3633,7 @@
               "status": "found",
               "found": 1,
               "wordsFound": 28,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           }
@@ -3592,7 +3647,7 @@
         "finalUrl": null,
         "textHash": "895c8dfcfdce0618",
         "textChars": 5872,
-        "hashDate": "2026-11-30",
+        "hashDate": "2026-12-07",
         "flags": [],
         "quotes": [
           {
@@ -3611,7 +3666,7 @@
               "status": "found",
               "found": 3,
               "wordsFound": 60,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           }
@@ -3726,7 +3781,7 @@
         "finalUrl": null,
         "textHash": "0304eea16576da89",
         "textChars": 790,
-        "hashDate": "2026-11-30",
+        "hashDate": "2026-12-07",
         "flags": [],
         "quotes": [
           {
@@ -3745,7 +3800,7 @@
               "status": "found",
               "found": 5,
               "wordsFound": 22,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           }
@@ -3757,10 +3812,12 @@
         "reason": null,
         "httpStatus": 200,
         "finalUrl": null,
-        "textHash": "ec033ec07d4551ac",
-        "textChars": 6113,
-        "hashDate": "2026-11-30",
-        "flags": [],
+        "textHash": "41cc96a0646450e9",
+        "textChars": 6099,
+        "hashDate": "2026-12-07",
+        "flags": [
+          "text changed"
+        ],
         "quotes": [
           {
             "hub": "wattev-stockton",
@@ -3778,7 +3835,7 @@
               "status": "found",
               "found": 3,
               "wordsFound": 34,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           }
@@ -3792,7 +3849,7 @@
         "finalUrl": null,
         "textHash": "af378327de4aa839",
         "textChars": 1518,
-        "hashDate": "2026-11-30",
+        "hashDate": "2026-12-07",
         "flags": [],
         "quotes": [
           {
@@ -3811,7 +3868,7 @@
               "status": "found",
               "found": 6,
               "wordsFound": 35,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           }
@@ -3825,7 +3882,7 @@
         "finalUrl": null,
         "textHash": "75a19c0727b4f99d",
         "textChars": 3856,
-        "hashDate": "2026-11-30",
+        "hashDate": "2026-12-07",
         "flags": [],
         "quotes": [
           {
@@ -3844,7 +3901,7 @@
               "status": "found",
               "found": 2,
               "wordsFound": 71,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           }
@@ -3856,9 +3913,9 @@
         "reason": null,
         "httpStatus": 200,
         "finalUrl": null,
-        "textHash": "6ed8871191ca11b4",
-        "textChars": 6706,
-        "hashDate": "2026-11-30",
+        "textHash": "c184869406f34952",
+        "textChars": 6689,
+        "hashDate": "2026-12-07",
         "flags": [
           "text changed"
         ],
@@ -3879,7 +3936,7 @@
               "status": "found",
               "found": 1,
               "wordsFound": 13,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           },
@@ -3899,7 +3956,7 @@
               "status": "found",
               "found": 3,
               "wordsFound": 47,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           },
@@ -3919,7 +3976,7 @@
               "status": "found",
               "found": 3,
               "wordsFound": 45,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           },
@@ -3939,7 +3996,7 @@
               "status": "found",
               "found": 3,
               "wordsFound": 45,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           }
@@ -3951,9 +4008,9 @@
         "reason": null,
         "httpStatus": 200,
         "finalUrl": null,
-        "textHash": "6a305410afafac8f",
-        "textChars": 6435,
-        "hashDate": "2026-11-30",
+        "textHash": "6472495f8f361b37",
+        "textChars": 6379,
+        "hashDate": "2026-12-07",
         "flags": [
           "text changed"
         ],
@@ -3974,7 +4031,7 @@
               "status": "found",
               "found": 2,
               "wordsFound": 46,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           },
@@ -3994,7 +4051,7 @@
               "status": "found",
               "found": 2,
               "wordsFound": 46,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           }
@@ -4006,9 +4063,9 @@
         "reason": null,
         "httpStatus": 200,
         "finalUrl": "https://www.thedrive.com/news/tesla-semis-are-now-charging-at-mainstream-truck-stops",
-        "textHash": "52b019d4e1fe4a0a",
-        "textChars": 6076,
-        "hashDate": "2026-11-30",
+        "textHash": "8aa8d2db021e78b4",
+        "textChars": 6070,
+        "hashDate": "2026-12-07",
         "flags": [
           "text changed"
         ],
@@ -4029,7 +4086,7 @@
               "status": "found",
               "found": 1,
               "wordsFound": 11,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           }
@@ -4041,9 +4098,9 @@
         "reason": null,
         "httpStatus": 200,
         "finalUrl": null,
-        "textHash": "07de3ed68fa2e227",
+        "textHash": "374e42d6f61dd38a",
         "textChars": 6415,
-        "hashDate": "2026-11-30",
+        "hashDate": "2026-12-07",
         "flags": [
           "text changed"
         ],
@@ -4064,7 +4121,7 @@
               "status": "found",
               "found": 1,
               "wordsFound": 18,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           }
@@ -4078,26 +4135,26 @@
         "finalUrl": null,
         "textHash": "792b921e3dbebaaa",
         "textChars": 8809,
-        "hashDate": "2026-11-30",
+        "hashDate": "2026-12-07",
         "flags": [],
         "quotes": [
           {
             "hub": "prologis-mobility-prologis-vernon-hub-vernon-public-charging-hub",
             "source": 0,
-            "quoteHash": "4b19e21e94f8bfcc",
+            "quoteHash": "f50683d80e76bf82",
             "status": "found",
-            "pieces": 3,
-            "found": 3,
+            "pieces": 4,
+            "found": 4,
             "inSourceOnly": 0,
             "assembled": 0,
-            "words": 69,
-            "wordsFound": 69,
+            "words": 92,
+            "wordsFound": 92,
             "missing": [],
             "last": {
               "status": "found",
-              "found": 3,
-              "wordsFound": 69,
-              "date": "2026-11-30"
+              "found": 4,
+              "wordsFound": 92,
+              "date": "2026-12-07"
             },
             "flags": []
           }
@@ -4109,10 +4166,12 @@
         "reason": null,
         "httpStatus": 200,
         "finalUrl": null,
-        "textHash": "b5a3d4cd2f1b9c63",
-        "textChars": 4250,
-        "hashDate": "2026-11-30",
-        "flags": [],
+        "textHash": "88e9e72d8a7d9a94",
+        "textChars": 4028,
+        "hashDate": "2026-12-07",
+        "flags": [
+          "text changed"
+        ],
         "quotes": [
           {
             "hub": "tesla-vernon-ca-megacharger",
@@ -4130,7 +4189,7 @@
               "status": "found",
               "found": 3,
               "wordsFound": 37,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           }
@@ -4142,9 +4201,9 @@
         "reason": null,
         "httpStatus": 200,
         "finalUrl": null,
-        "textHash": "eb13b932a8472b45",
-        "textChars": 4849,
-        "hashDate": "2026-11-30",
+        "textHash": "7e0916ae99471c1c",
+        "textChars": 4617,
+        "hashDate": "2026-12-07",
         "flags": [
           "text changed"
         ],
@@ -4165,7 +4224,7 @@
               "status": "found",
               "found": 1,
               "wordsFound": 7,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           },
@@ -4185,7 +4244,7 @@
               "status": "found",
               "found": 1,
               "wordsFound": 7,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           },
@@ -4205,7 +4264,7 @@
               "status": "found",
               "found": 2,
               "wordsFound": 21,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           },
@@ -4225,7 +4284,7 @@
               "status": "found",
               "found": 1,
               "wordsFound": 7,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           },
@@ -4245,7 +4304,7 @@
               "status": "found",
               "found": 1,
               "wordsFound": 7,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           }
@@ -4257,9 +4316,9 @@
         "reason": null,
         "httpStatus": 200,
         "finalUrl": null,
-        "textHash": "f30dcbb3fdf0ca37",
-        "textChars": 7443,
-        "hashDate": "2026-11-30",
+        "textHash": "0cbc9aad38227df0",
+        "textChars": 7378,
+        "hashDate": "2026-12-07",
         "flags": [
           "text changed"
         ],
@@ -4280,7 +4339,7 @@
               "status": "found",
               "found": 1,
               "wordsFound": 35,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           }
@@ -4292,9 +4351,9 @@
         "reason": null,
         "httpStatus": 200,
         "finalUrl": null,
-        "textHash": "155e776b3ffa0053",
-        "textChars": 6430,
-        "hashDate": "2026-11-30",
+        "textHash": "9901a4865addabd0",
+        "textChars": 6446,
+        "hashDate": "2026-12-07",
         "flags": [
           "text changed"
         ],
@@ -4315,7 +4374,7 @@
               "status": "found",
               "found": 1,
               "wordsFound": 18,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           }
@@ -4327,9 +4386,9 @@
         "reason": null,
         "httpStatus": 200,
         "finalUrl": "https://driveteslacanada.ca/news/tesla-megacharger-network-nearly-doubles/",
-        "textHash": "47d93ea11e1a7248",
-        "textChars": 5399,
-        "hashDate": "2026-11-30",
+        "textHash": "ecb3b84b720699ad",
+        "textChars": 5362,
+        "hashDate": "2026-12-07",
         "flags": [
           "text changed"
         ],
@@ -4350,7 +4409,7 @@
               "status": "found",
               "found": 1,
               "wordsFound": 16,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           }
@@ -4393,9 +4452,7 @@
         "textHash": "24595d7b4a324418",
         "textChars": 8571,
         "hashDate": "2026-11-29",
-        "flags": [
-          "stopped loading"
-        ],
+        "flags": [],
         "quotes": [
           {
             "hub": "ev-edison-kearny-point-fleet-charging-hub",
@@ -4455,7 +4512,7 @@
         "finalUrl": "https://www.terawattinfrastructure.com/blog/terawatt-infrastructure-awarded-63-8-million-federal-ev-charging-grant",
         "textHash": "83ed2a2176664152",
         "textChars": 7991,
-        "hashDate": "2026-11-30",
+        "hashDate": "2026-12-07",
         "flags": [],
         "quotes": [
           {
@@ -4474,7 +4531,7 @@
               "status": "found",
               "found": 2,
               "wordsFound": 43,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           },
@@ -4494,7 +4551,7 @@
               "status": "found",
               "found": 2,
               "wordsFound": 43,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           }
@@ -4506,9 +4563,9 @@
         "reason": null,
         "httpStatus": 200,
         "finalUrl": null,
-        "textHash": "37e155affa42f573",
-        "textChars": 5555,
-        "hashDate": "2026-11-30",
+        "textHash": "16751e2fec5ddba4",
+        "textChars": 5556,
+        "hashDate": "2026-12-07",
         "flags": [
           "text changed"
         ],
@@ -4529,7 +4586,7 @@
               "status": "found",
               "found": 1,
               "wordsFound": 11,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           }
@@ -4543,7 +4600,7 @@
         "finalUrl": null,
         "textHash": "39ee37ba02ac681e",
         "textChars": 9866,
-        "hashDate": "2026-11-30",
+        "hashDate": "2026-12-07",
         "flags": [],
         "quotes": [
           {
@@ -4562,7 +4619,7 @@
               "status": "found",
               "found": 4,
               "wordsFound": 59,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           }
@@ -4576,7 +4633,7 @@
         "finalUrl": null,
         "textHash": "b1eb29ff8c784571",
         "textChars": 9594,
-        "hashDate": "2026-11-30",
+        "hashDate": "2026-12-07",
         "flags": [],
         "quotes": [
           {
@@ -4595,7 +4652,7 @@
               "status": "found",
               "found": 2,
               "wordsFound": 58,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           }
@@ -4609,7 +4666,7 @@
         "finalUrl": null,
         "textHash": "99346ae568c27336",
         "textChars": 8471,
-        "hashDate": "2026-11-30",
+        "hashDate": "2026-12-07",
         "flags": [],
         "quotes": [
           {
@@ -4628,7 +4685,7 @@
               "status": "found",
               "found": 1,
               "wordsFound": 54,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           }
@@ -4640,9 +4697,9 @@
         "reason": null,
         "httpStatus": 200,
         "finalUrl": null,
-        "textHash": "d6b292de35e6e4da",
-        "textChars": 4343,
-        "hashDate": "2026-11-30",
+        "textHash": "cc5f4661d2b344f7",
+        "textChars": 4292,
+        "hashDate": "2026-12-07",
         "flags": [
           "text changed"
         ],
@@ -4663,7 +4720,7 @@
               "status": "found",
               "found": 1,
               "wordsFound": 26,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           }
@@ -4675,10 +4732,12 @@
         "reason": null,
         "httpStatus": 200,
         "finalUrl": null,
-        "textHash": "cf97648e293380ae",
-        "textChars": 7237,
-        "hashDate": "2026-11-30",
-        "flags": [],
+        "textHash": "713b0bcc75ab6639",
+        "textChars": 7238,
+        "hashDate": "2026-12-07",
+        "flags": [
+          "text changed"
+        ],
         "quotes": [
           {
             "hub": "portland-general-electric-and-daimler-truck-north-america-electric-island",
@@ -4696,7 +4755,7 @@
               "status": "found",
               "found": 1,
               "wordsFound": 18,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           }
@@ -4708,10 +4767,12 @@
         "reason": null,
         "httpStatus": 200,
         "finalUrl": null,
-        "textHash": "b026b3d4ced1e72a",
-        "textChars": 5794,
-        "hashDate": "2026-11-30",
-        "flags": [],
+        "textHash": "35498f89122b6f10",
+        "textChars": 5804,
+        "hashDate": "2026-12-07",
+        "flags": [
+          "text changed"
+        ],
         "quotes": [
           {
             "hub": "portland-general-electric-and-daimler-truck-north-america-electric-island",
@@ -4729,7 +4790,7 @@
               "status": "found",
               "found": 1,
               "wordsFound": 22,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           }
@@ -4741,10 +4802,12 @@
         "reason": null,
         "httpStatus": 200,
         "finalUrl": null,
-        "textHash": "51f6cc64d8000761",
+        "textHash": "cb02f1cc002afa01",
         "textChars": 6089,
-        "hashDate": "2026-11-30",
-        "flags": [],
+        "hashDate": "2026-12-07",
+        "flags": [
+          "text changed"
+        ],
         "quotes": [
           {
             "hub": "tesla-flying-j-553-fort-stockton",
@@ -4762,7 +4825,7 @@
               "status": "found",
               "found": 1,
               "wordsFound": 10,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           }
@@ -4776,7 +4839,7 @@
         "finalUrl": null,
         "textHash": "abcf6060aff38eed",
         "textChars": 9616,
-        "hashDate": "2026-11-30",
+        "hashDate": "2026-12-07",
         "flags": [],
         "quotes": [
           {
@@ -4795,7 +4858,7 @@
               "status": "found",
               "found": 4,
               "wordsFound": 61,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           }
@@ -4809,7 +4872,7 @@
         "finalUrl": null,
         "textHash": "5f222e9aa624ec40",
         "textChars": 11418,
-        "hashDate": "2026-11-30",
+        "hashDate": "2026-12-07",
         "flags": [],
         "quotes": [
           {
@@ -4828,7 +4891,7 @@
               "status": "found",
               "found": 4,
               "wordsFound": 46,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           }
@@ -4842,7 +4905,7 @@
         "finalUrl": null,
         "textHash": "85a52fc1856d59b4",
         "textChars": 8995,
-        "hashDate": "2026-11-30",
+        "hashDate": "2026-12-07",
         "flags": [],
         "quotes": [
           {
@@ -4861,7 +4924,7 @@
               "status": "found",
               "found": 7,
               "wordsFound": 46,
-              "date": "2026-11-30"
+              "date": "2026-12-07"
             },
             "flags": []
           }
@@ -5509,7 +5572,10 @@
           "truck words in the name"
         ],
         "new": false,
-        "triaged": null
+        "triaged": {
+          "date": "2026-11-30",
+          "note": "Car-class public chargers at a Peterbilt dealer (2 CCS stalls up to 120 kW, weekday dealer hours); the page states no provision for trucks. Left off. Opened https://dcfctracker.com/stations/235541 (no operator page found)."
+        }
       },
       {
         "id": 451781,
@@ -5595,7 +5661,10 @@
           "truck stop"
         ],
         "new": false,
-        "triaged": null
+        "triaged": {
+          "date": "2026-11-30",
+          "note": "Travel plaza with 2 CCS stalls up to 150 kW; the page states no heavy-duty provision or truck parking. Left off. Opened https://dcfctracker.com/stations/367603 (no operator page found)."
+        }
       },
       {
         "id": 429748,
@@ -5614,7 +5683,10 @@
           "truck words in the name"
         ],
         "new": false,
-        "triaged": null
+        "triaged": {
+          "date": "2026-11-30",
+          "note": "Truck dealer site; listing shows CCS connectors at 50 kW and no mention of trucks or who may use it. Left off. Opened https://www.openchargemap.org/poi/details/468150 (no operator page opened)."
+        }
       },
       {
         "id": 333464,
@@ -5929,7 +6001,10 @@
           },
           "alreadyDropped": null,
           "new": false,
-          "triaged": null
+          "triaged": {
+            "date": "2026-11-30",
+            "note": "Wheeler Ridge (TA): the host's own page lists no electric charging, only 'Electric Svc' under truck maintenance. Nothing to add. Opened https://www.ta-petro.com/location/ca/ta-wheeler-ridge/."
+          }
         },
         {
           "id": "c75a1b57e5025692",
@@ -5949,7 +6024,10 @@
           },
           "alreadyDropped": null,
           "new": false,
-          "triaged": null
+          "triaged": {
+            "date": "2026-11-30",
+            "note": "Barstow: the host's own page lists no electric charging, only 'Electric Svc' under truck maintenance. Nothing to add. Opened https://www.ta-petro.com/location/ca/ta-barstow/."
+          }
         },
         {
           "id": "808721d1c0dacc7b",
@@ -6009,7 +6087,10 @@
           },
           "alreadyDropped": null,
           "new": false,
-          "triaged": null
+          "triaged": {
+            "date": "2026-11-30",
+            "note": "Coachella: the host's own page lists no electric charging, only 'Electric Svc' under truck maintenance. Nothing to add. Opened https://www.ta-petro.com/location/ca/ta-coachella/."
+          }
         },
         {
           "id": "2fc5bb1dd41022a2",
@@ -6239,7 +6320,10 @@
           },
           "alreadyDropped": null,
           "new": false,
-          "triaged": null
+          "triaged": {
+            "date": "2026-11-30",
+            "note": "Wheeler Ridge (Petro): the host's own page lists no electric charging, only 'Electric Svc' under truck maintenance. Nothing to add. Opened https://www.ta-petro.com/location/ca/petro-wheeler-ridge/."
+          }
         },
         {
           "id": "e7f307752255b3a0",
