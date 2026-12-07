@@ -134,6 +134,34 @@
     "fef8a0fd82ce29c6": {
       "date": "2026-11-30",
       "note": "Wheeler Ridge (Petro): the host's own page lists no electric charging, only 'Electric Svc' under truck maintenance. Nothing to add. Opened https://www.ta-petro.com/location/ca/petro-wheeler-ridge/."
+    },
+    "6614db33e0c3330a": {
+      "date": "2026-12-07",
+      "note": "Not listed: Terawatt's own trucking-fleets page (https://terawattinfrastructure.com/solutions/trucking-fleets), opened 2026-12-07, lists only Commerce, Rialto and Rancho Dominguez, so no operator source for Goodyear."
+    },
+    "159e12c6d2ca0489": {
+      "date": "2026-12-07",
+      "note": "Not listed: Terawatt's own trucking-fleets page (https://terawattinfrastructure.com/solutions/trucking-fleets), opened 2026-12-07, lists only Commerce, Rialto and Rancho Dominguez, so no operator source for Tucson."
+    },
+    "17498d02b40203ea": {
+      "date": "2026-12-07",
+      "note": "Not listed: Terawatt's own trucking-fleets page (https://terawattinfrastructure.com/solutions/trucking-fleets), opened 2026-12-07, lists only Commerce, Rialto and Rancho Dominguez, so no operator source for Palm Springs."
+    },
+    "d762fe60a7e2c932": {
+      "date": "2026-12-07",
+      "note": "Not listed: https://terawattinfrastructure.com/solutions/trucking-fleets (opened 2026-12-07) does not list Fontana. Terawatt's 2023 acquisition article (https://www.truckinginfo.com/news/terawatt-infrastructure-acquires-2-heavy-duty-ev-charging-sites) says the Fontana site 'will go live in early 2025' and does not say who can use it. No operator page confirms it; left off."
+    },
+    "99689c021dc89007": {
+      "date": "2026-12-07",
+      "note": "Not a hub: truck parking lot; Landline (https://landline.media/new-truck-parking-business-opens-in-las-vegas/, opened 2026-12-07) says 'The company plans to add at least 20 electric vehicle charging stations', with no operator page on trucks, chargers or access."
+    },
+    "cec223053dd84bdb": {
+      "date": "2026-12-07",
+      "note": "Not a hub: release (https://www.prnewswire.com/news-releases/inspiration-energy-and-ztrip-open-ev-fast-charging-hubs-now-serving-fleets-and-community-in-kansas-city-and-pittsburgh-302620436.html, opened 2026-12-07) describes six CCS/NACS fast chargers for rideshare, delivery fleets and EV owners; no truck charging stated."
+    },
+    "ece610811dcd780c": {
+      "date": "2026-12-07",
+      "note": "Already listed as forum-mobility-fm-adeline-oakland; https://forummobility.com/network-map/ (opened 2026-12-07) still says 'In development; taking reservations now'."
     }
   }
 }
