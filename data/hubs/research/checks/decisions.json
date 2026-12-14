@@ -766,9 +766,29 @@
   "zeem-solutions-zeem-long-beach-terminal-island": {
     "set": {
       "name": "Zeem Long Beach, Terminal Island",
-      "operator": "Zeem"
+      "operator": "Zeem",
+      "sources": [
+        {
+          "url": "https://zeemsolutions.com/polb/",
+          "publisher": "Zeem Solutions",
+          "kind": "operator-page",
+          "published": null,
+          "read": "2026-12-14",
+          "supports": "status (phase 1 energized, opening early 2027), address, port counts, pull-through, pricing",
+          "quote": "Port of Long Beach · Phase 1 energized · Opening early 2027 [...] 108 charging ports [...] 24 megawatt (MCS) and 84 DC fast (CCS), on 15 MW [...] Pull-through and bobtail charging [...] Bring the chassis or come in bobtail [...] 121 Pier T Lane [...] Long Beach, CA 90802"
+        },
+        {
+          "url": "https://zeemsolutions.com/where-to-charge/",
+          "publisher": "Zeem Solutions",
+          "kind": "operator-page",
+          "published": null,
+          "read": "2026-11-28",
+          "supports": "status Coming soon; Class 8 drayage",
+          "quote": "Coming soon [...] Long Beach [...] Terminal Island, drayage [...] with 24 megawatt charging ports alongside 84 DC fast charging ports"
+        }
+      ]
     },
-    "note": "Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
+    "note": "Recheck 2026-12-14: https://zeemsolutions.com/polb/ read today. Status, ports, address and 'Opening early 2027' unchanged; the line 'Chargers installed, August 2025.' is gone, so it is dropped from the quote. Earlier: Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
   },
   "zeem-solutions-zeem-los-angeles-lax-aviation-blvd-yard-inglewood": {
     "set": {
