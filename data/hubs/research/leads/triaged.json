@@ -116,6 +116,10 @@
     "429748": {
       "date": "2026-11-30",
       "note": "Truck dealer site; listing shows CCS connectors at 50 kW and no mention of trucks or who may use it. Left off. Opened https://www.openchargemap.org/poi/details/468150 (no operator page opened)."
+    },
+    "466000": {
+      "date": "2026-12-14",
+      "note": "SBMWD, 1331 South E Street, San Bernardino: one ChargePoint port at 50 kW, a car charger at a water district office. Opened https://www.sbmwd.org/ (the district's own page): it lists no truck or electric charging. Left off."
     }
   },
   "calstart": {
@@ -134,6 +138,62 @@
     "fef8a0fd82ce29c6": {
       "date": "2026-11-30",
       "note": "Wheeler Ridge (Petro): the host's own page lists no electric charging, only 'Electric Svc' under truck maintenance. Nothing to add. Opened https://www.ta-petro.com/location/ca/petro-wheeler-ridge/."
+    },
+    "6614db33e0c3330a": {
+      "date": "2026-12-14",
+      "note": "Terawatt Goodyear. Terawatt: opened https://terawattinfrastructure.com/blog/terawatt-expands-national-charging-network-with-four-new-fleet-depots (November 12, 2026) and the home page; neither names this site, and the depots the release lists are built for named commercial and autonomous fleets. No operator page found for this site. Left off."
+    },
+    "159e12c6d2ca0489": {
+      "date": "2026-12-14",
+      "note": "Terawatt Tucson. Terawatt: opened https://terawattinfrastructure.com/blog/terawatt-expands-national-charging-network-with-four-new-fleet-depots (November 12, 2026) and the home page; neither names this site, and the depots the release lists are built for named commercial and autonomous fleets. No operator page found for this site. Left off."
+    },
+    "d762fe60a7e2c932": {
+      "date": "2026-12-14",
+      "note": "Terawatt Fontana. Terawatt: opened https://terawattinfrastructure.com/blog/terawatt-expands-national-charging-network-with-four-new-fleet-depots (November 12, 2026) and the home page; neither names this site, and the depots the release lists are built for named commercial and autonomous fleets. No operator page found for this site. Left off."
+    },
+    "17498d02b40203ea": {
+      "date": "2026-12-14",
+      "note": "Terawatt Palm Springs. Terawatt: opened https://terawattinfrastructure.com/blog/terawatt-expands-national-charging-network-with-four-new-fleet-depots (November 12, 2026) and the home page; neither names this site, and the depots the release lists are built for named commercial and autonomous fleets. No operator page found for this site. Left off."
+    },
+    "51731d87aaab3002": {
+      "date": "2026-12-14",
+      "note": "Mitra EV, 1535 Howe Ave, Sacramento. Mitra EV press release (https://www.prnewswire.com/news-releases/mitra-ev-launches-nations-first-network-of-shared-fast-charging-hubs-for-small-urban-fleets-302440153.html) calls its hubs shared fast charging for small urban fleets and names two Rancho Cordova sites; it states no truck class, charger count or power. The address is not in the release and no Mitra page for it was found. Left off."
+    },
+    "7a310b12c8b3e73c": {
+      "date": "2026-12-14",
+      "note": "Mitra EV, 525 N 16th St, Sacramento. Mitra EV press release (https://www.prnewswire.com/news-releases/mitra-ev-launches-nations-first-network-of-shared-fast-charging-hubs-for-small-urban-fleets-302440153.html) calls its hubs shared fast charging for small urban fleets and names two Rancho Cordova sites; it states no truck class, charger count or power. The address is not in the release and no Mitra page for it was found. Left off."
+    },
+    "a0e31b2814fe9f05": {
+      "date": "2026-12-14",
+      "note": "Mitra EV, 6645 Lone Tree Rd, Sacramento. Mitra EV press release (https://www.prnewswire.com/news-releases/mitra-ev-launches-nations-first-network-of-shared-fast-charging-hubs-for-small-urban-fleets-302440153.html) calls its hubs shared fast charging for small urban fleets and names two Rancho Cordova sites; it states no truck class, charger count or power. The address is not in the release and no Mitra page for it was found. Left off."
+    },
+    "41f7fb5bbb6c234f": {
+      "date": "2026-12-14",
+      "note": "Mitra EV, Cordova (Trade Center). Mitra EV press release (https://www.prnewswire.com/news-releases/mitra-ev-launches-nations-first-network-of-shared-fast-charging-hubs-for-small-urban-fleets-302440153.html) calls its hubs shared fast charging for small urban fleets and names two Rancho Cordova sites; it states no truck class, charger count or power. The Trade Center Dr. site is one of the two it names, but the release says nothing of trucks. Left off."
+    },
+    "cc57bd82d00c1bb0": {
+      "date": "2026-12-14",
+      "note": "Mitra EV, 10481 Grant Line Rd, Elk Grove. Mitra EV press release (https://www.prnewswire.com/news-releases/mitra-ev-launches-nations-first-network-of-shared-fast-charging-hubs-for-small-urban-fleets-302440153.html) calls its hubs shared fast charging for small urban fleets and names two Rancho Cordova sites; it states no truck class, charger count or power. The address is not in the release and no Mitra page for it was found. Left off."
+    },
+    "cec223053dd84bdb": {
+      "date": "2026-12-14",
+      "note": "PowerUp Point, Pittsburgh (Inspiration Mobility). Opened https://www.prnewswire.com/news-releases/inspiration-energy-and-ztrip-open-ev-fast-charging-hubs-now-serving-fleets-and-community-in-kansas-city-and-pittsburgh-302620436.html: six ports, CCS with NACS adapter, serving \"local businesses, rideshare drivers, delivery fleets, and everyday EV owners\". It mentions no trucks. Car charger. Left off."
+    },
+    "99689c021dc89007": {
+      "date": "2026-12-14",
+      "note": "Realize Truck Parking, Las Vegas Motor Speedway. Opened https://landline.media/new-truck-parking-business-opens-in-las-vegas/ (July 14, 2023): \"there is electric vehicle charging stations in the works\" and at least 20 planned. No operator page found that shows chargers installed. Left off."
+    },
+    "8f7fdca6131c9920": {
+      "date": "2026-12-14",
+      "note": "Tesla Megacharger, Sparks NV. Opened https://electrek.co/2026/11/18/tesla-semi-megacharger-network-mesquite-texas/: it lists the seven public sites (none in Nevada) and says Tesla runs private Megachargers at Giga Nevada. tesla.com cannot be read. Not confirmed as public. Left off."
+    },
+    "6d834a8b80e7c1e9": {
+      "date": "2026-12-14",
+      "note": "Tesla Megacharger, Carson (Gardena). Opened https://electrek.co/2026/11/18/tesla-semi-megacharger-network-mesquite-texas/: it says Tesla runs private Megachargers for its own fleet in Carson, which do not count toward the public network. tesla.com cannot be read. Left off."
+    },
+    "ece610811dcd780c": {
+      "date": "2026-12-14",
+      "note": "FM Adeline, LLC, Oakland. The same site as the listed hub forum-mobility-fm-adeline-oakland. Opened https://forummobility.com/network-map/ on 2026-12-14: \"In development; taking reservations now\". No change."
     }
   }
 }
