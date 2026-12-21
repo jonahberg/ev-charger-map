@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-30T18:54:44.409Z",
+  "generated": "2026-12-21T14:14:04.842Z",
   "hubs": [
     {
       "slug": "forum-mobility-fm-phoenix",
@@ -1295,16 +1295,16 @@
           "publisher": "Zeem Solutions",
           "kind": "operator-page",
           "published": null,
-          "read": "2026-11-28",
+          "read": "2026-12-21",
           "supports": "status (phase 1 energized, opening early 2027), address, port counts, pull-through, pricing",
-          "quote": "Port of Long Beach · Phase 1 energized · Opening early 2027 [...] Chargers installed, August 2025. [...] 108 charging ports [...] 24 megawatt (MCS) and 84 DC fast (CCS), on 15 MW [...] Pull-through and bobtail charging [...] Bring the chassis or come in bobtail [...] 121 Pier T Lane [...] Long Beach, CA 90802"
+          "quote": "Port of Long Beach · Phase 1 energized · Opening early 2027 [...] 108 charging ports [...] 24 megawatt (MCS) and 84 DC fast (CCS), on 15 MW [...] Pull-through and bobtail charging [...] Bring the chassis or come in bobtail [...] 121 Pier T Lane [...] Long Beach, CA 90802"
         },
         {
           "url": "https://zeemsolutions.com/where-to-charge/",
           "publisher": "Zeem Solutions",
           "kind": "operator-page",
           "published": null,
-          "read": "2026-11-28",
+          "read": "2026-12-21",
           "supports": "status Coming soon; Class 8 drayage",
           "quote": "Coming soon [...] Long Beach [...] Terminal Island, drayage [...] with 24 megawatt charging ports alongside 84 DC fast charging ports"
         }
@@ -1312,7 +1312,7 @@
       "confidence": "confirmed",
       "federalIds": [],
       "federalReviewed": true,
-      "checked": "2026-11-28",
+      "checked": "2026-12-21",
       "notes": "Recorded as building: chargers installed Aug 2025 and phase 1 energized, not yet open. Inside the Port of Long Beach next to Piers T and S; the page does not name a landlord, so host left null. Pull-through lane count not stated. kW not stated."
     },
     {

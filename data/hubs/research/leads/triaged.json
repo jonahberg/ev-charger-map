@@ -116,6 +116,10 @@
     "429748": {
       "date": "2026-11-30",
       "note": "Truck dealer site; listing shows CCS connectors at 50 kW and no mention of trucks or who may use it. Left off. Opened https://www.openchargemap.org/poi/details/468150 (no operator page opened)."
+    },
+    "466000": {
+      "date": "2026-12-21",
+      "note": "Car chargers in a public parking lot: one J1772 Level 2 and one CCS and CHAdeMO port, ChargePoint network. Not built for trucks. Opened https://chargehub.com/fr/bornes-de-recharge/etats-unis/californie/san-bernardino/1331-south-east-street/recharge-vehicule-electrique?locId=192287."
     }
   },
   "calstart": {
@@ -134,6 +138,62 @@
     "fef8a0fd82ce29c6": {
       "date": "2026-11-30",
       "note": "Wheeler Ridge (Petro): the host's own page lists no electric charging, only 'Electric Svc' under truck maintenance. Nothing to add. Opened https://www.ta-petro.com/location/ca/petro-wheeler-ridge/."
+    },
+    "17db8b24e4eccd55": {
+      "date": "2026-12-21",
+      "note": "Mitra EV site. Mitra's own release describes shared fleet charging hubs for small and medium fleets and states no truck charger type or count, and does not list this address. Nothing on an operator page supports a truck hub, so not added. Opened https://www.prnewswire.com/news-releases/mitra-ev-launches-nations-first-network-of-shared-fast-charging-hubs-for-small-urban-fleets-302440153.html."
+    },
+    "255132e234948ee5": {
+      "date": "2026-12-21",
+      "note": "Mitra EV site. Mitra's own release describes shared fleet charging hubs for small and medium fleets and states no truck charger type or count, and does not list this address. Nothing on an operator page supports a truck hub, so not added. Opened https://www.prnewswire.com/news-releases/mitra-ev-launches-nations-first-network-of-shared-fast-charging-hubs-for-small-urban-fleets-302440153.html."
+    },
+    "3623137a7e06a6c7": {
+      "date": "2026-12-21",
+      "note": "Mitra EV site. Mitra's own release describes shared fleet charging hubs for small and medium fleets and states no truck charger type or count, and does not list this address. Nothing on an operator page supports a truck hub, so not added. Opened https://www.prnewswire.com/news-releases/mitra-ev-launches-nations-first-network-of-shared-fast-charging-hubs-for-small-urban-fleets-302440153.html."
+    },
+    "37f13484d3d6f88f": {
+      "date": "2026-12-21",
+      "note": "Mitra EV site. Mitra's own release describes shared fleet charging hubs for small and medium fleets and states no truck charger type or count, and does not list this address. Nothing on an operator page supports a truck hub, so not added. Opened https://www.prnewswire.com/news-releases/mitra-ev-launches-nations-first-network-of-shared-fast-charging-hubs-for-small-urban-fleets-302440153.html."
+    },
+    "41f7fb5bbb6c234f": {
+      "date": "2026-12-21",
+      "note": "Mitra EV site. Mitra's own release describes shared fleet charging hubs for small and medium fleets and states no truck charger type or count, and does not list this address. Nothing on an operator page supports a truck hub, so not added. Opened https://www.prnewswire.com/news-releases/mitra-ev-launches-nations-first-network-of-shared-fast-charging-hubs-for-small-urban-fleets-302440153.html."
+    },
+    "51731d87aaab3002": {
+      "date": "2026-12-21",
+      "note": "Mitra EV site. Mitra's own release describes shared fleet charging hubs for small and medium fleets and states no truck charger type or count, and does not list this address. Nothing on an operator page supports a truck hub, so not added. Opened https://www.prnewswire.com/news-releases/mitra-ev-launches-nations-first-network-of-shared-fast-charging-hubs-for-small-urban-fleets-302440153.html."
+    },
+    "6e33e620457ec5ce": {
+      "date": "2026-12-21",
+      "note": "Mitra EV site. Mitra's own release describes shared fleet charging hubs for small and medium fleets and states no truck charger type or count, and does not list this address. Nothing on an operator page supports a truck hub, so not added. Opened https://www.prnewswire.com/news-releases/mitra-ev-launches-nations-first-network-of-shared-fast-charging-hubs-for-small-urban-fleets-302440153.html."
+    },
+    "7a310b12c8b3e73c": {
+      "date": "2026-12-21",
+      "note": "Mitra EV site. Mitra's own release describes shared fleet charging hubs for small and medium fleets and states no truck charger type or count, and does not list this address. Nothing on an operator page supports a truck hub, so not added. Opened https://www.prnewswire.com/news-releases/mitra-ev-launches-nations-first-network-of-shared-fast-charging-hubs-for-small-urban-fleets-302440153.html."
+    },
+    "8dd9ac548c54b782": {
+      "date": "2026-12-21",
+      "note": "Mitra EV site. Mitra's own release describes shared fleet charging hubs for small and medium fleets and states no truck charger type or count, and does not list this address. Nothing on an operator page supports a truck hub, so not added. Opened https://www.prnewswire.com/news-releases/mitra-ev-launches-nations-first-network-of-shared-fast-charging-hubs-for-small-urban-fleets-302440153.html."
+    },
+    "93c89722f240c57a": {
+      "date": "2026-12-21",
+      "note": "Mitra EV site. Mitra's own release describes shared fleet charging hubs for small and medium fleets and states no truck charger type or count, and does not list this address. Nothing on an operator page supports a truck hub, so not added. Opened https://www.prnewswire.com/news-releases/mitra-ev-launches-nations-first-network-of-shared-fast-charging-hubs-for-small-urban-fleets-302440153.html."
+    },
+    "a0e31b2814fe9f05": {
+      "date": "2026-12-21",
+      "note": "Mitra EV site. Mitra's own release describes shared fleet charging hubs for small and medium fleets and states no truck charger type or count, and does not list this address. Nothing on an operator page supports a truck hub, so not added. Opened https://www.prnewswire.com/news-releases/mitra-ev-launches-nations-first-network-of-shared-fast-charging-hubs-for-small-urban-fleets-302440153.html."
+    },
+    "bb35770f3c27795f": {
+      "date": "2026-12-21",
+      "note": "Mitra EV site. Mitra's own release describes shared fleet charging hubs for small and medium fleets and states no truck charger type or count, and does not list this address. Nothing on an operator page supports a truck hub, so not added. Opened https://www.prnewswire.com/news-releases/mitra-ev-launches-nations-first-network-of-shared-fast-charging-hubs-for-small-urban-fleets-302440153.html."
+    },
+    "cc57bd82d00c1bb0": {
+      "date": "2026-12-21",
+      "note": "Mitra EV site. Mitra's own release describes shared fleet charging hubs for small and medium fleets and states no truck charger type or count, and does not list this address. Nothing on an operator page supports a truck hub, so not added. Opened https://www.prnewswire.com/news-releases/mitra-ev-launches-nations-first-network-of-shared-fast-charging-hubs-for-small-urban-fleets-302440153.html."
+    },
+    "f14abea6b2911b24": {
+      "date": "2026-12-21",
+      "note": "Mitra EV site. Mitra's own release describes shared fleet charging hubs for small and medium fleets and states no truck charger type or count, and does not list this address. Nothing on an operator page supports a truck hub, so not added. Opened https://www.prnewswire.com/news-releases/mitra-ev-launches-nations-first-network-of-shared-fast-charging-hubs-for-small-urban-fleets-302440153.html."
     }
   }
 }
