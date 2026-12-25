@@ -1,0 +1,215 @@
+[
+  {
+    "name": "Tesla Megacharger, Charlotte",
+    "operator": "Tesla",
+    "host": null,
+    "street": "1339 W Sugar Creek Rd",
+    "city": "Charlotte",
+    "state": "NC",
+    "lat": null,
+    "lng": null,
+    "coordsFrom": null,
+    "status": "open",
+    "opened": "2026-11",
+    "expected": null,
+    "access": "maker-network",
+    "accessNote": null,
+    "chargers": [
+      {
+        "count": 2,
+        "connector": "Megacharger",
+        "kw": 1200
+      }
+    ],
+    "pullThrough": null,
+    "trailerNote": null,
+    "sources": [
+      {
+        "url": "https://teslanorth.com/2026/11/30/tesla-semi-first-north-carolina-megacharger-charlotte/",
+        "publisher": "Tesla North",
+        "kind": "press",
+        "published": "2026-11-30",
+        "read": "2026-12-25",
+        "supports": "opening and charger count",
+        "quote": "Tesla has opened its first Megacharger in North Carolina, giving Tesla Semi drivers a place to plug in at a new two-stall site in Charlotte."
+      },
+      {
+        "url": "https://www.teslaoracle.com/2026/12/01/tesla-opens-semi-megachargers-in-texas-illinois-and-north-carolina-delivers-50-trucks-to-hmd-trucking/",
+        "publisher": "Tesla Oracle",
+        "kind": "press",
+        "published": "2026-12-01",
+        "read": "2026-12-25",
+        "supports": "address from Tesla's location finder",
+        "quote": "Charlotte, NC 1339 W Sugar Creek Rd Charlotte, NC 28262"
+      },
+      {
+        "url": "https://evchargingstations.com/chargingnews/teslas-largest-megacharger/",
+        "publisher": "EV Charging Stations",
+        "kind": "press",
+        "published": "2026-12-24",
+        "read": "2026-12-25",
+        "supports": "charger count and power",
+        "quote": "Charlotte, NC (2 stalls; up to 1.2 MW)"
+      },
+      {
+        "url": "https://teslanorth.com/2026/12/25/tesla-semi-first-indiana-megacharger-lebanon/",
+        "publisher": "Tesla North",
+        "kind": "press",
+        "published": "2026-12-25",
+        "read": "2026-12-25",
+        "supports": "Tesla Semi only",
+        "quote": "Megachargers only support the Semi for now"
+      }
+    ],
+    "confidence": "reported",
+    "notes": "Tesla North reported the opening November 30. Tesla Oracle also places it in November. No exact start time or current operator listing verified."
+  },
+  {
+    "name": "Tesla Megacharger, La Porte",
+    "operator": "Tesla",
+    "host": null,
+    "street": "9119 Highway 225",
+    "city": "La Porte",
+    "state": "TX",
+    "lat": 29.6987,
+    "lng": -95.0718,
+    "coordsFrom": "map link on operator page",
+    "status": "open",
+    "opened": "2026-12",
+    "expected": null,
+    "access": "maker-network",
+    "accessNote": null,
+    "chargers": [
+      {
+        "count": 6,
+        "connector": "Megacharger",
+        "kw": 1200
+      }
+    ],
+    "pullThrough": null,
+    "trailerNote": null,
+    "sources": [
+      {
+        "url": "https://teslanorth.com/2026/12/02/tesla-semi-megacharger-la-porte-port-houston/",
+        "publisher": "Tesla North",
+        "kind": "press",
+        "published": "2026-12-02",
+        "read": "2026-12-25",
+        "supports": "opening and charger count",
+        "quote": "Tesla opened a six-stall Semi Megacharger in La Porte, Texas"
+      },
+      {
+        "url": "https://driveteslacanada.ca/news/tesla-opens-semi-megacharger-la-porte-texas/",
+        "publisher": "Drive Tesla",
+        "kind": "press",
+        "published": "2026-12-03",
+        "read": "2026-12-25",
+        "supports": "public access for Tesla Semi and address",
+        "quote": "second public site in the state [...] The location is at 9119 Highway 225 in Harris County"
+      },
+      {
+        "url": "https://www.tdlr.texas.gov/TABS/Search/Print/TABS2026000587",
+        "publisher": "Texas Department of Licensing and Regulation",
+        "kind": "government",
+        "published": "2025-09-10",
+        "read": "2026-12-25",
+        "supports": "project name and site address",
+        "quote": "La Porte - 9119 Hwy 225 [...] Tesla Semicharging [...] La Porte, TX 77571"
+      },
+      {
+        "url": "https://evchargingstations.com/chargingnews/teslas-largest-megacharger/",
+        "publisher": "EV Charging Stations",
+        "kind": "press",
+        "published": "2026-12-24",
+        "read": "2026-12-25",
+        "supports": "charger count and power",
+        "quote": "La Porte, TX (6 stalls; up to 1.2 MW)"
+      },
+      {
+        "url": "https://teslanorth.com/2026/12/25/tesla-semi-first-indiana-megacharger-lebanon/",
+        "publisher": "Tesla North",
+        "kind": "press",
+        "published": "2026-12-25",
+        "read": "2026-12-25",
+        "supports": "Tesla Semi only",
+        "quote": "Megachargers only support the Semi for now"
+      },
+      {
+        "url": "https://locations.valero.com/en-us/LocationDetails/Index/9119-HIGHWAY-225/0000028701",
+        "publisher": "Valero",
+        "kind": "host-release",
+        "published": null,
+        "read": "2026-12-25",
+        "supports": "address and site coordinates from the Directions link (destination=29.6987,-95.0718)",
+        "quote": "LA PORTE TRAVEL PLAZA [...] 9119 Highway 225 LA PORTE, TX 77571-9823 [...] Directions"
+      }
+    ],
+    "confidence": "reported",
+    "notes": "Texas project TABS2026000587 and two press accounts give the same address. The December opening rests on reports, not the permit. The Valero station page links to the travel plaza at 29.6987, -95.0718. This point locates the property, not an individual charger."
+  },
+  {
+    "name": "Tesla Megacharger, Lebanon",
+    "operator": "Tesla",
+    "host": "Pilot Company (Flying J #652)",
+    "street": "520 S State Rd 39",
+    "city": "Lebanon",
+    "state": "IN",
+    "lat": 40.0319,
+    "lng": -86.4725,
+    "coordsFrom": "operator page",
+    "status": "open",
+    "opened": "2026-12-24",
+    "expected": null,
+    "access": "maker-network",
+    "accessNote": null,
+    "chargers": [
+      {
+        "count": 8,
+        "connector": "Megacharger",
+        "kw": 1200
+      }
+    ],
+    "pullThrough": null,
+    "trailerNote": null,
+    "sources": [
+      {
+        "url": "https://driveteslacanada.ca/news/tesla-semi-megacharger-lebanon-indiana/",
+        "publisher": "Drive Tesla",
+        "kind": "press",
+        "published": "2026-12-24",
+        "read": "2026-12-25",
+        "supports": "opening and charger count",
+        "quote": "the new station in Lebanon features eight charging stalls and opened on Thursday."
+      },
+      {
+        "url": "https://evxl.co/2026/12/25/tesla-semi-megacharger-lebanon-indiana-first-eight-stalls/",
+        "publisher": "EVXL",
+        "kind": "press",
+        "published": "2026-12-25",
+        "read": "2026-12-25",
+        "supports": "location and power",
+        "quote": "Tesla lists the Lebanon Megacharger at 520 South State Road 39 [...] Each of the eight chargers is rated at up to 1.2 MW."
+      },
+      {
+        "url": "https://pilotcompany.com/locations/us/in/lebanon/520-s-state-rd-39",
+        "publisher": "Pilot Company",
+        "kind": "host-release",
+        "published": null,
+        "read": "2026-12-25",
+        "supports": "travel center, address and site coordinates",
+        "quote": "Flying J Travel Center #652 Lebanon, IN 46052 [...] Address 520 S State Rd 39 Lebanon, IN 46052 [...] Coordinates 40.0319, -86.4725"
+      },
+      {
+        "url": "https://teslanorth.com/2026/12/25/tesla-semi-first-indiana-megacharger-lebanon/",
+        "publisher": "Tesla North",
+        "kind": "press",
+        "published": "2026-12-25",
+        "read": "2026-12-25",
+        "supports": "public Tesla Semi access",
+        "quote": "public place to charge [...] Megachargers only support the Semi for now"
+      }
+    ],
+    "confidence": "reported",
+    "notes": "The Flying J travel center page verifies the address and coordinates, but does not yet list the heavy-duty chargers. Opening and specifications rest on press accounts."
+  }
+]
