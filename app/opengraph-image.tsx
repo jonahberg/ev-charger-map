@@ -12,7 +12,7 @@ export const contentType = "image/png";
 export default async function Image() {
   const checked = await getCheckedDate();
   return new ImageResponse(
-    <OgFrame topRight={`Checked ${formatDate(checked, "long")}`}>
+    <OgFrame topRight={`Latest review ${formatDate(checked, "long")}`}>
       <div
         style={{
           display: "flex",
@@ -27,7 +27,7 @@ export default async function Image() {
         Truck charging hubs in the United States
       </div>
       <div style={{ display: "flex", marginTop: 28, fontSize: 28, color: OG_COLORS.ink3 }}>
-        Each hub read from its operator, with its source and the date it was checked.
+        Compare truck access, charging power and gaps along interstates.
       </div>
     </OgFrame>,
     { ...OG_SIZE, fonts: await ogFonts() },

@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState, type CSSProperties } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { Button } from "@/components/ui/button";
 import { Lamp } from "@/components/ui/lamps";
 import {
   createPopoverController,
@@ -10,140 +11,264 @@ import {
   PopoverTitle,
   PopoverTrigger,
 } from "@/components/ui/popover";
+import { Switch } from "@/components/ui/switch";
 import { cx } from "@/lib/cx";
 import { plural } from "@/lib/format";
-import { LAMP_CELL } from "@/lib/geo/lamps";
 import { USA_HEIGHT, USA_WIDTH } from "@/lib/geo/size";
 import { STATUS_LABEL } from "@/lib/hubs/labels";
-import { groupLamps, lampDiameter, type MapLamp } from "@/lib/hubs/map";
-import { NO_TRAILERS_LABEL } from "@/lib/hubs/stats";
+import { clusterLamps, groupLamps, type MapLamp } from "@/lib/hubs/map";
 import type { BoardRow } from "./board-types";
 
-type LampRow = BoardRow & { open: boolean };
-type HubLamp = MapLamp<LampRow>;
-
-/** "Gardena, Inglewood and Long Beach, CA": the places a lamp's hubs are in. */
-function placeWords(rows: readonly BoardRow[]): string {
-  const byState = new Map<string, string[]>();
-  for (const row of rows) {
-    const cities = byState.get(row.state) ?? [];
-    if (!cities.includes(row.city)) cities.push(row.city);
-    byState.set(row.state, cities);
-  }
-  return [...byState]
-    .map(([state, cities]) => {
-      const list =
-        cities.length > 1 ? `${cities.slice(0, -1).join(", ")} and ${cities[cities.length - 1]}` : cities[0];
-      return `${list}, ${state}`;
-    })
-    .join("; ");
+type HubLamp = MapLamp<BoardRow & { open: boolean }>;
+const START = { x: 0.5, y: 0.5, zoom: 1 };
+const HIT = 34;
+function bound(n: number, zoom: number) {
+  const half = 0.5 / zoom;
+  return Math.min(1 - half, Math.max(half, n));
+}
+function layer(file: string): CSSProperties {
+  return { maskImage: `url(/layers/${file}.svg)`, WebkitMaskImage: `url(/layers/${file}.svg)` };
 }
 
-const pct = (value: number, of: number) => `${(value / of) * 100}%`;
+function places(lamp: HubLamp) {
+  return [...new Set(lamp.items.map((row) => row.city + ", " + row.state))].join(", ");
+}
 
-/**
- * The lamp board of the United States with a lamp lit in each 26-mile cell
- * that holds a hub: filled when one of them is open, hollow when they are
- * being built or announced, bigger when it holds more. Pointing at a lamp, or
- * pressing it, opens the list of its hubs.
- */
-export function HubMap({ rows, className }: { rows: BoardRow[]; className?: string }) {
-  const lamps = useMemo(
-    () => groupLamps(rows.map((row) => ({ ...row, open: row.status === "open" }))),
-    [rows],
-  );
+export function HubMap({ rows, highlight }: { rows: BoardRow[]; highlight: string | null }) {
+  const frame = useRef<HTMLDivElement>(null);
+  const [width, setWidth] = useState(540);
+  const [view, setView] = useState(START);
+  const [roads, setRoads] = useState(true);
+  const drag = useRef<{ x: number; y: number; left: number; top: number } | null>(null);
   const [controller] = useState(() => createPopoverController<HubLamp>());
-  // The legend names only what the map shows.
-  const anyOpen = lamps.some((lamp) => lamp.open);
-  const anyHollow = lamps.some((lamp) => !lamp.open);
-  const anyShared = lamps.some((lamp) => lamp.items.length > 1);
-
+  useEffect(() => {
+    const elem = frame.current;
+    if (!elem) return;
+    const observer = new ResizeObserver(([entry]) => {
+      if (entry.contentRect.width) setWidth(entry.contentRect.width);
+    });
+    observer.observe(elem);
+    return () => observer.disconnect();
+  }, []);
+  const lamps = useMemo(
+    () =>
+      clusterLamps(
+        groupLamps(rows.map((row) => ({ ...row, open: row.status === "open" }))),
+        ((HIT + 1) * USA_WIDTH) / (width * view.zoom),
+      ),
+    [rows, width, view.zoom],
+  );
+  const zoomTo = (zoom: number, x = view.x, y = view.y) =>
+    setView({ x: bound(x, zoom), y: bound(y, zoom), zoom });
+  const more = view.zoom < 8;
+  const canPan = view.zoom > 1;
+  const active = highlight ? lamps.find((l) => l.items.some((item) => item.slug === highlight)) : null;
+  const activeHub = active?.items.find((item) => item.slug === highlight);
   return (
     <section
       aria-label="Map of hubs"
-      className={cx("flex min-w-0 flex-col border border-line-strong bg-panel", className)}
+      className="overflow-hidden rounded-xl border border-line-strong bg-ocean print:break-inside-avoid"
     >
-      <div className="px-4 py-5 sm:px-5">
-        <div className="relative w-full" style={{ aspectRatio: `${USA_WIDTH} / ${USA_HEIGHT}` }}>
+      <div className="relative flex items-center justify-between gap-2 px-4 pt-3 pb-1">
+        <label className="flex min-h-10 items-center gap-2.5 text-sm text-ink-2 print:hidden">
+          <Switch
+            checked={roads}
+            onCheckedChange={setRoads}
+            className="rounded-full [&>span]:rounded-full data-checked:border-md data-checked:bg-md"
+          />
+          Interstates
+        </label>
+        <div className="flex items-center gap-1 print:hidden">
+          {canPan && (
+            <Button size="sm" variant="quiet" onClick={() => setView(START)}>
+              Reset map
+            </Button>
+          )}
+          <Button
+            aria-label="Zoom out"
+            size="sm"
+            className="size-9 bg-panel text-xl"
+            disabled={!canPan}
+            onClick={() => zoomTo(view.zoom / 2)}
+          >
+            −
+          </Button>
+          <Button
+            aria-label="Zoom in"
+            size="sm"
+            className="size-9 bg-panel text-xl"
+            disabled={!more}
+            onClick={() => zoomTo(view.zoom * 2)}
+          >
+            +
+          </Button>
+        </div>
+      </div>
+      <div className="overflow-hidden px-5 py-3 sm:px-7">
+        <div
+          ref={frame}
+          role="group"
+          aria-label="U.S. charging hubs"
+          tabIndex={canPan ? 0 : undefined}
+          className={cx(
+            "relative mx-auto w-full select-none",
+            canPan && "touch-none cursor-grab active:cursor-grabbing",
+          )}
+          style={{ aspectRatio: `${USA_WIDTH}/${USA_HEIGHT}` }}
+          onKeyDown={(e) => {
+            if (e.target !== e.currentTarget || !canPan) return;
+            const delta: Record<string, number[]> = {
+              ArrowUp: [0, -1],
+              ArrowDown: [0, 1],
+              ArrowLeft: [-1, 0],
+              ArrowRight: [1, 0],
+            };
+            if (!delta[e.key]) return;
+            e.preventDefault();
+            const [dx, dy] = delta[e.key];
+            zoomTo(view.zoom, view.x + (dx * 0.2) / view.zoom, view.y + (dy * 0.2) / view.zoom);
+          }}
+          onPointerDown={(e) => {
+            if (!canPan || !e.isPrimary || e.button !== 0 || (e.target as HTMLElement).closest("button"))
+              return;
+            drag.current = { x: e.clientX, y: e.clientY, left: view.x, top: view.y };
+            e.currentTarget.setPointerCapture(e.pointerId);
+          }}
+          onPointerMove={(e) => {
+            const d = drag.current;
+            if (!d || !e.currentTarget.hasPointerCapture(e.pointerId)) return;
+            zoomTo(
+              view.zoom,
+              d.left + (d.x - e.clientX) / width / view.zoom,
+              d.top + (d.y - e.clientY) / e.currentTarget.clientHeight / view.zoom,
+            );
+          }}
+          onLostPointerCapture={() => {
+            drag.current = null;
+          }}
+        >
           <div
             aria-hidden
-            className="map-layer bg-lamp-off"
-            style={{ maskImage: "url(/layers/hub-board.svg)", WebkitMaskImage: "url(/layers/hub-board.svg)" }}
-          />
+            className="pointer-events-none absolute"
+            style={{
+              width: view.zoom * 100 + "%",
+              height: view.zoom * 100 + "%",
+              left: (0.5 - view.x * view.zoom) * 100 + "%",
+              top: (0.5 - view.y * view.zoom) * 100 + "%",
+            }}
+          >
+            <div className="map-layer bg-lamp-off" style={layer("hub-board")} />
+            <div className="map-layer bg-lamp-off" style={layer("states")} />
+            {roads && <div className="map-layer bg-road" style={layer("roads")} />}
+          </div>
           {lamps.map((lamp) => {
-            const side = (2 * lamp.reach + 1) * LAMP_CELL;
-            const diameter = lampDiameter(lamp.items.length);
+            const x = 0.5 + (lamp.x / USA_WIDTH - view.x) * view.zoom,
+              y = 0.5 + (lamp.y / USA_HEIGHT - view.y) * view.zoom;
+            if (x < 0 || x > 1 || y < 0 || y > 1) return null;
+            const count = lamp.items.length;
+            const mixed = lamp.open && lamp.items.some((item) => !item.open);
             return (
               <PopoverTrigger
                 key={lamp.key}
                 controller={controller}
                 payload={lamp}
-                aria-label={`${placeWords(lamp.items)}: ${plural(lamp.items.length, "hub")}`}
-                className="group absolute -translate-x-1/2 -translate-y-1/2 outline-none focus-visible:outline-none data-open:z-10"
-                style={{
-                  left: pct(lamp.x, USA_WIDTH),
-                  top: pct(lamp.y, USA_HEIGHT),
-                  width: pct(side, USA_WIDTH),
-                  aspectRatio: "1",
-                }}
+                aria-label={places(lamp) + ", " + plural(count, "hub")}
+                className="group absolute grid -translate-x-1/2 -translate-y-1/2 cursor-pointer place-items-center rounded-full data-open:z-10"
+                style={{ width: HIT, height: HIT, left: x * 100 + "%", top: y * 100 + "%" }}
               >
                 <span
                   aria-hidden
                   className={cx(
-                    "pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full outline-offset-2 group-focus-visible:outline-2 group-focus-visible:outline-md group-data-open:outline-2 group-data-open:outline-ink",
-                    lamp.open
-                      ? "bg-hd shadow-[0_0_10px_2px_color-mix(in_oklab,var(--hd)_45%,transparent)]"
-                      : "border-[1.5px] border-hd bg-panel",
+                    "num grid place-items-center rounded-full border-2 border-hd text-[12px] leading-none font-bold shadow-[0_0_0_3px_var(--ocean),0_0_18px_2px_color-mix(in_oklab,var(--hd)_22%,transparent)] transition-transform group-hover:scale-110 group-data-open:outline-2 group-data-open:outline-offset-3 group-data-open:outline-ink",
+                    count > 1 ? (count >= 10 ? "size-7" : "size-6") : "size-3",
+                    lamp.open ? "bg-hd text-on-sign" : "bg-ocean text-hd",
+                    mixed && "ring-2 ring-hd ring-offset-2 ring-offset-ocean",
+                    active === lamp && "outline-2 outline-offset-4 outline-ink",
                   )}
-                  style={{ width: diameter, height: diameter } as CSSProperties}
-                />
+                >
+                  {count > 1 ? count : null}
+                </span>
               </PopoverTrigger>
             );
           })}
-          <Popover controller={controller} openOnHover delay={60} closeDelay={180}>
-            <PopoverContent<HubLamp> side="top" sideOffset={10}>
-              {(state) => (state.payload ? <LampHubs lamp={state.payload} /> : null)}
+          <Popover key={view.zoom} controller={controller} openOnHover delay={100} closeDelay={200}>
+            <PopoverContent<HubLamp> side="top" sideOffset={6} className="rounded-lg bg-panel">
+              {(state) =>
+                state.payload ? (
+                  <LampHubs
+                    lamp={state.payload}
+                    zoom={
+                      more &&
+                      state.payload.items.length > 1 &&
+                      state.payload.items.some(
+                        (row) =>
+                          row.cell?.x !== state.payload?.items[0].cell?.x ||
+                          row.cell?.y !== state.payload?.items[0].cell?.y,
+                      )
+                        ? () =>
+                            zoomTo(view.zoom * 2, state.payload!.x / USA_WIDTH, state.payload!.y / USA_HEIGHT)
+                        : undefined
+                    }
+                  />
+                ) : null
+              }
             </PopoverContent>
           </Popover>
         </div>
       </div>
-      {lamps.length ? (
-        <ul className="note mt-auto flex flex-wrap gap-x-5 gap-y-1.5 border-t border-line-strong px-5 py-3">
-          {anyOpen ? (
-            <li className="flex items-center gap-2">
-              <Lamp kind="hd" /> Open
-            </li>
-          ) : null}
-          {anyHollow ? (
-            <li className="flex items-center gap-2">
-              <Lamp kind="hd-planned" /> Not open yet
-            </li>
-          ) : null}
-          {anyShared ? <li>Bigger dots hold more hubs.</li> : null}
-        </ul>
-      ) : null}
+      <div className="note flex min-h-12 flex-wrap items-center gap-x-5 gap-y-2 border-t border-line px-4 py-3">
+        {activeHub ? (
+          <span className="truncate text-ink">
+            {activeHub.name}, {activeHub.state}
+          </span>
+        ) : (
+          <>
+            {rows.some((r) => r.status === "open") && (
+              <span className="flex items-center gap-2">
+                <Lamp kind="hd" />
+                Open
+              </span>
+            )}
+            {rows.some((r) => r.status !== "open") && (
+              <span className="flex items-center gap-2">
+                <Lamp kind="hd-planned" />
+                Planned
+              </span>
+            )}
+            {canPan ? "Drag to pan" : "Numbers show grouped hubs."}
+          </>
+        )}
+      </div>
     </section>
   );
 }
 
-function LampHubs({ lamp }: { lamp: HubLamp }) {
+function LampHubs({ lamp, zoom }: { lamp: HubLamp; zoom?: () => void }) {
   return (
     <>
-      <PopoverTitle className="sr-only">Hubs at this dot</PopoverTitle>
-      <ul className="flex flex-col gap-2.5">
+      <div className="flex items-center justify-between gap-4">
+        <PopoverTitle>{plural(lamp.items.length, "hub")}</PopoverTitle>
+        {zoom && (
+          <Button size="sm" onClick={zoom}>
+            Zoom here
+          </Button>
+        )}
+      </div>
+      <ul className="mt-2 max-h-[min(45dvh,22rem)] overflow-y-auto overscroll-contain">
         {lamp.items.map((row) => (
-          <li key={row.slug}>
+          <li key={row.slug} className="border-t border-line">
             <Link
               href={`/hubs/${row.slug}`}
-              className="font-medium underline decoration-line-strong underline-offset-[0.2em] hover:decoration-ink"
+              className="block py-2 font-medium hover:text-hd"
+              prefetch={false}
             >
               {row.name}
+              <span className="note mt-1 block font-normal">
+                {row.city}, {row.state}. {STATUS_LABEL[row.status]}
+                {row.reported ? ", reported" : ""}. {row.access}
+                {row.noTrailers ? ", no trailers" : ""}.
+              </span>
             </Link>
-            <span className="note block">
-              {row.city}, {row.state}. {STATUS_LABEL[row.status]}
-              {row.reported ? ", reported" : ""}. {row.access}
-              {row.noTrailers ? `, ${NO_TRAILERS_LABEL.toLowerCase()}` : ""}.
-            </span>
           </li>
         ))}
       </ul>

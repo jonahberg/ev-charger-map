@@ -3,18 +3,20 @@ import { cacheLife, cacheTag } from "next/cache";
 import { DATASET_TAG } from "@/lib/data/queries";
 import { projectUsa } from "@/lib/geo/usa";
 import { federalFallback } from "@/lib/hubs/federal-detail";
-import { chargerSummary, compareBySize, filtersOf, openingSentence, teslaOnlyLine } from "@/lib/hubs/filter";
+import { chargerSummary, compareBySize, filtersOf, teslaOnlyLine } from "@/lib/hubs/filter";
+import { topKw, hasMegawattAnyMake } from "@/lib/hubs/chargers";
+import { hasPullThrough } from "@/lib/hubs/stats";
 import { ACCESS_LABEL } from "@/lib/hubs/labels";
 import { cellCenter } from "@/lib/hubs/map";
-import { getCheckedDate, getFederalRecords, getHubs, HUBS_TAG } from "@/lib/hubs/queries";
-import { countHubs, isOpen, noTrailers } from "@/lib/hubs/stats";
+import { federalAsOf, getCheckedDate, getFederalRecords, getHubs, HUBS_TAG } from "@/lib/hubs/queries";
+import { noTrailers, chargerTotal } from "@/lib/hubs/stats";
 import type { Hub } from "@/lib/hubs/types";
 import type { BoardRow } from "@/components/hubs/board-types";
 
 export interface Board {
   /** Every hub, largest first. The browser filters them. */
   rows: BoardRow[];
-  sentence: string;
+  checked: string;
 }
 
 /** What the front page needs, small enough to hand to the browser: no sources, no quotes. */
@@ -23,7 +25,8 @@ export async function getBoard(): Promise<Board> {
   cacheLife("hours");
   cacheTag(HUBS_TAG, DATASET_TAG);
   const [hubs, federal, checked] = await Promise.all([getHubs(), getFederalRecords(), getCheckedDate()]);
-  const fallback = (hub: Hub) => federalFallback(hub, federal.facts[hub.slug], checked);
+  const asOf = await federalAsOf(checked, federal.date);
+  const fallback = (hub: Hub) => federalFallback(hub, federal.facts[hub.slug], asOf);
   // A hub shown with its federal record's chargers sorts by that count, after every hub whose sources give one.
   const federalCount = (hub: Hub) => (fallback(hub).chargers ? (federal.facts[hub.slug]?.chargers ?? 0) : 0);
 
@@ -36,6 +39,13 @@ export async function getBoard(): Promise<Board> {
         slug: hub.slug,
         name: hub.name,
         operator: hub.operator,
+        checked: hub.checked,
+        street: hub.street,
+        total: chargerTotal(hub).total,
+        accessCode: hub.access,
+        topKw: topKw(hub),
+        megawatt: hasMegawattAnyMake(hub),
+        through: hasPullThrough(hub),
         city: hub.city,
         state: hub.state,
         status: hub.status,
@@ -54,5 +64,5 @@ export async function getBoard(): Promise<Board> {
       };
     });
 
-  return { rows, sentence: openingSentence(countHubs(hubs.filter(isOpen))) };
+  return { rows, checked };
 }

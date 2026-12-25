@@ -105,3 +105,43 @@ export function boardCells(
   }
   return cells;
 }
+
+/**
+ * At national scale several cells can fit under one fingertip. Merge the closest
+ * pair of overlapping targets until each can be pressed independently. Use the
+ * weighted center, retaining every hub, and re-evaluate on resize or zoom.
+ */
+export function clusterLamps<T>(lamps: readonly MapLamp<T>[], separation: number): MapLamp<T>[] {
+  const groups = [...lamps];
+  for (;;) {
+    let closest = separation;
+    let first = -1;
+    let second = -1;
+    for (let i = 0; i < groups.length; i++) {
+      for (let j = i + 1; j < groups.length; j++) {
+        const a = groups[i],
+          b = groups[j];
+        const d = Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y));
+        if (d < closest) {
+          closest = d;
+          first = i;
+          second = j;
+        }
+      }
+    }
+    if (first < 0) break;
+    const a = groups[first],
+      b = groups[second];
+    const t = b.items.length / (a.items.length + b.items.length);
+    groups[first] = {
+      key: a.key + "|" + b.key,
+      items: [...a.items, ...b.items],
+      open: a.open || b.open,
+      reach: 0,
+      x: a.x + t * (b.x - a.x),
+      y: a.y + t * (b.y - a.y),
+    };
+    groups.splice(second, 1);
+  }
+  return groups.sort((a, b) => a.x - b.x || a.y - b.y);
+}

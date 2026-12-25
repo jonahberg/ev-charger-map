@@ -48,6 +48,7 @@ export interface HubQuery {
    * left out.
    */
   minKw?: number;
+  confirmed?: boolean;
   /** A census place slug, such as "los-angeles-ca": hubs within 50 miles of it, nearest first. */
   near?: string;
 }
@@ -70,6 +71,7 @@ export const HUB_QUERY_PARAMS = [
   "megawatt_tesla_only",
   "pull_through",
   "min_kw",
+  "confirmed",
   "near",
 ] as const;
 
@@ -157,6 +159,9 @@ export function parseHubQuery(params: URLSearchParams): ParsedHubQuery {
   const pullThrough = pickBoolean(params, "pull_through");
   if (typeof pullThrough === "object") return { ok: false, error: pullThrough.error };
   if (pullThrough !== undefined) query.pullThrough = pullThrough;
+  const confirmed = pickBoolean(params, "confirmed");
+  if (typeof confirmed === "object") return { ok: false, error: confirmed.error };
+  if (confirmed !== undefined) query.confirmed = confirmed;
   const minKw = present(params, "min_kw");
   if (minKw) {
     const kw = /^\d{1,6}(\.\d+)?$/.test(minKw) ? Number(minKw) : NaN;
@@ -183,6 +188,7 @@ export function parseHubQuery(params: URLSearchParams): ParsedHubQuery {
 
 /** Whether a hub passes every filter. `place` is the place `near` names, found by the route. */
 export function matchesHubQuery(hub: Hub, query: HubQuery, place: NearPlace | null = null): boolean {
+  if (query.confirmed !== undefined && (hub.confidence === "confirmed") !== query.confirmed) return false;
   if (query.status !== "all" && !query.status.includes(hub.status)) return false;
   if (query.access !== "all" && !query.access.includes(hub.access)) return false;
   if (query.state && hub.state !== query.state) return false;
@@ -259,8 +265,9 @@ export type ApiHub = Omit<Hub, "notes"> & {
 
 /** What every hub payload says about itself. */
 export interface HubPayloadMeta {
-  /** The list's checked date, YYYY-MM-DD; a federal date before it has passed. */
+  /** The latest manual check. Independent of when a download is requested. */
   checked: string;
+  asOf?: string;
   /** The site's own address, with no trailing slash, for page links. */
   base: string;
 }
@@ -301,13 +308,13 @@ function published(hub: Hub): Omit<Hub, "notes"> {
 
 export function toApiHub(
   hub: Hub,
-  meta: Pick<HubPayloadMeta, "base" | "checked">,
+  meta: Pick<HubPayloadMeta, "base" | "checked" | "asOf">,
   facts: FederalFacts | null = null,
 ): ApiHub {
   return {
     ...published(hub),
     url: hubPageUrl(meta.base, hub.slug),
-    federal: toApiFederal(hub, facts, meta.checked),
+    federal: toApiFederal(hub, facts, meta.asOf ?? meta.checked),
     topKw: topKw(hub),
     megawatt: hasMegawatt(hub),
     megawattTeslaOnly: megawattTeslaOnly(hub),
@@ -348,7 +355,7 @@ export interface HubFeature {
 /** One hub as a GeoJSON Feature: longitude first, no lat or lng in its properties. */
 export function hubFeature(
   hub: Hub,
-  meta: Pick<HubPayloadMeta, "base" | "checked">,
+  meta: Pick<HubPayloadMeta, "base" | "checked" | "asOf">,
   facts: FederalFacts | null = null,
 ): HubFeature {
   const { lat, lng, ...properties } = toApiHub(hub, meta, facts);
@@ -572,13 +579,14 @@ export const HUB_CSV_COLUMNS: readonly HubCsvColumn[] = [
     name: "federal_expected",
     meaning:
       "For a hub not open yet whose operator gives no date, the date its reviewed federal record expects, YYYY-MM-DD, as its page shows it; empty otherwise, and once the date has passed.",
-    cell: ({ hub, meta, facts }) => text(federalFallback(hub, facts, meta.checked).expectedDate),
+    cell: ({ hub, meta, facts }) => text(federalFallback(hub, facts, meta.asOf ?? meta.checked).expectedDate),
   },
   {
     name: "federal_chargers",
     meaning:
       "For a hub not open yet whose sources state no chargers, the fast-charging ports its reviewed federal records list, as its page shows them; empty otherwise.",
-    cell: ({ hub, meta, facts }) => number(federalFallback(hub, facts, meta.checked).chargerCount),
+    cell: ({ hub, meta, facts }) =>
+      number(federalFallback(hub, facts, meta.asOf ?? meta.checked).chargerCount),
   },
   {
     name: "megawatt_tesla_only",

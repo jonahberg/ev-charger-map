@@ -25,7 +25,7 @@ export function DialogBackdrop({ className, ...props }: ComponentProps<typeof Ba
   return (
     <Backdrop
       className={withClass(
-        "fixed inset-0 bg-paper/80 transition-opacity duration-150 data-ending-style:opacity-0 data-starting-style:opacity-0 motion-reduce:transition-none",
+        "fixed inset-0 z-40 bg-paper/80 transition-opacity duration-150 data-ending-style:opacity-0 data-starting-style:opacity-0 motion-reduce:transition-none",
         className,
       )}
       {...props}
@@ -38,7 +38,7 @@ export function DialogContent({ className, ...props }: ComponentProps<typeof Con
   return (
     <Content
       className={withClass(
-        "fixed inset-0 m-auto flex h-fit max-h-[min(var(--dialog-height,100dvh),calc(100dvh-2rem))] w-[min(var(--dialog-width,32rem),calc(100%-2rem))] flex-col overflow-hidden border border-line-strong bg-paper text-ink outline-none transition-[opacity,translate] duration-150 data-ending-style:translate-y-1 data-ending-style:opacity-0 data-starting-style:translate-y-1 data-starting-style:opacity-0 motion-reduce:transition-none",
+        "fixed inset-0 z-50 m-auto rounded-xl flex h-fit max-h-[min(var(--dialog-height,100dvh),calc(100dvh-2rem))] w-[min(var(--dialog-width,32rem),calc(100%-2rem))] flex-col overflow-hidden border border-line-strong bg-paper text-ink outline-none transition-[opacity,translate] duration-150 data-ending-style:translate-y-1 data-ending-style:opacity-0 data-starting-style:translate-y-1 data-starting-style:opacity-0 motion-reduce:transition-none",
         className,
       )}
       {...props}

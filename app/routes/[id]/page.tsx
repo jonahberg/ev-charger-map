@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const from = data.places[0];
   const to = data.places[data.places.length - 1];
   return {
-    title: `Can an electric truck run ${data.name}?`,
+    title: `Truck charging on ${data.name}`,
     description: `Truck charging hubs along ${data.name} from ${from.name}, ${from.state} to ${to.name}, ${to.state}, in order, and the longest stretch without one.`,
     alternates: { canonical: `/routes/${data.id}` },
   };
@@ -62,7 +62,7 @@ async function RouteContent({ params }: Props) {
   const data = await load(params);
   return (
     <Page>
-      <PageHeader trail={trail} title={`Can an electric truck run ${data.name}?`} />
+      <PageHeader trail={trail} title={`Truck charging on ${data.name}`} />
       <Suspense fallback={<RouteCheckFallback data={data} />}>
         <RouteCheck data={data} />
       </Suspense>

@@ -77,6 +77,7 @@ export default async function DownloadPage() {
   // One line per parameter the list takes, in its order; a parameter added to the API without a line here
   // fails the typecheck.
   const takes: Record<HubQueryParam, ReactNode> = {
+    confirmed: "true for operator or host confirmation, false for reported hubs only",
     status: <Values values={statuses} />,
     access: <Values values={access} />,
     state: <>A two-letter code{such(state)}</>,

@@ -1,9 +1,9 @@
 /** Names, links and copy shared by every page. Change the product name here only. */
 export const SITE = {
   name: "ChargeFleet",
-  tagline: "A checked list of truck charging hubs in the United States",
+  tagline: "U.S. electric truck charging map and route planner",
   description:
-    "Truck charging hubs in the United States, each read from its operator's own page or announcement, with the source and the date it was checked.",
+    "Find U.S. charging hubs for medium- and heavy-duty trucks. Compare access, plug types and power, check interstate gaps and download the source data.",
   url: process.env.VERCEL_PROJECT_PRODUCTION_URL
     ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
     : "http://localhost:3000",

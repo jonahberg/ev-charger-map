@@ -70,3 +70,11 @@ export async function getFederalFigures(): Promise<FederalFigures> {
   const [dataset, { facts }] = await Promise.all([loadDataset(), getFederalRecords()]);
   return federalFigures(loadHubList().hubs, facts, dataset.stations, networkName);
 }
+
+/** A passed estimate must expire even if neither the hub nor the snapshot has changed. */
+export async function federalAsOf(checked: string, snapshot: string): Promise<string> {
+  "use cache";
+  cacheLife("hours");
+  const today = new Date().toISOString().slice(0, 10);
+  return [checked, snapshot.slice(0, 10), today].sort()[2];
+}

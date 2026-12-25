@@ -172,8 +172,9 @@ export default async function MethodPage() {
         <Block id="checked" title="Listing and checking">
           <Prose>
             <p>
-              Each source keeps its address, publisher, date read and supporting words. Every week each source
-              is read again, and each change is reviewed before it is published.
+              Each hub lists its sources, supporting text and review dates. The latest review date on the map
+              refers to the most recent hub checked. A hub listed as open may still require a reservation.
+              Check with the operator before dispatching a truck.
             </p>
           </Prose>
         </Block>

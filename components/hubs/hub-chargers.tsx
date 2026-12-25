@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { termsIn, withTerms } from "@/components/shell/term";
+import { Term as GlossaryTerm, termsIn, withTerms } from "@/components/shell/term";
 import { LampGrid } from "@/components/ui/lamps";
 import { isTeslaOnly, mergeChargers } from "@/lib/hubs/chargers";
 import { FEDERAL_MARK } from "@/lib/hubs/federal-detail";
@@ -19,7 +19,7 @@ export function chargerTerms(
 ): Set<string> {
   const terms = new Set<string>(record ? termsIn(record) : []);
   for (const entry of hub.chargers) {
-    const term = chargerParts(entry).term;
+    const term = entry.connector === "Megacharger" ? "megacharger" : chargerParts(entry).term;
     if (term) terms.add(term);
   }
   if (pullThroughText(hub.pullThrough)) terms.add("pull-through");
@@ -63,11 +63,18 @@ export function HubChargers({
 
   // A Megacharger at a hub open to other trucks is for the Tesla Semi only, and says so. Entries with the
   // same plug and power read as one line.
+  const merged = mergeChargers(hub.chargers);
+  const firstMegacharger = merged.findIndex((entry) => entry.connector === "Megacharger");
   const narrower = hub.access !== "maker-network";
-  const lines = mergeChargers(hub.chargers).map((entry, index) => {
+  const lines = merged.map((entry, index) => {
     const megawatt = isMegawatt(entry);
     const parts = chargerParts(entry);
-    const noun = termWord(parts.term, linked, parts.noun);
+    const noun =
+      index === firstMegacharger ? (
+        <GlossaryTerm id="megacharger">{parts.noun}</GlossaryTerm>
+      ) : (
+        termWord(parts.term, linked, parts.noun)
+      );
     const only = narrower && isTeslaOnly(hub, entry) ? `, ${ACCESS_LABEL["maker-network"]}` : "";
     const words =
       parts.count === null ? (
@@ -77,12 +84,12 @@ export function HubChargers({
         </>
       ) : (
         <>
-          {parts.count} {noun}
+          {noun}
           {parts.power}
           {only}
         </>
       );
-    return { entry, index, megawatt, words };
+    return { entry, index, megawatt, words, count: parts.count };
   });
   const pullWords = pullThrough ? pullThroughWords(`${pullThrough}.`, linked) : null;
 
@@ -103,25 +110,30 @@ export function HubChargers({
             ) : null}
           </div>
         ) : (
-          <p className="text-ink-2">No source states its chargers.</p>
+          <p className="text-ink-2">Charger details not stated.</p>
         )
       ) : (
         <ul className="flex flex-col gap-4">
-          {lines.map(({ entry, index, megawatt, words }) => (
-            <li key={index}>
-              <p className="font-medium">{words}</p>
-              {entry.count ? (
-                <LampGrid
-                  className="mt-2 max-w-[30rem]"
-                  segments={[{ count: entry.count, color: megawatt ? "var(--md)" : "var(--ink)", hollow }]}
-                />
+          {lines.map(({ entry, index, megawatt, words, count }) => (
+            <li key={index} className="flex items-start gap-3">
+              {count !== null ? (
+                <span className="readout min-w-[2ch] text-right text-[2.125rem]">{count} </span>
               ) : null}
+              <div className="min-w-0">
+                <p className="font-medium">{words}</p>
+                {entry.count ? (
+                  <LampGrid
+                    className="mt-1 max-w-[30rem]"
+                    segments={[{ count: entry.count, color: megawatt ? "var(--md)" : "var(--ink)", hollow }]}
+                  />
+                ) : null}
+              </div>
             </li>
           ))}
         </ul>
       )}
       {pullWords || hub.trailerNote ? (
-        <p className="text-ink-2">
+        <p className="border-t border-line pt-3 text-ink-2">
           {pullWords}
           {pullWords && hub.trailerNote ? " " : null}
           {hub.trailerNote}

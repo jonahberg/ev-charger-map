@@ -24,6 +24,7 @@ function hubNotes(stop: StretchStop<RouteHub>): string[] {
   const notes: string[] = [];
   if (stop.hub.status !== "open") notes.push(STATUS_LABEL[stop.hub.status]);
   if (stop.hub.confidence === "reported") notes.push(CONFIDENCE_LABEL.reported);
+  if (stop.excluded) notes.push("Excluded from gaps");
   if (stop.approximate) notes.push("Placed at the city center");
   return notes;
 }
@@ -65,31 +66,34 @@ export function StopsTable({
       <th scope="row" className={`${CELL} text-left font-medium`}>
         {placeName(place)}
       </th>
-      <td className={`${CELL} hidden text-ink-3 sm:table-cell`} colSpan={4} />
+      <td className={`${CELL} hidden text-ink-3 @4xl:table-cell`} colSpan={4} />
     </tr>
   );
   return (
-    <section aria-label="Stops in order" className="min-w-0 border border-line-strong bg-panel">
-      <div className="overflow-x-auto">
-        <table className="w-full border-collapse text-left sm:min-w-[50rem]">
+    <section
+      aria-label="Stops in order"
+      className="@container min-w-0 rounded-lg border border-line-strong bg-panel"
+    >
+      <div className="overflow-x-auto print:overflow-visible">
+        <table className="w-full border-collapse text-left print:break-inside-auto!">
           <thead>
             <tr className="note border-b border-line-strong">
-              <th scope="col" className={`${HEAD} w-24 pl-5 text-right sm:w-32`}>
+              <th scope="col" className={`${HEAD} w-24 pl-5 text-right @4xl:w-32`}>
                 Miles from {from.name}
               </th>
               <th scope="col" className={HEAD}>
                 Hub
               </th>
-              <th scope="col" className={`${HEAD} hidden sm:table-cell`}>
+              <th scope="col" className={`${HEAD} hidden @4xl:table-cell`}>
                 Who can use it
               </th>
-              <th scope="col" className={`${HEAD} hidden sm:table-cell`}>
+              <th scope="col" className={`${HEAD} hidden @4xl:table-cell`}>
                 Chargers
               </th>
-              <th scope="col" className={`${HEAD} hidden text-right sm:table-cell`}>
+              <th scope="col" className={`${HEAD} hidden text-right @4xl:table-cell`}>
                 Top power
               </th>
-              <th scope="col" className={`${HEAD} hidden pr-5 sm:table-cell`}>
+              <th scope="col" className={`${HEAD} hidden pr-5 @4xl:table-cell`}>
                 Expected
               </th>
             </tr>
@@ -122,7 +126,7 @@ export function StopsTable({
                           {stop.hub.name}
                         </Link>
                         {/* On a phone the last columns fold in under the name. */}
-                        <span className="block text-sm text-ink-2 sm:hidden">
+                        <span className="block text-sm text-ink-2 @4xl:hidden">
                           {ACCESS_LABEL[stop.hub.access]}
                           {stop.hub.noTrailers ? `, ${NO_TRAILERS_LABEL.toLowerCase()}` : null}. {mark}
                           {folded}
@@ -142,22 +146,24 @@ export function StopsTable({
                       </span>
                     </span>
                   </th>
-                  <td className={cx(CELL, "hidden sm:table-cell", stop.usable ? "text-ink" : "text-ink-2")}>
+                  <td className={cx(CELL, "hidden @4xl:table-cell", stop.usable ? "text-ink" : "text-ink-2")}>
                     {ACCESS_LABEL[stop.hub.access]}
                     {stop.hub.noTrailers ? <NoTrailersFlag /> : null}
                   </td>
-                  <td className={`${CELL} hidden text-ink-2 sm:table-cell`}>
+                  <td className={`${CELL} hidden text-ink-2 @4xl:table-cell`}>
                     {mark ? <span className="text-ink-3">{mark}</span> : null}
                     {chargers}
                     {stop.hub.teslaOnly ? <span className="block">{stop.hub.teslaOnly}</span> : null}
                   </td>
-                  <td className={`${CELL} num hidden text-right whitespace-nowrap text-ink-2 sm:table-cell`}>
+                  <td
+                    className={`${CELL} num hidden text-right whitespace-nowrap text-ink-2 @4xl:table-cell`}
+                  >
                     {power?.words ?? (stop.hub.federalChargers ? null : "Not stated")}
                   </td>
                   <td
                     className={cx(
                       CELL,
-                      "hidden pr-5 sm:table-cell",
+                      "hidden pr-5 @4xl:table-cell",
                       notOpen && stop.hub.expected ? "text-ink-2" : "text-ink-3",
                     )}
                   >

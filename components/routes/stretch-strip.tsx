@@ -36,13 +36,13 @@ const MARK: Record<StopMark, string> = {
   open: "z-20 size-3 bg-hd shadow-[0_0_0_2px_var(--panel),0_0_16px_2px_color-mix(in_oklab,var(--hd)_45%,transparent)]",
   counted:
     "z-20 size-3 border-2 border-hd bg-panel shadow-[0_0_0_2px_var(--panel),0_0_12px_1px_color-mix(in_oklab,var(--hd)_35%,transparent)]",
-  other: "z-10 size-2.5 border-[1.5px] border-hd bg-panel",
+  other: "z-10 size-2.5 border-[1.5px] border-ink-3 bg-panel",
 };
 
 const DOT: Record<StopMark, string> = {
   open: "size-2.5 bg-hd",
   counted: "size-3 border-2 border-hd",
-  other: "size-2.5 border-[1.5px] border-hd",
+  other: "size-2.5 border-[1.5px] border-ink-3",
 };
 
 /** A stop's dot on its own, for the legend and beside a name in a table. */
@@ -170,7 +170,7 @@ function Drawing<H extends StripHub>({
 
       {/* The longest stretch with no usable hub, named in words: the figure above gives its miles. */}
       <div
-        className="absolute h-4"
+        className="absolute h-4 [&>span]:bg-md"
         style={{ top: bracketTop, left: pct(longest.from, length), width: pct(longest.miles, length) }}
       >
         <span className="absolute top-0 left-0 h-4 w-px bg-ink" />
@@ -178,7 +178,7 @@ function Drawing<H extends StripHub>({
         <span className="absolute inset-x-0 top-2 h-px bg-ink" />
       </div>
       <span
-        className="absolute -translate-x-1/2 text-sm font-medium whitespace-nowrap"
+        className="absolute -translate-x-1/2 text-sm font-medium whitespace-nowrap text-md"
         style={{ top: bracketTop + 22, left: `${(textAt / width) * 100}%` }}
       >
         {BRACKET_TEXT}
@@ -218,7 +218,7 @@ export function StretchStrip<H extends StripHub>(props: StretchStripProps<H>) {
   const summary = `${routeName} from ${fromName} to ${toName}, ${formatNumber(Math.round(length))} miles, with ${hubs} and ${plural(stops.length - usable, "other hub")}. The longest stretch with none is ${formatNumber(longestMiles)} miles.`;
 
   return (
-    <figure className="flex min-w-0 flex-col border border-line-strong bg-panel">
+    <figure className="flex min-w-0 flex-col">
       <div role="img" aria-label={summary} className="px-6 pt-5 pb-1 sm:px-8">
         {LAYOUTS.map((layout) => (
           <Drawing
@@ -235,12 +235,12 @@ export function StretchStrip<H extends StripHub>(props: StretchStripProps<H>) {
       <figcaption className="note mt-auto flex flex-wrap items-center gap-x-5 gap-y-1.5 border-t border-line-strong px-5 py-3 sm:px-8">
         <span className="flex items-center gap-2">
           <StopDot mark="open" />
-          Open to {openTo}
+          Counted open hubs
         </span>
         {planned ? (
           <span className="flex items-center gap-2">
             <StopDot mark="counted" />
-            Not open yet
+            Counted if opened
           </span>
         ) : null}
         <span className="flex items-center gap-2">

@@ -104,19 +104,42 @@ export function usableBy(hub: Pick<Hub, "status" | "access">, driver: Driver, pl
 export const PLANNED_PARAM = "planned";
 
 /** The switch's label, the same whether it is on or off. */
-export const PLANNED_LABEL = "Count hubs being built and announced";
+export const PLANNED_LABEL = "Include hubs being built and announced";
 
-/** The one line the answer adds while the switch is on: the picture if those hubs open. */
-export const PLANNED_NOTE = "This is the picture if those hubs open.";
+export interface StopFilters {
+  /** Ignore open hubs that have no current confirmation from the operator or host. */
+  confirmed?: boolean;
+  /** Omit explicit bans. An unstated policy is not proof that the hub accepts trailers. */
+  excludeBans?: boolean;
+}
 
 export interface PlacedHub<H> {
   hub: H;
+  /** Remains visible in the stop list but cannot shorten a gap or satisfy an endpoint. */
+  excluded?: boolean;
   /** Miles along the centerline from the interstate's start. */
   mile: number;
   /** Straight-line miles from the hub's point to the centerline. */
   offMiles: number;
   /** The point is its city's center, so the mile is approximate. */
   approximate: boolean;
+}
+
+/**
+ * Apply source and trailer preferences once, before checking the stretch, the
+ * driver counts or nearby hubs at either end. Never change the published access.
+ */
+export function screenStops<H extends { confidence: Hub["confidence"]; noTrailers: boolean }>(
+  placed: readonly PlacedHub<H>[],
+  filters: StopFilters,
+): PlacedHub<H>[] {
+  return placed.map((entry) => ({
+    ...entry,
+    excluded: Boolean(
+      (filters.confirmed && entry.hub.confidence === "reported") ||
+      (filters.excludeBans && entry.hub.noTrailers),
+    ),
+  }));
 }
 
 type Placeable = Pick<Hub, "lat" | "lng" | "coordsFrom">;
@@ -149,7 +172,7 @@ export function placeHubs<H extends Placeable>(
 
 /** The one line of small print that states both allowances. */
 export function allowanceNote(): string {
-  return `Within ${ON_ROUTE_MILES} miles of the route; ${CITY_ROUTE_MILES} for hubs placed by city.`;
+  return `Within ${ON_ROUTE_MILES} miles of the interstate, ${CITY_ROUTE_MILES} for hubs placed by city. Distances exclude detours.`;
 }
 
 /**
@@ -269,7 +292,7 @@ export function stretchMiles(from: RoutePlace, to: RoutePlace): { fromMile: numb
 }
 
 /** The stretch a reader asked about, as the URL holds it. */
-export interface StretchQuery {
+export interface StretchQuery extends StopFilters {
   from: string;
   to: string;
   range: Range;
@@ -289,7 +312,7 @@ export function defaultQuery(places: readonly RoutePlace[]): StretchQuery {
 }
 
 /**
- * Reads `from`, `to`, `range`, `driver` and `planned` from a query string.
+ * Reads the stretch, range, driver and stop filters from a query string.
  * Anything missing or unknown falls back to the default; `range` is any whole
  * number of miles from MIN_RANGE to MAX_RANGE; `planned` is on for "1" or
  * "true". When From and To are the same place, To moves to the interstate's
@@ -306,11 +329,19 @@ export function parseQuery(
   if (to === from) to = from === fallback.to ? fallback.from : fallback.to;
   const range = parseRange(params.get("range")) ?? DEFAULT_RANGE;
   const driver = DRIVERS.find((value) => value === params.get("driver")) ?? DEFAULT_DRIVER;
-  const planned = ["1", "true"].includes(params.get(PLANNED_PARAM)?.toLowerCase() ?? "");
-  return { from, to, range, driver, planned };
+  const enabled = (name: string) => ["1", "true"].includes(params.get(name)?.toLowerCase() ?? "");
+  return {
+    from,
+    to,
+    range,
+    driver,
+    planned: enabled(PLANNED_PARAM),
+    ...(enabled("confirmed") && { confirmed: true }),
+    ...(enabled("excludeBans") && { excludeBans: true }),
+  };
 }
 
-const QUERY_KEYS = ["from", "to", "range", "driver", PLANNED_PARAM] as const;
+const QUERY_KEYS = ["from", "to", "range", "driver", PLANNED_PARAM, "confirmed", "excludeBans"] as const;
 
 /**
  * The query string to put back in the address when it names something the
@@ -331,6 +362,8 @@ export function correctedSearch(
     range: String(query.range),
     driver: query.driver,
     planned: query.planned ? "1" : "",
+    confirmed: query.confirmed ? "1" : "",
+    excludeBans: query.excludeBans ? "1" : "",
   };
   const isDefault: Record<QueryKey, boolean> = {
     from: query.from === fallback.from,
@@ -338,6 +371,8 @@ export function correctedSearch(
     range: query.range === fallback.range,
     driver: query.driver === fallback.driver,
     planned: !query.planned,
+    confirmed: !query.confirmed,
+    excludeBans: !query.excludeBans,
   };
   const next = new URLSearchParams();
   const seen = new Set<QueryKey>();
@@ -354,8 +389,8 @@ export function correctedSearch(
     }
     seen.add(name);
     const right =
-      name === PLANNED_PARAM
-        ? query.planned && ["1", "true"].includes(raw.toLowerCase())
+      name === PLANNED_PARAM || name === "confirmed" || name === "excludeBans"
+        ? shown[name] === "1" && ["1", "true"].includes(raw.toLowerCase())
         : raw === shown[name];
     if (right) {
       next.set(name, raw);
@@ -382,6 +417,8 @@ export function queryString(query: StretchQuery, places: readonly RoutePlace[]):
   if (query.range !== fallback.range) params.set("range", String(query.range));
   if (query.driver !== fallback.driver) params.set("driver", query.driver);
   if (query.planned) params.set(PLANNED_PARAM, "1");
+  if (query.confirmed) params.set("confirmed", "1");
+  if (query.excludeBans) params.set("excludeBans", "1");
   const text = params.toString();
   return text ? `?${text}` : "";
 }
@@ -452,7 +489,7 @@ export function checkStretch<H extends Pick<Hub, "status" | "access">>(
     .map((entry) => ({
       ...entry,
       at: Math.min(Math.max(reversed ? fromMile - entry.mile : entry.mile - fromMile, 0), length),
-      usable: usableBy(entry.hub, driver, planned),
+      usable: !entry.excluded && usableBy(entry.hub, driver, planned),
     }))
     .sort((a, b) => a.at - b.at || Number(b.usable) - Number(a.usable) || a.offMiles - b.offMiles);
   const usableStops = stops.filter((stop) => stop.usable);
@@ -488,7 +525,7 @@ export function usableCounts(
 ): Record<Driver, number> {
   const low = Math.min(fromMile, toMile) - MILE_TOLERANCE;
   const high = Math.max(fromMile, toMile) + MILE_TOLERANCE;
-  const inside = placed.filter((entry) => entry.mile >= low && entry.mile <= high);
+  const inside = placed.filter((entry) => !entry.excluded && entry.mile >= low && entry.mile <= high);
   return Object.fromEntries(
     DRIVERS.map((driver) => [driver, inside.filter((entry) => usableBy(entry.hub, driver, planned)).length]),
   ) as Record<Driver, number>;
@@ -509,6 +546,7 @@ export function hubAtPlace<H extends Pick<Hub, "status" | "access">>(
   return placed.some((entry) => {
     const reach = entry.approximate ? Math.max(ON_ROUTE_MILES, CITY_ROUTE_MILES) : ON_ROUTE_MILES;
     return (
+      !entry.excluded &&
       usableBy(entry.hub, driver, planned) &&
       entry.mile >= place.span[0] - reach &&
       entry.mile <= place.span[1] + reach
@@ -522,10 +560,15 @@ export function hubAtPlace<H extends Pick<Hub, "status" | "access">>(
  * a truck that arrives with nowhere to charge: "There is no hub at Phoenix
  * open to any truck." Null when both ends have one.
  */
-export function noHubSentence(ends: readonly Pick<RoutePlace, "name">[], driver: Driver): string | null {
+export function noHubSentence(
+  ends: readonly Pick<RoutePlace, "name">[],
+  driver: Driver,
+  filtered = false,
+): string | null {
   const names = [...new Set(ends.map((end) => end.name))];
   if (names.length === 0) return null;
   const where = names.length === 1 ? names[0] : `${names.slice(0, -1).join(", ")} or ${names.at(-1)}`;
+  if (filtered) return `No hub matches at ${where}.`;
   return `There is no hub at ${where} open to ${DRIVER_OPEN_TO[driver]}.`;
 }
 
@@ -552,6 +595,16 @@ export function wholeRoute(longest: number | null, miles: number): boolean {
 /** The answer's label: at most eight words, whoever is driving. */
 export function answerLabel(driver: Driver): string {
   return `${DRIVER_LABEL[driver]}: longest stretch without a hub`;
+}
+
+/**
+ * Compare the displayed gap with the chosen range, without implying a driving
+ * reserve or accounting for detours. Subtract only after rounding the miles.
+ */
+export function rangeDifference(miles: number, range: number): string {
+  const difference = Math.round(miles) - range;
+  if (!difference) return "At the range limit";
+  return `${formatNumber(Math.abs(difference))} mi ${difference > 0 ? "over" : "under"} range`;
 }
 
 /** A leg's miles as the stretches table shows them: whole miles, or "Under 1" for hubs a few hundred yards apart. */

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { LAMP_CELL } from "@/lib/geo/lamps";
-import { boardCells, cellCenter, groupLamps, lampDiameter } from "@/lib/hubs/map";
+import { boardCells, cellCenter, groupLamps, lampDiameter, clusterLamps } from "@/lib/hubs/map";
 
 const at = (column: number, row: number) => ({
   x: Math.round((column * LAMP_CELL + LAMP_CELL / 2) * 10) / 10,
@@ -68,5 +68,27 @@ describe("boardCells", () => {
   it("keeps the cell centers the land test accepts", () => {
     const cells = boardCells((x) => x < 10, 20, 9);
     expect(cells).toEqual([at(0, 0), at(0, 1)]);
+  });
+});
+
+describe("touch targets", () => {
+  it("regroups dense cells at each zoom without dropping or duplicating a hub", () => {
+    const items = Array.from({ length: 46 }, (_, id) => ({
+      id,
+      cell: at(id % 9, Math.floor(id / 9)),
+      open: id % 5 === 0,
+    }));
+    const lamps = groupLamps(items);
+    for (const min of [5, 10, 40, 92]) {
+      const clustered = clusterLamps(lamps, min);
+      expect(clustered.flatMap((group) => group.items.map((item) => item.id)).sort((a, b) => a - b)).toEqual(
+        items.map((item) => item.id),
+      );
+      for (const a of clustered) {
+        expect(a.open).toBe(a.items.some((item) => item.open));
+        for (const b of clustered)
+          if (a !== b) expect(Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y))).toBeGreaterThanOrEqual(min);
+      }
+    }
   });
 });

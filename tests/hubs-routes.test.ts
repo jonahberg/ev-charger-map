@@ -23,7 +23,9 @@ import {
   placeHubs,
   placeId,
   queryString,
+  rangeDifference,
   routePlaces,
+  screenStops,
   routesSentence,
   stackMarkers,
   stretchMiles,
@@ -328,6 +330,23 @@ describe("the query in the URL", () => {
     expect(corrected("?range=200&range=300")).toBe("?range=200");
   });
 
+  it("shares a reversed check with source and trailer restrictions and repairs invalid flags", () => {
+    const query = parseQuery(
+      params("from=end-az&to=middle-ca&range=310&driver=fleet&planned=1&confirmed=true&excludeBans=1"),
+      places,
+    );
+    expect(query).toMatchObject({ confirmed: true, excludeBans: true, planned: true });
+    const search = queryString(query, places);
+    expect(search).toBe(
+      "?from=end-az&to=middle-ca&range=310&driver=fleet&planned=1&confirmed=1&excludeBans=1",
+    );
+    expect(parseQuery(params(search), places)).toEqual(query);
+    const input = "confirmed=no&excludeBans=true&excludeBans=1&utm_source=fleet";
+    expect(correctedSearch(input, parseQuery(params(input), places), places)).toBe(
+      "?excludeBans=true&utm_source=fleet",
+    );
+  });
+
   it("moves To off From when they are the same", () => {
     expect(parseQuery(params("from=middle-ca&to=middle-ca"), places).to).toBe("end-az");
     expect(parseQuery(params("from=end-az"), places).to).toBe("start-ca");
@@ -348,6 +367,64 @@ describe("the query in the URL", () => {
     const planned = { ...defaultQuery(places), planned: true };
     expect(queryString(planned, places)).toBe("?planned=1");
     expect(parseQuery(params("planned=1"), places)).toEqual(planned);
+  });
+});
+
+describe("screenStops", () => {
+  const placed = [
+    at(0, { confidence: "reported" }),
+    at(100, { access: "reservation" }),
+    at(210, { status: "announced" }),
+    at(300),
+  ].map((entry) => ({ ...entry, hub: { ...entry.hub, noTrailers: entry.mile === 300 } }));
+
+  it("applies the same exclusions to access counts, gaps and both endpoints, retaining excluded stops", () => {
+    const filtered = screenStops(placed, { confirmed: true, excludeBans: true });
+    const [from, to] = routePlaces({
+      from: { name: "Origin", state: "CA" },
+      to: { name: "Destination", state: "AZ" },
+      miles: 300,
+      cities: [],
+    });
+    expect(endsWithoutHub(placed, from, to, "fleet")).toEqual([]);
+    expect(endsWithoutHub(filtered, from, to, "fleet")).toEqual([from, to]);
+    expect(noHubSentence([from, to], "fleet", true)).toBe("No hub matches at Origin or Destination.");
+    expect(usableCounts(filtered, 300, 0)).toEqual({ any: 0, fleet: 1, tesla: 0 });
+    expect(usableCounts(filtered, 300, 0, true)).toEqual({ any: 1, fleet: 2, tesla: 1 });
+    const open = checkStretch(filtered, 300, 0, 150, "fleet");
+    expect(open.stops.map((stop) => stop.usable)).toEqual([false, false, true, false]);
+    expect(open.longestMiles).toBe(200);
+    expect(open.withinRange).toBe(false);
+    const scenario = checkStretch(filtered, 300, 0, 150, "fleet", true);
+    expect(scenario.stops.map((stop) => stop.usable)).toEqual([false, true, true, false]);
+    expect(scenario.longestMiles).toBe(110);
+    expect(scenario.withinRange).toBe(true);
+    expect(placed[0].excluded).toBeUndefined();
+  });
+
+  it("can exclude a stated trailer ban without discarding reports, or vice versa", () => {
+    expect(screenStops(placed, { confirmed: true }).map((stop) => stop.excluded)).toEqual([
+      true,
+      false,
+      false,
+      false,
+    ]);
+    expect(screenStops(placed, { excludeBans: true }).map((stop) => stop.excluded)).toEqual([
+      false,
+      false,
+      false,
+      true,
+    ]);
+    expect(screenStops(placed, {}).some((stop) => stop.excluded)).toBe(false);
+  });
+});
+
+describe("rangeDifference", () => {
+  it("uses the same whole miles as the answer and warns when the range is exactly spent", () => {
+    expect(rangeDifference(313.6, 250)).toBe("64 mi over range");
+    expect(rangeDifference(313.6, 400)).toBe("86 mi under range");
+    expect(rangeDifference(250.4, 250)).toBe("At the range limit");
+    expect(rangeDifference(250.5, 250)).toBe("1 mi over range");
   });
 });
 

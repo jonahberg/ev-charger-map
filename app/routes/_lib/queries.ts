@@ -6,7 +6,7 @@ import { DATASET_TAG } from "@/lib/data/queries";
 import { offeredChargers, topPowerWords } from "@/lib/hubs/chargers";
 import { federalFallback, type FederalFacts } from "@/lib/hubs/federal-detail";
 import { teslaOnlyLine } from "@/lib/hubs/filter";
-import { getCheckedDate, getFederalRecords, getHubs, HUBS_TAG } from "@/lib/hubs/queries";
+import { federalAsOf, getCheckedDate, getFederalRecords, getHubs, HUBS_TAG } from "@/lib/hubs/queries";
 import {
   chargerLine,
   chargersFor,
@@ -21,6 +21,7 @@ import {
 } from "@/lib/hubs/routes";
 import { noTrailers } from "@/lib/hubs/stats";
 import type { Hub } from "@/lib/hubs/types";
+import { absoluteUrl } from "@/lib/site";
 
 /** What the route page's client needs about one hub: no geometry, no sources. */
 export interface RouteHub {
@@ -59,6 +60,8 @@ export interface RouteHub {
 
 export interface RouteCheckData {
   id: string;
+  url: string;
+  checked: string;
   /** "I-10", or "I-84 (Oregon to Utah)" where two interstates share a number. */
   name: string;
   places: RoutePlace[];
@@ -106,15 +109,18 @@ export async function getRouteCheckData(id: string): Promise<RouteCheckData | nu
   const route = findRoute(id);
   if (!route) return null;
   const [hubs, federal, checked] = await Promise.all([getHubs(), getFederalRecords(), getCheckedDate()]);
+  const asOf = await federalAsOf(checked, federal.date);
   const placed = placeHubs(route, hubs);
   const towns = placed.map((entry) => ({ name: entry.hub.city, state: entry.hub.state, mile: entry.mile }));
   return {
     id: route.id,
+    url: absoluteUrl(`/routes/${route.id}`),
+    checked,
     name: routeName(route),
     places: routePlaces(route, towns),
     hubs: placed.map((entry) => ({
       ...entry,
-      hub: toRouteHub(entry.hub, federal.facts[entry.hub.slug], checked),
+      hub: toRouteHub(entry.hub, federal.facts[entry.hub.slug], asOf),
     })),
   };
 }
@@ -132,6 +138,9 @@ export interface RouteRow {
   all: number;
   /** End to end, the longest stretch with no hub open to any truck; null when there is none at all. */
   longestAnyTruck: number | null;
+  /** Mile positions of every open hub, in travel order. */
+  dots: { mile: number; anyTruck: boolean }[];
+  approximate: boolean;
 }
 
 export interface RoutesPage {
@@ -177,6 +186,8 @@ async function getRouteRows(): Promise<RouteRow[]> {
       },
       all: placed.length,
       longestAnyTruck: check.usable ? check.longest.miles : null,
+      dots: open.map((entry) => ({ mile: entry.mile, anyTruck: entry.hub.access === "any-truck" })),
+      approximate: check.approximate,
     };
     return { row, index };
   });

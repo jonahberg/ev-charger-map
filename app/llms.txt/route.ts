@@ -21,7 +21,7 @@ function body(checked: string): string {
 
 > ${SITE.description}
 
-${SITE.name} is a checked list of truck charging hubs in the United States: places built for medium- or heavy-duty trucks where trucks from more than one fleet can charge. Each hub is read from its operator's own page or announcement and carries its sources (address, publisher, date read and the supporting words) and the date it was checked. The list was last checked on ${checked}. ${SITE.name} is independent and not affiliated with the ${SITE.source.agency}.
+${SITE.name} is a checked list of truck charging hubs in the United States: places built for medium- or heavy-duty trucks where trucks from more than one fleet can charge. Each hub carries its sources (address, publisher, date read and the supporting words) and the date it was checked. The most recent individual hub review was on ${checked}. ${SITE.name} is independent and not affiliated with the ${SITE.source.agency}.
 
 ## Reading a hub
 
@@ -37,10 +37,10 @@ ${SITE.name} is a checked list of truck charging hubs in the United States: plac
 
 - ${base}/: the hub list and map.
 - ${base}/hubs/{slug}: one hub, with its sources.
-- ${base}/?state=tx, ?operator=wattev, ?near=los-angeles-ca: the list narrowed; the filters combine.
+- ${base}/?state=tx, ?operator=wattev, ?near=los-angeles-ca: the list narrowed; the filters combine. Add access=any-truck, through=1, mcs=1, kw=350 or confirmed=1 to narrow further.
 - ${base}/?show=${HUB_FILTERS.map((filter) => filter.id).join("|")}: which hubs the list shows (${list(HUB_FILTERS.map((filter) => `${filter.id} is ${filter.label}`))}); open is the default.
 - ${base}/routes: hubs along an interstate.
-- ${base}/routes/{id}?from=los-angeles-ca&to=phoenix-az&driver=any|fleet|tesla&range=250&${PLANNED_PARAM}=1: one stretch of an interstate, its hubs in order and the gaps between them. range is the truck's range, any whole number of miles from ${MIN_RANGE} to ${MAX_RANGE}; the page offers 150, 250 and 400 as presets. Only open hubs count unless ${PLANNED_PARAM}=1, which counts hubs being built and announced as if they were open.
+- ${base}/routes/{id}?from=los-angeles-ca&to=phoenix-az&driver=any|fleet|tesla&range=250&${PLANNED_PARAM}=1: one stretch of an interstate, its hubs in order and the gaps between them. range is the truck's range, any whole number of miles from ${MIN_RANGE} to ${MAX_RANGE}; the page offers 150, 250 and 400 as presets. Only open hubs count unless ${PLANNED_PARAM}=1, which counts hubs being built and announced as if they were open. Add confirmed=1 to exclude reported hubs and excludeBans=1 to skip explicit trailer bans. An unstated trailer policy is not permission.
 - ${base}/download: the list as CSV, JSON and GeoJSON.
 - ${base}/method: how a hub gets on the list, how it is checked, and why the list is not built from federal station records.
 
@@ -58,6 +58,7 @@ Filters for the three list endpoints, as query parameters (${list(HUB_QUERY_PARA
 
 - status: ${list(HUB_QUERY_VALUES.status)} (the default).
 - access: ${list(HUB_QUERY_VALUES.access)} (the default).
+- confirmed=true: operator or host confirmation only. confirmed=false: reported hubs only.
 - state: a two-letter state code.
 - operator: an operator's name as the list gives it, in any case.
 - megawatt=true: hubs with a megawatt charger of any kind. megawatt_tesla_only=false with megawatt=true: megawatt charging a truck of any make may use (the site's "Megawatt, any make"). pull_through=true: hubs that state pull-through.

@@ -1,8 +1,9 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } from "react";
-import { Button } from "@/components/ui/button";
+import { useEffect, useMemo, useState } from "react";
+import { Button, buttonClass } from "@/components/ui/button";
+import { CopyButton } from "@/components/ui/copy-button";
 import {
   Select,
   SelectContent,
@@ -12,40 +13,48 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Toggle, ToggleGroup } from "@/components/ui/toggle";
+import { Term } from "@/components/shell/term";
 import { cx } from "@/lib/cx";
-import { formatNumber } from "@/lib/format";
-import { HUB_FILTERS, isFilterId, type FilterId } from "@/lib/hubs/filter";
+import { formatNumber, formatPower, plural } from "@/lib/format";
+import {
+  choicesMatch,
+  CLEAR,
+  explorerHref,
+  exportParams,
+  POWER_CHOICES,
+  readExplorer,
+  type Explorer,
+} from "@/lib/hubs/explorer";
+import { isFilterId } from "@/lib/hubs/filter";
+import { ACCESS_LABEL } from "@/lib/hubs/labels";
 import { findPlace, NEAR_MILES, type NearPlace } from "@/lib/hubs/places";
+import { HUB_ACCESS, type HubAccess } from "@/lib/hubs/types";
 import {
   activeShow,
-  apiParams,
   EMPTY_VIEW,
   narrow,
   operatorName,
   operatorOptions,
-  parseView,
   showCounts,
   stateOptions,
-  viewHref,
-  type HubView,
-  type Scope,
   type ViewOption,
 } from "@/lib/hubs/view";
 import { loadSearchIndex } from "@/lib/search-index";
 import type { BoardRow } from "./board-types";
 import { HubMap } from "./hub-map";
-import { HubTable } from "./hub-table";
+import { HubDirectory, Comparison } from "./directory";
 
-/**
- * The board with the view the URL asks for. It reads the URL, so the page
- * prerenders the plain view as this component's Suspense fallback and the
- * browser swaps in the linked one.
- */
-export function HubBoardFromUrl({ rows }: { rows: BoardRow[] }) {
-  const view = parseView(useSearchParams());
-  return <HubBoard rows={rows} view={view} />;
+interface Props {
+  rows: BoardRow[];
+  base: string;
 }
+const INITIAL: Explorer = { ...EMPTY_VIEW, ...CLEAR, sort: "size", compare: [] };
 
+export function HubBoardFromUrl(props: Props) {
+  const params = useSearchParams();
+  const view = readExplorer(params, new Set(props.rows.map((row) => row.slug)));
+  return <HubBoard {...props} view={view} />;
+}
 type PlaceState =
   { status: "none" | "loading" | "unknown" | "failed"; place: null } | { status: "found"; place: NearPlace };
 
@@ -67,45 +76,6 @@ function useNearPlace(slug: string | null): PlaceState {
   if (!found || found.slug !== slug) return { status: "loading", place: null };
   if (found.place) return { status: "found", place: found.place };
   return { status: found.failed ? "failed" : "unknown", place: null };
-}
-
-type Edges = "start" | "end" | "both";
-
-/* An alpha mask, not a color: it fades the chips themselves toward an edge with more of them past it. */
-const FADE: Record<Edges, string> = {
-  end: "max-sm:[mask-image:linear-gradient(to_right,black_calc(100%-3rem),transparent)]",
-  start: "max-sm:[mask-image:linear-gradient(to_left,black_calc(100%-3rem),transparent)]",
-  both: "max-sm:[mask-image:linear-gradient(to_right,transparent,black_3rem,black_calc(100%-3rem),transparent)]",
-};
-
-/**
- * Which edges of the sideways-scrolling row `ref` holds have more past them.
- * It starts at "end", what a phone sees before the page runs, and clears where
- * the row does not scroll or has reached that end. Call `measure` on scroll.
- */
-function useScrollFade(ref: RefObject<HTMLElement | null>) {
-  const [edges, setEdges] = useState<Edges | null>("end");
-  const measure = useCallback(() => {
-    const row = ref.current;
-    if (!row) return;
-    const more = row.scrollWidth - row.clientWidth;
-    const start = more > 1 && row.scrollLeft > 1;
-    const end = more > 1 && row.scrollLeft < more - 1;
-    setEdges(start && end ? "both" : start ? "start" : end ? "end" : null);
-  }, [ref]);
-  useEffect(() => {
-    measure();
-    window.addEventListener("resize", measure);
-    return () => window.removeEventListener("resize", measure);
-  }, [measure]);
-  return { edges, measure };
-}
-
-/** Native history updates sync with useSearchParams, so the board follows the URL. */
-function go(view: HubView) {
-  const href = viewHref(view);
-  if (href !== `${window.location.pathname}${window.location.search}`)
-    window.history.pushState(null, "", href);
 }
 
 const ALL = "all";
@@ -134,7 +104,7 @@ function Picker({
       value={value ?? ALL}
       onValueChange={(next) => onChange(!next || next === ALL ? null : (next as string))}
     >
-      <SelectTrigger aria-label={label} className="h-11 bg-panel text-[0.9375rem] sm:w-48">
+      <SelectTrigger aria-label={label} className={cx("h-10 bg-panel text-sm", value && "border-ink-3")}>
         <SelectValue />
       </SelectTrigger>
       <SelectContent>
@@ -147,7 +117,7 @@ function Picker({
             <span className={cx("min-w-0 flex-1 truncate", option.count === 0 && "text-ink-3")}>
               {option.label}
             </span>
-            <span className="num text-ink-3">{formatNumber(option.count)}</span>
+            {option.count >= 0 && <span className="num text-ink-3">{formatNumber(option.count)}</span>}
             <SelectItemIndicator className="ml-0" />
           </SelectItem>
         ))}
@@ -156,153 +126,332 @@ function Picker({
   );
 }
 
-/** The filters, the list and the map, all showing the hubs the view keeps. */
-export function HubBoard({ rows, view = EMPTY_VIEW }: { rows: BoardRow[]; view?: HubView }) {
+const PHASES = [
+  ["open", "Open"],
+  ["building", "Being built"],
+  ["announced", "Announced"],
+  ["all", "All"],
+] as const;
+const SORT = [
+  { value: "name", label: "Name" },
+  { value: "power", label: "Highest power" },
+  { value: "review", label: "Latest review" },
+].map((option) => ({ ...option, count: -1 }));
+const choiceStyle =
+  "focus-visible:outline-md inline-flex min-h-10 items-center justify-center rounded-md border border-line-strong px-3 text-sm font-medium text-ink-2 hover:text-ink hover:border-ink-3 data-pressed:border-hd data-pressed:bg-hd/10 data-pressed:text-hd";
+
+export function HubBoard({ rows, base, view = INITIAL }: Props & { view?: Explorer }) {
   const near = useNearPlace(view.near);
-  const place = near.status === "found" ? near.place : null;
+  const place = near.place;
+  const placeMissing = !!view.near && !place;
   const operator = operatorName(rows, view.operator);
-  const scope = useMemo<Scope>(() => ({ state: view.state, operator, place }), [view.state, operator, place]);
-  // While the place loads, or when no place near a hub has that slug, the view keeps nothing.
-  const placeMissing = view.near !== null && !place;
-
-  const counts = useMemo(() => {
-    const all = showCounts(rows, scope);
-    if (!placeMissing) return all;
-    return Object.fromEntries(Object.keys(all).map((id) => [id, 0])) as Record<FilterId, number>;
-  }, [rows, scope, placeMissing]);
+  const scope = { state: view.state, operator, place };
+  const subset = placeMissing ? [] : rows.filter((row) => choicesMatch(row, view));
+  const counts = showCounts(subset, scope);
   const show = activeShow(view, counts);
-  const active = HUB_FILTERS.find((item) => item.id === show) ?? HUB_FILTERS[0];
-
-  // On a phone the chips scroll sideways; keep the pressed one in sight, without scrolling the page.
-  const chips = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const pressed = chips.current?.querySelector<HTMLElement>("[data-pressed]");
-    const row = pressed?.parentElement;
-    if (!pressed || !row || row.scrollWidth <= row.clientWidth) return;
-    const box = row.getBoundingClientRect();
-    const chip = pressed.getBoundingClientRect();
-    if (chip.left < box.left || chip.right > box.right) row.scrollLeft += chip.left - box.left - 20;
-  }, [show]);
-  const chipRow = useRef<HTMLDivElement>(null);
-  const fade = useScrollFade(chipRow);
-
-  const shown = useMemo(
-    () => (placeMissing ? [] : narrow(rows, scope, show)),
-    [rows, scope, placeMissing, show],
+  const shown = narrow(subset, scope, show);
+  if (!place) {
+    if (view.sort === "power") shown.sort((a, b) => (b.item.topKw ?? 0) - (a.item.topKw ?? 0));
+    if (view.sort === "name") shown.sort((a, b) => a.item.name.localeCompare(b.item.name));
+    if (view.sort === "review") shown.sort((a, b) => b.item.checked.localeCompare(a.item.checked));
+  }
+  const selected = view.compare.flatMap((slug) => rows.filter((row) => row.slug === slug));
+  const [highlight, setHighlight] = useState<string | null>(null);
+  const [showMore, setShowMore] = useState(false);
+  const extras = [view.access, view.through, view.megawatt, view.confirmed, view.power].filter(
+    Boolean,
+  ).length;
+  const filtered = !!(extras || view.state || view.operator || view.near || view.show);
+  const name = place ? place.name + ", " + place.state : null;
+  const states = stateOptions(subset, scope, view.show);
+  const operators = operatorOptions(subset, scope, view.show);
+  const withoutAccess = narrow(
+    rows.filter((row) => choicesMatch(row, { ...view, access: null })),
+    scope,
+    show,
   );
-  // Each state and operator carries the count the page would show with it chosen.
-  const states = useMemo(() => stateOptions(rows, scope, view.show), [rows, scope, view.show]);
-  const operators = useMemo(() => operatorOptions(rows, scope, view.show), [rows, scope, view.show]);
-  const placeName = place ? `${place.name}, ${place.state}` : null;
-  const csv = `/api/v1/hubs.csv?${apiParams(show, { state: view.state, operator, near: view.near }).toString()}`;
+  const access = HUB_ACCESS.map((value) => ({
+    value,
+    label: ACCESS_LABEL[value],
+    count: withoutAccess.filter(({ item }) => item.accessCode === value).length,
+  }));
+  const powers = POWER_CHOICES.map((value) => ({
+    value: String(value),
+    label: formatPower(value) + "+",
+    count: -1,
+  }));
+  const displayed = shown.map((entry) => entry.item);
+  const reported = displayed.filter((row) => row.reported).length;
+  const confirmed = displayed.length - reported;
+  const stateCount = new Set(displayed.map((row) => row.state)).size;
+  const split = PHASES.find((option) => option[0] === show)?.[1];
+  const share = new URL(explorerHref(view), base).href;
+  const csv = "/api/v1/hubs.csv?" + exportParams({ ...view, operator }, show);
+  function change(patch: Partial<Explorer>) {
+    const href = explorerHref({ ...view, ...patch });
+    if (href !== window.location.pathname + window.location.search) window.history.pushState(null, "", href);
+  }
+  function toggle(slug: string) {
+    change({
+      compare: view.compare.includes(slug)
+        ? view.compare.filter((item) => item !== slug)
+        : [...view.compare, slug],
+    });
+  }
   const empty =
     near.status === "loading"
-      ? "Finding the place."
+      ? "Finding the place…"
       : near.status === "failed"
-        ? "Could not load the places. Reload the page to try again."
+        ? "Could not load places. Reload to try again."
         : near.status === "unknown"
-          ? `No place within ${NEAR_MILES} miles of a hub goes by “${view.near}”.`
-          : "No hub on the list fits these filters.";
-
+          ? "No matching place near a hub."
+          : "No hubs match these filters.";
+  const mapKey = explorerHref({ ...view, compare: [], sort: "size" });
   return (
     <>
-      <div ref={chips} className="flex flex-col gap-3">
+      <div className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-3 print:hidden">
         <ToggleGroup
-          variant="chips"
-          aria-label="Show"
-          value={[show]}
+          aria-label="Hub status"
           deselectable={false}
-          ref={chipRow}
-          onScroll={fade.measure}
-          // On a phone the chips scroll sideways, so the list starts on the first screen; a fade at an edge
-          // says more chips lie that way.
-          className={cx(
-            "max-sm:-mx-5 max-sm:flex-nowrap max-sm:overflow-x-auto max-sm:px-5 max-sm:[scrollbar-width:none]",
-            fade.edges && FADE[fade.edges],
-          )}
-          onValueChange={(value) => {
-            const next = value[0];
-            if (isFilterId(next) && next !== show) go({ ...view, show: next });
+          value={[show]}
+          variant="chips"
+          className="grid! w-full grid-cols-4 gap-1! rounded-lg border border-line-strong bg-panel p-1 sm:flex! sm:w-auto"
+          onValueChange={([value]) => {
+            if (isFilterId(value)) change({ show: value });
           }}
         >
-          {HUB_FILTERS.map((item) => (
+          {PHASES.map(([phase, label]) => (
             <Toggle
-              key={item.id}
+              key={phase}
+              value={phase}
               variant="chips"
-              value={item.id}
-              disabled={counts[item.id] === 0}
-              className="group shrink-0"
+              className="group flex-col-reverse gap-0! rounded-md border-0! bg-transparent! px-0! text-[12px]! text-ink-2! hover:bg-land! data-pressed:bg-land! data-pressed:text-ink! max-[380px]:text-[10px]! sm:flex-row sm:gap-2! sm:px-4! sm:text-[15px]!"
             >
-              {item.label}
-              <span className="num text-ink-2 group-data-pressed:text-paper">
-                {formatNumber(counts[item.id])}
+              {label}
+              <span className="num text-base font-semibold tracking-tight text-ink group-data-pressed:text-hd sm:text-lg">
+                {counts[phase]}
               </span>
             </Toggle>
           ))}
         </ToggleGroup>
-
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
-          <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto">
+        <div className="ml-auto hidden items-center gap-2 lg:flex">
+          <CopyButton
+            label="Copy filtered view link"
+            key={share}
+            text={share}
+            caption="Copy link"
+            manualFallback
+            className="h-10!"
+          />
+          {!!shown.length && (
+            <a className={buttonClass("outline")} href={csv} download>
+              <svg
+                className="size-4"
+                viewBox="0 0 16 16"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                aria-hidden
+              >
+                <path d="M8 1v9m-4-4 4 4 4-4M2 10v4h12v-4" />
+              </svg>
+              Download CSV
+            </a>
+          )}
+        </div>
+        <div className="flex w-full flex-wrap items-center gap-2">
+          <div className="grid min-w-0 flex-1 grid-cols-2 gap-2 sm:flex-none sm:grid-cols-[10rem_12rem]">
             <Picker
               label="State"
               all="All states"
-              options={states}
               value={view.state}
-              onChange={(state) => go({ ...view, state })}
+              options={states}
+              onChange={(state) => change({ state })}
             />
             <Picker
               label="Operator"
               all="All operators"
-              options={operators}
               value={operator}
-              onChange={(next) => go({ ...view, operator: next })}
+              options={operators}
+              onChange={(operator) => change({ operator })}
             />
           </div>
-          {view.near ? (
-            <div className="flex items-center gap-2.5">
-              <span className="text-ink-2">
-                Within {NEAR_MILES} miles of <span className="text-ink">{placeName ?? view.near}</span>
-              </span>
+          <Button
+            className="px-2! sm:px-4! xl:hidden"
+            aria-expanded={showMore}
+            aria-controls="fleet-filters"
+            onClick={() => setShowMore(!showMore)}
+          >
+            <svg
+              viewBox="0 0 20 20"
+              className="size-4"
+              stroke="currentColor"
+              fill="none"
+              strokeWidth="1.6"
+              aria-hidden
+            >
+              <path d="M2 6h4m4 0h8M2 14h8m4 0h4" />
+              <circle cx="8" cy="6" r="2" />
+              <circle cx="12" cy="14" r="2" />
+            </svg>
+            Filters{extras ? " (" + extras + ")" : ""}
+          </Button>
+          <div
+            id="fleet-filters"
+            className={cx(
+              "w-full flex-wrap items-center gap-2 xl:flex xl:w-auto",
+              showMore || extras ? "flex" : "hidden",
+            )}
+          >
+            <div className="grid w-full grid-cols-2 gap-2 sm:w-auto sm:grid-cols-[11rem_9rem]">
+              <Picker
+                label="Access"
+                all="All access types"
+                value={view.access}
+                options={access}
+                onChange={(access) => change({ access: access as HubAccess | null })}
+              />
+              <Picker
+                label="Minimum stated power"
+                all="Any power"
+                value={view.power ? String(view.power) : null}
+                options={powers}
+                onChange={(power) => change({ power: power ? Number(power) : null })}
+              />
+            </div>
+            <div className="flex flex-wrap gap-2">
               <Button
-                variant="outline"
-                size="sm"
-                aria-label={`Remove ${placeName ?? "the place"}`}
-                onClick={() => go({ ...view, near: null })}
+                className={choiceStyle}
+                aria-pressed={view.through}
+                data-pressed={view.through ? "" : undefined}
+                onClick={() => change({ through: !view.through })}
               >
-                Remove
+                Pull-through
+              </Button>
+              <Button
+                className={choiceStyle}
+                aria-pressed={view.megawatt}
+                data-pressed={view.megawatt ? "" : undefined}
+                onClick={() => change({ megawatt: !view.megawatt })}
+              >
+                MCS
+              </Button>
+              <Button
+                className={choiceStyle}
+                aria-pressed={view.confirmed}
+                data-pressed={view.confirmed ? "" : undefined}
+                onClick={() => change({ confirmed: !view.confirmed })}
+              >
+                Confirmed only
               </Button>
             </div>
-          ) : null}
-          {shown.length ? (
-            <a
-              href={csv}
-              download
-              className="note ml-auto underline decoration-line-strong underline-offset-[0.2em] hover:decoration-ink"
+          </div>
+          {filtered && (
+            <Button
+              variant="quiet"
+              size="sm"
+              className="underline"
+              onClick={() => change({ ...INITIAL, compare: view.compare })}
             >
-              Download {shown.length === 1 ? "this one" : `these ${formatNumber(shown.length)}`} as CSV
-            </a>
-          ) : null}
+              Reset
+            </Button>
+          )}
+        </div>
+        {view.near && (
+          <div className="flex items-center gap-3 text-sm">
+            Within {NEAR_MILES} miles of {name ?? view.near}{" "}
+            <Button size="sm" onClick={() => change({ near: null })}>
+              Remove
+            </Button>
+          </div>
+        )}
+      </div>
+      {selected.length > 1 && (
+        <div id="comparison" className="scroll-mt-4">
+          <Comparison rows={selected} clear={() => change({ compare: [] })} remove={toggle} share={share} />
+        </div>
+      )}
+      <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1.22fr)_minmax(0,1fr)]">
+        <div className="min-w-0 lg:sticky lg:top-4 print:static">
+          <HubMap key={mapKey} rows={displayed} highlight={highlight} />
+          <div
+            className="mt-3 flex flex-wrap items-center justify-between gap-2 px-1 text-sm text-ink-2"
+            aria-live="polite"
+            aria-atomic
+          >
+            {displayed.length > 0 ? (
+              <>
+                <span className="font-medium text-ink">
+                  {plural(displayed.length, "hub")} in {plural(stateCount, "state")}
+                </span>
+                <span>
+                  {confirmed} confirmed by operators or hosts, <Term id="reported">{reported} reported</Term>
+                </span>
+              </>
+            ) : (
+              <span>{empty}</span>
+            )}
+          </div>
+        </div>
+        <div className="min-w-0 overflow-hidden rounded-xl border border-line-strong bg-panel">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line-strong px-4 py-3 sm:px-5">
+            <h2 className="text-lg font-semibold tracking-tight">
+              {show === "building" ? "Hubs being built" : split + " hubs"}
+            </h2>
+            {name ? (
+              <span className="note">Nearest first</span>
+            ) : (
+              <div className="w-42 print:hidden">
+                <Picker
+                  label="Sort hubs"
+                  all="Most chargers"
+                  options={SORT}
+                  value={view.sort === "size" ? null : view.sort}
+                  onChange={(sort) => change({ sort: (sort ?? "size") as Explorer["sort"] })}
+                />
+              </div>
+            )}
+          </div>
+          {shown.length ? (
+            <HubDirectory
+              rows={shown}
+              near={name}
+              selected={view.compare}
+              locate={setHighlight}
+              toggle={toggle}
+              showStatus={show === "all"}
+            />
+          ) : (
+            <div className="space-y-3 p-5">
+              <p>{empty}</p>
+              {near.status !== "loading" && (
+                <Button onClick={() => change({ ...INITIAL, compare: view.compare })}>Clear filters</Button>
+              )}
+            </div>
+          )}
         </div>
       </div>
-
-      {/*
-        The list comes first, so a phone reaches it before the map. From lg up the map sits to its left,
-        nearly half the width, and stays in view while the list scrolls past it.
-      */}
-      <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,6fr)_minmax(0,7fr)]">
-        <div className="min-w-0 lg:col-start-2 lg:row-start-1">
-          <HubTable
-            rows={shown}
-            label={active.label}
-            expected={show === "building" || show === "announced"}
-            near={placeName}
-            empty={empty}
-            withStatus={show === "all"}
-          />
+      {selected.length > 0 && (
+        <div className="sticky bottom-3 z-20 mx-auto mt-3 flex w-fit max-w-full flex-wrap items-center gap-3 rounded-lg border border-ink-3 bg-panel p-2 pl-4 text-sm font-medium print:hidden">
+          {selected.length === 1 ? (
+            <span>Choose another hub to compare</span>
+          ) : (
+            <a className={buttonClass("solid", "sm")} href="#comparison">
+              Compare {selected.length} hubs
+            </a>
+          )}
+          <Button size="sm" variant="quiet" onClick={() => change({ compare: [] })}>
+            Clear
+          </Button>
         </div>
-        <div className="min-w-0 lg:sticky lg:top-6 lg:col-start-1 lg:row-start-1">
-          <HubMap rows={shown.map((entry) => entry.item)} />
-        </div>
+      )}
+      <div className="mt-4 flex flex-wrap gap-3 lg:hidden print:hidden">
+        <CopyButton text={share} label="Copy filtered view link" caption="Copy link" manualFallback />
+        {!!shown.length && (
+          <a href={csv} download className={buttonClass("outline", "sm")}>
+            Download CSV
+          </a>
+        )}
       </div>
     </>
   );
