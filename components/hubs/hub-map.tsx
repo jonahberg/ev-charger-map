@@ -16,15 +16,20 @@ import { cx } from "@/lib/cx";
 import { plural } from "@/lib/format";
 import { USA_HEIGHT, USA_WIDTH } from "@/lib/geo/size";
 import { STATUS_LABEL } from "@/lib/hubs/labels";
-import { clusterLamps, groupLamps, type MapLamp } from "@/lib/hubs/map";
+import {
+  clusterLamps,
+  groupLamps,
+  fitHubs,
+  NATIONAL as START,
+  zoomFocus,
+  type MapLamp,
+} from "@/lib/hubs/map";
 import type { BoardRow } from "./board-types";
 
 type HubLamp = MapLamp<BoardRow & { open: boolean }>;
-const START = { x: 0.5, y: 0.5, zoom: 1 };
 const HIT = 34;
 function bound(n: number, zoom: number) {
-  const half = 0.5 / zoom;
-  return Math.min(1 - half, Math.max(half, n));
+  return zoom === 1 ? 0.5 : Math.min(1, Math.max(0, n));
 }
 function layer(file: string): CSSProperties {
   return { maskImage: `url(/layers/${file}.svg)`, WebkitMaskImage: `url(/layers/${file}.svg)` };
@@ -37,7 +42,7 @@ function places(lamp: HubLamp) {
 export function HubMap({ rows, highlight }: { rows: BoardRow[]; highlight: string | null }) {
   const frame = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(540);
-  const [view, setView] = useState(START);
+  const [view, setView] = useState(() => fitHubs(rows));
   const [roads, setRoads] = useState(true);
   const drag = useRef<{ x: number; y: number; left: number; top: number } | null>(null);
   const [controller] = useState(() => createPopoverController<HubLamp>());
@@ -60,7 +65,10 @@ export function HubMap({ rows, highlight }: { rows: BoardRow[]; highlight: strin
   );
   const zoomTo = (zoom: number, x = view.x, y = view.y) =>
     setView({ x: bound(x, zoom), y: bound(y, zoom), zoom });
+  const focus = zoomFocus(view, lamps);
   const more = view.zoom < 8;
+  const fine = view.zoom >= 4;
+  const captions = mapLabels(lamps, view, width);
   const canPan = view.zoom > 1;
   const active = highlight ? lamps.find((l) => l.items.some((item) => item.slug === highlight)) : null;
   const activeHub = active?.items.find((item) => item.slug === highlight);
@@ -81,7 +89,7 @@ export function HubMap({ rows, highlight }: { rows: BoardRow[]; highlight: strin
         <div className="flex items-center gap-1 print:hidden">
           {canPan && (
             <Button size="sm" variant="quiet" onClick={() => setView(START)}>
-              Reset
+              U.S. map
             </Button>
           )}
           <Button
@@ -98,7 +106,7 @@ export function HubMap({ rows, highlight }: { rows: BoardRow[]; highlight: strin
             size="sm"
             className="size-9 bg-panel text-xl"
             disabled={!more}
-            onClick={() => zoomTo(view.zoom * 2)}
+            onClick={() => zoomTo(view.zoom * 2, focus.x, focus.y)}
           >
             +
           </Button>
@@ -157,9 +165,9 @@ export function HubMap({ rows, highlight }: { rows: BoardRow[]; highlight: strin
               top: (0.5 - view.y * view.zoom) * 100 + "%",
             }}
           >
-            <div className="map-layer bg-lamp-off" style={layer("hub-board")} />
-            <div className="map-layer bg-lamp-off" style={layer("states")} />
-            {roads && <div className="map-layer bg-road" style={layer("roads")} />}
+            <div className="map-layer bg-lamp-off" style={layer(fine ? "region" : "hub-board")} />
+            <div className="map-layer bg-lamp-off" style={layer(fine ? "borders" : "states")} />
+            {roads && <div className="map-layer bg-road" style={layer(fine ? "highways" : "roads")} />}
           </div>
           {lamps.map((lamp) => {
             const x = 0.5 + (lamp.x / USA_WIDTH - view.x) * view.zoom,
@@ -188,6 +196,15 @@ export function HubMap({ rows, highlight }: { rows: BoardRow[]; highlight: strin
                 >
                   {count > 1 ? count : null}
                 </span>
+                {captions.has(lamp.key) && (
+                  <span
+                    aria-hidden
+                    className="pointer-events-none absolute top-1/2 -translate-y-1/2 rounded bg-ocean/90 px-1.5 py-0.5 text-xs font-medium whitespace-nowrap text-ink"
+                    style={captions.get(lamp.key)}
+                  >
+                    {lamp.items[0].city}
+                  </span>
+                )}
               </PopoverTrigger>
             );
           })}
@@ -266,7 +283,8 @@ function LampHubs({ lamp, zoom }: { lamp: HubLamp; zoom?: () => void }) {
               <span className="note mt-1 block font-normal">
                 {row.city}, {row.state}. {STATUS_LABEL[row.status]}
                 {row.reported ? ", reported" : ""}. {row.access}
-                {row.noTrailers ? ", no trailers" : ""}.
+                {row.noTrailers ? ", no trailers" : ""}
+                {row.full ? ", operator reports full capacity" : ""}.
               </span>
             </Link>
           </li>
@@ -274,4 +292,36 @@ function LampHubs({ lamp, zoom }: { lamp: HubLamp; zoom?: () => void }) {
       </ul>
     </>
   );
+}
+
+/** Label single-city markers where the name clears every tap target and previously placed label. */
+function mapLabels(lamps: HubLamp[], view: typeof START, width: number) {
+  const result = new Map<string, CSSProperties>();
+  if (view.zoom === 1) return result;
+  const height = (width * USA_HEIGHT) / USA_WIDTH;
+  const points = lamps.map((l) => ({
+    l,
+    x: (0.5 + (l.x / USA_WIDTH - view.x) * view.zoom) * width,
+    y: (0.5 + (l.y / USA_HEIGHT - view.y) * view.zoom) * height,
+  }));
+  const taken = points.map(({ x, y }) => ({ left: x - 17, right: x + 17, top: y - 17, bottom: y + 17 }));
+  for (const { l, x, y } of points) {
+    const city = l.items[0].city;
+    if (x < 0 || x > width || y < 10 || y > height - 10 || l.items.some((r) => r.city !== city)) continue;
+    const w = city.length * 8 + 16;
+    for (const side of [1, -1]) {
+      const left = side === 1 ? x + 18 : x - 18 - w,
+        right = left + w;
+      if (
+        left < 0 ||
+        right > width ||
+        taken.some((r) => r.left < right && r.right > left && r.top < y + 11 && r.bottom > y - 11)
+      )
+        continue;
+      result.set(l.key, side === 1 ? { left: "100%" } : { right: "100%" });
+      taken.push({ left, right, top: y - 11, bottom: y + 11 });
+      break;
+    }
+  }
+  return result;
 }

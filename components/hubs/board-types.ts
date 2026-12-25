@@ -25,6 +25,8 @@ export interface BoardRow {
   access: string;
   /** Its operator says trailers are not permitted. */
   noTrailers: boolean;
+  /** The source explicitly says the site is at full capacity. */
+  full: boolean;
   /** "54 CCS, 6 MCS, up to 1.2 MW", from its sources: the chargers its access applies to. */
   chargers: string;
   /** "2 Megachargers for Tesla Semi only": chargers narrower than its access, or null. */
@@ -47,6 +49,6 @@ export interface BoardRow {
   point: LatLng | null;
   /** The point is its city's center, so a distance to it is approximate. */
   cityPoint: boolean;
-  /** The center of its lamp cell on the static map, or null with no point. */
+  /** Position on the Albers map before grouping for touch targets, or null with no point. */
   cell: MapPoint | null;
 }

@@ -55,6 +55,26 @@ describe("Hub charger display", () => {
     expect(html).not.toContain("lamps-hollow");
   });
 
+  it("shows the full count and names the shared MCS unit without exposing notes", () => {
+    const item = hub({
+      chargers: [
+        { count: 15, connector: null, kw: null },
+        { count: 2, connector: "MCS", kw: 1200 },
+      ],
+      sources: [
+        source({
+          quote: "a 1,200 kW Kempower Power Unit connected to two Kempower Mega Satellite MCS dispensers",
+        }),
+      ],
+      notes: "Internal only",
+    });
+    const html = renderToStaticMarkup(createElement(HubChargers, { hub: item }));
+    expect(html).toContain("17 chargers total");
+    expect(html).toContain("sharing one 1.2 MW power unit");
+    expect(html).not.toContain("Internal only");
+    expect(html.match(/--lamp:/g)).toHaveLength(17);
+  });
+
   it("leaves unknown counts blank and marks planned chargers as hollow", () => {
     const item = hub({
       status: "announced",

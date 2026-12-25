@@ -1,10 +1,21 @@
 # ChargeFleet
 
-A checked list of truck charging hubs in the United States: places built for medium- and heavy-duty trucks
-where trucks from more than one fleet can charge. Each hub is read from its operator's own page or
-announcement, and carries its sources and the date it was checked. Where an operator gives no chargers or
-expected date for a hub not yet open, a reviewed station record from the U.S. Department of Energy's
-[Alternative Fuels Data Center](https://afdc.energy.gov/stations) fills it in, marked as the record's.
+[ChargeFleet](https://chargefleet.vercel.app) tracks U.S. charging hubs built for medium- and heavy-duty
+trucks from more than one fleet. Compare up to three hubs, check charging gaps along an interstate or
+download the records that match your filters.
+
+Each hub links to its sources and shows when the record was reviewed. **Confirmed** means a current
+operator or host source supports the status. **Reported** means other published sources support it.
+The directory tracks openings. For availability, pricing and reservations, check with the operator.
+
+- [Explore California hubs with MCS and operator or host confirmation](https://chargefleet.vercel.app/?state=CA&mcs=1&confirmed=1)
+- [Check I-5](https://chargefleet.vercel.app/routes/i-5)
+- [Download CSV, JSON or GeoJSON and read the API guide](https://chargefleet.vercel.app/download)
+
+A reviewed station record from the U.S. Department of Energy’s
+[Alternative Fuels Data Center](https://afdc.energy.gov/stations) can supply a missing charger count or
+opening estimate for a planned hub. ChargeFleet labels those figures and drops expired federal estimates.
+Passing an estimated date never changes the status to open.
 
 ## How the list is built
 
@@ -33,6 +44,6 @@ run or build the site. Before committing: `npm run typecheck && npm run lint && 
 
 ## Data and credit
 
-Hub facts come from operators' public pages and announcements and are free to use with credit to ChargeFleet.
+The directory cites operators, hosts, public records and reporting. Credit ChargeFleet when reusing the data.
 Federal station records are public data from the U.S. Department of Energy; ChargeFleet is independent and not
 affiliated with it. Built by [Jonah Berg](https://jonahberg.com).

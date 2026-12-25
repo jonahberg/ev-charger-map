@@ -273,7 +273,7 @@ export function HubBoard({ rows, base, view = INITIAL }: Props & { view?: Explor
           )}
         </div>
         <div className="flex w-full flex-wrap items-center gap-2">
-          <div className="grid min-w-0 flex-1 grid-cols-2 gap-2 sm:flex-none sm:grid-cols-[10rem_12rem]">
+          <div className="grid min-w-0 flex-1 basis-[calc(100%-6rem)] grid-cols-2 gap-2 sm:flex-none sm:grid-cols-[10rem_12rem]">
             <Picker
               label="State"
               all="States"
@@ -361,7 +361,7 @@ export function HubBoard({ rows, base, view = INITIAL }: Props & { view?: Explor
             </div>
           </div>
           {extras > 0 && !showMore && (
-            <span className="text-xs text-ink-2 xl:hidden">
+            <span className="min-w-0 flex-1 basis-[calc(100%-5rem)] text-xs text-ink-2 sm:basis-auto xl:hidden">
               {[
                 view.access && ACCESS_LABEL[view.access],
                 view.power && formatPower(view.power) + "+",
@@ -377,7 +377,7 @@ export function HubBoard({ rows, base, view = INITIAL }: Props & { view?: Explor
             <Button
               variant="quiet"
               size="sm"
-              className="underline"
+              className="ml-auto underline sm:ml-0"
               onClick={() => {
                 change({ ...INITIAL, compare: view.compare });
                 setExpanded(false);

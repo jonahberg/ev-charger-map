@@ -1,9 +1,5 @@
-/**
- * The hub map: the lamp board of the United States with a lamp lit in each
- * 26-mile cell that holds a hub. Pure and free of the projection, so the
- * browser can regroup lamps when the filter changes; the server projects each
- * hub once (`lib/geo/usa.ts`) and hands over its cell's center.
- */
+/** Project on the server and group points at the actual screen scale in the browser. */
+import { USA_WIDTH, USA_HEIGHT } from "../geo/size";
 import { LAMP_CELL } from "../geo/lamps";
 
 /** A point on the static US map, in its own units (975 by 610). */
@@ -144,4 +140,34 @@ export function clusterLamps<T>(lamps: readonly MapLamp<T>[], separation: number
     groups.splice(second, 1);
   }
   return groups.sort((a, b) => a.x - b.x || a.y - b.y);
+}
+
+export const NATIONAL = { x: 0.5, y: 0.5, zoom: 1 };
+
+/** All matching points stay in frame, with room to spare for the markers. */
+export function fitHubs(rows: readonly { cell: MapPoint | null }[]) {
+  const points = rows.flatMap((row) => (row.cell ? [row.cell] : []));
+  if (!points.length) return NATIONAL;
+  const xs = points.map((p) => p.x / USA_WIDTH);
+  const ys = points.map((p) => p.y / USA_HEIGHT);
+  const left = Math.min(...xs),
+    right = Math.max(...xs),
+    top = Math.min(...ys),
+    bottom = Math.max(...ys);
+  const span = Math.max(right - left, bottom - top);
+  const zoom = [4, 2].find((z) => span * z <= 0.78);
+  return zoom ? { x: (left + right) / 2, y: (top + bottom) / 2, zoom } : NATIONAL;
+}
+
+/** When zooming in on the ocean or an empty stretch, keep the closest visible hub. */
+export function zoomFocus(view: typeof NATIONAL, lamps: readonly MapPoint[]) {
+  const distance = (p: MapPoint) =>
+    Math.max(Math.abs(p.x / USA_WIDTH - view.x), Math.abs(p.y / USA_HEIGHT - view.y)) * view.zoom;
+  const nearest = lamps.reduce<MapPoint | null>(
+    (best, p) => (!best || distance(p) < distance(best) ? p : best),
+    null,
+  );
+  if (nearest && distance(nearest) > 0.2 && distance(nearest) <= 0.5)
+    return { x: nearest.x / USA_WIDTH, y: nearest.y / USA_HEIGHT };
+  return view;
 }

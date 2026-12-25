@@ -115,6 +115,7 @@ export function HubDirectory({
               <span className={cx("font-medium", hub.accessCode === "any-truck" && "text-hd")}>
                 {hub.access}
               </span>
+              {hub.full && <strong className="text-hd">Operator reports full capacity</strong>}
               {hub.noTrailers && <strong className="text-hd">No trailers</strong>}
               <span className="text-ink-2">{equipment(hub, seen)}</span>
             </div>
@@ -159,6 +160,7 @@ export function Comparison({
       (row) => (
         <>
           {row.access}
+          {row.full && <strong className="block text-hd">Operator reports full capacity</strong>}
           {row.noTrailers && <strong className="block text-hd">No trailers</strong>}
         </>
       ),

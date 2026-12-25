@@ -164,6 +164,27 @@ function groupWords(group: Group, withPower: boolean): string {
 }
 
 /**
+ * A source must explicitly tie every listed MCS dispenser to a single unit of
+ * the stated power. Equal ratings or a site's aggregate capacity aren't enough.
+ */
+export function sharedMcsPower(hub: Pick<Hub, "chargers"> & Partial<Pick<Hub, "sources">>): number | null {
+  const entries = hub.chargers.filter((entry) => entry.connector === "MCS");
+  const { total, partial } = groupCount(entries);
+  const kw = entries[0]?.kw;
+  if (!kw || partial || total < 2 || !entries.every((entry) => entry.kw === kw)) return null;
+  const words = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
+  const powerUnit =
+    /\b(?:a|one)\s+([\d,]+)\s*kW\s+(?:[\w-]+\s+)?power unit connected to (\w+) (?:[\w-]+ ){0,4}MCS dispensers\b/i;
+  return hub.sources?.some(({ quote }) => {
+    const match = quote.match(powerUnit);
+    if (!match || Number(match[1].replaceAll(",", "")) !== kw) return false;
+    return Number(match[2]) === total || match[2].toLowerCase() === words[total];
+  })
+    ? kw
+    : null;
+}
+
+/**
  * A hub's chargers in a few words for the list: "54 CCS, 6 MCS, up to
  * 1.2 MW", "18 chargers at 350 kW", "Not stated". The top power follows the
  * chargers when a source states one, and pull-through lanes when a source
@@ -175,11 +196,29 @@ function groupWords(group: Group, withPower: boolean): string {
  * what is stated and no more: "44 CCS at 360 kW, 2 MCS", "76 chargers,
  * 72 at 400 kW".
  */
-export function chargerSummary(hub: Pick<Hub, "access" | "chargers" | "pullThrough">): string {
+export function chargerSummary(
+  hub: Pick<Hub, "access" | "chargers" | "pullThrough"> & Partial<Pick<Hub, "sources">>,
+): string {
   const offered = offeredChargers(hub);
   const top = topPowerWords(offered);
-  const parts = groupChargers(offered).map((group) => groupWords(group, top !== null && !top.complete));
-  if (top) {
+  const groups = groupChargers(offered);
+  const shared = sharedMcsPower(hub);
+  const { total, partial } = groupCount(offered);
+  // If only some plug types are known, lead with the full count. Otherwise
+  // the unnamed group can look like a total that includes the named plugs.
+  const mixed =
+    !partial &&
+    groups.length > 1 &&
+    groups.some((group) => group.key === "none" && group.entries.every((entry) => entry.kw === null));
+  const parts = groups
+    .filter((group) => !mixed || group.key !== "none")
+    .map((group) =>
+      shared && group.key === "MCS"
+        ? `${formatNumber(groupCount(group.entries).total)} MCS sharing ${formatPower(shared)}`
+        : groupWords(group, top !== null && !top.complete),
+    );
+  if (mixed) parts[0] = `${formatNumber(total)} chargers, including ${parts[0]}`;
+  if (top && (!shared || offered.some((entry) => (entry.kw ?? 0) > shared))) {
     const said = top.complete ? top.words : top.words.replace(/^.* at /, "");
     // "18 chargers at 350 kW" already says it.
     if (!parts.some((part) => part.endsWith(` at ${said}`)))

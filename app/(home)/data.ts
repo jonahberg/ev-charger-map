@@ -6,7 +6,6 @@ import { federalFallback } from "@/lib/hubs/federal-detail";
 import { chargerSummary, compareBySize, filtersOf, teslaOnlyLine } from "@/lib/hubs/filter";
 import { topKw, hasMegawattAnyMake } from "@/lib/hubs/chargers";
 import { ACCESS_LABEL } from "@/lib/hubs/labels";
-import { cellCenter } from "@/lib/hubs/map";
 import { federalAsOf, getCheckedDate, getFederalRecords, getHubs, HUBS_TAG } from "@/lib/hubs/queries";
 import { noTrailers, chargerTotal, hasPullThrough } from "@/lib/hubs/stats";
 import type { Hub } from "@/lib/hubs/types";
@@ -51,6 +50,7 @@ export async function getBoard(): Promise<Board> {
         reported: hub.confidence === "reported",
         access: ACCESS_LABEL[hub.access],
         noTrailers: noTrailers(hub),
+        full: /\bis at full capacity\b/i.test(hub.accessNote ?? ""),
         chargers: chargerSummary(hub),
         teslaOnly: teslaOnlyLine(hub),
         federalChargers: record.chargers,
@@ -59,7 +59,7 @@ export async function getBoard(): Promise<Board> {
         filters: filtersOf(hub),
         point: hub.lat !== null && hub.lng !== null ? { lat: hub.lat, lng: hub.lng } : null,
         cityPoint: hub.coordsFrom === "city",
-        cell: point ? cellCenter({ x: point[0], y: point[1] }) : null,
+        cell: point ? { x: point[0], y: point[1] } : null,
       };
     });
 

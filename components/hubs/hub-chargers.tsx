@@ -3,6 +3,9 @@ import { Term as GlossaryTerm, termsIn, withTerms } from "@/components/shell/ter
 import { LampGrid } from "@/components/ui/lamps";
 import { isTeslaOnly, mergeChargers } from "@/lib/hubs/chargers";
 import { FEDERAL_MARK } from "@/lib/hubs/federal-detail";
+import { sharedMcsPower } from "@/lib/hubs/filter";
+import { chargerTotal } from "@/lib/hubs/stats";
+import { formatNumber, formatPower } from "@/lib/format";
 import { ACCESS_LABEL } from "@/lib/hubs/labels";
 import type { Hub } from "@/lib/hubs/types";
 import { chargerParts, isMegawatt, pullThroughText, type Term } from "./hub-words";
@@ -64,6 +67,12 @@ export function HubChargers({
   // A Megacharger at a hub open to other trucks is for the Tesla Semi only, and says so. Entries with the
   // same plug and power read as one line.
   const merged = mergeChargers(hub.chargers);
+  const shared = sharedMcsPower(hub);
+  const { total, partial } = chargerTotal(hub);
+  const showTotal =
+    !partial &&
+    merged.some((entry) => entry.connector !== null) &&
+    merged.some((entry) => entry.connector === null);
   const firstMegacharger = merged.findIndex((entry) => entry.connector === "Megacharger");
   const narrower = hub.access !== "maker-network";
   const lines = merged.map((entry, index) => {
@@ -84,8 +93,11 @@ export function HubChargers({
         </>
       ) : (
         <>
+          {showTotal && entry.connector === null ? "other " : null}
           {noun}
-          {parts.power}
+          {shared && entry.connector === "MCS"
+            ? ` chargers sharing one ${formatPower(shared)} power unit`
+            : parts.power}
           {only}
         </>
       );
@@ -95,6 +107,7 @@ export function HubChargers({
 
   return (
     <div className="flex flex-col gap-4">
+      {showTotal ? <p className="text-xl font-medium">{formatNumber(total)} chargers total</p> : null}
       {lines.length === 0 ? (
         record ? (
           <div>

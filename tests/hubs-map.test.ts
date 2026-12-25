@@ -1,6 +1,15 @@
 import { describe, expect, it } from "vitest";
 import { LAMP_CELL } from "@/lib/geo/lamps";
-import { boardCells, cellCenter, groupLamps, lampDiameter, clusterLamps } from "@/lib/hubs/map";
+import {
+  boardCells,
+  fitHubs,
+  NATIONAL,
+  zoomFocus,
+  cellCenter,
+  groupLamps,
+  lampDiameter,
+  clusterLamps,
+} from "@/lib/hubs/map";
 
 const at = (column: number, row: number) => ({
   x: Math.round((column * LAMP_CELL + LAMP_CELL / 2) * 10) / 10,
@@ -90,5 +99,25 @@ describe("touch targets", () => {
           if (a !== b) expect(Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y))).toBeGreaterThanOrEqual(min);
       }
     }
+  });
+});
+
+describe("fitting the selected hubs", () => {
+  it("keeps national and empty selections at country scale", () => {
+    expect(fitHubs([{ cell: at(1, 3) }, { cell: at(92, 20) }])).toEqual(NATIONAL);
+    expect(fitHubs([{ cell: null }])).toEqual(NATIONAL);
+  });
+  it("keeps West Coast matches together, even near the edge", () => {
+    const cells = [
+      { x: 38.4, y: 263.3 },
+      { x: 104.3, y: 366.2 },
+    ];
+    const view = fitHubs(cells.map((cell) => ({ cell })));
+    expect(view.zoom).toBe(4);
+    for (const cell of cells) {
+      expect(Math.abs(cell.x / 975 - view.x) * view.zoom).toBeLessThan(0.4);
+      expect(Math.abs(cell.y / 610 - view.y) * view.zoom).toBeLessThan(0.4);
+    }
+    expect(zoomFocus({ x: 0.25, y: 0.5, zoom: 2 }, cells).x).toBeCloseTo(104.3 / 975);
   });
 });

@@ -13,7 +13,7 @@ import {
   teslaOnlyLine,
 } from "@/lib/hubs/filter";
 import type { Hub, HubList } from "@/lib/hubs/types";
-import { hub } from "./hub-fixtures";
+import { hub, source } from "./hub-fixtures";
 
 describe("filters", () => {
   const list = [
@@ -158,7 +158,7 @@ describe("chargerSummary", () => {
         { count: 2, connector: "MCS", kw: null },
       ]),
     ).toBe("44 CCS at 360 kW, 2 MCS");
-    // EV Realty San Bernardino: 72 of 76 chargers state 400 kW.
+    // Only one of the two groups has a stated power.
     expect(
       summary(
         [
@@ -176,6 +176,30 @@ describe("chargerSummary", () => {
     ).toBe("30 CCS, 6 MCS");
     for (const text of ["44 CCS at 360 kW, 2 MCS", "76 chargers, 72 at 400 kW"])
       expect(text).not.toMatch(/up to/);
+  });
+
+  it("counts unnamed plugs in the total and requires evidence of shared power", () => {
+    const item = hub({
+      chargers: [
+        { count: 9, connector: null, kw: null },
+        { count: 3, connector: "MCS", kw: 1500 },
+      ],
+      sources: [source({ quote: "One 1,500 kW power unit connected to three MCS dispensers" })],
+      notes: "Private research notes",
+    });
+    expect(chargerSummary(item)).toBe("12 chargers, including 3 MCS sharing 1.5 MW");
+    for (const quote of [
+      "One 1,500 kW power unit connected to two MCS dispensers",
+      "One 1,200 kW power unit connected to three MCS dispensers",
+      "Three MCS dispensers at 1,500 kW",
+    ]) {
+      expect(chargerSummary({ ...item, sources: [source({ quote })] })).toBe(
+        "12 chargers, including 3 MCS at 1.5 MW",
+      );
+    }
+    expect(
+      chargerSummary({ ...item, chargers: [{ count: null, connector: null, kw: null }, item.chargers[1]] }),
+    ).not.toContain("including");
   });
 
   it("says not stated for an empty list", () => {
