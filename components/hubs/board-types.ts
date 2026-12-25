@@ -25,9 +25,9 @@ export interface BoardRow {
   access: string;
   /** Its operator says trailers are not permitted. */
   noTrailers: boolean;
-  /** "54 CCS, 6 megawatt, up to 1.2 MW", from its sources: the chargers its access applies to. */
+  /** "54 CCS, 6 MCS, up to 1.2 MW", from its sources: the chargers its access applies to. */
   chargers: string;
-  /** "2 megawatt chargers for Tesla Semi only": chargers narrower than its access, or null. */
+  /** "2 Megachargers for Tesla Semi only": chargers narrower than its access, or null. */
   teslaOnly: string | null;
   /**
    * For a hub not open yet whose sources state no chargers, what its reviewed federal record lists:

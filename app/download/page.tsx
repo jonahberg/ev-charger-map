@@ -13,6 +13,7 @@ import {
   type HubQueryParam,
 } from "@/lib/hubs/export";
 import { getCheckedDate, getHubs } from "@/lib/hubs/queries";
+import { NEAR_MILES } from "@/lib/hubs/places";
 import { placeId } from "@/lib/hubs/routes";
 import { hubCounts } from "@/lib/hubs/stats";
 import type { Hub } from "@/lib/hubs/types";
@@ -21,7 +22,7 @@ import { absoluteUrl, SITE } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Download the list",
   description:
-    "Every truck charging hub on the list as CSV, JSON or GeoJSON, with its address, chargers, access and sources, and a small read-only API.",
+    "Download U.S. truck charging hubs as CSV, JSON or GeoJSON, or filter by access, charger power and location with the read-only API.",
   alternates: { canonical: "/download" },
 };
 
@@ -30,9 +31,6 @@ const FILES = [
   { format: "JSON", path: "/api/v1/hubs.json", extension: "json" },
   { format: "GeoJSON", path: "/api/v1/hubs.geojson", extension: "geojson" },
 ] as const;
-
-/** How far `near` reaches, in miles, as the list endpoints apply it. */
-const NEAR_MILES = 50;
 
 /** The value most hubs share, for an example that returns something. */
 function mostCommon(hubs: readonly Hub[], key: (hub: Hub) => string): string | null {
@@ -74,39 +72,47 @@ export default async function DownloadPage() {
     ) : null;
   // Terms /method explains link there the first time they appear.
   const seen = new Set<string>();
+  const lede = withTerms(fileSentence(hubCounts(hubs)), seen);
   // One line per parameter the list takes, in its order; a parameter added to the API without a line here
   // fails the typecheck.
   const takes: Record<HubQueryParam, ReactNode> = {
-    confirmed: "true for operator or host confirmation, false for reported hubs only",
+    confirmed: (
+      <>
+        Use <code className={CODE}>true</code> for operator or host confirmation and{" "}
+        <code className={CODE}>false</code> for reported hubs.
+      </>
+    ),
     status: <Values values={statuses} />,
     access: <Values values={access} />,
     state: <>A two-letter code{such(state)}</>,
     operator: <>The operator&rsquo;s name{such(operator)}</>,
     megawatt: (
       <>
-        <code className={CODE}>true</code>: {withTerms("hubs with an MCS or Megacharger plug", seen)}
+        Use <code className={CODE}>true</code> for{" "}
+        {withTerms("hubs with an MCS plug or a Tesla Megacharger.", seen)}
       </>
     ),
     megawatt_tesla_only: (
       <>
-        <code className={CODE}>false</code>, with <code className={CODE}>megawatt=true</code>: megawatt
-        charging any make may use, not the Tesla Semi only
+        Combine <code className={CODE}>false</code> with <code className={CODE}>megawatt=true</code> to find
+        MCS chargers available to other makes.
       </>
     ),
     pull_through: (
       <>
-        <code className={CODE}>true</code>: {withTerms("hubs with pull-through chargers", seen)}
+        Use <code className={CODE}>true</code> for {withTerms("hubs with pull-through lanes.", seen)}
       </>
     ),
     min_kw: (
       <>
-        A number, such as <code className={CODE}>350</code>: hubs whose <code className={CODE}>top_kw</code>{" "}
-        is at least that; hubs that state no power are left out
+        Minimum charger power in kW, such as <code className={CODE}>350</code>. Excludes hubs with no stated
+        power.
       </>
     ),
     near: (
       <>
-        A census place{such(near)}: hubs within {NEAR_MILES} miles
+        Enter a city or town with its state{such(near)}. Returns hubs within {NEAR_MILES} straight-line miles,
+        nearest first.
       </>
     ),
   };
@@ -115,26 +121,36 @@ export default async function DownloadPage() {
   return (
     <Page>
       <DatasetJsonLd />
-      <PageHeader title="Download the list" lede={withTerms(fileSentence(hubCounts(hubs)), seen)} />
+      <PageHeader title="Download the list" lede={lede} />
 
-      <div className="flex flex-wrap gap-2.5">
+      <div className="grid grid-cols-3 gap-2 sm:flex sm:flex-wrap sm:gap-2.5">
         {FILES.map((file, index) => (
           <a
             key={file.format}
             href={file.path}
             download={`chargefleet-hubs-${checked}.${file.extension}`}
-            className={buttonClass(index === 0 ? "solid" : "outline")}
+            className={`${buttonClass(index === 0 ? "solid" : "outline")} min-w-0 max-sm:px-1!`}
           >
-            Download {file.format}
+            <span className="max-sm:sr-only">Download </span>
+            {file.format}
           </a>
         ))}
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-2">
+      <nav
+        aria-label="Download guide"
+        className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-ink-2 [&_a]:underline [&_a]:decoration-line-strong [&_a:hover]:text-ink"
+      >
+        <a href="#fields">CSV fields</a>
+        <a href="#api">API examples</a>
+        <a href="#filters">Filters</a>
+        <a href="#terms">Credit</a>
+      </nav>
+      <div className="grid items-start gap-4 lg:grid-cols-2">
         <Card className="p-5" id="fields">
-          <CardTitle title="Fields" />
+          <CardTitle title="CSV fields" />
           <div className="mt-3 overflow-x-auto">
-            <table className="w-full border-collapse text-left text-[0.9375rem]">
+            <table className="w-full border-collapse text-left text-[0.9375rem] max-sm:block max-sm:[&_tbody]:block max-sm:[&_thead]:sr-only max-sm:[&_tr]:grid max-sm:[&_tr]:gap-1 max-sm:[&_tr]:py-3 max-sm:[&_td]:py-0 max-sm:[&_th]:py-0">
               <caption className="sr-only">The columns of the CSV and what each holds.</caption>
               <thead>
                 <tr className="note border-b border-line-strong">
@@ -152,50 +168,48 @@ export default async function DownloadPage() {
                     <th scope="row" className="py-2 pr-4 font-normal whitespace-nowrap">
                       <code className={CODE}>{column.name}</code>
                     </th>
-                    <td className="py-2 text-ink-2">{column.meaning}</td>
+                    <td className="py-2 text-ink-2 wrap-anywhere">{column.meaning}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
           <p className="note mt-3">
-            JSON and GeoJSON name fields in camel case (
-            <code className="font-mono text-[0.875em]">topKw</code>,{" "}
-            <code className="font-mono text-[0.875em]">trailersPermitted</code>) and also carry every source
-            with its quote, and federal records a page shows.
+            JSON and GeoJSON include source excerpts and use camel case, such as{" "}
+            <code className={CODE}>topKw</code>.
           </p>
         </Card>
 
         <div className="flex min-w-0 flex-col gap-4">
           <Card className="p-5" id="api">
-            <CardTitle title="API" />
+            <CardTitle title="API examples" />
             <div className="mt-4 flex flex-col gap-4">
               <Endpoint
                 path="/api/v1/hubs.json"
                 example={`curl "${base}/api/v1/hubs.json?status=open&megawatt=true"`}
               >
-                The list, with the filters below.
+                Hub records with source links and excerpts.
               </Endpoint>
               <Endpoint
                 path="/api/v1/hubs.csv"
                 example={`curl -o hubs.csv "${base}/api/v1/hubs.csv?${state ? `state=${state}&` : ""}status=open&min_kw=350"`}
               >
-                The same list as a spreadsheet, with the same filters.
+                One row per hub, ready for a spreadsheet.
               </Endpoint>
               <Endpoint path="/api/v1/hubs.geojson" example={`curl "${base}/api/v1/hubs.geojson"`}>
-                The same list as map features. A hub with no point yet has no geometry.
+                One feature per hub. Geometry is null when the location is unknown.
               </Endpoint>
               <Endpoint path="/api/v1/hubs/{slug}.json" example={`curl ${base}/api/v1/hubs/${example}.json`}>
-                One hub.
+                One hub by its unique ID.
               </Endpoint>
               <Endpoint path="/api/v1/summary.json" example={`curl ${base}/api/v1/summary.json`}>
-                The list in counts.
+                Hub counts by status, access and confirmation.
               </Endpoint>
             </div>
-            <div className="mt-5 border-t border-line pt-4" id="filters">
-              <h3 className="font-medium">Filters for the list</h3>
+            <div className="mt-5 scroll-mt-6 border-t border-line pt-4" id="filters">
+              <h3 className="font-medium">API filters</h3>
               <div className="mt-2 overflow-x-auto">
-                <table className="w-full border-collapse text-left text-[0.9375rem]">
+                <table className="w-full border-collapse text-left text-[0.9375rem] max-sm:block max-sm:[&_tbody]:block max-sm:[&_thead]:sr-only max-sm:[&_tr]:grid max-sm:[&_tr]:gap-1 max-sm:[&_tr]:py-3 max-sm:[&_td]:py-0 max-sm:[&_th]:py-0">
                   <caption className="sr-only">
                     The filters the list endpoints take, and the values each accepts.
                   </caption>
@@ -205,7 +219,7 @@ export default async function DownloadPage() {
                         Filter
                       </th>
                       <th scope="col" className="py-2 font-normal">
-                        Takes
+                        Accepted values
                       </th>
                     </tr>
                   </thead>
@@ -215,22 +229,21 @@ export default async function DownloadPage() {
                         <th scope="row" className="py-2 pr-4 font-normal whitespace-nowrap">
                           <code className={CODE}>{filter.name}</code>
                         </th>
-                        <td className="py-2 text-ink-2">{filter.takes}</td>
+                        <td className="py-2 text-ink-2 wrap-anywhere">{filter.takes}</td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
               </div>
-              <p className="note mt-2">Status and access take several values joined with commas.</p>
+              <p className="note mt-2">Separate multiple status or access values with commas.</p>
             </div>
           </Card>
 
           <Card className="p-5" id="terms">
-            <CardTitle title="Terms" />
+            <CardTitle title="How to credit the data" />
             <p className="mt-2 text-ink-2">
-              The hub facts come from the public sources linked on each hub&rsquo;s page, and are free to use
-              with credit to {SITE.name}. Federal station records are public data from the{" "}
-              {SITE.source.agency}&rsquo;s{" "}
+              You can use the hub data for free with credit to {SITE.name}. Federal station records come from
+              the {SITE.source.agency}&rsquo;s{" "}
               <a
                 href={SITE.source.url}
                 className="underline decoration-line-strong underline-offset-[0.2em] hover:decoration-ink"

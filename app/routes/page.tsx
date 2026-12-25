@@ -10,7 +10,8 @@ import { getRoutesPage, type RouteRow } from "./_lib/queries";
 
 export const metadata: Metadata = {
   title: "Interstate truck charging routes",
-  description: "Truck charging hubs along each interstate in order, and the longest stretch without one.",
+  description:
+    "Compare truck charging hubs by interstate. Choose a route to see which hubs you can use and how far apart they are.",
   alternates: { canonical: "/routes" },
 };
 
@@ -54,7 +55,7 @@ export default async function RoutesPage() {
             Other open hubs
           </span>
           <span className="sm:ml-auto">
-            Open counts include <Term id="reported">reported</Term> hubs.
+            Totals include hubs <Term id="reported">reported</Term> open.
           </span>
         </div>
         <table className="w-full border-collapse text-left @max-2xl:block print:break-inside-auto! print:[print-color-adjust:exact]">
@@ -64,7 +65,7 @@ export default async function RoutesPage() {
                 Route
               </th>
               <th scope="col" className={HEAD}>
-                Ends
+                Start and end
               </th>
               <th scope="col" className={`${HEAD} text-right`}>
                 Miles
@@ -123,7 +124,7 @@ export default async function RoutesPage() {
                 </td>
                 <td className="text-right @2xl:py-3 @2xl:pr-5">
                   {wholeRoute(row.longestAnyTruck, row.miles) ? (
-                    <span className="text-ink-2">Whole route</span>
+                    <span className="text-ink-2">Entire route</span>
                   ) : (
                     <span className="num">
                       {row.approximate ? "About " : ""}

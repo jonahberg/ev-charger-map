@@ -129,7 +129,7 @@ async function HubContent({ params }: Props) {
     hub.coordsFrom === "city"
       ? `Distances use the center of ${hub.city}.`
       : hub.lat === null || hub.lng === null
-        ? "No map point is available."
+        ? "Exact location unavailable."
         : "",
   ]
     .filter(Boolean)
@@ -152,7 +152,7 @@ async function HubContent({ params }: Props) {
               </a>
             ) : null}
             <span>
-              Hub checked <time dateTime={hub.checked}>{formatDate(hub.checked, "long")}</time>
+              Reviewed <time dateTime={hub.checked}>{formatDate(hub.checked, "long")}</time>
             </span>
           </div>
         }
@@ -170,7 +170,7 @@ async function HubContent({ params }: Props) {
         actions={
           <>
             <a href={operatorPage?.url ?? "#sources"} className={cx(buttonClass("solid"), "print:hidden")}>
-              {operatorPage ? "Operator’s page" : `View ${sourcesLabel.toLowerCase()}`}
+              {operatorPage ? "Visit operator" : `View ${sourcesLabel.toLowerCase()}`}
             </a>
             <CopyButton
               text={absoluteUrl(`/hubs/${hub.slug}`)}
@@ -185,7 +185,7 @@ async function HubContent({ params }: Props) {
 
       <div className="grid gap-4 md:grid-cols-2 print:break-inside-avoid">
         <Card className="p-5">
-          <CardTitle title="Who can use it" />
+          <CardTitle title="Access" />
           <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1">
             <p className={cx("text-xl font-medium", hub.access === "any-truck" && "text-hd")}>
               {ACCESS_LABEL[hub.access]}
@@ -327,7 +327,7 @@ async function HubContent({ params }: Props) {
                     Hub
                   </th>
                   <th scope="col" className={HEAD}>
-                    Who can use it
+                    Access
                   </th>
                   <th scope="col" className={cx(HEAD, "pr-5 text-right")}>
                     Straight-line distance
@@ -355,7 +355,7 @@ async function HubContent({ params }: Props) {
                         )}
                       </span>
                     </th>
-                    <td data-label="Who can use it" className={cx(CELL, "text-ink-2")}>
+                    <td data-label="Access" className={cx(CELL, "text-ink-2")}>
                       {ACCESS_LABEL[other.access]}
                       {noTrailers(other) ? <NoTrailersFlag /> : null}
                     </td>
@@ -372,7 +372,7 @@ async function HubContent({ params }: Props) {
           </>
         ) : (
           <p className="px-5 pt-3 pb-5 text-ink-2">
-            {hub.lat === null ? "With no map point, it has no distances." : "No other hub has a map point."}
+            {hub.lat === null ? "Location needed to calculate distances." : "No nearby hubs found."}
           </p>
         )}
       </Card>
@@ -393,7 +393,7 @@ function SourceDates({ published, read }: { published: string | null; read: stri
         </span>
       ) : null}
       <span>
-        Read <time dateTime={read}>{formatDate(read, "long")}</time>
+        Checked <time dateTime={read}>{formatDate(read, "long")}</time>
       </span>
     </span>
   );

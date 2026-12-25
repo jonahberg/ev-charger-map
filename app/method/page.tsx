@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Page, PageHeader, Prose, Section } from "@/components/page";
 import { formatNumber } from "@/lib/format";
-import { whyNotFederal } from "@/lib/hubs/federal-summary";
+import { CITY_ROUTE_MILES, ON_ROUTE_MILES } from "@/lib/hubs/routes";
 import { ACCESS_LABEL, STATUS_LABEL } from "@/lib/hubs/labels";
 import { getFederalFigures, getHubs } from "@/lib/hubs/queries";
 import { countHubs, isOpen, NO_TRAILERS_LABEL } from "@/lib/hubs/stats";
@@ -12,22 +12,22 @@ import { SITE } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Method",
   description:
-    "What counts as a truck charging hub, what its words mean, how a hub gets on the list and is checked, and why the list is not built from federal station records.",
+    "How ChargeFleet verifies U.S. truck charging hubs, checks access rules and measures gaps between stops on interstate highways.",
   alternates: { canonical: "/method" },
 };
 
 const STATUS_MEANING: Record<HubStatus, string> = {
-  open: "A source says trucks charge there now.",
-  building: "A source says construction has started.",
-  announced: "A named place, not yet being built.",
+  open: "A source says trucks can charge here. Access rules still apply.",
+  building: "Construction has started.",
+  announced: "The project has a named location. Construction has yet to be confirmed.",
 };
 
 const ACCESS_MEANING: Record<HubAccess, string> = {
   "any-truck": "No account or booking needed.",
-  reservation: "A truck books a time first.",
-  account: "The fleet sets up an account first.",
-  "maker-network": "Trucks from one maker only.",
-  unknown: "No source says.",
+  reservation: "The driver or fleet must book a time slot.",
+  account: "The fleet needs an account with the operator.",
+  "maker-network": "Only Tesla Semis can use the hub.",
+  unknown: "The sources don’t specify who can charge here.",
 };
 
 /** A short table of words and what each means. A row with an id is a line other pages link to. */
@@ -48,7 +48,7 @@ function Terms({
             id={item.id}
             className="scroll-mt-6 border-b border-line align-top target:bg-panel"
           >
-            <th scope="row" className="w-[9.5rem] py-3 pr-5 font-medium sm:w-[11rem]">
+            <th scope="row" className="w-[39%] py-3 pr-3 font-medium sm:w-[11rem] sm:pr-5">
               {item.term}
             </th>
             <td className="py-3 text-ink-2">{item.meaning}</td>
@@ -73,54 +73,78 @@ export default async function MethodPage() {
   const open = countHubs(hubs, isOpen);
   const atCity = hubs.filter((hub) => hub.coordsFrom === "city").length;
   const noPoint = hubs.filter((hub) => hub.lat === null || hub.lng === null).length;
-  const reasons = whyNotFederal(figures);
 
   return (
     <Page>
-      <PageHeader title="How the list is made" />
+      <PageHeader
+        title="How ChargeFleet checks hubs"
+        lede="ChargeFleet tracks U.S. charging hubs built to serve medium- or heavy-duty trucks from more than one fleet."
+      />
 
       <article className="flex max-w-[46rem] flex-col gap-8">
-        <Block id="terms" title="Terms">
+        <Block id="differs" title="Which sites qualify">
+          <Prose>
+            <p id="hub" className="scroll-mt-6">
+              Each address counts once. ChargeFleet excludes single-fleet depots, car-only stations and
+              projects without a named location.
+            </p>
+          </Prose>
+        </Block>
+
+        <Block id="checked" title="How to read a listing">
+          <Prose>
+            <p>
+              Each hub page shows its sources, excerpts and review dates. The map shows the latest review
+              across all hubs.
+            </p>
+            <p id="reported" className="scroll-mt-6">
+              <strong>Confirmed</strong> means the operator or host verifies the status.{" "}
+              <strong>Reported</strong> means other sources, such as utilities or news outlets, are the only
+              current evidence.
+            </p>
+            <p>
+              Of {formatNumber(open.total)} open hubs, {formatNumber(open.confirmed)}{" "}
+              {open.confirmed === 1 ? "is" : "are"} confirmed and {formatNumber(open.reported)}{" "}
+              {open.reported === 1 ? "is" : "are"} reported.
+            </p>
+          </Prose>
+        </Block>
+
+        <Block id="terms" title="Chargers and lanes">
           <Terms
-            caption="Words the site uses that a general reader may not know"
+            caption="Charging terms"
             items={[
               {
-                id: "hub",
-                term: "Hub",
+                id: "charger",
+                term: "Charger",
                 meaning:
-                  "A place built for medium- or heavy-duty trucks where trucks from more than one fleet can charge.",
-              },
-              {
-                id: "reported",
-                term: "Reported",
-                meaning: `Open on the word of others (the press, a utility or a public record); no current page from its operator or host confirms it. ${formatNumber(open.reported)} open ${open.reported === 1 ? "hub is" : "hubs are"} reported.`,
+                  "One plug a truck can use. A cabinet with several plugs can count as several chargers.",
               },
               {
                 id: "ccs",
                 term: "CCS",
-                meaning:
-                  "The Combined Charging System, the fast-charging plug most electric trucks use today.",
+                meaning: "Combined Charging System, a common fast-charging plug for electric trucks.",
               },
               {
                 id: "mcs",
                 term: "MCS",
-                meaning: "The Megawatt Charging System, a larger plug for heavy trucks.",
+                meaning: "Megawatt Charging System, a high-power plug designed for heavy trucks.",
               },
               {
                 id: "megacharger",
                 term: "Megacharger",
-                meaning: "Tesla's own megawatt plug and network, for the Tesla Semi only.",
+                meaning: "Tesla’s high-power charger for the Tesla Semi.",
               },
               {
                 id: "megawatt",
                 term: "Megawatt",
                 meaning:
-                  "A thousand kilowatts; on this list, an MCS or Megacharger plug. “Megawatt, any make” leaves out the plugs only a Tesla Semi can use.",
+                  "One megawatt equals a thousand kilowatts. ChargeFleet classifies chargers by plug type (MCS or Megacharger), even when the rated power is lower.",
               },
               {
                 id: "pull-through",
                 term: "Pull-through",
-                meaning: "A charging spot a truck drives straight through with its trailer on.",
+                meaning: "A driver can pull in and leave with the trailer attached, without backing up.",
               },
             ]}
           />
@@ -128,7 +152,7 @@ export default async function MethodPage() {
 
         <Block id="words" title="Status and access">
           <Terms
-            caption="The words for a hub's status and for who may charge there"
+            caption="Hub status and access requirements"
             items={[
               ...(Object.keys(STATUS_MEANING) as HubStatus[]).map((status) => ({
                 term: STATUS_LABEL[status],
@@ -141,54 +165,59 @@ export default async function MethodPage() {
               {
                 id: "no-trailers",
                 term: NO_TRAILERS_LABEL,
-                meaning:
-                  "The operator says trailers are not permitted: a tractor charges without its trailer.",
+                meaning: "The operator does not allow trailers at this hub.",
               },
             ]}
           />
         </Block>
 
-        <Block id="differs" title="How this list differs">
+        <Block id="points" title="Map locations">
           <Prose>
             <p>
-              It lists only places where trucks from more than one fleet can charge, each read from its
-              operator or, for a reported hub, from others. Single-fleet depots, hydrogen stations and sites
-              with no source this project could open are left out, so its count is smaller than broader maps
-              of truck charging.
+              Locations come from the operator, a street address matched by the U.S. Census Bureau or a
+              reviewed federal station record. When those are unavailable, the map uses the city center.
             </p>
-          </Prose>
-        </Block>
-
-        <Block id="federal-records" title="Why not federal records">
-          <Prose>
-            <p>{reasons.join(" ")}</p>
             <p>
-              Where an operator gives no chargers or expected date for a hub not yet open, the site shows the
-              figure from the hub&rsquo;s reviewed federal record, marked &ldquo;Federal record&rdquo;.
-            </p>
-          </Prose>
-        </Block>
-
-        <Block id="checked" title="Listing and checking">
-          <Prose>
-            <p>
-              Each hub lists its sources, supporting text and review dates. The latest review date on the map
-              refers to the most recent hub checked. A hub listed as open may still require a reservation.
-              Check with the operator before dispatching a truck.
-            </p>
-          </Prose>
-        </Block>
-
-        <Block id="points" title="Map points">
-          <Prose>
-            <p>
-              A hub&rsquo;s point comes from its operator&rsquo;s page, the U.S. Census Bureau geocoder run on
-              its street address, a reviewed federal record, or its city&rsquo;s center.{" "}
-              {formatNumber(atCity)} {atCity === 1 ? "hub sits" : "hubs sit"} at a city center for now
-              {noPoint > 0
-                ? `, and ${formatNumber(noPoint)} ${noPoint === 1 ? "has" : "have"} no point yet`
+              {formatNumber(atCity)} {atCity === 1 ? "hub uses" : "hubs use"} a city center. Distances to
+              these hubs are approximate.
+              {noPoint
+                ? ` ${formatNumber(noPoint)} ${noPoint === 1 ? "hub has" : "hubs have"} no map location.`
                 : ""}
-              .
+            </p>
+          </Prose>
+        </Block>
+
+        <Block id="routes" title="How route gaps work">
+          <Prose>
+            <p>
+              ChargeFleet includes hubs within {ON_ROUTE_MILES} straight-line miles of the interstate. For
+              approximate locations, the city center must be within {CITY_ROUTE_MILES} miles.
+            </p>
+            <p>
+              The route check measures highway miles between stops that meet your access requirements,
+              including the stretches at both ends. It excludes detours to chargers. A hub with unknown access
+              never shortens a gap.
+            </p>
+            <p>
+              Including planned hubs shows what would change if they opened. The range you enter should
+              account for your load, terrain and weather. Check access and charger availability with the
+              operator before dispatch.
+            </p>
+          </Prose>
+        </Block>
+
+        <Block id="federal-records" title="How federal records help">
+          <Prose>
+            <p>
+              The federal station locator identifies vehicle sizes a site can accommodate. That alone doesn’t
+              establish whether fleets can charge there. Of {formatNumber(figures.marked)} open public
+              stations flagged for medium- or heavy-duty vehicles, {formatNumber(figures.withSign)} have a
+              truck-related name, a truck charging operator, a truck stop location or a megawatt charger.
+            </p>
+            <p>
+              For hubs still in development, a reviewed federal record can fill in a missing charger count or
+              opening date. ChargeFleet labels those details “Federal record” and drops the date once it
+              passes.
             </p>
           </Prose>
         </Block>
@@ -196,7 +225,7 @@ export default async function MethodPage() {
         <Block id="corrections" title="Corrections">
           <Prose>
             <p>
-              To correct or add a hub, <a href={SITE.issues}>open an issue</a> on GitHub with a link to the
+              To add a hub or correct a listing, <a href={SITE.issues}>open a GitHub issue</a> and link to the
               source.
             </p>
           </Prose>

@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const to = data.places[data.places.length - 1];
   return {
     title: `Truck charging on ${data.name}`,
-    description: `Truck charging hubs along ${data.name} from ${from.name}, ${from.state} to ${to.name}, ${to.state}, in order, and the longest stretch without one.`,
+    description: `Find truck charging hubs on ${data.name} between ${from.name}, ${from.state} and ${to.name}, ${to.state}. Compare charging gaps with your truck’s range.`,
     alternates: { canonical: `/routes/${data.id}` },
   };
 }

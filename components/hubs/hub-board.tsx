@@ -41,6 +41,7 @@ import {
 } from "@/lib/hubs/view";
 import { loadSearchIndex } from "@/lib/search-index";
 import type { BoardRow } from "./board-types";
+import { Summary } from "./summary";
 import { HubMap } from "./hub-map";
 import { HubDirectory, Comparison } from "./directory";
 
@@ -157,10 +158,11 @@ export function HubBoard({ rows, base, view = INITIAL }: Props & { view?: Explor
   }
   const selected = view.compare.flatMap((slug) => rows.filter((row) => row.slug === slug));
   const [highlight, setHighlight] = useState<string | null>(null);
-  const [showMore, setShowMore] = useState(false);
+  const [expanded, setExpanded] = useState<boolean | null>(null);
   const extras = [view.access, view.through, view.megawatt, view.confirmed, view.power].filter(
     Boolean,
   ).length;
+  const showMore = expanded ?? extras > 0;
   const filtered = !!(extras || view.state || view.operator || view.near || view.show);
   const name = place ? place.name + ", " + place.state : null;
   const states = stateOptions(subset, scope, view.show);
@@ -186,7 +188,17 @@ export function HubBoard({ rows, base, view = INITIAL }: Props & { view?: Explor
   const stateCount = new Set(displayed.map((row) => row.state)).size;
   const split = PHASES.find((option) => option[0] === show)?.[1];
   const share = new URL(explorerHref(view), base).href;
-  const csv = "/api/v1/hubs.csv?" + exportParams({ ...view, operator }, show);
+  const query = exportParams({ ...view, operator }, show).toString();
+  const csv = "/api/v1/hubs.csv?" + query;
+  const summary = (
+    <Summary
+      rows={displayed}
+      view={{ ...view, operator }}
+      place={name}
+      share={new URL(explorerHref({ ...view, compare: [] }), base).href}
+      query={query}
+    />
+  );
   function change(patch: Partial<Explorer>) {
     const href = explorerHref({ ...view, ...patch });
     if (href !== window.location.pathname + window.location.search) window.history.pushState(null, "", href);
@@ -234,7 +246,8 @@ export function HubBoard({ rows, base, view = INITIAL }: Props & { view?: Explor
             </Toggle>
           ))}
         </ToggleGroup>
-        <div className="ml-auto hidden items-center gap-2 lg:flex">
+        <div className="ml-auto hidden flex-wrap items-center gap-2 lg:flex">
+          {summary}
           <CopyButton
             label="Copy filtered view link"
             key={share}
@@ -263,14 +276,14 @@ export function HubBoard({ rows, base, view = INITIAL }: Props & { view?: Explor
           <div className="grid min-w-0 flex-1 grid-cols-2 gap-2 sm:flex-none sm:grid-cols-[10rem_12rem]">
             <Picker
               label="State"
-              all="All states"
+              all="States"
               value={view.state}
               options={states}
               onChange={(state) => change({ state })}
             />
             <Picker
               label="Operator"
-              all="All operators"
+              all="Operators"
               value={operator}
               options={operators}
               onChange={(operator) => change({ operator })}
@@ -280,7 +293,7 @@ export function HubBoard({ rows, base, view = INITIAL }: Props & { view?: Explor
             className="px-2! sm:px-4! xl:hidden"
             aria-expanded={showMore}
             aria-controls="fleet-filters"
-            onClick={() => setShowMore(!showMore)}
+            onClick={() => setExpanded(!showMore)}
           >
             <svg
               viewBox="0 0 20 20"
@@ -294,13 +307,14 @@ export function HubBoard({ rows, base, view = INITIAL }: Props & { view?: Explor
               <circle cx="8" cy="6" r="2" />
               <circle cx="12" cy="14" r="2" />
             </svg>
-            Filters{extras ? " (" + extras + ")" : ""}
+            <span className={cx(extras > 0 && "max-[430px]:sr-only")}>Filters</span>
+            {extras ? <span className="text-hd">{extras}</span> : null}
           </Button>
           <div
             id="fleet-filters"
             className={cx(
               "w-full flex-wrap items-center gap-2 xl:flex xl:w-auto",
-              showMore || extras ? "flex" : "hidden",
+              showMore ? "flex" : "hidden",
             )}
           >
             <div className="grid w-full grid-cols-2 gap-2 sm:w-auto sm:grid-cols-[11rem_9rem]">
@@ -346,12 +360,28 @@ export function HubBoard({ rows, base, view = INITIAL }: Props & { view?: Explor
               </Button>
             </div>
           </div>
+          {extras > 0 && !showMore && (
+            <span className="text-xs text-ink-2 xl:hidden">
+              {[
+                view.access && ACCESS_LABEL[view.access],
+                view.power && formatPower(view.power) + "+",
+                view.through && "Pull-through",
+                view.megawatt && "MCS",
+                view.confirmed && "Confirmed only",
+              ]
+                .filter(Boolean)
+                .join(", ")}
+            </span>
+          )}
           {filtered && (
             <Button
               variant="quiet"
               size="sm"
               className="underline"
-              onClick={() => change({ ...INITIAL, compare: view.compare })}
+              onClick={() => {
+                change({ ...INITIAL, compare: view.compare });
+                setExpanded(false);
+              }}
             >
               Reset
             </Button>
@@ -373,9 +403,8 @@ export function HubBoard({ rows, base, view = INITIAL }: Props & { view?: Explor
       )}
       <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1.22fr)_minmax(0,1fr)]">
         <div className="min-w-0 lg:sticky lg:top-4 print:static">
-          <HubMap key={mapKey} rows={displayed} highlight={highlight} />
           <div
-            className="mt-3 flex flex-wrap items-center justify-between gap-2 px-1 text-sm text-ink-2"
+            className="mb-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-1 text-sm text-ink-2"
             aria-live="polite"
             aria-atomic
           >
@@ -385,11 +414,33 @@ export function HubBoard({ rows, base, view = INITIAL }: Props & { view?: Explor
                   {plural(displayed.length, "hub")} in {plural(stateCount, "state")}
                 </span>
                 <span>
-                  {confirmed} confirmed by operators or hosts, <Term id="reported">{reported} reported</Term>
+                  {confirmed} confirmed by operators or hosts
+                  {reported > 0 && (
+                    <>
+                      , <Term id="reported">{reported} reported</Term>
+                    </>
+                  )}
                 </span>
               </>
             ) : (
               <span>{empty}</span>
+            )}
+          </div>
+          <HubMap key={mapKey} rows={displayed} highlight={highlight} />
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-1 lg:hidden print:hidden">
+            {summary}
+            <CopyButton
+              key={share}
+              text={share}
+              label="Copy filtered view link"
+              caption="Copy link"
+              manualFallback
+              className="h-9!"
+            />
+            {!!shown.length && (
+              <a href={csv} download className={buttonClass("outline", "sm") + " h-9!"}>
+                CSV
+              </a>
             )}
           </div>
         </div>
@@ -425,7 +476,14 @@ export function HubBoard({ rows, base, view = INITIAL }: Props & { view?: Explor
             <div className="space-y-3 p-5">
               <p>{empty}</p>
               {near.status !== "loading" && (
-                <Button onClick={() => change({ ...INITIAL, compare: view.compare })}>Clear filters</Button>
+                <Button
+                  onClick={() => {
+                    change({ ...INITIAL, compare: view.compare });
+                    setExpanded(false);
+                  }}
+                >
+                  Clear filters
+                </Button>
               )}
             </div>
           )}
@@ -445,14 +503,6 @@ export function HubBoard({ rows, base, view = INITIAL }: Props & { view?: Explor
           </Button>
         </div>
       )}
-      <div className="mt-4 flex flex-wrap gap-3 lg:hidden print:hidden">
-        <CopyButton text={share} label="Copy filtered view link" caption="Copy link" manualFallback />
-        {!!shown.length && (
-          <a href={csv} download className={buttonClass("outline", "sm")}>
-            Download CSV
-          </a>
-        )}
-      </div>
     </>
   );
 }

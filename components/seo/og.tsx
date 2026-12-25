@@ -13,14 +13,14 @@ import { SITE } from "@/lib/site";
 export const OG_SIZE = { width: 1200, height: 630 };
 
 export const OG_COLORS = {
-  paper: "#0a0a0a",
-  panel: "#050505",
-  ink: "#f4f1ea",
-  ink2: "#b9b6ae",
-  ink3: "#8e8b84",
-  line: "#222222",
-  lineStrong: "#353535",
-  hd: "#ffb000",
+  paper: "#0c1015",
+  panel: "#12181f",
+  ink: "#f3f6fa",
+  ink2: "#b9c4d0",
+  ink3: "#92a0b1",
+  line: "#28313b",
+  lineStrong: "#354150",
+  hd: "#ffb438",
   md: "#5aa2ff",
   dust: "#8f8f8f",
   grid: "rgba(255, 255, 255, 0.035)",
@@ -88,18 +88,9 @@ export function OgFrame({ topRight, children }: { topRight: string; children: Re
       >
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 14, fontSize: 28, fontWeight: 500 }}>
-            <div
-              style={{
-                width: 30,
-                height: 30,
-                border: `1.5px solid ${OG_COLORS.ink}`,
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-              }}
-            >
-              <div style={{ width: 12, height: 12, background: OG_COLORS.hd }} />
-            </div>
+            <svg width="36" height="36" viewBox="0 0 32 32">
+              <path fill={OG_COLORS.hd} d="M9 3h20l-3 6H13l-7 14H0zM12 13h9l-2 4h12l-3 6H16l-3 6H5z" />
+            </svg>
             {SITE.name}
           </div>
           <OgNote>{topRight}</OgNote>

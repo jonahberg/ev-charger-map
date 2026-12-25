@@ -120,7 +120,7 @@ export function HubDirectory({
             </div>
             {hub.status !== "open" && (
               <p className="note mt-1.5 pl-[22px]">
-                {date ? `Expected opening: ${date}` : "Opening date not stated"}
+                {date ? `Expected opening: ${date}` : "No opening date yet"}
               </p>
             )}
           </li>
@@ -195,11 +195,17 @@ export function Comparison({
           Clear
         </Button>
       </div>
+      {rows.length === 3 && <p className="note px-4 pb-3 sm:hidden">Swipe to see all three hubs.</p>}
       <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Comparison details">
-        <table className="w-full table-fixed text-left text-sm [&_th]:font-medium [&_th]:align-top [&_td]:align-top">
+        <table
+          className={cx(
+            "w-full table-fixed text-left text-sm [&_th]:font-medium [&_th]:align-top [&_td]:align-top",
+            rows.length === 3 ? "min-w-[33rem]" : "min-w-[21rem]",
+          )}
+        >
           <thead>
             <tr className="border-t border-line">
-              <th className="w-24 bg-panel px-3 py-3 text-ink-2 sm:w-36" scope="col">
+              <th className="sticky left-0 w-21 bg-panel px-2 py-3 text-ink-2 sm:w-36" scope="col">
                 Hub
               </th>
               {rows.map((row) => (
@@ -210,7 +216,7 @@ export function Comparison({
                   <Button
                     variant="quiet"
                     size="sm"
-                    className="block px-0! text-xs print:hidden"
+                    className="block! px-0! text-xs print:hidden"
                     aria-label={"Remove " + row.name}
                     onClick={() => remove(row.slug)}
                   >
@@ -223,7 +229,7 @@ export function Comparison({
           <tbody>
             {fields.map(([label, cell]) => (
               <tr key={label} className="border-t border-line">
-                <th scope="row" className="px-3 py-2.5 text-ink-2">
+                <th scope="row" className="sticky left-0 bg-panel px-2 py-2.5 text-ink-2">
                   {label}
                 </th>
                 {rows.map((row) => (

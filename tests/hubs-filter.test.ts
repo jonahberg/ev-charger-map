@@ -115,7 +115,7 @@ describe("chargerSummary", () => {
         { count: 6, connector: "MCS", kw: 1200 },
         { count: 54, connector: "CCS", kw: 360 },
       ]),
-    ).toBe("54 CCS, 6 megawatt, up to 1.2 MW");
+    ).toBe("54 CCS, 6 MCS, up to 1.2 MW");
   });
 
   it("adds up entries of one plug at different powers", () => {
@@ -139,10 +139,10 @@ describe("chargerSummary", () => {
 
   it("says when a count is missing", () => {
     expect(summary([{ count: null, connector: "Megacharger", kw: 750 }], null, "maker-network")).toBe(
-      "Megawatt, count not stated, up to 750 kW",
+      "Megachargers, count not stated, up to 750 kW",
     );
     expect(summary([{ count: null, connector: null, kw: null }])).toBe("Chargers, count not stated");
-    expect(summary([{ count: 2, connector: "MCS", kw: null }])).toBe("2 megawatt");
+    expect(summary([{ count: 2, connector: "MCS", kw: null }])).toBe("2 MCS");
     expect(
       summary([
         { count: 10, connector: "CCS", kw: 240 },
@@ -157,7 +157,7 @@ describe("chargerSummary", () => {
         { count: 44, connector: "CCS", kw: 360 },
         { count: 2, connector: "MCS", kw: null },
       ]),
-    ).toBe("44 CCS at 360 kW, 2 megawatt");
+    ).toBe("44 CCS at 360 kW, 2 MCS");
     // EV Realty San Bernardino: 72 of 76 chargers state 400 kW.
     expect(
       summary(
@@ -173,8 +173,8 @@ describe("chargerSummary", () => {
         { count: 30, connector: "CCS", kw: null },
         { count: 6, connector: "MCS", kw: null },
       ]),
-    ).toBe("30 CCS, 6 megawatt");
-    for (const text of ["44 CCS at 360 kW, 2 megawatt", "76 chargers, 72 at 400 kW"])
+    ).toBe("30 CCS, 6 MCS");
+    for (const text of ["44 CCS at 360 kW, 2 MCS", "76 chargers, 72 at 400 kW"])
       expect(text).not.toMatch(/up to/);
   });
 
@@ -192,13 +192,13 @@ describe("chargerSummary", () => {
       ],
     };
     expect(chargerSummary(ontario)).toBe("4 CCS, up to 400 kW, 6 pull-through");
-    expect(teslaOnlyLine(ontario)).toBe("2 megawatt chargers for Tesla Semi only");
+    expect(teslaOnlyLine(ontario)).toBe("2 Megachargers for Tesla Semi only");
     expect(teslaOnlyLine({ ...ontario, chargers: [{ count: 1, connector: "Megacharger", kw: 750 }] })).toBe(
-      "1 megawatt charger for Tesla Semi only",
+      "1 Megacharger for Tesla Semi only",
     );
     expect(
       teslaOnlyLine({ ...ontario, chargers: [{ count: null, connector: "Megacharger", kw: 750 }] }),
-    ).toBe("Megawatt chargers for Tesla Semi only, count not stated");
+    ).toBe("Megachargers for Tesla Semi only, count not stated");
     // Only Tesla-only chargers: the summary leaves the words to teslaOnlyLine.
     expect(chargerSummary({ ...ontario, pullThrough: null, chargers: ontario.chargers.slice(1) })).toBe("");
   });
@@ -209,7 +209,7 @@ describe("chargerSummary", () => {
       pullThrough: null,
       chargers: [{ count: 6, connector: "Megacharger" as const, kw: 1200 }],
     };
-    expect(chargerSummary(tesla)).toBe("6 megawatt, up to 1.2 MW");
+    expect(chargerSummary(tesla)).toBe("6 Megachargers, up to 1.2 MW");
     expect(teslaOnlyLine(tesla)).toBeNull();
     expect(
       teslaOnlyLine({ ...tesla, access: "any-truck", chargers: [{ count: 4, connector: "MCS", kw: 1200 }] }),

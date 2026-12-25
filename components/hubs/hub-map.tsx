@@ -81,7 +81,7 @@ export function HubMap({ rows, highlight }: { rows: BoardRow[]; highlight: strin
         <div className="flex items-center gap-1 print:hidden">
           {canPan && (
             <Button size="sm" variant="quiet" onClick={() => setView(START)}>
-              Reset map
+              Reset
             </Button>
           )}
           <Button
@@ -111,7 +111,7 @@ export function HubMap({ rows, highlight }: { rows: BoardRow[]; highlight: strin
           aria-label="U.S. charging hubs"
           tabIndex={canPan ? 0 : undefined}
           className={cx(
-            "relative mx-auto w-full select-none",
+            "relative mx-auto w-full select-none lg:max-w-[max(29rem,calc(135dvh-20rem))]",
             canPan && "touch-none cursor-grab active:cursor-grabbing",
           )}
           style={{ aspectRatio: `${USA_WIDTH}/${USA_HEIGHT}` }}
@@ -235,7 +235,7 @@ export function HubMap({ rows, highlight }: { rows: BoardRow[]; highlight: strin
                 Planned
               </span>
             )}
-            {canPan ? "Drag to pan" : "Numbers show grouped hubs."}
+            {canPan ? "Drag to pan" : "Choose a dot to see hubs."}
           </>
         )}
       </div>
@@ -250,7 +250,7 @@ function LampHubs({ lamp, zoom }: { lamp: HubLamp; zoom?: () => void }) {
         <PopoverTitle>{plural(lamp.items.length, "hub")}</PopoverTitle>
         {zoom && (
           <Button size="sm" onClick={zoom}>
-            Zoom here
+            Zoom in here
           </Button>
         )}
       </div>

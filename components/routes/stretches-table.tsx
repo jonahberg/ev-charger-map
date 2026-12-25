@@ -59,7 +59,7 @@ export function StretchesTable({
       className="@container min-w-0 rounded-lg border border-line-strong bg-panel"
     >
       <h2 id="stretches" className="px-5 pt-5 pb-2 text-lg font-semibold">
-        Stretches between hubs, in order
+        Charging gaps
       </h2>
       <div className="overflow-x-auto print:overflow-visible">
         <table className="w-full border-collapse text-left @max-xl:block print:break-inside-auto!">
@@ -80,7 +80,7 @@ export function StretchesTable({
             {legs.map((leg, index) => {
               const beyond = beyondRange(leg.miles, range);
               const isLongest = leg === longest;
-              const mark = beyond ? rangeDifference(leg.miles, range) : isLongest ? "Longest stretch" : null;
+              const mark = beyond ? rangeDifference(leg.miles, range) : isLongest ? "Longest gap" : null;
               return (
                 <tr
                   key={`${leg.from}-${leg.to}`}

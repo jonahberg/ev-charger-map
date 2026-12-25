@@ -15,9 +15,10 @@
  * a city's center can sit miles from the interstate that runs through it.
  */
 import { formatNumber } from "@/lib/format";
+import { SITE } from "@/lib/site";
 import { gapsAlong, longestGap } from "@/lib/corridors/analysis";
 import { locateOnRoute, ON_ROUTE_MILES, type RouteShape } from "@/lib/corridors/place";
-import { isMegawattConnector, offeredChargers } from "./chargers";
+import { offeredChargers } from "./chargers";
 import type { Hub, HubAccess, HubChargers } from "./types";
 
 export { ON_ROUTE_MILES };
@@ -104,7 +105,7 @@ export function usableBy(hub: Pick<Hub, "status" | "access">, driver: Driver, pl
 export const PLANNED_PARAM = "planned";
 
 /** The switch's label, the same whether it is on or off. */
-export const PLANNED_LABEL = "Include hubs being built and announced";
+export const PLANNED_LABEL = "Include planned hubs";
 
 export interface StopFilters {
   /** Ignore open hubs that have no current confirmation from the operator or host. */
@@ -172,7 +173,7 @@ export function placeHubs<H extends Placeable>(
 
 /** The one line of small print that states both allowances. */
 export function allowanceNote(): string {
-  return `Within ${ON_ROUTE_MILES} miles of the interstate, ${CITY_ROUTE_MILES} for hubs placed by city. Distances exclude detours.`;
+  return `Hubs within ${ON_ROUTE_MILES} miles of the interstate, or ${CITY_ROUTE_MILES} for city centers. Mileage excludes detours.`;
 }
 
 /**
@@ -557,8 +558,8 @@ export function hubAtPlace<H extends Pick<Hub, "status" | "access">>(
 /**
  * The sentence the answer adds when the start or the end of a stretch has no
  * hub the driver may use, so a stretch within range never reads as a pass to
- * a truck that arrives with nowhere to charge: "There is no hub at Phoenix
- * open to any truck." Null when both ends have one.
+ * a truck without a listed charging option at its destination. Null when both
+ * ends have one. The list does not establish that other hubs do not exist.
  */
 export function noHubSentence(
   ends: readonly Pick<RoutePlace, "name">[],
@@ -568,8 +569,8 @@ export function noHubSentence(
   const names = [...new Set(ends.map((end) => end.name))];
   if (names.length === 0) return null;
   const where = names.length === 1 ? names[0] : `${names.slice(0, -1).join(", ")} or ${names.at(-1)}`;
-  if (filtered) return `No hub matches at ${where}.`;
-  return `There is no hub at ${where} open to ${DRIVER_OPEN_TO[driver]}.`;
+  if (filtered) return `No listed hub near ${where} matches these filters.`;
+  return `No listed hub near ${where} is open to ${DRIVER_OPEN_TO[driver]}.`;
 }
 
 /** The ends of a stretch, start first, with no hub the driver may use. */
@@ -594,7 +595,7 @@ export function wholeRoute(longest: number | null, miles: number): boolean {
 
 /** The answer's label: at most eight words, whoever is driving. */
 export function answerLabel(driver: Driver): string {
-  return `${DRIVER_LABEL[driver]}: longest stretch without a hub`;
+  return `Longest charging gap for ${DRIVER_OPEN_TO[driver]}`;
 }
 
 /**
@@ -604,7 +605,7 @@ export function answerLabel(driver: Driver): string {
 export function rangeDifference(miles: number, range: number): string {
   const difference = Math.round(miles) - range;
   if (!difference) return "At the range limit";
-  return `${formatNumber(Math.abs(difference))} mi ${difference > 0 ? "over" : "under"} range`;
+  return `${formatNumber(Math.abs(difference))} mi ${difference > 0 ? "beyond" : "below"} range`;
 }
 
 /** A leg's miles as the stretches table shows them: whole miles, or "Under 1" for hubs a few hundred yards apart. */
@@ -612,19 +613,19 @@ export function legMiles(miles: number): string {
   return miles < 0.5 ? "Under 1" : formatNumber(Math.round(miles));
 }
 
-/**
- * The opening of /routes: how many interstates pass an open hub, and how
- * many pass one open to any truck. 30 words or fewer.
- */
+/** Coverage along the interstates we track, in 30 words or fewer. */
 export function routesSentence(total: number, withOpen: number, withAnyTruck: number): string {
-  const all = (count: number) =>
-    count === total ? `All ${formatNumber(total)}` : `${formatNumber(count)} of the ${formatNumber(total)}`;
-  if (total === 0) return "No interstate is loaded.";
-  if (withOpen === 0) return `None of the ${formatNumber(total)} interstates passes an open hub yet.`;
-  const first = `${all(withOpen)} interstates pass an open hub`;
-  if (withAnyTruck === 0) return `${first}, and none passes one open to any truck.`;
-  if (withAnyTruck === withOpen) return `${first}, and each passes one open to any truck.`;
-  return `${first}, and ${formatNumber(withAnyTruck)} pass one open to any truck.`;
+  if (total === 0) return "No interstates are available.";
+  const coverage =
+    withOpen === total
+      ? `all ${formatNumber(total)} interstates`
+      : `${formatNumber(withOpen)} of ${formatNumber(total)} interstates`;
+  if (withOpen === 0)
+    return `No open hubs are listed along the ${formatNumber(total)} interstates ${SITE.name} tracks.`;
+  if (withAnyTruck === withOpen) return `${SITE.name} lists hubs open to any truck along ${coverage}.`;
+  const first = `${SITE.name} lists open hubs along ${coverage}.`;
+  if (withAnyTruck === 0) return `${first} None is listed as open to any truck.`;
+  return `${first} On ${formatNumber(withAnyTruck)} of those routes, at least one hub accepts any truck.`;
 }
 
 /** A dot on the strip: where it sits, in pixels from the start, and whether it is drawn large. */
@@ -664,19 +665,12 @@ export function stackMarkers(
   return result;
 }
 
-/**
- * A hub's chargers in a few words: plugs by kind, megawatt plugs (MCS and
- * Megacharger) together. "54 CCS, 6 megawatt", "26 chargers", "Not stated".
- */
+/** Count each plug type separately so a driver can tell MCS from Tesla's Megachargers. */
 export function chargerLine(chargers: readonly HubChargers[]): string {
   if (!chargers.length) return "Not stated";
   const kinds = new Map<string, { count: number; partial: boolean }>();
   for (const entry of chargers) {
-    const kind = isMegawattConnector(entry.connector)
-      ? "megawatt"
-      : entry.connector === null || entry.connector === "other"
-        ? "chargers"
-        : entry.connector;
+    const kind = entry.connector === null || entry.connector === "other" ? "chargers" : entry.connector;
     const total = kinds.get(kind) ?? { count: 0, partial: false };
     if (entry.count === null) total.partial = true;
     else total.count += entry.count;
@@ -684,8 +678,13 @@ export function chargerLine(chargers: readonly HubChargers[]): string {
   }
   const line = [...kinds]
     .map(([kind, { count, partial }]) => {
-      if (count === 0 && partial) return `${kind}, count not stated`;
-      const name = kind === "chargers" && count === 1 ? "charger" : kind;
+      const name =
+        kind === "Megacharger" && (count !== 1 || partial)
+          ? "Megachargers"
+          : kind === "chargers" && count === 1 && !partial
+            ? "charger"
+            : kind;
+      if (count === 0 && partial) return `${name}, count not stated`;
       return `${partial ? "at least " : ""}${count} ${name}`;
     })
     .join(", ");

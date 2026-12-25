@@ -87,7 +87,7 @@ const LINE = 48;
 const PITCH = 14;
 /** Approximate width of a label in the 13px `note` face. */
 const labelWidth = (text: string) => text.length * 7 + 2;
-const BRACKET_TEXT = "Longest stretch";
+const BRACKET_TEXT = "Longest gap";
 const BRACKET_TEXT_WIDTH = BRACKET_TEXT.length * 8;
 const pct = (at: number, length: number) => `${length > 0 ? (at / length) * 100 : 0}%`;
 
@@ -212,10 +212,8 @@ export function StretchStrip<H extends StripHub>(props: StretchStripProps<H>) {
   const openTo = DRIVER_OPEN_TO[driver];
   const counted = stops.filter((stop) => stopMark(stop) === "counted").length;
   const open = usable - counted;
-  const hubs = planned
-    ? `${plural(open, "hub")} open to ${openTo}, ${plural(counted, "hub")} being built or announced for ${openTo}, counted as if open,`
-    : `${plural(usable, "hub")} open to ${openTo}`;
-  const summary = `${routeName} from ${fromName} to ${toName}, ${formatNumber(Math.round(length))} miles, with ${hubs} and ${plural(stops.length - usable, "other hub")}. The longest stretch with none is ${formatNumber(longestMiles)} miles.`;
+  const hubs = `${plural(open, "hub")} open to ${openTo}${planned ? ` and ${plural(counted, "planned hub")}` : ""}`;
+  const summary = `${routeName} from ${fromName} to ${toName}, ${formatNumber(Math.round(length))} miles. The route check includes ${hubs}. The longest charging gap is ${formatNumber(longestMiles)} miles.`;
 
   return (
     <figure className="flex min-w-0 flex-col">
@@ -235,17 +233,17 @@ export function StretchStrip<H extends StripHub>(props: StretchStripProps<H>) {
       <figcaption className="note mt-auto flex flex-wrap items-center gap-x-5 gap-y-1.5 border-t border-line-strong px-5 py-3 sm:px-8">
         <span className="flex items-center gap-2">
           <StopDot mark="open" />
-          Counted open hubs
+          Open hubs included
         </span>
         {planned ? (
           <span className="flex items-center gap-2">
             <StopDot mark="counted" />
-            Counted if opened
+            Planned hubs included
           </span>
         ) : null}
         <span className="flex items-center gap-2">
           <StopDot mark="other" />
-          Other hubs
+          Not included
         </span>
         <span className="text-ink-3 sm:ml-auto">{note}</span>
       </figcaption>

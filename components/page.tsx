@@ -66,7 +66,7 @@ export function Card({
     <section
       id={id}
       aria-label={label}
-      className={cx("min-w-0 scroll-mt-6 border border-line-strong bg-panel", className)}
+      className={cx("min-w-0 scroll-mt-6 rounded-lg border border-line-strong bg-panel", className)}
     >
       {children}
     </section>

@@ -146,7 +146,7 @@ describe("placeHubs", () => {
   it("states both allowances in one line of 16 words or fewer", () => {
     const note = allowanceNote();
     expect(note).toContain(`${ON_ROUTE_MILES} miles`);
-    expect(note).toContain(`${CITY_ROUTE_MILES} for hubs placed by city`);
+    expect(note).toContain(`${CITY_ROUTE_MILES} for city centers`);
     expect(note.split(/\s+/).length).toBeLessThanOrEqual(16);
   });
 });
@@ -388,7 +388,9 @@ describe("screenStops", () => {
     });
     expect(endsWithoutHub(placed, from, to, "fleet")).toEqual([]);
     expect(endsWithoutHub(filtered, from, to, "fleet")).toEqual([from, to]);
-    expect(noHubSentence([from, to], "fleet", true)).toBe("No hub matches at Origin or Destination.");
+    expect(noHubSentence([from, to], "fleet", true)).toBe(
+      "No listed hub near Origin or Destination matches these filters.",
+    );
     expect(usableCounts(filtered, 300, 0)).toEqual({ any: 0, fleet: 1, tesla: 0 });
     expect(usableCounts(filtered, 300, 0, true)).toEqual({ any: 1, fleet: 2, tesla: 1 });
     const open = checkStretch(filtered, 300, 0, 150, "fleet");
@@ -421,10 +423,10 @@ describe("screenStops", () => {
 
 describe("rangeDifference", () => {
   it("uses the same whole miles as the answer and warns when the range is exactly spent", () => {
-    expect(rangeDifference(313.6, 250)).toBe("64 mi over range");
-    expect(rangeDifference(313.6, 400)).toBe("86 mi under range");
+    expect(rangeDifference(313.6, 250)).toBe("64 mi beyond range");
+    expect(rangeDifference(313.6, 400)).toBe("86 mi below range");
     expect(rangeDifference(250.4, 250)).toBe("At the range limit");
-    expect(rangeDifference(250.5, 250)).toBe("1 mi over range");
+    expect(rangeDifference(250.5, 250)).toBe("1 mi beyond range");
   });
 });
 
@@ -579,9 +581,9 @@ describe("a hub at each end of a stretch", () => {
       "Phoenix",
     ]);
     expect(noHubSentence(endsWithoutHub(placed, start, phoenix, "any"), "any")).toBe(
-      "There is no hub at Los Angeles or Phoenix open to any truck.",
+      "No listed hub near Los Angeles or Phoenix is open to any truck.",
     );
-    expect(noHubSentence([phoenix], "tesla")).toBe("There is no hub at Phoenix open to a Tesla Semi.");
+    expect(noHubSentence([phoenix], "tesla")).toBe("No listed hub near Phoenix is open to a Tesla Semi.");
     expect(noHubSentence(endsWithoutHub([at(2), at(380)], start, phoenix, "any"), "any")).toBeNull();
   });
 
@@ -633,7 +635,7 @@ describe("answerLabel", () => {
     for (const driver of DRIVERS) {
       expect(answerLabel(driver).split(/\s+/).length).toBeLessThanOrEqual(8);
     }
-    expect(answerLabel("any")).toBe("Any truck: longest stretch without a hub");
+    expect(answerLabel("any")).toBe("Longest charging gap for any truck");
   });
 });
 
@@ -646,17 +648,19 @@ describe("legMiles", () => {
 });
 
 describe("routesSentence", () => {
-  it("states how many interstates pass an open hub, and one open to any truck, in 30 words or fewer", () => {
+  it("summarizes listed coverage and unrestricted access in 30 words or fewer", () => {
     expect(routesSentence(25, 14, 9)).toBe(
-      "14 of the 25 interstates pass an open hub, and 9 pass one open to any truck.",
+      "ChargeFleet lists open hubs along 14 of 25 interstates. On 9 of those routes, at least one hub accepts any truck.",
     );
     expect(routesSentence(25, 25, 25)).toBe(
-      "All 25 interstates pass an open hub, and each passes one open to any truck.",
+      "ChargeFleet lists hubs open to any truck along all 25 interstates.",
     );
     expect(routesSentence(25, 3, 0)).toBe(
-      "3 of the 25 interstates pass an open hub, and none passes one open to any truck.",
+      "ChargeFleet lists open hubs along 3 of 25 interstates. None is listed as open to any truck.",
     );
-    expect(routesSentence(25, 0, 0)).toBe("None of the 25 interstates passes an open hub yet.");
+    expect(routesSentence(25, 0, 0)).toBe(
+      "No open hubs are listed along the 25 interstates ChargeFleet tracks.",
+    );
     for (const text of [routesSentence(25, 14, 9), routesSentence(25, 25, 25)]) {
       expect(text.split(/\s+/).length).toBeLessThanOrEqual(30);
     }
@@ -716,14 +720,14 @@ describe("stackMarkers", () => {
 });
 
 describe("chargerLine", () => {
-  it("adds up plugs by kind, megawatt plugs together", () => {
+  it("separates MCS plugs from Tesla Megachargers", () => {
     expect(
       chargerLine([
         { count: 54, connector: "CCS", kw: 360 },
         { count: 4, connector: "MCS", kw: 1200 },
         { count: 2, connector: "Megacharger", kw: 1200 },
       ]),
-    ).toBe("54 CCS, 6 megawatt");
+    ).toBe("54 CCS, 4 MCS, 2 Megachargers");
     expect(chargerLine([{ count: 26, connector: null, kw: null }])).toBe("26 chargers");
     expect(chargerLine([{ count: 1, connector: null, kw: null }])).toBe("1 charger");
   });
@@ -731,7 +735,7 @@ describe("chargerLine", () => {
   it("says when a count is missing", () => {
     expect(chargerLine([])).toBe("Not stated");
     expect(chargerLine([{ count: null, connector: "Megacharger", kw: 750 }])).toBe(
-      "Megawatt, count not stated",
+      "Megachargers, count not stated",
     );
     expect(
       chargerLine([

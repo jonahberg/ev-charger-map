@@ -113,15 +113,13 @@ interface Group {
 function groupChargers(chargers: readonly HubChargers[]): Group[] {
   const groups = new Map<string, HubChargers[]>();
   for (const entry of chargers) {
-    const key = isMegawattConnector(entry.connector) ? "megawatt" : (entry.connector ?? "none");
+    const key = entry.connector ?? "none";
     groups.set(key, [...(groups.get(key) ?? []), entry]);
   }
   const all = [...groups].map(([key, entries]) => ({ key, entries }));
-  // Megawatt plugs read last: "54 CCS, 6 megawatt".
-  return [
-    ...all.filter((group) => group.key !== "megawatt"),
-    ...all.filter((group) => group.key === "megawatt"),
-  ];
+  // Keep MCS and proprietary Tesla plugs distinct. List both after the slower connectors.
+  const fast = (group: Group) => isMegawattConnector(group.entries[0].connector);
+  return [...all.filter((group) => !fast(group)), ...all.filter(fast)];
 }
 
 function groupCount(entries: readonly HubChargers[]): { total: number; partial: boolean } {
@@ -152,8 +150,9 @@ function groupWords(group: Group, withPower: boolean): string {
   const prefix = counted && partial ? "At least " : "";
   const kw = groupPower(group);
   const at = kw && (withPower || group.key === "none") ? ` at ${formatPower(kw)}` : "";
-  if (group.key === "megawatt") {
-    return counted ? `${prefix}${formatNumber(total)} megawatt${at}` : `Megawatt${at}, count not stated`;
+  if (group.key === "Megacharger") {
+    const noun = total === 1 && !partial ? "Megacharger" : "Megachargers";
+    return counted ? `${prefix}${formatNumber(total)} ${noun}${at}` : `${noun}${at}, count not stated`;
   }
   if (group.key === "none") {
     if (!counted) return "Chargers, count not stated";
@@ -165,7 +164,7 @@ function groupWords(group: Group, withPower: boolean): string {
 }
 
 /**
- * A hub's chargers in a few words for the list: "54 CCS, 6 megawatt, up to
+ * A hub's chargers in a few words for the list: "54 CCS, 6 MCS, up to
  * 1.2 MW", "18 chargers at 350 kW", "Not stated". The top power follows the
  * chargers when a source states one, and pull-through lanes when a source
  * gives them: "41 CCS, up to 400 kW, 12 pull-through". It says only the
@@ -173,7 +172,7 @@ function groupWords(group: Group, withPower: boolean): string {
  *
  * The top power follows one rule with the route table (`topPowerWords`): "up
  * to" only when every kind of charger states its power. Otherwise it says
- * what is stated and no more: "44 CCS at 360 kW, 2 megawatt", "76 chargers,
+ * what is stated and no more: "44 CCS at 360 kW, 2 MCS", "76 chargers,
  * 72 at 400 kW".
  */
 export function chargerSummary(hub: Pick<Hub, "access" | "chargers" | "pullThrough">): string {
@@ -199,7 +198,7 @@ export function chargerSummary(hub: Pick<Hub, "access" | "chargers" | "pullThrou
 
 /**
  * The chargers at a hub that only a Tesla Semi may use although the hub's
- * access says more, in a few words: "2 megawatt chargers for Tesla Semi only".
+ * access says more, in a few words: "2 Megachargers for Tesla Semi only".
  * Null when there are none, as at a hub whose access already says Tesla Semi only.
  */
 export function teslaOnlyLine(hub: Pick<Hub, "access" | "chargers">): string | null {
@@ -207,8 +206,8 @@ export function teslaOnlyLine(hub: Pick<Hub, "access" | "chargers">): string | n
   if (entries.length === 0) return null;
   const { total, partial } = groupCount(entries);
   const who = `for ${ACCESS_LABEL["maker-network"]}`;
-  if (total === 0) return `Megawatt chargers ${who}, count not stated`;
-  const noun = total === 1 && !partial ? "megawatt charger" : "megawatt chargers";
+  if (total === 0) return `Megachargers ${who}, count not stated`;
+  const noun = total === 1 && !partial ? "Megacharger" : "Megachargers";
   return `${partial ? "At least " : ""}${formatNumber(total)} ${noun} ${who}`;
 }
 

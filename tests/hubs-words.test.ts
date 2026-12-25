@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 import {
-  article,
   chargerLine,
   formatPartialDate,
   hubSentence,
@@ -12,35 +11,35 @@ import { hub, source } from "./hub-fixtures";
 describe("hubSentence", () => {
   it("names the operator, the place and the status in one sentence", () => {
     expect(hubSentence(hub({ operator: "WattEV", city: "San Bernardino", state: "CA" }))).toBe(
-      "A WattEV hub in San Bernardino, California, now open.",
+      "The WattEV hub in San Bernardino, California, is open.",
     );
   });
 
   it("adds when it opened or is expected", () => {
     expect(
       hubSentence(hub({ operator: "WattEV", city: "San Bernardino", state: "CA", opened: "2024-04-15" })),
-    ).toBe("A WattEV hub in San Bernardino, California, open since April 15, 2024.");
+    ).toBe("The WattEV hub in San Bernardino, California, opened on April 15, 2024.");
     expect(hubSentence(hub({ operator: "Zeem", opened: "2022-04" }))).toBe(
-      "A Zeem hub in Town, California, open since April 2022.",
+      "The Zeem hub in Town, California, opened in April 2022.",
     );
     expect(hubSentence(hub({ operator: "Greenlane", status: "building", expected: "early 2027" }))).toBe(
-      "A Greenlane hub in Town, California, being built, expected early 2027.",
+      "The Greenlane hub in Town, California, is under construction. Expected opening: early 2027.",
     );
     expect(hubSentence(hub({ operator: "WattEV", status: "announced", expected: null }))).toBe(
-      "A WattEV hub in Town, California, announced.",
+      "WattEV has announced a hub in Town, California.",
     );
   });
 
   it("says up front that a reported hub is reported and that nothing current from its operator confirms it", () => {
     const tesla = hub({ operator: "Tesla", city: "Conley", state: "GA", confidence: "reported" });
     expect(hubSentence({ ...tesla, opened: "2026-11" })).toBe(
-      "A Tesla hub in Conley, Georgia, reported open since November 2026; no current operator page confirms it is open.",
+      "The Tesla hub in Conley, Georgia, reportedly opened in November 2026. No current confirmation from the operator or host.",
     );
     expect(hubSentence({ ...tesla, opened: null })).toBe(
-      "A Tesla hub in Conley, Georgia, reported open; no current operator page confirms it is open.",
+      "The Tesla hub in Conley, Georgia, is reported open. No current confirmation from the operator or host.",
     );
     expect(hubSentence({ ...tesla, status: "building", expected: "2027" })).toBe(
-      "A Tesla hub in Conley, Georgia, reported as being built, expected 2027; no current operator page confirms it.",
+      "The Tesla hub in Conley, Georgia, is reportedly under construction. Expected opening: 2027. No current confirmation from the operator or host.",
     );
     expect(hubSentence(hub({ confidence: "confirmed", opened: "2024" }))).not.toMatch(/reported|confirmed/);
   });
@@ -57,7 +56,7 @@ describe("hubSentence", () => {
     });
     const text = hubSentence(island);
     expect(text).toBe(
-      "A Portland General Electric hub in Portland, Oregon, reported open since April 21, 2021; no current operator page confirms it is open.",
+      "The Portland General Electric hub in Portland, Oregon, reportedly opened on April 21, 2021. No current confirmation from the operator or host.",
     );
     expect(text).not.toMatch(/has not confirmed/);
   });
@@ -65,21 +64,19 @@ describe("hubSentence", () => {
   it("gives a planned hub's federal record date, marked, only when the operator gives none", () => {
     const announced = hub({ operator: "WattEV", city: "Gustine", status: "announced", expected: null });
     expect(hubSentence(announced, "December 1, 2026")).toBe(
-      "A WattEV hub in Gustine, California, announced. Federal record: expected December 1, 2026.",
+      "WattEV has announced a hub in Gustine, California. Federal record: expected December 1, 2026.",
     );
     expect(hubSentence({ ...announced, expected: "2027" }, "December 1, 2026")).toBe(
-      "A WattEV hub in Gustine, California, announced, expected 2027.",
+      "WattEV has announced a hub in Gustine, California. Expected opening: 2027.",
     );
     expect(hubSentence(hub({ operator: "WattEV", opened: "2024-04-15" }), "December 1, 2026")).toBe(
-      "A WattEV hub in Town, California, open since April 15, 2024.",
+      "The WattEV hub in Town, California, opened on April 15, 2024.",
     );
   });
 
-  it("chooses a or an from the operator", () => {
-    expect(article("Electric Island")).toBe("An");
-    expect(article("Tesla")).toBe("A");
+  it("names the operator behind an announcement", () => {
     expect(hubSentence(hub({ operator: "Electrify Commercial", status: "announced" }))).toBe(
-      "An Electrify Commercial hub in Town, California, announced.",
+      "Electrify Commercial has announced a hub in Town, California.",
     );
   });
 });

@@ -139,11 +139,11 @@ function Controls({
         </SelectTrigger>
         <SelectContent>
           <SelectInput
-            aria-label={side === "from" ? "Search starting places" : "Search destinations"}
+            aria-label={side === "from" ? "Search starting points" : "Search destinations"}
             placeholder="City or state code"
             className="h-10 text-base!"
           />
-          <SelectEmpty>No match on {data.name}.</SelectEmpty>
+          <SelectEmpty>No matching cities on {data.name}.</SelectEmpty>
           <SelectList className="min-h-0 overflow-y-auto">
             {items.map((item) => (
               <SelectItem key={item.value} value={item.value} label={item.label} className="min-h-10">
@@ -224,7 +224,7 @@ function Controls({
               <SegmentedItem
                 key={driver}
                 value={driver}
-                aria-label={`${DRIVER_LABEL[driver]}, ${plural(counts[driver], "hub")} on this stretch`}
+                aria-label={`${DRIVER_LABEL[driver]}, ${plural(counts[driver], "hub")} on this route`}
                 className="min-h-10 min-w-0 cursor-pointer! px-1! leading-tight whitespace-normal!"
               >
                 {DRIVER_LABEL[driver]}
@@ -256,7 +256,7 @@ function Controls({
               checked={Boolean(query.excludeBans)}
               onCheckedChange={(excludeBans) => onChange({ ...query, excludeBans })}
             />
-            Exclude hubs that ban trailers
+            Exclude hubs that prohibit trailers
           </label>
         ) : null}
       </div>
@@ -345,14 +345,14 @@ function RouteCheckView({
             </Button>
           </div>
           <p className="hidden w-full print:block">
-            {SITE.name} by {SITE.author.name}. List checked {formatDate(data.checked)}.{" "}
+            {SITE.name} by {SITE.author.name}. Latest review {formatDate(data.checked)}.{" "}
             {DRIVER_LABEL[query.driver]}. {formatNumber(query.range)} mi range.
             {query.confirmed ? " Confirmed hubs only." : null}
-            {query.excludeBans ? " Hubs that ban trailers excluded." : null}
+            {query.excludeBans ? " Excludes hubs that prohibit trailers." : null}
           </p>
         </div>
         <div
-          aria-label="Answer"
+          aria-label="Range comparison"
           role="region"
           aria-live="polite"
           className="flex flex-wrap items-center gap-x-10 gap-y-3 px-5 pt-5 pb-3 sm:px-8"
@@ -378,10 +378,10 @@ function RouteCheckView({
           {current ? (
             <p className="w-full border-l-2 border-md pl-3 text-sm">
               {counted.length === open.length
-                ? "No additional hubs qualify in this scenario."
+                ? "No planned hubs match these filters."
                 : current.longestMiles > longestMiles
-                  ? `With open hubs only, the longest gap is ${current.approximate ? "about " : ""}${formatNumber(current.longestMiles)} mi.`
-                  : "The longest gap stays the same length if these hubs open."}
+                  ? `Without planned hubs, the longest gap is ${current.approximate ? "about " : ""}${formatNumber(current.longestMiles)} mi.`
+                  : "Opening these hubs would leave the longest gap unchanged."}
             </p>
           ) : null}
         </div>
@@ -403,14 +403,14 @@ function RouteCheckView({
         <p className="note border-t border-line px-5 py-3 sm:px-8">
           {open.length ? (
             <>
-              {formatNumber(open.length - reported)} confirmed open, {formatNumber(reported)}{" "}
-              <Term id="reported">reported</Term> open
+              {plural(open.length, "open hub")} ({formatNumber(open.length - reported)} confirmed,{" "}
+              {formatNumber(reported)} <Term id="reported">reported</Term>)
             </>
           ) : (
-            "No open hubs counted"
+            "No listed open hubs match these filters"
           )}
           {query.planned && counted.length > open.length
-            ? `, ${plural(counted.length - open.length, "planned hub")} assumed open`
+            ? `. The estimate includes ${plural(counted.length - open.length, "planned hub")}`
             : null}
           .
         </p>

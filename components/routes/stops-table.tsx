@@ -24,8 +24,8 @@ function hubNotes(stop: StretchStop<RouteHub>): string[] {
   const notes: string[] = [];
   if (stop.hub.status !== "open") notes.push(STATUS_LABEL[stop.hub.status]);
   if (stop.hub.confidence === "reported") notes.push(CONFIDENCE_LABEL.reported);
-  if (stop.excluded) notes.push("Excluded from gaps");
-  if (stop.approximate) notes.push("Placed at the city center");
+  if (stop.excluded) notes.push("Excluded by your filters");
+  if (stop.approximate) notes.push("Approximate location at city center");
   return notes;
 }
 
@@ -71,9 +71,13 @@ export function StopsTable({
   );
   return (
     <section
-      aria-label="Stops in order"
+      aria-labelledby="route-hubs"
       className="@container min-w-0 rounded-lg border border-line-strong bg-panel"
     >
+      <h2 id="route-hubs" className="px-5 pt-5 text-lg font-semibold">
+        Hubs along the route
+      </h2>
+      <p className="note px-5 pt-1 pb-2">Distances off the interstate are measured in a straight line.</p>
       <div className="overflow-x-auto print:overflow-visible">
         <table className="w-full border-collapse text-left print:break-inside-auto!">
           <thead>
@@ -85,7 +89,7 @@ export function StopsTable({
                 Hub
               </th>
               <th scope="col" className={`${HEAD} hidden @4xl:table-cell`}>
-                Who can use it
+                Access
               </th>
               <th scope="col" className={`${HEAD} hidden @4xl:table-cell`}>
                 Chargers
@@ -94,7 +98,7 @@ export function StopsTable({
                 Top power
               </th>
               <th scope="col" className={`${HEAD} hidden pr-5 @4xl:table-cell`}>
-                Expected
+                Expected opening
               </th>
             </tr>
           </thead>

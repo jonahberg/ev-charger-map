@@ -6,6 +6,7 @@ import { DATASET_TAG } from "@/lib/data/queries";
 import { federalFactsBySlug, type FederalFacts } from "./federal-detail";
 import { federalFigures, type FederalFigures } from "./federal-summary";
 import { loadHubList } from "./load";
+import { withCurrentEstimate } from "./opening-estimate";
 import type { Hub } from "./types";
 
 /**
@@ -19,14 +20,16 @@ export async function getHubs(): Promise<Hub[]> {
   "use cache";
   cacheLife("hours");
   cacheTag(HUBS_TAG);
-  return loadHubList().hubs;
+  const now = new Date();
+  return loadHubList().hubs.map((hub) => withCurrentEstimate(hub, now));
 }
 
 export async function getHub(slug: string): Promise<Hub | null> {
   "use cache";
   cacheLife("hours");
   cacheTag(HUBS_TAG);
-  return loadHubList().hubs.find((hub) => hub.slug === slug) ?? null;
+  const hub = loadHubList().hubs.find((entry) => entry.slug === slug);
+  return hub ? withCurrentEstimate(hub, new Date()) : null;
 }
 
 export async function getHubSlugs(): Promise<string[]> {
