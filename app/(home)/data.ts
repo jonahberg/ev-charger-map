@@ -4,7 +4,7 @@ import { DATASET_TAG } from "@/lib/data/queries";
 import { projectUsa } from "@/lib/geo/usa";
 import { federalFallback } from "@/lib/hubs/federal-detail";
 import { chargerSummary, compareBySize, filtersOf, teslaOnlyLine } from "@/lib/hubs/filter";
-import { topKw, hasMegawattAnyMake } from "@/lib/hubs/chargers";
+import { topKw, hasMegawattAnyMake, isTeslaOnly } from "@/lib/hubs/chargers";
 import { ACCESS_LABEL } from "@/lib/hubs/labels";
 import { federalAsOf, getCheckedDate, getFederalRecords, getHubs, HUBS_TAG } from "@/lib/hubs/queries";
 import { noTrailers, chargerTotal, hasPullThrough } from "@/lib/hubs/stats";
@@ -43,6 +43,10 @@ export async function getBoard(): Promise<Board> {
         accessCode: hub.access,
         topKw: topKw(hub),
         megawatt: hasMegawattAnyMake(hub),
+        mcsCount: hub.chargers.reduce(
+          (n, c) => (c.connector === "MCS" && !isTeslaOnly(hub, c) ? n + (c.count ?? 0) : n),
+          0,
+        ),
         through: hasPullThrough(hub),
         city: hub.city,
         state: hub.state,

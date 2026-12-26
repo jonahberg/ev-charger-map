@@ -139,7 +139,7 @@ const SORT = [
   { value: "review", label: "Latest review" },
 ].map((option) => ({ ...option, count: -1 }));
 const choiceStyle =
-  "focus-visible:outline-md inline-flex min-h-10 items-center justify-center rounded-md border border-line-strong px-3 text-sm font-medium text-ink-2 hover:text-ink hover:border-ink-3 data-pressed:border-hd data-pressed:bg-hd/10 data-pressed:text-hd";
+  "focus-visible:outline-md inline-flex min-h-10 items-center justify-center rounded-md border border-line-strong px-3 text-sm font-medium max-sm:px-2 max-sm:text-[13px] text-ink-2 hover:text-ink hover:border-ink-3 data-pressed:border-hd data-pressed:bg-hd/10 data-pressed:text-hd";
 
 export function HubBoard({ rows, base, view = INITIAL }: Props & { view?: Explorer }) {
   const near = useNearPlace(view.near);
@@ -344,11 +344,12 @@ export function HubBoard({ rows, base, view = INITIAL }: Props & { view?: Explor
               </Button>
               <Button
                 className={choiceStyle}
+                title="MCS plugs available beyond the Tesla Semi network. Account and reservation rules still apply."
                 aria-pressed={view.megawatt}
                 data-pressed={view.megawatt ? "" : undefined}
                 onClick={() => change({ megawatt: !view.megawatt })}
               >
-                MCS
+                MCS, any make
               </Button>
               <Button
                 className={choiceStyle}
@@ -366,7 +367,7 @@ export function HubBoard({ rows, base, view = INITIAL }: Props & { view?: Explor
                 view.access && ACCESS_LABEL[view.access],
                 view.power && formatPower(view.power) + "+",
                 view.through && "Pull-through",
-                view.megawatt && "MCS",
+                view.megawatt && "MCS, any make",
                 view.confirmed && "Confirmed only",
               ]
                 .filter(Boolean)

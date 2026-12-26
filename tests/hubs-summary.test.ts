@@ -9,6 +9,7 @@ const entry = {
   status: "open",
   accessCode: "account",
   total: 12,
+  mcsCount: 2,
 } as const;
 describe("summary of the selected hubs", () => {
   it("preserves evidence levels, missing counts and the actual review window", () => {
@@ -19,9 +20,14 @@ describe("summary of the selected hubs", () => {
     );
     expect(report.head).toBe("ChargeFleet lists 2 open truck charging hubs across 2 states.");
     expect(report.evidence).toContain("confirm 1 opening.");
-    expect(report.capacity).toContain("cover 1 hub and total at least 12 chargers");
+    expect(report.capacity).toContain("at least 12 chargers across 1 hub");
     expect(report.when).toMatch(/Dec.* 1, 2026 to Dec.* 25, 2026/);
     expect(report.access[0].count).toBe(2);
+  });
+  it("separates MCS plugs from the full charger count in a filtered summary", () => {
+    const report = summaryText([entry], { ...view, megawatt: true }, null);
+    expect(report.capacity).toContain("at least 2 MCS plugs and 12 chargers in total");
+    expect(report.criteria).toContain("MCS, any make");
   });
   it("states filters and doesn't add planned plugs to open capacity", () => {
     const report = summaryText(

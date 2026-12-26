@@ -15,6 +15,8 @@ export interface BoardRow {
   accessCode: HubAccess;
   topKw: number | null;
   megawatt: boolean;
+  /** Stated MCS plug count excluding Tesla Semi-only access. */
+  mcsCount: number;
   through: boolean;
   city: string;
   state: string;

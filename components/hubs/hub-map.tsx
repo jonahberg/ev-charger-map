@@ -77,7 +77,7 @@ export function HubMap({ rows, highlight }: { rows: BoardRow[]; highlight: strin
       aria-label="Map of hubs"
       className="overflow-hidden rounded-xl border border-line-strong bg-ocean print:break-inside-avoid"
     >
-      <div className="relative flex items-center justify-between gap-2 px-4 pt-3 pb-1">
+      <div className="relative flex items-center justify-between gap-2 px-4 pt-3 pb-1 max-[370px]:px-2">
         <label className="flex min-h-10 items-center gap-2.5 text-sm text-ink-2 print:hidden">
           <Switch
             checked={roads}
@@ -88,8 +88,8 @@ export function HubMap({ rows, highlight }: { rows: BoardRow[]; highlight: strin
         </label>
         <div className="flex items-center gap-1 print:hidden">
           {canPan && (
-            <Button size="sm" variant="quiet" onClick={() => setView(START)}>
-              U.S. map
+            <Button size="sm" variant="quiet" className="max-[370px]:px-1!" onClick={() => setView(START)}>
+              U.S.<span className="-ml-1 max-[370px]:sr-only"> map</span>
             </Button>
           )}
           <Button

@@ -6,7 +6,10 @@ import { ACCESS_LABEL } from "@/lib/hubs/labels";
 import { NEAR_MILES } from "@/lib/hubs/places";
 
 import type { BoardRow } from "./board-types";
-type Entry = Pick<BoardRow, "state" | "checked" | "reported" | "status" | "accessCode" | "total">;
+type Entry = Pick<
+  BoardRow,
+  "state" | "checked" | "reported" | "status" | "accessCode" | "total" | "mcsCount"
+>;
 
 /** State the scope and distinguish the dates of the underlying reviews. */
 export function summaryText(rows: Entry[], view: Explorer, place: string | null) {
@@ -29,7 +32,7 @@ export function summaryText(rows: Entry[], view: Explorer, place: string | null)
     view.operator,
     view.access ? ACCESS_LABEL[view.access] : null,
     view.power ? formatPower(view.power) + " or more" : null,
-    view.megawatt ? "MCS" : null,
+    view.megawatt ? "MCS, any make" : null,
     view.through ? "Pull-through" : null,
     view.confirmed ? "Confirmed only" : null,
   ].filter(Boolean);
@@ -76,10 +79,13 @@ export function summaryText(rows: Entry[], view: Explorer, place: string | null)
       ? `${activity[0]} open, ${activity[1]} under construction, ${activity[2]} announced.`
       : "";
   const known = rows.reduce((sum, row) => sum + row.total, 0);
+  const mcs = rows.reduce((sum, row) => sum + row.mcsCount, 0);
   const counted = rows.filter((row) => row.total > 0).length;
   const capacity =
     known > 0 && status === "open "
-      ? `Published counts cover ${plural(counted, "hub")} and total at least ${plural(known, "charger")} across all plug types.`
+      ? view.megawatt && mcs > 0
+        ? `Sources list at least ${plural(mcs, "MCS plug")} and ${plural(known, "charger")} in total across all plug types.`
+        : `Sources list at least ${plural(known, "charger")} across ${plural(counted, "hub")}.`
       : "";
   return { head, evidence, when, access, criteria, mix, capacity };
 }

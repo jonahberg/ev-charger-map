@@ -87,14 +87,14 @@ export function Summary({
               text={text}
               caption="Copy summary"
               label="Copy summary with source link"
-              className="min-h-10 border-hd! bg-hd text-on-sign!"
+              className="min-h-10 border-sign! bg-sign! text-on-sign! hover:bg-sign-hover! max-sm:w-full"
               manualFallback
             />
             {["csv", "json", "geojson"].map((format) => (
               <a
                 key={format}
                 href={"/api/v1/hubs." + format + "?" + query}
-                className={buttonClass("outline", "sm") + " min-h-10"}
+                className={buttonClass("outline", "sm") + " min-h-10 max-sm:flex-1 max-sm:px-2!"}
                 download
               >
                 {format === "geojson" ? "GeoJSON" : format.toUpperCase()}
