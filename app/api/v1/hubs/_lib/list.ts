@@ -11,7 +11,7 @@ import {
   type HubPayloadMeta,
 } from "@/lib/hubs/export";
 import { placeBySlug } from "@/lib/hubs/place-index";
-import { getCheckedDate, getFederalRecords, getHubs } from "@/lib/hubs/queries";
+import { federalAsOf, getCheckedDate, getFederalRecords, getHubs } from "@/lib/hubs/queries";
 import { sameOperator } from "@/lib/hubs/view";
 import { SITE } from "@/lib/site";
 import { CSV_TYPE, GEOJSON_TYPE, JSON_TYPE, apiError, apiStream } from "../../_lib/respond";
@@ -21,7 +21,11 @@ export type HubFormat = "json" | "csv" | "geojson";
 /** The list, what each hub's reviewed federal records say, and the dates every payload carries. */
 export async function hubData() {
   const [hubs, federal, checked] = await Promise.all([getHubs(), getFederalRecords(), getCheckedDate()]);
-  const meta: HubPayloadMeta = { checked, base: SITE.url.replace(/\/$/, "") };
+  const meta: HubPayloadMeta = {
+    checked,
+    asOf: await federalAsOf(checked, federal.date),
+    base: SITE.url.replace(/\/$/, ""),
+  };
   return { hubs, facts: federal.facts, meta };
 }
 

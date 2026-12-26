@@ -32,7 +32,7 @@ export function SelectTrigger({
   return (
     <Trigger
       className={withClass(
-        "flex h-9 w-full min-w-0 cursor-default items-center justify-between gap-2 border border-line-strong bg-paper pr-2 pl-3 text-left text-sm text-ink transition-colors hover:border-ink-3 data-disabled:opacity-50 data-open:border-ink data-placeholder:text-ink-3",
+        "flex h-9 w-full min-w-0 rounded-md cursor-pointer items-center justify-between gap-2 border border-line-strong bg-paper pr-2 pl-3 text-left text-sm text-ink transition-colors hover:border-ink-3 data-disabled:opacity-50 data-open:border-ink data-placeholder:text-ink-3",
         className,
       )}
       {...props}
@@ -57,7 +57,7 @@ export function SelectContent({ className, ...props }: ComponentProps<typeof Con
     <Content
       sideOffset={4}
       className={withClass(
-        "flex max-h-[min(24rem,var(--available-height))] w-(--anchor-width) min-w-56 flex-col overflow-hidden border border-line-strong bg-panel p-1 text-ink transition-opacity duration-150 outline-none data-ending-style:opacity-0 data-starting-style:opacity-0 motion-reduce:transition-none",
+        "z-50 flex max-h-[min(24rem,var(--available-height))] w-(--anchor-width) min-w-56 rounded-lg flex-col overflow-y-auto border border-line-strong bg-panel p-1 text-ink transition-opacity duration-150 outline-none data-ending-style:opacity-0 data-starting-style:opacity-0 motion-reduce:transition-none",
         className,
       )}
       {...props}
@@ -81,7 +81,7 @@ export function SelectItem({ className, ...props }: ComponentProps<typeof Item>)
   return (
     <Item
       className={withClass(
-        "flex cursor-default items-center gap-2.5 px-2.5 py-1.5 text-sm text-ink data-disabled:opacity-50 data-highlighted:bg-line",
+        "flex cursor-default items-center gap-2.5 px-2.5 py-2.5 text-sm text-ink data-disabled:opacity-50 data-highlighted:bg-line",
         className,
       )}
       {...props}

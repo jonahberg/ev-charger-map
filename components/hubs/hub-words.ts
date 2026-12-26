@@ -5,50 +5,34 @@
 import { STATE_NAMES } from "@/lib/data/labels";
 import { formatNumber, formatPartialDate, formatPower, plural } from "@/lib/format";
 import { FEDERAL_MARK } from "@/lib/hubs/federal-detail";
-import { STATUS_LABEL } from "@/lib/hubs/labels";
+
 import type { Hub, HubChargers } from "@/lib/hubs/types";
 
 export { formatPartialDate };
 
-/** "a" or "an" before a word, by its first letter. */
-export function article(word: string): "A" | "An" {
-  return /^[aeiou]/i.test(word.trim()) ? "An" : "A";
-}
-
-/**
- * The hub page's sentence: operator, place and status, as in "A WattEV hub in
- * San Bernardino, California, open since April 15, 2024." A hub not open yet
- * says its status and, when the operator gives one, its expected date; when
- * the operator gives none, `federalExpected` (the date its reviewed federal
- * record gives, in words) follows, marked: "A WattEV hub in Gustine,
- * California, announced. Federal record: expected December 1, 2026."
- *
- * A reported hub says so up front: "A Tesla hub in Conley, Georgia,
- * reported open since November 2026; no current operator page confirms it is
- * open." The words hold whether its sources are the press alone or include
- * an old word from the operator, as at Electric Island, whose 2021 opening
- * release nothing current repeats.
- */
+/** Keep the location, operator and precision of the source date when a hub is shared. */
 export function hubSentence(
   hub: Pick<Hub, "operator" | "city" | "state" | "status" | "opened" | "expected" | "confidence">,
   federalExpected: string | null = null,
 ): string {
-  const lead = `${article(hub.operator)} ${hub.operator} hub in ${hub.city}, ${STATE_NAMES[hub.state] ?? hub.state}`;
+  const city = hub.city + ", " + (STATE_NAMES[hub.state] ?? hub.state);
+  const subject = "The " + hub.operator + " hub in " + city;
   const reported = hub.confidence === "reported";
-  const unconfirmed = reported ? "; no current operator page confirms it." : ".";
+  const caution = reported ? " No current confirmation from the operator or host." : "";
   if (hub.status === "open") {
-    const notSaid = reported ? "; no current operator page confirms it is open." : ".";
-    const open = reported ? "reported open" : "open";
-    return hub.opened
-      ? `${lead}, ${open} since ${formatPartialDate(hub.opened)}${notSaid}`
-      : `${lead}, ${reported ? "reported open" : "now open"}${notSaid}`;
+    if (!hub.opened) return subject + (reported ? ", is reported open." : ", is open.") + caution;
+    const when = (hub.opened.length === 10 ? "on " : "in ") + formatPartialDate(hub.opened);
+    return subject + (reported ? ", reportedly opened " : ", opened ") + when + "." + caution;
   }
-  const status = `${reported ? "reported as " : ""}${STATUS_LABEL[hub.status].toLowerCase()}`;
-  if (hub.expected) return `${lead}, ${status}, expected ${hub.expected}${unconfirmed}`;
-  if (federalExpected) {
-    return `${lead}, ${status}${unconfirmed} ${FEDERAL_MARK}: expected ${federalExpected}.`;
-  }
-  return `${lead}, ${status}${unconfirmed}`;
+  const status =
+    hub.status === "building"
+      ? subject + (reported ? ", is reportedly under construction." : ", is under construction.")
+      : reported
+        ? subject + ", has been announced, according to reports."
+        : hub.operator + " has announced a hub in " + city + ".";
+  if (hub.expected) return status + " Expected opening: " + hub.expected + "." + caution;
+  if (federalExpected) return status + " " + FEDERAL_MARK + ": expected " + federalExpected + "." + caution;
+  return status + caution;
 }
 
 export { isMegawatt } from "@/lib/hubs/chargers";

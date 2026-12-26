@@ -10,13 +10,10 @@ export default function NotFound() {
   return (
     <Page>
       <PageMissing />
-      <PageHeader
-        title="There is no page at this address"
-        lede="The link may be mistyped, or the page may have moved."
-      >
+      <PageHeader title="Page not found" lede="Try searching for a hub, city or interstate.">
         <div className="mt-8 flex flex-wrap gap-3">
           <Link href="/" className={buttonClass("solid")}>
-            Go to the hub list
+            Browse hubs
           </Link>
           <Link href="/routes" className={buttonClass("outline")}>
             Check a route

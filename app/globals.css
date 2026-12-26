@@ -12,21 +12,24 @@
  */
 :root {
   color-scheme: dark;
-  --paper: #0a0a0a;
-  --panel: #050505;
-  --ink: #f4f1ea;
-  --ink-2: #b9b6ae;
-  --ink-3: #8e8b84;
-  --line: #222222;
-  --line-strong: #353535;
-  --sign: #ffb000;
-  --sign-hover: #ffc440;
+  --paper: #0c1015;
+  --panel: #12181f;
+  --ink: #f3f6fa;
+  --ink-2: #b9c4d0;
+  --ink-3: #92a0b1;
+  --line: #252e39;
+  --line-strong: #354150;
+  --sign: #ffb438;
+  --sign-hover: #ffc458;
   --on-sign: #0a0a0a;
   --hd: #ffb000;
-  --md: #5aa2ff;
+  --md: #79b9ff;
   --ok: #3ecf8e;
-  --lamp-off: #2a2a2a;
+  --lamp-off: #536478;
   --dust: #8f8f8f;
+  --land: #202d3c;
+  --ocean: #0e151e;
+  --road: #6086a8;
 }
 
 /*
@@ -59,6 +62,9 @@
     --dust: #8f8f8f;
     --ok: #15803d;
     --lamp-off: #d6d6d6;
+    --land: #eceff2;
+    --ocean: #fff;
+    --road: #6384a2;
   }
 }
 
@@ -78,12 +84,15 @@
   --color-ok: var(--ok);
   --color-lamp-off: var(--lamp-off);
   --color-dust: var(--dust);
+  --color-land: var(--land);
+  --color-ocean: var(--ocean);
+  --color-road: var(--road);
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", monospace;
   --font-lamp: var(--font-doto), var(--font-geist-mono), ui-monospace, monospace;
-  --text-display: clamp(2rem, 1.2rem + 2.6vw, 3rem);
+  --text-display: clamp(1.65rem, 1.12rem + 1.6vw, 2.5rem);
   --text-display--line-height: 1.08;
-  --text-display--letter-spacing: -0.03em;
+  --text-display--letter-spacing: -0.04em;
   --text-display--font-weight: 600;
 }
 
@@ -108,6 +117,11 @@
   :focus-visible {
     outline: 2px solid var(--md);
     outline-offset: 2px;
+  }
+
+  button:enabled,
+  [role="combobox"] {
+    cursor: pointer;
   }
 
   a {

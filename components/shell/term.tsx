@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 const TERMS: { pattern: RegExp; id: string }[] = [
   { pattern: /\bCCS\b/, id: "ccs" },
   { pattern: /\bMCS\b/, id: "mcs" },
-  { pattern: /\bMegacharger\b/i, id: "megacharger" },
+  { pattern: /\bMegachargers?\b/i, id: "megacharger" },
   { pattern: /\bmegawatt\b/i, id: "megawatt" },
   { pattern: /\bpull-through\b/i, id: "pull-through" },
   { pattern: /\breported\b/i, id: "reported" },

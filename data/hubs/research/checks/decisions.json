@@ -24,9 +24,79 @@
   "ev-realty-san-bernardino-powered-properties": {
     "set": {
       "name": "EV Realty San Bernardino",
-      "operator": "EV Realty"
+      "operator": "EV Realty",
+      "accessNote": "Private stalls fully dedicated to your EV fleet [...] On Route [...] Pricing: $/kWh",
+      "chargers": [
+        {
+          "count": 74,
+          "connector": null,
+          "kw": null
+        },
+        {
+          "count": 2,
+          "connector": "MCS",
+          "kw": 1200
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://evrealtyus.com/projects/san-bernardino-ca/",
+          "publisher": "EV Realty",
+          "kind": "operator-page",
+          "published": null,
+          "read": "2026-12-25",
+          "supports": "status, address, stall counts and kW range, pull-through and plugs",
+          "quote": "NOW OPEN [...] 580 W Mill Street [...] 72 pull-in charging stalls (25kW – 400kW) [...] 4 pull-through charging stalls (CCS and MCS)"
+        },
+        {
+          "url": "https://evrealtyus.com/2026/04/ev-realty-opens-major-truck-charging-hub-in-californias-inland-empire-with-76-ports-and-9-mw-of-capacity/",
+          "publisher": "EV Realty",
+          "kind": "operator-release",
+          "published": "2026-04-09",
+          "read": "2026-12-25",
+          "supports": "opening, multi-fleet and port total",
+          "quote": "today announced the opening of its flagship multi-fleet truck charging hub in San Bernardino with 76 high-power charging ports"
+        },
+        {
+          "url": "https://kempower.com/news/ev-realtys-major-truck-charging-hub-featuring-kempower-charging-solutions-opens-in-california/",
+          "publisher": "Kempower",
+          "kind": "press",
+          "published": "2026-04-09",
+          "read": "2026-12-25",
+          "supports": "equipment counts and maximum power by connector",
+          "quote": "74 Kempower Satellites and two Kempower Mega Satellites [...] up to 1.2 MW for MCS and 500 kW for CCS"
+        },
+        {
+          "url": "https://kempower.com/america/news/first-kempower-mega-satellite-mcs-in-north-america-charged-successfully-under-real-world-conditions-at-ev-realtys-san-bernardino-hub-in-california/",
+          "publisher": "Kempower",
+          "kind": "press",
+          "published": "2026-03-25",
+          "read": "2026-12-25",
+          "supports": "two MCS dispensers on one power unit",
+          "quote": "a 1,200 kW Kempower Power Unit connected to two Kempower Mega Satellite MCS dispensers, capable of delivering up to 1.2 MW"
+        },
+        {
+          "url": "https://evrealtyus.com/find-charging/",
+          "publisher": "EV Realty",
+          "kind": "operator-page",
+          "published": null,
+          "read": "2026-11-28",
+          "supports": "listed as open; access wording",
+          "quote": "Open For Charging [...] San Bernardino, CA [...] 580 W. Mill Street [...] EV Realty Powered Properties® provide private and dedicated facilities to keep your business running. All hubs offer gate-restricted access, security, and essential amenities."
+        },
+        {
+          "url": "https://energydigital.com/globenewswire/3271033",
+          "publisher": "EV Realty (GlobeNewswire release, via Energy Digital)",
+          "kind": "operator-release",
+          "published": "2026-04-09",
+          "read": "2026-11-28",
+          "supports": "opening date, multi-fleet, port total, max power",
+          "quote": "today announced the opening of its flagship multi-fleet truck charging hub in San Bernardino with 76 high-power charging ports and 9 MW of capacity [...] Industry-leading charging hardware from Kempower allows fast and reliable charging with up to 1.2 MW for MCS and 500kW for CCS"
+        }
+      ],
+      "notes": "76 total ports, 72 pull-in and 4 pull-through. Two MCS dispensers share a 1,200 kW power unit. For the other 74, EV Realty lists a 25–400 kW range for pull-in stalls and Kempower gives a 500 kW maximum for CCS. Neither gives a count at each power or an explicit count of CCS ports."
     },
-    "note": "Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
+    "note": "Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is. | Recheck 2026-12-25: The hardware supplier identifies two MCS dispensers sharing one 1,200 kW unit. Keep the operator’s 76 total and four pull-through. Remove the 400 kW assignment to all 72 pull-in stalls because the operator states a range."
   },
   "ev-realty-stockton-powered-properties": {
     "set": {
@@ -238,9 +308,38 @@
   "greenlane-long-beach-ca": {
     "set": {
       "name": "Greenlane Long Beach",
-      "operator": "Greenlane"
+      "operator": "Greenlane",
+      "sources": [
+        {
+          "url": "https://www.drivegreenlane.com/locations/long-beach-ca/",
+          "publisher": "Greenlane Infrastructure",
+          "kind": "operator-page",
+          "published": null,
+          "read": "2026-12-25",
+          "supports": "status (Coming Soon), address",
+          "quote": "Long Beach, CA Coming Soon 1265 Harbor Ave Long Beach, CA 90813 - Located within Port of Long Beach"
+        },
+        {
+          "url": "https://www.drivegreenlane.com/news/greenlane-infrastructure-expands-electric-truck-charging-network-into-texas/",
+          "publisher": "Greenlane Infrastructure",
+          "kind": "operator-release",
+          "published": "2026-05-05",
+          "read": "2026-12-25",
+          "supports": "expected opening",
+          "quote": "At the Port of Long Beach, also expected later this year, Greenlane will support the high-volume drayage operations"
+        },
+        {
+          "url": "https://www.drivegreenlane.com/locations/",
+          "publisher": "Greenlane Infrastructure",
+          "kind": "operator-page",
+          "published": null,
+          "read": "2026-12-25",
+          "supports": "location still listed as coming soon",
+          "quote": "Long Beach, CA Coming Soon 1265 Harbor Ave Long Beach, CA 90813"
+        }
+      ]
     },
-    "note": "Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
+    "note": "Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is. | Recheck 2026-12-25: Both the operator directory and the location page still say Coming Soon. The May release provides a 2026 target but no opening announcement."
   },
   "greenlane-palm-springs-ca-greenlane-center": {
     "set": {
@@ -496,9 +595,54 @@
   "tesla-bloomington-ca-megacharger": {
     "set": {
       "name": "Tesla Megacharger, Bloomington",
-      "operator": "Tesla"
+      "operator": "Tesla",
+      "chargers": [
+        {
+          "count": 18,
+          "connector": "Megacharger",
+          "kw": 1200
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://teslanorth.com/2026/12/16/tesla-semi-bloomington-megacharger-expansion/",
+          "publisher": "Tesla North",
+          "kind": "press",
+          "published": "2026-12-16",
+          "read": "2026-12-25",
+          "supports": "expansion from six to eighteen stalls",
+          "quote": "Tesla added 12 Megacharger stalls in Bloomington, California, tripling the charging site to 18 stalls"
+        },
+        {
+          "url": "https://evchargingstations.com/chargingnews/teslas-largest-megacharger/",
+          "publisher": "EV Charging Stations",
+          "kind": "press",
+          "published": "2026-12-24",
+          "read": "2026-12-25",
+          "supports": "current peak power",
+          "quote": "The peak power output remains at 1.2 MW"
+        },
+        {
+          "url": "https://www.notateslaapp.com/news/4454/tesla-opens-first-public-megacharger-site-in-the-world",
+          "publisher": "Not a Tesla App",
+          "kind": "press",
+          "published": "2026-07-17",
+          "read": "2026-11-28",
+          "supports": "open, address, stall count, power",
+          "quote": "Tesla has officially opened the world’s first public Megacharger in Bloomington, California ... The brand new station is located at 18434 Valley Blvd, Bloomington, CA. It features six individual charging stalls and is fully open to all Tesla Semi customers. ... Each stall is capable of delivering up to 1.2 MW (1,200 kW)"
+        },
+        {
+          "url": "https://electrek.co/2026/11/18/tesla-semi-megacharger-network-mesquite-texas/",
+          "publisher": "Electrek",
+          "kind": "press",
+          "published": "2026-11-18",
+          "read": "2026-11-28",
+          "supports": "still live Nov 2026",
+          "quote": "Bloomington, CA: 6 stalls"
+        }
+      ]
     },
-    "note": "Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
+    "note": "Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is. | Recheck 2026-12-25: Two December reports supersede the original six stalls. The power rating is unchanged. The operator page could not be verified."
   },
   "tesla-conley-ga-megacharger": {
     "set": {
@@ -517,16 +661,115 @@
   "tesla-flying-j-553-fort-stockton": {
     "set": {
       "name": "Tesla Megacharger, Fort Stockton",
-      "operator": "Tesla"
+      "operator": "Tesla",
+      "sources": [
+        {
+          "url": "https://newsroom.pilotcompany.com/pilot-and-tesla-open-first-megacharger-site-announce-three-additional-locations-opening-soon/",
+          "publisher": "Pilot Company",
+          "kind": "host-release",
+          "published": "2026-10-08",
+          "read": "2026-12-25",
+          "supports": "under construction, address",
+          "quote": "Twelve additional heavy-duty charging locations are actively under construction [...] Flying J #553, 2571 N Front St Fort Stockton, Texas"
+        },
+        {
+          "url": "https://electrek.co/2026/11/18/tesla-semi-megacharger-network-mesquite-texas/",
+          "publisher": "Electrek",
+          "kind": "press",
+          "published": "2026-11-18",
+          "read": "2026-11-28",
+          "supports": "not yet live as of Nov 18",
+          "quote": "It’s still not live on Tesla’s map."
+        },
+        {
+          "url": "https://pilotcompany.com/locations/us/tx/fort-stockton/2571-n-front-st",
+          "publisher": "Pilot Company",
+          "kind": "host-release",
+          "published": null,
+          "read": "2026-12-25",
+          "supports": "host location only, no heavy-duty service listed",
+          "quote": "Flying J Travel Center #553 2571 N Front St Fort Stockton, TX 79735"
+        }
+      ]
     },
-    "note": "Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
+    "note": "Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is. | Recheck 2026-12-25: The host lists only 150 kW passenger Superchargers. No evidence the separate truck chargers have opened. Keep the construction status from Pilot’s announcement."
   },
   "tesla-hodgkins-il-megacharger": {
     "set": {
       "name": "Tesla Megacharger, Hodgkins",
+      "operator": "Tesla",
+      "street": "6800 Santa Fe Dr",
+      "lat": null,
+      "lng": null,
+      "coordsFrom": null,
+      "sources": [
+        {
+          "url": "https://www.teslaoracle.com/2026/12/01/tesla-opens-semi-megachargers-in-texas-illinois-and-north-carolina-delivers-50-trucks-to-hmd-trucking/",
+          "publisher": "Tesla Oracle",
+          "kind": "press",
+          "published": "2026-12-01",
+          "read": "2026-12-25",
+          "supports": "address from Tesla's location finder",
+          "quote": "Hodgkins, IL 6800 Santa Fe Dr Lyons Township, IL 60525"
+        },
+        {
+          "url": "https://teslanorth.com/2026/11/10/tesla-semi-megacharger-hodgkins-illinois/",
+          "publisher": "Tesla North",
+          "kind": "press",
+          "published": "2026-11-10",
+          "read": "2026-11-28",
+          "supports": "announced, stall count",
+          "quote": "Tesla has announced a new six-stall Megacharger site in Hodgkins, Illinois ... The Tesla Charging account shared the location on November 10"
+        },
+        {
+          "url": "https://teslanorth.com/2026/11/10/tesla-semi-megacharger-hodgkins-illinois/",
+          "publisher": "Tesla North",
+          "kind": "press",
+          "published": "2026-11-10",
+          "read": "2026-11-28",
+          "supports": "Tesla Semi only",
+          "quote": "Megachargers currently support Tesla Semi trucks only."
+        },
+        {
+          "url": "https://driveteslacanada.ca/?p=128709",
+          "publisher": "Drive Tesla Canada",
+          "kind": "press",
+          "published": "2026-11-12",
+          "read": "2026-11-28",
+          "supports": "power",
+          "quote": "the new Hodgkins station features six Megachargers, with charging speeds of up to 1.2 megawatts (MW)."
+        }
+      ],
+      "notes": "A December article reproduces Tesla's Hodgkins location finder listing for 6800 Santa Fe Drive, Lyons Township. The operator page could not be read directly. Keep reported."
+    },
+    "note": "Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is. | Recheck 2026-12-25: A published capture of Tesla’s location finder now supports the street. No change to the opening or confidence."
+  },
+  "tesla-megacharger-charlotte": {
+    "set": {
+      "name": "Tesla Megacharger, Charlotte",
       "operator": "Tesla"
     },
-    "note": "Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
+    "federalReviewed": true,
+    "federalIds": [],
+    "note": "Recheck 2026-12-25: use the Megacharger name with the city. The public opening is reported by the press and has not been confirmed on the operator’s site. No corresponding Tesla truck installation in the Nov 27 federal snapshot."
+  },
+  "tesla-megacharger-la-porte": {
+    "set": {
+      "name": "Tesla Megacharger, La Porte",
+      "operator": "Tesla"
+    },
+    "federalReviewed": true,
+    "federalIds": [],
+    "note": "Recheck 2026-12-25: use the Megacharger name with the city. The public opening is reported by the press and has not been confirmed on the operator’s site. No corresponding Tesla truck installation in the Nov 27 federal snapshot."
+  },
+  "tesla-megacharger-lebanon": {
+    "set": {
+      "name": "Tesla Megacharger, Lebanon",
+      "operator": "Tesla"
+    },
+    "federalReviewed": true,
+    "federalIds": [],
+    "note": "Recheck 2026-12-25: use the Megacharger name with the city. The public opening is reported by the press and has not been confirmed on the operator’s site. AFDC 400065 at the same address describes four EVgo CCS chargers, not the new Tesla truck installation."
   },
   "tesla-mesquite-tx-megacharger": {
     "set": {
@@ -545,9 +788,69 @@
   "tesla-pilot-341-north-las-vegas": {
     "set": {
       "name": "Tesla Megacharger, North Las Vegas",
-      "operator": "Tesla"
+      "operator": "Tesla",
+      "status": "open",
+      "opened": "2026-12",
+      "expected": null,
+      "pullThrough": true,
+      "chargers": [
+        {
+          "count": 4,
+          "connector": "Megacharger",
+          "kw": 1200
+        }
+      ],
+      "accessNote": "This network will initially focus on providing charging infrastructure for Tesla’s Semi trucks.",
+      "sources": [
+        {
+          "url": "https://www.tesla.com/findus/location/megacharger/461269",
+          "publisher": "Tesla",
+          "kind": "operator-page",
+          "published": null,
+          "read": "2026-12-25",
+          "supports": "current location and chargers",
+          "quote": "North Las Vegas, NV [...] 3812 E Craig Rd [...] 4 Megachargers Up to 1.2MW max"
+        },
+        {
+          "url": "https://pilotcompany.com/locations/us/nv/north-las-vegas/3812-e-craig-rd",
+          "publisher": "Pilot Company",
+          "kind": "host-release",
+          "published": null,
+          "read": "2026-12-25",
+          "supports": "host, address and heavy-duty charging",
+          "quote": "Pilot Travel Center #341 3812 E Craig Rd [...] Heavy Duty EV Charging EV charging for semi trucks, in partnership with Tesla."
+        },
+        {
+          "url": "https://driveteslacanada.ca/news/tesla-semi-megacharger-north-las-vegas/",
+          "publisher": "Drive Tesla",
+          "kind": "press",
+          "published": "2026-12-18",
+          "read": "2026-12-25",
+          "supports": "opening and pull-through access",
+          "quote": "Tesla has opened a four-stall Megacharger in North Las Vegas [...] The new station features pull-through charging stalls"
+        },
+        {
+          "url": "https://newsroom.pilotcompany.com/pilot-partners-with-tesla-on-semi-charger-network-for-fleets/",
+          "publisher": "Pilot Company",
+          "kind": "host-release",
+          "published": "2026-01-27",
+          "read": "2026-12-25",
+          "supports": "Tesla Semi access",
+          "quote": "This network will initially focus on providing charging infrastructure for Tesla’s Semi trucks."
+        },
+        {
+          "url": "https://newsroom.pilotcompany.com/pilot-and-tesla-open-first-megacharger-site-announce-three-additional-locations-opening-soon/",
+          "publisher": "Pilot Company",
+          "kind": "host-release",
+          "published": "2026-10-08",
+          "read": "2026-11-28",
+          "supports": "under construction, address",
+          "quote": "Twelve additional heavy-duty charging locations are actively under construction, with three near completion and expected to come online soon: ... Pilot #341, 3812 E. Craig Road, North Las Vegas, Nevada ... Each location will feature four to eight high-power charging stalls powered by Tesla’s V4 cabinet technology."
+        }
+      ],
+      "notes": "Tesla lists four Megachargers and Pilot now advertises heavy-duty EV charging at this location. December 18 coverage confirms the opening and pull-through layout. The first service day is not stated."
     },
-    "note": "Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
+    "note": "Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is. | Recheck 2026-12-25: Tesla lists four 1.2 MW chargers and Pilot confirms heavy-duty charging. Use December rather than the announcement day for opened."
   },
   "tesla-vernon-ca-megacharger": {
     "set": {
@@ -560,17 +863,44 @@
     "set": {
       "name": "Tom's Truck Center, Santa Ana",
       "operator": "Tom's Truck Center",
-      "accessNote": "Fleet customers only (RFID account required) … Mon–Fri 7am–5pm, Sat 8am–1pm"
+      "accessNote": "Fleet customers only (RFID account required)",
+      "opened": null,
+      "chargers": [],
+      "sources": [
+        {
+          "url": "https://www.ttruck.com/on-site-charging/",
+          "publisher": "Tom's Truck Center",
+          "kind": "operator-page",
+          "published": null,
+          "read": "2026-12-25",
+          "supports": "open, location and fleet access",
+          "quote": "Santa Ana – Now Live [...] 909 North Grand Ave [...] RFID account required"
+        }
+      ],
+      "notes": "The operator confirms both locations and the account requirement. The only published equipment block gives the Santa Fe Springs phone number. Do not assign that block to Santa Ana."
     },
-    "note": "Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is. Decision, Nov 29 2026: the access note held the researcher's own words around the source's; the hub page quotes it, so it keeps only the source's words."
+    "note": "Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is. Decision, Nov 29 2026: the access note held the researcher's own words around the source's; the hub page quotes it, so it keeps only the source's words. | Recheck 2026-12-25: Tom’s confirms both sites as live. The operator provides no opening day. The published 14 CCS ports accompany the Santa Fe Springs access number, not Santa Ana’s. Omit the federal-only date and count. The original research retains the archived API evidence."
   },
   "toms-truck-center-charging-corridor-santa-fe-springs": {
     "set": {
       "name": "Tom's Truck Center, Santa Fe Springs",
       "operator": "Tom's Truck Center",
-      "accessNote": "Fleet customers only (RFID account required) … Mon–Fri 7am–5pm, Sat 8am–1pm"
+      "accessNote": "Fleet customers only (RFID account required) … Mon–Fri 7am–5pm, Sat 8am–1pm",
+      "opened": null,
+      "sources": [
+        {
+          "url": "https://www.ttruck.com/on-site-charging/",
+          "publisher": "Tom's Truck Center",
+          "kind": "operator-page",
+          "published": null,
+          "read": "2026-12-25",
+          "supports": "open, location and charger specifications",
+          "quote": "Santa Fe Springs [...] 13443 Freeway Drive [...] 14 CCS ports [...] 150 kW"
+        }
+      ],
+      "notes": "The operator’s equipment block gives the Santa Fe Springs access number and 14 CCS ports. The two additional connector mentions are not counted as independent stalls."
     },
-    "note": "Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is. Decision, Nov 29 2026: the access note held the researcher's own words around the source's; the hub page quotes it, so it keeps only the source's words."
+    "note": "Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is. Decision, Nov 29 2026: the access note held the researcher's own words around the source's; the hub page quotes it, so it keeps only the source's words. | Recheck 2026-12-25: replace the API link and internal remarks with the operator’s charging page. Match the equipment block by its access number. The original federal-only opening date is undocumented on this page."
   },
   "trellis-properties-trellis-fife-charging-commons": {
     "set": {
@@ -583,9 +913,39 @@
   "truck-net-llc-truck-net-truck-stop-otay-mesa-public-dc-fast-chargers-san-diego": {
     "set": {
       "name": "Truck Net, Otay Mesa",
-      "operator": "Truck Net"
+      "operator": "Truck Net",
+      "confidence": "confirmed",
+      "chargers": [
+        {
+          "count": 4,
+          "connector": null,
+          "kw": null
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.trucknetllc.com/service/electric-vehicle-chargers-10",
+          "publisher": "Truck Net",
+          "kind": "operator-page",
+          "published": null,
+          "read": "2026-12-25",
+          "supports": "truck charging at this address",
+          "quote": "8490 Avenida De La Fuente San Diego, CA 92154 [...] explicitly designed for Class 8 trucks"
+        },
+        {
+          "url": "https://www.sdgetoday.com/news/cas-first-public-dc-fast-chargers-electric-medium-and-heavy-duty-vehicles-truck-stop-open-0",
+          "publisher": "San Diego Gas & Electric",
+          "kind": "utility",
+          "published": "2023-03-27",
+          "read": "2026-12-25",
+          "supports": "opening, count, address and public access",
+          "quote": "Open for Public Use [...] unveiled four public, direct current (DC) fast chargers [...] Installed at Truck Net LLC, 8490 Avenida de la Fuente"
+        }
+      ],
+      "accessNote": "four public, direct current (DC) fast chargers",
+      "notes": "Truck Net lists Class 8 charging as an active service at this address. SDG&E confirms four public fast chargers. The reported 250 kW conflicts with records for individual units, so no per-charger rating is assigned."
     },
-    "note": "Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
+    "note": "Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is. | Recheck 2026-12-25: Truck Net now supplies direct evidence for Class 8 charging. Keep the four units confirmed by SDG&E, omit ambiguous power and the connector inferred only from federal records."
   },
   "wattev-baker": {
     "set": {
@@ -745,9 +1105,48 @@
   "wattev-stockton": {
     "set": {
       "name": "WattEV Stockton",
-      "operator": "WattEV"
+      "operator": "WattEV",
+      "sources": [
+        {
+          "url": "https://wattev.wattsystems.com/locations",
+          "publisher": "WattEV (Watt Systems)",
+          "kind": "operator-page",
+          "published": null,
+          "read": "2026-12-25",
+          "supports": "status on operator's location list",
+          "quote": "Stockton Under Development San Joaquin County, CA Inland port Inland port and distribution corridor hub."
+        },
+        {
+          "url": "https://www.wattsystems.com/news/wattev-to-deploy-370-tesla-semis",
+          "publisher": "WattEV (Watt Systems)",
+          "kind": "operator-release",
+          "published": "2026-06-08",
+          "read": "2026-12-25",
+          "supports": "expected opening year",
+          "quote": "Additional depots are scheduled to open this year in Stockton along with Sacramento breaking ground in 2026."
+        },
+        {
+          "url": "https://www.wattsystems.com/news/wattev-opens-heavy-duty-electric-truck-charging-depot-in-fresno-ca?brand=wattev",
+          "publisher": "WattEV (Watt Systems)",
+          "kind": "operator-release",
+          "published": "2026-06-30",
+          "read": "2026-12-25",
+          "supports": "Stockton expected to open in 2026",
+          "quote": "the depot is soon to be connected to depots at the Ports of Oakland and Stockton coming online later this year."
+        },
+        {
+          "url": "https://ceqanet.lci.ca.gov/2025080564",
+          "publisher": "California Energy Commission (CEQAnet notice of exemption)",
+          "kind": "government",
+          "published": "2025-08-13",
+          "read": "2026-11-28",
+          "supports": "site location (coordinates, cross streets)",
+          "quote": "The project will install, commission and operate a public charging station in Stockton that will serve medium- and heavy-duty battery electric trucks. ... Coordinates 37°53'55\"N 121°15'44.5\"W ... Cross Streets Sperry Rd, Arch Airport Road Zip 95206"
+        }
+      ],
+      "notes": "The operator now lists Stockton as Under Development. Earlier releases targeted 2026 but the directory gives no opening date, street address or construction start. Keep the existing approximate point."
     },
-    "note": "Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
+    "note": "Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is. | Recheck 2026-12-25: The current operator directory says Under Development. This does not establish that construction has started, so retain announced. A June release still provides the original 2026 target."
   },
   "wattev-taft": {
     "set": {
@@ -766,9 +1165,38 @@
   "zeem-solutions-zeem-long-beach-terminal-island": {
     "set": {
       "name": "Zeem Long Beach, Terminal Island",
-      "operator": "Zeem"
+      "operator": "Zeem",
+      "sources": [
+        {
+          "url": "https://zeemsolutions.com/2026/12/02/overnight-or-opportunity-what-a-charging-quote-at-zeem-long-beach-covers/",
+          "publisher": "Zeem Solutions",
+          "kind": "operator-page",
+          "published": "2026-12-02",
+          "read": "2026-12-25",
+          "supports": "construction and expected opening",
+          "quote": "Zeem Long Beach sits on Terminal Island [...] Phase two, megawatt charging for Class 8, is being built now, for opening in early 2027."
+        },
+        {
+          "url": "https://zeemsolutions.com/polb/",
+          "publisher": "Zeem Solutions",
+          "kind": "operator-page",
+          "published": null,
+          "read": "2026-11-28",
+          "supports": "status (phase 1 energized, opening early 2027), address, port counts, pull-through, pricing",
+          "quote": "Port of Long Beach · Phase 1 energized · Opening early 2027 [...] Chargers installed, August 2025. [...] 108 charging ports [...] 24 megawatt (MCS) and 84 DC fast (CCS), on 15 MW [...] Pull-through and bobtail charging [...] Bring the chassis or come in bobtail [...] 121 Pier T Lane [...] Long Beach, CA 90802"
+        },
+        {
+          "url": "https://zeemsolutions.com/where-to-charge/",
+          "publisher": "Zeem Solutions",
+          "kind": "operator-page",
+          "published": null,
+          "read": "2026-11-28",
+          "supports": "status Coming soon; Class 8 drayage",
+          "quote": "Coming soon [...] Long Beach [...] Terminal Island, drayage [...] with 24 megawatt charging ports alongside 84 DC fast charging ports"
+        }
+      ]
     },
-    "note": "Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
+    "note": "Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is. | Recheck 2026-12-25: The operator explicitly distinguishes phase one energization from the charging phase under construction. Keep early 2027."
   },
   "zeem-solutions-zeem-los-angeles-lax-aviation-blvd-yard-inglewood": {
     "set": {
@@ -794,9 +1222,30 @@
         }
       ],
       "name": "Zeem LAX, Isis Ave",
-      "operator": "Zeem"
+      "operator": "Zeem",
+      "accessNote": "Isis Ave is at full capacity. [...] The depot is for fleet customers under agreement, not public drop-in charging.",
+      "sources": [
+        {
+          "url": "https://zeemsolutions.com/lax/",
+          "publisher": "Zeem Solutions",
+          "kind": "operator-page",
+          "published": null,
+          "read": "2026-12-25",
+          "supports": "address, capacity, DC fast port count and access",
+          "quote": "626 S Isis Ave At full capacity [...] DC fast charging 26 ports [...] The depot is for fleet customers under agreement, not public drop-in charging."
+        },
+        {
+          "url": "https://zeemsolutions.com/where-to-charge/",
+          "publisher": "Zeem Solutions",
+          "kind": "operator-page",
+          "published": null,
+          "read": "2026-11-28",
+          "supports": "status Live; classes served",
+          "quote": "Live [...] Los Angeles [...] Two yards near LAX [...] Nine fleets charge here, from rideshare sedans to Class 8 tractors [...] 626 Isis Ave [...] 26 DC fast, 35 Level 2, 2.5 MW expandable to 4.5. Parking for 50+ overnight."
+        }
+      ]
     },
-    "note": "Decision, Nov 29 2026: the list counts fast chargers. Zeem's Level 2 ports stay in the record's notes and out of the charger count. Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is."
+    "note": "Decision, Nov 29 2026: the list counts fast chargers. Zeem's Level 2 ports stay in the record's notes and out of the charger count. Decision, Nov 29 2026: the site shows a curated name that starts with a short operator name and a short operator, so every page shows hub.name as it is. | Recheck 2026-12-25: Quote the operator’s capacity warning alongside the contract requirement so fleets know the yard is full."
   },
   "zeem-solutions-zeem-seatac": {
     "set": {

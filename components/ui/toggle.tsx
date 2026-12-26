@@ -10,13 +10,13 @@ import { withClass } from "@/lib/cx";
 type Variant = "joined" | "chips";
 
 const GROUP: Record<Variant, string> = {
-  joined: "inline-flex max-w-full border border-line-strong",
+  joined: "inline-flex max-w-full rounded-md border border-line-strong",
   chips: "flex flex-wrap gap-2",
 };
 
 const ITEM: Record<Variant, string> = {
   joined:
-    "h-8 border-l border-line-strong px-2.5 text-sm whitespace-nowrap text-ink-2 first:border-l-0 hover:text-ink data-pressed:bg-ink data-pressed:text-paper",
+    "h-8 border-l border-line-strong px-2.5 text-sm whitespace-nowrap text-ink-2 first:rounded-l-[5px] last:rounded-r-[5px] first:border-l-0 hover:text-ink data-pressed:bg-ink data-pressed:text-paper",
   chips:
     "inline-flex h-11 items-center gap-2 border border-line-strong bg-panel px-3 text-[0.9375rem] whitespace-nowrap text-ink hover:border-ink-3 data-pressed:border-ink data-pressed:bg-ink data-pressed:font-semibold data-pressed:text-paper",
 };

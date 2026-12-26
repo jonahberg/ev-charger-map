@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Doto, Geist, Geist_Mono } from "next/font/google";
 import { AgentBridge } from "@/components/agent-bridge";
-import { Sidebar } from "@/components/shell/sidebar";
+import { Masthead } from "@/components/shell/sidebar";
 import { SiteFooter } from "@/components/site-footer";
 import { ThemePreferences } from "@/components/theme/theme-preferences";
 import { SITE } from "@/lib/site";
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   description: SITE.description,
 };
 
-export const viewport: Viewport = { themeColor: "#0a0a0a", colorScheme: "dark" };
+export const viewport: Viewport = { themeColor: "#0c1015", colorScheme: "dark" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -35,9 +35,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           >
             Skip to content
           </a>
-          <div className="lg:grid lg:min-h-dvh lg:grid-cols-[15rem_minmax(0,1fr)]">
-            <Sidebar />
-            <div className="flex min-w-0 flex-col">
+          <div className="flex min-h-dvh flex-col">
+            <Masthead />
+            <div className="flex min-w-0 flex-1 flex-col">
               <main id="main" className="flex-1">
                 {children}
               </main>

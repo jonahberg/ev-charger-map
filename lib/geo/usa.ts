@@ -47,3 +47,31 @@ export function insideUsa(x: number, y: number): boolean {
   }
   return inside;
 }
+
+/** Same Albers projection as the board. Keep each polygon separate so the seams mark state lines. */
+export function stateShapes(): string[] {
+  const states = feature(topology, topology.objects.states);
+  return states.features.flatMap(({ geometry }) => {
+    const polygons =
+      geometry.type === "MultiPolygon"
+        ? geometry.coordinates
+        : geometry.type === "Polygon"
+          ? [geometry.coordinates]
+          : [];
+    return polygons.map((poly) =>
+      poly
+        .map((ring) => {
+          let last = "";
+          const points = ring
+            .map(([x, y]) => Math.round(x) + "," + Math.round(y))
+            .filter((point) => {
+              if (point === last) return false;
+              last = point;
+              return true;
+            });
+          return "M" + points.join("L") + "Z";
+        })
+        .join(""),
+    );
+  });
+}

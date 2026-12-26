@@ -281,6 +281,11 @@ describe("one hub", () => {
       chargers: 48,
       records: [{ id: 20, status: "planned", url: "https://afdc.energy.gov/stations/#/station/20" }],
     });
+    // Calendar time can move ahead of both the manual review and the federal snapshot.
+    expect(toApiHub(planned, { ...meta, asOf: "2026-12-25" }, plannedFacts).federal).toMatchObject({
+      expected: null,
+      chargers: api.federal.chargers,
+    });
     // A date that has passed is no expected date; the chargers still stand in.
     expect(toApiHub(planned, { ...meta, checked: "2026-12-02" }, plannedFacts).federal).toMatchObject({
       expected: null,
@@ -626,20 +631,20 @@ describe("fileSentence", () => {
     const counts = { all: count(68, 8), open: count(32, 8), building: count(8), announced: count(28) };
     const text = fileSentence(counts);
     expect(text).toBe(
-      "Each file holds all 68 hubs, 8 of them reported: 32 open, 8 being built and 28 announced.",
+      "Each file includes 68 hubs (32 open, 8 being built and 28 announced). 60 are confirmed and 8 are reported.",
     );
     expect(text.split(/\s+/).length).toBeLessThanOrEqual(30);
   });
 
   it("reads right at the edges", () => {
     expect(fileSentence({ all: count(0), open: count(0), building: count(0), announced: count(0) })).toBe(
-      "The list holds no hub yet.",
+      "There are no hubs to download yet.",
     );
     expect(fileSentence({ all: count(1), open: count(1), building: count(0), announced: count(0) })).toBe(
-      "Each file holds the one hub: 1 open.",
+      "Each file includes 1 open hub. Its status is confirmed.",
     );
     expect(fileSentence({ all: count(5), open: count(0), building: count(2), announced: count(3) })).toBe(
-      "Each file holds all 5 hubs: 2 being built and 3 announced.",
+      "Each file includes 5 hubs (2 being built and 3 announced). All are confirmed.",
     );
   });
 });

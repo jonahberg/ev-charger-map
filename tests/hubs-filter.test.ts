@@ -13,7 +13,7 @@ import {
   teslaOnlyLine,
 } from "@/lib/hubs/filter";
 import type { Hub, HubList } from "@/lib/hubs/types";
-import { hub } from "./hub-fixtures";
+import { hub, source } from "./hub-fixtures";
 
 describe("filters", () => {
   const list = [
@@ -115,7 +115,7 @@ describe("chargerSummary", () => {
         { count: 6, connector: "MCS", kw: 1200 },
         { count: 54, connector: "CCS", kw: 360 },
       ]),
-    ).toBe("54 CCS, 6 megawatt, up to 1.2 MW");
+    ).toBe("54 CCS, 6 MCS, up to 1.2 MW");
   });
 
   it("adds up entries of one plug at different powers", () => {
@@ -139,10 +139,10 @@ describe("chargerSummary", () => {
 
   it("says when a count is missing", () => {
     expect(summary([{ count: null, connector: "Megacharger", kw: 750 }], null, "maker-network")).toBe(
-      "Megawatt, count not stated, up to 750 kW",
+      "Megachargers, count not stated, up to 750 kW",
     );
     expect(summary([{ count: null, connector: null, kw: null }])).toBe("Chargers, count not stated");
-    expect(summary([{ count: 2, connector: "MCS", kw: null }])).toBe("2 megawatt");
+    expect(summary([{ count: 2, connector: "MCS", kw: null }])).toBe("2 MCS");
     expect(
       summary([
         { count: 10, connector: "CCS", kw: 240 },
@@ -157,8 +157,8 @@ describe("chargerSummary", () => {
         { count: 44, connector: "CCS", kw: 360 },
         { count: 2, connector: "MCS", kw: null },
       ]),
-    ).toBe("44 CCS at 360 kW, 2 megawatt");
-    // EV Realty San Bernardino: 72 of 76 chargers state 400 kW.
+    ).toBe("44 CCS at 360 kW, 2 MCS");
+    // Only one of the two groups has a stated power.
     expect(
       summary(
         [
@@ -173,9 +173,33 @@ describe("chargerSummary", () => {
         { count: 30, connector: "CCS", kw: null },
         { count: 6, connector: "MCS", kw: null },
       ]),
-    ).toBe("30 CCS, 6 megawatt");
-    for (const text of ["44 CCS at 360 kW, 2 megawatt", "76 chargers, 72 at 400 kW"])
+    ).toBe("30 CCS, 6 MCS");
+    for (const text of ["44 CCS at 360 kW, 2 MCS", "76 chargers, 72 at 400 kW"])
       expect(text).not.toMatch(/up to/);
+  });
+
+  it("counts unnamed plugs in the total and requires evidence of shared power", () => {
+    const item = hub({
+      chargers: [
+        { count: 9, connector: null, kw: null },
+        { count: 3, connector: "MCS", kw: 1500 },
+      ],
+      sources: [source({ quote: "One 1,500 kW power unit connected to three MCS dispensers" })],
+      notes: "Private research notes",
+    });
+    expect(chargerSummary(item)).toBe("12 chargers, including 3 MCS sharing 1.5 MW");
+    for (const quote of [
+      "One 1,500 kW power unit connected to two MCS dispensers",
+      "One 1,200 kW power unit connected to three MCS dispensers",
+      "Three MCS dispensers at 1,500 kW",
+    ]) {
+      expect(chargerSummary({ ...item, sources: [source({ quote })] })).toBe(
+        "12 chargers, including 3 MCS at 1.5 MW",
+      );
+    }
+    expect(
+      chargerSummary({ ...item, chargers: [{ count: null, connector: null, kw: null }, item.chargers[1]] }),
+    ).not.toContain("including");
   });
 
   it("says not stated for an empty list", () => {
@@ -192,13 +216,13 @@ describe("chargerSummary", () => {
       ],
     };
     expect(chargerSummary(ontario)).toBe("4 CCS, up to 400 kW, 6 pull-through");
-    expect(teslaOnlyLine(ontario)).toBe("2 megawatt chargers for Tesla Semi only");
+    expect(teslaOnlyLine(ontario)).toBe("2 Megachargers for Tesla Semi only");
     expect(teslaOnlyLine({ ...ontario, chargers: [{ count: 1, connector: "Megacharger", kw: 750 }] })).toBe(
-      "1 megawatt charger for Tesla Semi only",
+      "1 Megacharger for Tesla Semi only",
     );
     expect(
       teslaOnlyLine({ ...ontario, chargers: [{ count: null, connector: "Megacharger", kw: 750 }] }),
-    ).toBe("Megawatt chargers for Tesla Semi only, count not stated");
+    ).toBe("Megachargers for Tesla Semi only, count not stated");
     // Only Tesla-only chargers: the summary leaves the words to teslaOnlyLine.
     expect(chargerSummary({ ...ontario, pullThrough: null, chargers: ontario.chargers.slice(1) })).toBe("");
   });
@@ -209,7 +233,7 @@ describe("chargerSummary", () => {
       pullThrough: null,
       chargers: [{ count: 6, connector: "Megacharger" as const, kw: 1200 }],
     };
-    expect(chargerSummary(tesla)).toBe("6 megawatt, up to 1.2 MW");
+    expect(chargerSummary(tesla)).toBe("6 Megachargers, up to 1.2 MW");
     expect(teslaOnlyLine(tesla)).toBeNull();
     expect(
       teslaOnlyLine({ ...tesla, access: "any-truck", chargers: [{ count: 4, connector: "MCS", kw: 1200 }] }),

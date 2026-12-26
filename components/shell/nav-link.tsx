@@ -36,19 +36,11 @@ export function NavLink({ href, children }: { href: string; children: ReactNode 
       href={href}
       aria-current={state}
       className={cx(
-        "flex min-h-10 shrink-0 items-center gap-2.5 border px-3 text-[0.9375rem] transition-colors max-sm:px-2.5 max-sm:text-sm",
-        current
-          ? "border-line-strong bg-paper font-medium text-ink"
-          : "border-transparent text-ink-2 hover:bg-paper hover:text-ink",
+        "flex h-11 shrink-0 items-center border-b-2 text-sm font-medium transition-colors md:h-17 md:text-[0.9375rem]",
+        current ? "border-hd text-ink" : "border-transparent text-ink-2 hover:text-ink",
       )}
     >
       {children}
-      {current ? (
-        <span
-          aria-hidden
-          className="ml-auto hidden size-1.5 rounded-full bg-hd shadow-[0_0_8px_var(--hd)] lg:block"
-        />
-      ) : null}
     </Link>
   );
 }

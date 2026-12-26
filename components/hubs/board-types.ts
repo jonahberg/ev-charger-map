@@ -1,7 +1,7 @@
 import type { LatLng } from "@/lib/geo/distance";
 import type { FilterId } from "@/lib/hubs/filter";
 import type { MapPoint } from "@/lib/hubs/map";
-import type { HubStatus } from "@/lib/hubs/types";
+import type { HubAccess, HubStatus } from "@/lib/hubs/types";
 
 /** One hub as the front page's map and list show it. Built on the server. */
 export interface BoardRow {
@@ -9,18 +9,29 @@ export interface BoardRow {
   /** "WattEV San Bernardino", as the list names it. */
   name: string;
   operator: string;
+  checked: string;
+  street: string | null;
+  total: number;
+  accessCode: HubAccess;
+  topKw: number | null;
+  megawatt: boolean;
+  /** Stated MCS plug count excluding Tesla Semi-only access. */
+  mcsCount: number;
+  through: boolean;
   city: string;
   state: string;
   status: HubStatus;
-  /** Rests on press reports alone. */
+  /** No current confirmation by an operator or host. */
   reported: boolean;
   /** Who can use it, in the site's words. */
   access: string;
   /** Its operator says trailers are not permitted. */
   noTrailers: boolean;
-  /** "54 CCS, 6 megawatt, up to 1.2 MW", from its sources: the chargers its access applies to. */
+  /** The source explicitly says the site is at full capacity. */
+  full: boolean;
+  /** "54 CCS, 6 MCS, up to 1.2 MW", from its sources: the chargers its access applies to. */
   chargers: string;
-  /** "2 megawatt chargers for Tesla Semi only": chargers narrower than its access, or null. */
+  /** "2 Megachargers for Tesla Semi only": chargers narrower than its access, or null. */
   teslaOnly: string | null;
   /**
    * For a hub not open yet whose sources state no chargers, what its reviewed federal record lists:
@@ -40,6 +51,6 @@ export interface BoardRow {
   point: LatLng | null;
   /** The point is its city's center, so a distance to it is approximate. */
   cityPoint: boolean;
-  /** The center of its lamp cell on the static map, or null with no point. */
+  /** Position on the Albers map before grouping for touch targets, or null with no point. */
   cell: MapPoint | null;
 }

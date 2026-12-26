@@ -344,13 +344,13 @@ export function CommandMenu({ className }: { className?: string }) {
       <DialogTrigger
         shortcut={hydrated ? "mod+k" : undefined}
         className={cx(
-          "inline-flex h-9 w-full cursor-default items-center gap-2.5 border border-line-strong px-2.5 text-sm text-ink-2 transition-colors hover:border-ink-3 hover:text-ink data-open:border-ink-3 max-lg:w-auto",
+          "inline-flex h-10 w-full rounded-md bg-paper cursor-pointer items-center gap-2.5 border border-line-strong px-2.5 text-sm text-ink-2 transition-colors hover:border-ink-3 hover:text-ink data-open:border-ink-3 max-lg:w-auto",
           className,
         )}
       >
         <SearchIcon />
-        <span className="text-left whitespace-nowrap max-sm:sr-only">
-          Search<span className="sr-only"> hubs, places and interstates</span>
+        <span className="text-left whitespace-nowrap max-[350px]:sr-only">
+          Search<span className="max-lg:sr-only"> hubs, cities, routes</span>
         </span>
         {hydrated ? <DialogShortcut className="ml-auto max-lg:hidden" /> : null}
       </DialogTrigger>

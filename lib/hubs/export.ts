@@ -48,6 +48,7 @@ export interface HubQuery {
    * left out.
    */
   minKw?: number;
+  confirmed?: boolean;
   /** A census place slug, such as "los-angeles-ca": hubs within 50 miles of it, nearest first. */
   near?: string;
 }
@@ -70,6 +71,7 @@ export const HUB_QUERY_PARAMS = [
   "megawatt_tesla_only",
   "pull_through",
   "min_kw",
+  "confirmed",
   "near",
 ] as const;
 
@@ -157,6 +159,9 @@ export function parseHubQuery(params: URLSearchParams): ParsedHubQuery {
   const pullThrough = pickBoolean(params, "pull_through");
   if (typeof pullThrough === "object") return { ok: false, error: pullThrough.error };
   if (pullThrough !== undefined) query.pullThrough = pullThrough;
+  const confirmed = pickBoolean(params, "confirmed");
+  if (typeof confirmed === "object") return { ok: false, error: confirmed.error };
+  if (confirmed !== undefined) query.confirmed = confirmed;
   const minKw = present(params, "min_kw");
   if (minKw) {
     const kw = /^\d{1,6}(\.\d+)?$/.test(minKw) ? Number(minKw) : NaN;
@@ -183,6 +188,7 @@ export function parseHubQuery(params: URLSearchParams): ParsedHubQuery {
 
 /** Whether a hub passes every filter. `place` is the place `near` names, found by the route. */
 export function matchesHubQuery(hub: Hub, query: HubQuery, place: NearPlace | null = null): boolean {
+  if (query.confirmed !== undefined && (hub.confidence === "confirmed") !== query.confirmed) return false;
   if (query.status !== "all" && !query.status.includes(hub.status)) return false;
   if (query.access !== "all" && !query.access.includes(hub.access)) return false;
   if (query.state && hub.state !== query.state) return false;
@@ -259,8 +265,9 @@ export type ApiHub = Omit<Hub, "notes"> & {
 
 /** What every hub payload says about itself. */
 export interface HubPayloadMeta {
-  /** The list's checked date, YYYY-MM-DD; a federal date before it has passed. */
+  /** The latest manual check. Independent of when a download is requested. */
   checked: string;
+  asOf?: string;
   /** The site's own address, with no trailing slash, for page links. */
   base: string;
 }
@@ -301,13 +308,13 @@ function published(hub: Hub): Omit<Hub, "notes"> {
 
 export function toApiHub(
   hub: Hub,
-  meta: Pick<HubPayloadMeta, "base" | "checked">,
+  meta: Pick<HubPayloadMeta, "base" | "checked" | "asOf">,
   facts: FederalFacts | null = null,
 ): ApiHub {
   return {
     ...published(hub),
     url: hubPageUrl(meta.base, hub.slug),
-    federal: toApiFederal(hub, facts, meta.checked),
+    federal: toApiFederal(hub, facts, meta.asOf ?? meta.checked),
     topKw: topKw(hub),
     megawatt: hasMegawatt(hub),
     megawattTeslaOnly: megawattTeslaOnly(hub),
@@ -348,7 +355,7 @@ export interface HubFeature {
 /** One hub as a GeoJSON Feature: longitude first, no lat or lng in its properties. */
 export function hubFeature(
   hub: Hub,
-  meta: Pick<HubPayloadMeta, "base" | "checked">,
+  meta: Pick<HubPayloadMeta, "base" | "checked" | "asOf">,
   facts: FederalFacts | null = null,
 ): HubFeature {
   const { lat, lng, ...properties } = toApiHub(hub, meta, facts);
@@ -377,24 +384,29 @@ export function hubsGeoJson(
 
 // The download page's opening --------------------------------------------------------------
 
-/**
- * What every file holds, counted, 30 words or fewer: "Each file holds all 68
- * hubs, 8 of them reported: 32 open, 8 being built and 28 announced."
- */
+/** The same status and source breakdown applies to all three formats. */
 export function fileSentence(counts: Pick<HubCounts, "all" | "open" | "building" | "announced">): string {
   const n = formatNumber;
   const { all } = counts;
-  if (all.total === 0) return "The list holds no hub yet.";
-  const hubs = all.total === 1 ? "the one hub" : `all ${n(all.total)} hubs`;
-  const reported =
-    all.reported === 0 ? "" : `, ${all.reported === all.total ? "all" : n(all.reported)} of them reported`;
+  if (!all.total) return "There are no hubs to download yet.";
   const parts = [
     counts.open.total ? `${n(counts.open.total)} open` : null,
     counts.building.total ? `${n(counts.building.total)} being built` : null,
     counts.announced.total ? `${n(counts.announced.total)} announced` : null,
   ].filter((part): part is string => part !== null);
   const list = parts.length > 1 ? `${parts.slice(0, -1).join(", ")} and ${parts.at(-1)}` : parts[0];
-  return `Each file holds ${hubs}${reported}: ${list}.`;
+  const noun = all.total === 1 ? "hub" : "hubs";
+  const summary =
+    parts.length > 1
+      ? `${n(all.total)} ${noun} (${list})`
+      : counts.building.total
+        ? `${n(all.total)} ${noun} under construction`
+        : `${list} ${noun}`;
+  const confidence =
+    !all.reported || !all.confirmed
+      ? `${all.total === 1 ? "Its status is" : "All are"} ${all.reported ? "reported" : "confirmed"}.`
+      : `${n(all.confirmed)} ${all.confirmed === 1 ? "is" : "are"} confirmed and ${n(all.reported)} ${all.reported === 1 ? "is" : "are"} reported.`;
+  return `Each file includes ${summary}. ${confidence}`;
 }
 
 // CSV -------------------------------------------------------------------------------------
@@ -448,29 +460,29 @@ const first = (hub: Hub) => hub.sources[0] ?? null;
 export const HUB_CSV_COLUMNS: readonly HubCsvColumn[] = [
   {
     name: "slug",
-    meaning: "The hub's id on this site, also its page address.",
+    meaning: "Unique ID used in the hub’s URL.",
     cell: ({ hub }) => text(hub.slug),
   },
   {
     name: "name",
-    meaning: "The hub's name on this site.",
+    meaning: "Hub name as listed on ChargeFleet.",
     cell: ({ hub }) => text(hub.name),
   },
-  { name: "operator", meaning: "The company that runs the chargers.", cell: ({ hub }) => text(hub.operator) },
+  { name: "operator", meaning: "Company that runs the chargers.", cell: ({ hub }) => text(hub.operator) },
   {
     name: "host",
-    meaning: "The business whose land it is on, such as a truck stop, when that is not the operator.",
+    meaning: "Site owner or host, if different from the operator.",
     cell: ({ hub }) => text(hub.host),
   },
   { name: "status", meaning: "open, building or announced.", cell: ({ hub }) => text(hub.status) },
   {
     name: "opened",
-    meaning: "When it opened, as precise as the source: YYYY-MM-DD, YYYY-MM or YYYY.",
+    meaning: "Opening date, month or year, as published.",
     cell: ({ hub }) => text(hub.opened),
   },
   {
     name: "expected",
-    meaning: "When the operator expects it to open, in its own words.",
+    meaning: "When the operator expects to open.",
     cell: ({ hub }) => text(hub.expected),
   },
   {
@@ -480,31 +492,31 @@ export const HUB_CSV_COLUMNS: readonly HubCsvColumn[] = [
   },
   {
     name: "access_note",
-    meaning: "The source's own words on access, when the category needs them.",
+    meaning: "The source’s exact wording on access.",
     cell: ({ hub }) => text(hub.accessNote),
   },
   {
     name: "street",
-    meaning: "The street address, when a source gives one.",
+    meaning: "Street address, when available.",
     cell: ({ hub }) => text(hub.street),
   },
-  { name: "city", meaning: "The city.", cell: ({ hub }) => text(hub.city) },
-  { name: "state", meaning: "The two-letter state code.", cell: ({ hub }) => text(hub.state) },
+  { name: "city", meaning: "City or town.", cell: ({ hub }) => text(hub.city) },
+  { name: "state", meaning: "Two-letter state code.", cell: ({ hub }) => text(hub.state) },
   { name: "lat", meaning: "Latitude in decimal degrees.", cell: ({ hub }) => number(hub.lat) },
   { name: "lng", meaning: "Longitude in decimal degrees.", cell: ({ hub }) => number(hub.lng) },
   {
     name: "coords_from",
-    meaning: "Where the point came from: operator, geocoder, federal or city (the city's center).",
+    meaning: "operator, geocoder, federal or city. A city point is approximate.",
     cell: ({ hub }) => text(hub.coordsFrom),
   },
   {
     name: "chargers",
-    meaning: "Each kind of charger: plug, rated power and count, as the sources give them.",
+    meaning: "Plug type, rated power and number of chargers, where available.",
     cell: ({ hub }) => text(chargersText(hub.chargers) || null),
   },
   {
     name: "charger_count",
-    meaning: "The number of chargers, when the sources give a count for every kind.",
+    meaning: "Total chargers. Blank if any charger type lacks a count.",
     cell: ({ hub }) => {
       const total = chargerTotal(hub);
       return number(total.stated && !total.partial ? total.total : null);
@@ -512,84 +524,84 @@ export const HUB_CSV_COLUMNS: readonly HubCsvColumn[] = [
   },
   {
     name: "megawatt",
-    meaning: "true when it has an MCS or Megacharger plug.",
+    meaning: "true if the hub has an MCS plug or a Tesla Megacharger.",
     cell: ({ hub }) => ({ type: "boolean", value: hasMegawatt(hub) }),
   },
   {
     name: "top_kw",
-    meaning:
-      "The highest power any source states, in kW, for the chargers its access applies to: a Megacharger at a hub open to other trucks is left out.",
+    meaning: "Highest stated power in kW. At hubs serving multiple makes, this excludes Tesla Megachargers.",
     cell: ({ hub }) => number(topKw(hub)),
   },
   {
     name: "pull_through",
-    meaning: "Pull-through chargers or lanes: a count, or yes or no when a source gives none.",
+    meaning: "Number of pull-through lanes or chargers, or yes or no if the source gives no count.",
     cell: ({ hub }) => text(pullThroughText(hub.pullThrough)),
   },
   {
     name: "trailer_note",
-    meaning: "What a source says about room for a trailer.",
+    meaning: "Details on trailer access and parking.",
     cell: ({ hub }) => text(hub.trailerNote),
   },
   {
     name: "confidence",
-    meaning:
-      "confirmed when a current page or release from the operator or host supports the hub’s status, or reported when its status rests on others’ reports.",
+    meaning: "confirmed if the operator or host verifies the status, reported if it relies on other sources.",
     cell: ({ hub }) => text(hub.confidence),
   },
-  { name: "checked", meaning: "The date the record was last checked.", cell: ({ hub }) => text(hub.checked) },
+  {
+    name: "checked",
+    meaning: "Date of the latest review of this hub.",
+    cell: ({ hub }) => text(hub.checked),
+  },
   {
     name: "source_url",
-    meaning: "The first source's address.",
+    meaning: "Link to the first source.",
     cell: ({ hub }) => text(first(hub)?.url ?? null),
   },
   {
     name: "source_publisher",
-    meaning: "Who published the first source.",
+    meaning: "Publisher of the first source.",
     cell: ({ hub }) => text(first(hub)?.publisher ?? null),
   },
   {
     name: "source_read",
-    meaning: "The date the first source was read.",
+    meaning: "Date the first source was checked.",
     cell: ({ hub }) => text(first(hub)?.read ?? null),
   },
   {
     name: "source_count",
-    meaning: "How many sources the record has; the JSON lists them all.",
+    meaning: "Number of sources listed in the JSON sources array.",
     cell: ({ hub }) => number(hub.sources.length),
   },
   {
     name: "federal_ids",
-    meaning: "Federal station ids a reviewer matched to the hub, separated by semicolons.",
+    meaning: "Matched federal station IDs, separated by semicolons.",
     cell: ({ hub }) => text(hub.federalIds.join("; ") || null),
   },
   {
     name: "page_url",
-    meaning: "The hub's page on this site.",
+    meaning: "Link to the hub on ChargeFleet.",
     cell: ({ hub, meta }) => text(hubPageUrl(meta.base, hub.slug)),
   },
   {
     name: "federal_expected",
     meaning:
-      "For a hub not open yet whose operator gives no date, the date its reviewed federal record expects, YYYY-MM-DD, as its page shows it; empty otherwise, and once the date has passed.",
-    cell: ({ hub, meta, facts }) => text(federalFallback(hub, facts, meta.checked).expectedDate),
+      "Federal opening estimate for a planned hub with no operator date. Blank after that date passes.",
+    cell: ({ hub, meta, facts }) => text(federalFallback(hub, facts, meta.asOf ?? meta.checked).expectedDate),
   },
   {
     name: "federal_chargers",
-    meaning:
-      "For a hub not open yet whose sources state no chargers, the fast-charging ports its reviewed federal records list, as its page shows them; empty otherwise.",
-    cell: ({ hub, meta, facts }) => number(federalFallback(hub, facts, meta.checked).chargerCount),
+    meaning: "Federal fast-charging port count for a planned hub with no published charger details.",
+    cell: ({ hub, meta, facts }) =>
+      number(federalFallback(hub, facts, meta.asOf ?? meta.checked).chargerCount),
   },
   {
     name: "megawatt_tesla_only",
-    meaning:
-      "true when every megawatt plug is for the Tesla Semi only: a Megacharger, or any plug at a hub whose access is maker-network.",
+    meaning: "true if the hub has megawatt chargers and all of them require a Tesla Semi.",
     cell: ({ hub }) => ({ type: "boolean", value: megawattTeslaOnly(hub) }),
   },
   {
     name: "trailers_permitted",
-    meaning:
-      "false when the operator says trailers are not permitted, so a tractor charges without its trailer; empty when no source says.",
+    meaning: "false if the operator bans trailers. A blank cell leaves trailer access unconfirmed.",
     // Never true by inference: room for a trailer is what trailer_note says, in the source's words.
     cell: ({ hub }) => ({ type: "boolean", value: noTrailers(hub) ? false : null }),
   },

@@ -7,7 +7,12 @@ import { cx } from "@/lib/cx";
  */
 export function Page({ children, className }: { children: ReactNode; className?: string }) {
   return (
-    <div className={cx("flex w-full max-w-[86rem] flex-col gap-5 px-5 pt-7 pb-4 sm:px-8 sm:pt-9", className)}>
+    <div
+      className={cx(
+        "mx-auto flex w-full max-w-[86rem] flex-col gap-5 px-4 pt-7 pb-4 sm:px-8 sm:pt-9",
+        className,
+      )}
+    >
       {children}
     </div>
   );
@@ -61,7 +66,7 @@ export function Card({
     <section
       id={id}
       aria-label={label}
-      className={cx("min-w-0 scroll-mt-6 border border-line-strong bg-panel", className)}
+      className={cx("min-w-0 scroll-mt-6 rounded-lg border border-line-strong bg-panel", className)}
     >
       {children}
     </section>

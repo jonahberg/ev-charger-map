@@ -6,6 +6,7 @@ import { DATASET_TAG } from "@/lib/data/queries";
 import { federalFactsBySlug, type FederalFacts } from "./federal-detail";
 import { federalFigures, type FederalFigures } from "./federal-summary";
 import { loadHubList } from "./load";
+import { withCurrentEstimate } from "./opening-estimate";
 import type { Hub } from "./types";
 
 /**
@@ -19,14 +20,16 @@ export async function getHubs(): Promise<Hub[]> {
   "use cache";
   cacheLife("hours");
   cacheTag(HUBS_TAG);
-  return loadHubList().hubs;
+  const now = new Date();
+  return loadHubList().hubs.map((hub) => withCurrentEstimate(hub, now));
 }
 
 export async function getHub(slug: string): Promise<Hub | null> {
   "use cache";
   cacheLife("hours");
   cacheTag(HUBS_TAG);
-  return loadHubList().hubs.find((hub) => hub.slug === slug) ?? null;
+  const hub = loadHubList().hubs.find((entry) => entry.slug === slug);
+  return hub ? withCurrentEstimate(hub, new Date()) : null;
 }
 
 export async function getHubSlugs(): Promise<string[]> {
@@ -69,4 +72,12 @@ export async function getFederalFigures(): Promise<FederalFigures> {
   cacheTag(HUBS_TAG, DATASET_TAG);
   const [dataset, { facts }] = await Promise.all([loadDataset(), getFederalRecords()]);
   return federalFigures(loadHubList().hubs, facts, dataset.stations, networkName);
+}
+
+/** A passed estimate must expire even if neither the hub nor the snapshot has changed. */
+export async function federalAsOf(checked: string, snapshot: string): Promise<string> {
+  "use cache";
+  cacheLife("hours");
+  const today = new Date().toISOString().slice(0, 10);
+  return [checked, snapshot.slice(0, 10), today].sort()[2];
 }

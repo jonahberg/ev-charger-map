@@ -133,7 +133,7 @@ const RECORD_STATUS: Record<Status, string> = { E: "Open", P: "Planned", T: "Tem
  * the status, the date a planned record expects, and the chargers, the
  * records with the same status and date added up. "Open: 24 CCS at 360 kW."
  * or "Planned, expected December 1, 2026: 54 CCS at 240 kW." Empty for none.
- * A date earlier than `asOf` (the list's checked date) has passed and is left
+ * A date earlier than `asOf` (the effective reference date) has passed and is left
  * out: "Planned: 36 CCS at 240 kW."
  */
 export function recordWords(details: readonly FederalDetail[], asOf: string): string {
@@ -252,7 +252,7 @@ const NO_FALLBACK: FederalFallback = {
  * hub not open yet, its federal record's chargers when no source states any,
  * and its date when no source gives one. Each is null when the hub's own word
  * stands, or the record has nothing to add. An open hub never falls back, and
- * a date earlier than `asOf` (the list's checked date, YYYY-MM-DD) has passed,
+ * a date earlier than `asOf` (the effective reference date, YYYY-MM-DD) has passed,
  * so it is no expected opening. One decision, so the files and the pages
  * always show the same figure.
  */
