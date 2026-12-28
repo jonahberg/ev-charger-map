@@ -27,6 +27,13 @@
     "matched": null,
     "asked": "2026-11-28"
   },
+  "1339 w sugar creek rd, charlotte, nc": {
+    "query": "1339 W Sugar Creek Rd, Charlotte, NC",
+    "lat": 35.280827282547,
+    "lng": -80.793608398025,
+    "matched": "1339 W SUGAR CREEK RD, CHARLOTTE, NC, 28262",
+    "asked": "2026-12-28"
+  },
   "13443 freeway dr, santa fe springs, ca": {
     "query": "13443 Freeway Dr, Santa Fe Springs, CA",
     "lat": 33.89367875878,
@@ -202,6 +209,13 @@
     "lng": null,
     "matched": null,
     "asked": "2026-11-28"
+  },
+  "6800 santa fe dr, hodgkins, il": {
+    "query": "6800 Santa Fe Dr, Hodgkins, IL",
+    "lat": 41.767212293331,
+    "lng": -87.85801256808,
+    "matched": "6800 SANTA FE DR, HODGKINS, IL, 60525",
+    "asked": "2026-12-28"
   },
   "78 john miller way ste 427, kearny, nj": {
     "query": "78 John Miller Way, Ste 427, Kearny, NJ",

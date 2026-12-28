@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-25T23:49:54.378Z",
+  "generated": "2026-12-28T14:14:15.870Z",
   "hubs": [
     {
       "slug": "forum-mobility-fm-phoenix",
@@ -3109,9 +3109,9 @@
       "street": "6800 Santa Fe Dr",
       "city": "Hodgkins",
       "state": "IL",
-      "lat": 41.77,
-      "lng": -87.86,
-      "coordsFrom": "city",
+      "lat": 41.767212,
+      "lng": -87.858013,
+      "coordsFrom": "geocoder",
       "status": "open",
       "opened": "2026-11",
       "expected": null,
@@ -3247,9 +3247,9 @@
       "street": "1339 W Sugar Creek Rd",
       "city": "Charlotte",
       "state": "NC",
-      "lat": 35.21,
-      "lng": -80.83,
-      "coordsFrom": "city",
+      "lat": 35.280827,
+      "lng": -80.793608,
+      "coordsFrom": "geocoder",
       "status": "open",
       "opened": "2026-11",
       "expected": null,
