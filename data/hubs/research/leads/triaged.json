@@ -116,6 +116,10 @@
     "429748": {
       "date": "2026-11-30",
       "note": "Truck dealer site; listing shows CCS connectors at 50 kW and no mention of trucks or who may use it. Left off. Opened https://www.openchargemap.org/poi/details/468150 (no operator page opened)."
+    },
+    "466000": {
+      "date": "2026-12-28",
+      "note": "Car charger, not a truck hub: ChargePoint \"E\" Street Public Parking, 2 ports (one J1772, one CCS and CHAdeMO), no trucks mentioned, per https://chargehub.com/en/ev-charging-stations/united-states/california/san-bernardino/1331-south-east-street/electric-car-stations-near-me?locId=192287 (listing page; the host is not named)."
     }
   },
   "calstart": {
